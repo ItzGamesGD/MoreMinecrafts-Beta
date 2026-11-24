@@ -1396,5 +1396,9 @@
   "item.moreminecrafts.flame_axe": "Flame Axe",
   "item.moreminecrafts.thunder_gods_axe": "Thunder God's Axe",
   "item.moreminecrafts.holy_sword_solaris": "Holy Sword Solaris",
-  "moreminecrafts.t3.cooldown": "Cooldown: %s s"
+  "moreminecrafts.t3.cooldown": "Cooldown: %s s",
+  "moreminecrafts.research.auto_farm.locked": "Unlock Auto Farm research first to operate this machine.",
+  "moreminecrafts.ui.villager.stock": "Stock: %s / %s",
+  "moreminecrafts.ui.chest_sort.category": "Category",
+  "moreminecrafts.ui.chest_sort.name": "Name"
 }

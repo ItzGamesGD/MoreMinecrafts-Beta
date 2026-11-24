@@ -154,7 +154,13 @@
     "QuestShockEffectMixin",
     "QuestConduitMixin",
     "QuestCropGrowthMixin",
-    "QuestSweetBerryMixin"
+    "QuestSweetBerryMixin",
+    "ResearchSlimeSplitMixin",
+    "BrewingStandBlockInteractionMixin",
+    "BrewingMenuInteractionMixin",
+    "ResearchEcologyMobMixin",
+    "ResearchSkeletonAimMixin",
+    "LivingEntityAttackAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -168,6 +174,8 @@
     "FishingRodItemClientMixin",
     "FishingRodInputClientMixin",
     "T1AnvilScreenFactoryMixin",
-    "ProgressionAdvancementKeyMixin"
+    "ProgressionAdvancementKeyMixin",
+    "ResearchVillagerStockScreenMixin",
+    "ResearchChestSortScreenMixin"
   ]
 }

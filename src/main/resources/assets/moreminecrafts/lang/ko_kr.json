@@ -1320,5 +1320,9 @@
   "item.moreminecrafts.flame_axe": "화염 도끼",
   "item.moreminecrafts.thunder_gods_axe": "뇌신의 도끼",
   "item.moreminecrafts.holy_sword_solaris": "성검 · 솔라리스",
-  "moreminecrafts.t3.cooldown": "재사용 대기: %s초"
+  "moreminecrafts.t3.cooldown": "재사용 대기: %s초",
+  "moreminecrafts.research.auto_farm.locked": "자동 농장 연구를 해금해야 이 장치를 사용할 수 있습니다.",
+  "moreminecrafts.ui.villager.stock": "재고: %s / %s",
+  "moreminecrafts.ui.chest_sort.category": "분류순",
+  "moreminecrafts.ui.chest_sort.name": "이름순"
 }

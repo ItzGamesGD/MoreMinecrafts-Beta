@@ -170,7 +170,9 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestBossExplorationGameTests",
       "dev.itzgamesgd.moreminecrafts.colosseum.QuestArenaGameTests",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests",
-      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests"
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.ResearchStage23BHandlersGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.ResearchStage3HandlersGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",
