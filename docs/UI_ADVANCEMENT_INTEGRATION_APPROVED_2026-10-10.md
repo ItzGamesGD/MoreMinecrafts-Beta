@@ -251,3 +251,10 @@ These rules are the default the agent follows when it assigns rewards to individ
 4. **Chapter budgets.** The broad demand estimate (about 265,520 raw XP) is split across chapters in proportion to the XP sinks that open in each stage. Rarely used equipment and accessories are weighted conservatively.
 5. **Effort-proportional XP.** Within a chapter, quest XP is proportional to the expected effort. A one-time discovery objective still receives a guaranteed minimum reward.
 6. **Strong chapter clear reward** (see the clear-quest addendum above).
+
+### Addendum — chapter count, opening share and T2 regrowth — 2026-11-29 (owner decisions)
+
+- **Chapter count: 5 to 7 chapters** (not counting deferred T3/T4 content). Three large sections were judged too purposeless; 5–7 balances purpose and fatigue.
+- **Opening share: about 25%.** The vanilla opening up to and including the Ender Dragon (see `EARLY_T1_T2_SURVIVAL_PROGRESSION_LOOP_CHECKPOINT.md` §3.0) receives about 25% of the current-systems XP demand (265,520 raw XP); the rest goes to post-dragon chapters.
+- **T2 regrowth assumption: 7–8 items** — three T2 weapons plus future T2 armor. At the current costs this adds about 42,300 raw XP for 7 items (three weapons at 6,450 each; four armor pieces at 22,950 together) or about 48,750 for 8. Future T2 armor is a demand assumption only; this addendum does not approve any T2 armor content.
+- **Deferred:** the budget for T3/T4 content.
