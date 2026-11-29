@@ -258,3 +258,11 @@ These rules are the default the agent follows when it assigns rewards to individ
 - **Opening share: about 25%.** The vanilla opening up to and including the Ender Dragon (see `EARLY_T1_T2_SURVIVAL_PROGRESSION_LOOP_CHECKPOINT.md` §3.0) receives about 25% of the current-systems XP demand (265,520 raw XP); the rest goes to post-dragon chapters.
 - **T2 regrowth assumption: 7–8 items** — three T2 weapons plus future T2 armor. At the current costs this adds about 42,300 raw XP for 7 items (three weapons at 6,450 each; four armor pieces at 22,950 together) or about 48,750 for 8. Future T2 armor is a demand assumption only; this addendum does not approve any T2 armor content.
 - **Deferred:** the budget for T3/T4 content.
+
+### Addendum — chapter shape, unbuilt content and budget split — 2026-11-29 (owner decisions)
+
+- **Core path plus branches.** Each chapter has a **core path**: a short sequential line of quests that expresses the chapter's main goal and ends in its clear quest. Side activities are **branches** off the core path. Example given by the owner: chapter 1's main goal is gearing up, so its core path runs from cutting wood to obtaining diamonds, with farming and husbandry as branches. Progress accumulates and claiming is ordered along each line, as in the ordered-claiming rule above.
+- **Unbuilt content (option 1).** A chapter that depends on content which is still concept-only is held back **as a whole** (FUTURE) and published only when that content exists. Its clear quest therefore never blocks a released chapter.
+- **Budget split approved.** Opening chapters share the about-25% opening budget 40% / 60%. Post-dragon chapters share the rest, plus T2 regrowth, at 30% / 30% / 20% / 20% across the four planned post-dragon chapters (large overworld structures; sky and T2; underground trials; End expansion). Exact amounts are fixed when the catalog is built.
+- **Open — rare structures on the core path.** Rare structures such as the ST-01 Pyramid and the ST-03 Pillager Headquarters must not make a chapter impossible to clear. The owner notes that villager trades for maps can guide players to them. How a core path handles rare structures still needs design.
+- **Deferred:** T2 armor differentiation.
