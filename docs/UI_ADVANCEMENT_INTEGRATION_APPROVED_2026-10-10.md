@@ -221,7 +221,7 @@ This amendment records owner decisions taken during the 2026-11-29 XP Quest loop
 ### Deferred (not decided; do not implement or assume)
 
 - The chapter list and order, branch layout, and the exact quest-to-chapter mapping.
-- Which unlock condition applies to each chapter transition, and all thresholds.
+- ~~Which unlock condition applies to each chapter transition, and all thresholds.~~ Resolved by the chapter clear-quest addendum below; the content of each chapter's clear quest is still open.
 - Whether quests in a not-yet-unlocked chapter accumulate progress or are hidden.
 - The new total XP, per-chapter budgets and per-quest values.
 - Whether non-XP rewards exist (currently the claim grants raw XP only).
@@ -234,3 +234,9 @@ Server-authoritative claim-once transaction with rollback, exact raw-XP grants, 
 
 - **XP target basis: the broad configuration.** Total quest XP is planned against the broad XP-demand estimate from the 2026-11-29 audit: about **265,520 raw XP** for one player (all research 153,670; XP Enchantment across all equipment types at one choice per exclusive family, 72,950; Enhancement +0→+20 at 1,900 per equipment type, 32,300; all twelve accessories, 6,600). Rarely used equipment (for example crossbow) and accessories are weighted **conservatively** when chapter budgets are set. T2 regrowth (about 6,450 raw XP per T2 weapon) adds to this demand. The exact quest total is still set during chapter budgeting.
 - **Ordered claiming does not risk XP on death.** Claimed XP is a persistent balance and is not lost on death; see section 3.4 of `EARLY_T1_T2_SURVIVAL_PROGRESSION_LOOP_CHECKPOINT.md`.
+
+### Addendum — chapter clear quest and clear reward — 2026-11-29 (owner decisions)
+
+- **One clear quest per chapter.** Each chapter has a single designated **clear quest**. Achieving it unlocks the next chapter automatically. This is the owner's chosen unlock mechanism; the other example kinds listed earlier (event quest, clear percentage such as 80%) are not the default.
+- **Strong chapter clear reward.** Clearing a chapter grants a reward that is deliberately **substantially larger** than an ordinary quest reward.
+- **Open:** each chapter's clear-quest objective, and the size and content of each clear reward.

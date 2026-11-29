@@ -108,7 +108,9 @@ Vanilla XP remains valid. XP farms are not prohibited by this design.
 
 - **No death loss.** A player's XP is stored permanently as data and is **not lost or dropped on death**. This replaces vanilla death XP behaviour (drop of at most 100 and loss of the rest).
 - **Levels are no longer a cost unit.** All MoreMinecrafts costs are charged in raw XP. Costs that vanilla charges in **levels** are converted to raw XP. Owner-set value: **renaming at the anvil costs 10 raw XP**.
-- **Pending (not decided):** the raw-XP value of the other vanilla level-based costs (anvil repair and combining, and any remaining vanilla enchanting-table cost); the restatement of rules written in levels, such as Equipment Maintenance's "minimum 1 XP level"; and how XP is displayed to the player once levels have no meaning.
+- **Conversion rule (owner-approved 2026-11-29):** every other vanilla cost that was charged in levels (anvil repair and combining, and any remaining vanilla enchanting-table cost) is charged at **10 raw XP per former level**.
+- **Rules written in levels** convert at the same rate. Equipment Maintenance's XP discount applies to the raw-XP cost, rounded, with a minimum cost of **10 raw XP** where the former minimum was 1 level.
+- **Display:** wherever the player previously saw a level number (the experience counter and level-cost labels), it shows the **raw XP amount** instead. Nothing else about the display is changed by this decision.
 - Design authority only; implementation and live validation are pending.
 
 ---
