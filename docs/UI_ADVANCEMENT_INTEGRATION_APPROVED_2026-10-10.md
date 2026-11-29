@@ -240,3 +240,14 @@ Server-authoritative claim-once transaction with rollback, exact raw-XP grants, 
 - **One clear quest per chapter.** Each chapter has a single designated **clear quest**. Achieving it unlocks the next chapter automatically. This is the owner's chosen unlock mechanism; the other example kinds listed earlier (event quest, clear percentage such as 80%) are not the default.
 - **Strong chapter clear reward.** Clearing a chapter grants a reward that is deliberately **substantially larger** than an ordinary quest reward.
 - **Open:** each chapter's clear-quest objective, and the size and content of each clear reward.
+
+### Addendum — quest reward direction — 2026-11-29 (owner-approved)
+
+These rules are the default the agent follows when it assigns rewards to individual quests during the redesign. A specific owner decision on a quest overrides them.
+
+1. **XP is the main reward.** Items are a supplement: resources that help the player's **next growth step in that chapter** (for example small amounts of Enhancement Stone, Redstone or Lapis in a cave chapter).
+2. **No gating or currency items.** Quest rewards never include T2 acquisition materials such as elemental cores, Enchanted Books (their scarcity is deliberate), or any currency-like item. There is no quest shop.
+3. **Activity-matched convenience.** Where an item is given, it is a consumable that helps the player continue the quest's own activity (fishing supplies for fishing, seeds or bone meal for farming).
+4. **Chapter budgets.** The broad demand estimate (about 265,520 raw XP) is split across chapters in proportion to the XP sinks that open in each stage. Rarely used equipment and accessories are weighted conservatively.
+5. **Effort-proportional XP.** Within a chapter, quest XP is proportional to the expected effort. A one-time discovery objective still receives a guaranteed minimum reward.
+6. **Strong chapter clear reward** (see the clear-quest addendum above).
