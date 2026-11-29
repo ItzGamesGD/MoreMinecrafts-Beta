@@ -267,6 +267,8 @@ These rules are the default the agent follows when it assigns rewards to individ
 - **Rare structures on the core path (owner-approved later the same day).**
   1. A core path never depends on one specific rare structure. A clear quest that involves rare structures is a choice, such as completing **any one** of the ST-01 Pyramid, the ST-03 Pillager Headquarters or the ST-04 Spider Colony.
   2. Obtaining a map is a core-path step where a map route exists (for example "buy an explorer map, then enter the structure"), so the quest itself guides the player. Raising a cartographer links to earlier village and trading branches.
-  3. A structure without an approved map route appears **only in branches**. The ST-03 Pillager Headquarters stays branch-only until its map route is decided.
+  3. A structure without an approved map route appears **only in branches**. ~~The ST-03 Pillager Headquarters stays branch-only until its map route is decided.~~ Superseded by item 5.
+  5. **ST-03 map routes approved (owner decision, later the same day):** the Pillager Headquarters may be reached through **both** a villager explorer-map trade and a **bounty-contract map reward**. With these routes it may be one of the core-path choices. Trade level, price and offer chance, and the bounty contract's map reward details, are still open.
+- **Everything off the core path may branch (owner correction).** Not only rare structures: **any quest that is not on a chapter's core path may be placed in a branch**. This is what lets the roster hold **about 200 quests**, which is the working target size.
   4. The 50% offer chance of the approved ST-01 cartographer map trade is compensated on the quest side, for example with a step that has the player trade with more than one cartographer. The exact step is still open.
 - **Deferred:** T2 armor differentiation.
