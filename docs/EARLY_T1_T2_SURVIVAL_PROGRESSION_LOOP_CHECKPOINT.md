@@ -68,6 +68,8 @@ Neither replaces the other.
 
 The same three equipment-growth axes are available to applicable T2 equipment: Enhancement, XP Enchantment progression, and Book Option. T2 items use an explicitly assigned shared equipment profile (such as Sword, Bow, or Mace); registry-name resemblance does not establish a profile. Dark Energy Staff remains exempt while its gameplay and Enhancement profile are deferred.
 
+**T2 regrowth is intended (owner confirmation 2026-11-29).** A T2 item is crafted as a new item, so Enhancement, XP Enchantment and Book Option investment on the T1 item does **not** carry over; the player grows the T2 item again. This is deliberate: special enchantments such as Looting must be rebuilt on the new item. No carry-over or transfer fee is approved.
+
 ### 3.2 Enhancement Stone role
 
 Enhancement Stone is a **cheap supporting consumable/material sink**, not a rare progression currency.
@@ -101,6 +103,13 @@ The preferred balance strategy is:
 Do not repeatedly trivialize node costs merely because total T1 XP demand becomes large.
 
 Vanilla XP remains valid. XP farms are not prohibited by this design.
+
+### 3.4 XP is a persistent raw-XP balance — 2026-11-29 (owner decision)
+
+- **No death loss.** A player's XP is stored permanently as data and is **not lost or dropped on death**. This replaces vanilla death XP behaviour (drop of at most 100 and loss of the rest).
+- **Levels are no longer a cost unit.** All MoreMinecrafts costs are charged in raw XP. Costs that vanilla charges in **levels** are converted to raw XP. Owner-set value: **renaming at the anvil costs 10 raw XP**.
+- **Pending (not decided):** the raw-XP value of the other vanilla level-based costs (anvil repair and combining, and any remaining vanilla enchanting-table cost); the restatement of rules written in levels, such as Equipment Maintenance's "minimum 1 XP level"; and how XP is displayed to the player once levels have no meaning.
+- Design authority only; implementation and live validation are pending.
 
 ---
 

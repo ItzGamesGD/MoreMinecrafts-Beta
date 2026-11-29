@@ -229,3 +229,8 @@ This amendment records owner decisions taken during the 2026-11-29 XP Quest loop
 ### Unchanged
 
 Server-authoritative claim-once transaction with rollback, exact raw-XP grants, `ProgressionBrowseScreen`/`ProgressionTreeCanvas` presentation, the six owner-locked tracking policies, and the registration rule (each quest registers only after its own automated test passes). Implementation and live validation are pending.
+
+### Addendum — XP target and death loss — 2026-11-29 (owner decisions)
+
+- **XP target basis: the broad configuration.** Total quest XP is planned against the broad XP-demand estimate from the 2026-11-29 audit: about **265,520 raw XP** for one player (all research 153,670; XP Enchantment across all equipment types at one choice per exclusive family, 72,950; Enhancement +0→+20 at 1,900 per equipment type, 32,300; all twelve accessories, 6,600). Rarely used equipment (for example crossbow) and accessories are weighted **conservatively** when chapter budgets are set. T2 regrowth (about 6,450 raw XP per T2 weapon) adds to this demand. The exact quest total is still set during chapter budgeting.
+- **Ordered claiming does not risk XP on death.** Claimed XP is a persistent balance and is not lost on death; see section 3.4 of `EARLY_T1_T2_SURVIVAL_PROGRESSION_LOOP_CHECKPOINT.md`.
