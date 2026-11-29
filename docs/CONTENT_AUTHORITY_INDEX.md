@@ -60,6 +60,8 @@ Five accessory slots integrated left of the vanilla armor slots, no side panel o
 
 ## XP Quest and Enhancement XP-cost authority (2026-10-17)
 
+> **CURRENT OVERRIDE (2026-11-29, owner decisions, design only):** the [XP Quest progression redesign amendment](UI_ADVANCEMENT_INTEGRATION_APPROVED_2026-10-10.md#xp-quest-progression-redesign--chapters-branches-and-ordered-claiming--2026-11-29-owner-decisions-design-only) makes claiming **ordered** (a quest is claimable only after its predecessors are claimed), organises quests into **stage chapters with branches** that unlock by clearing the previous chapter or by an alternative condition, expects total quest XP to **exceed 180,000**, and lifts the fixed 200-quest roster. It supersedes, for XP Quest, the "claim at any later time / XP store", "connections are not locks", "180,000 / 209,100 ledger" and "preserve 200 slots" rules below. Chapter layout, unlock conditions, XP totals and reward types are **not yet decided**. No implementation is implied.
+
 Approved XP Quest decisions are recorded in the **XP Quest amendment — 2026-10-17** section at the end of [UI_ADVANCEMENT_INTEGRATION_APPROVED_2026-10-10.md](UI_ADVANCEMENT_INTEGRATION_APPROVED_2026-10-10.md):
 - vanilla Advancements-screen reuse with click-to-claim;
 - three node states and a completion toast;

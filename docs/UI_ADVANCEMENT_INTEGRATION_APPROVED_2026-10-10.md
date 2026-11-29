@@ -202,3 +202,30 @@ Changing any layout dimension or slot coordinate requires a new owner decision.
 - Navigation, sector geometry, the seven discipline list and the four-card selector behaviour are unchanged.
 - The final visual direction is **not decided yet**. It waits for owner reference images. Until they are approved, no texture or colour for this screen is implemented, and the 2026-11-25 research-kit assets are not reused as the design.
 - Implementation and live validation remain pending.
+
+## XP Quest progression redesign — chapters, branches and ordered claiming — 2026-11-29 (owner decisions, design only)
+
+This amendment records owner decisions taken during the 2026-11-29 XP Quest loop audit. It is **design authority only**: no catalog, code, registration, test or live acceptance change is implied or made. It supersedes the specific earlier XP Quest rules named below and leaves every other 2026-10-17 / 2026-10-24 rule in force.
+
+### Approved
+
+- **Ordered claiming.** Progress still accumulates for every quest. A quest can be **claimed only after its required predecessor quest(s) have been claimed**. This supersedes, for XP Quest, the 2026-10-17 lines "unclaimed quests may be held as an XP store; claiming at any later time is allowed" (a completed but unclaimed quest keeps its progress and remains claimable later, but only in order) and "visual node connections are not unlock locks" (connections are now claim locks), and it supersedes the presentation-only status of the proposed edge ledger.
+- **Chapters and branches.** The quest set is organised into **stage-separated chapters**, and quests inside a chapter may form **branches**. By principle a chapter cannot be accessed until the previous chapter is cleared.
+- **Alternative chapter unlock.** Meeting a defined condition unlocks the next chapter **automatically**, without clearing the whole previous chapter. The owner's examples of condition kinds: an event quest, a designated clear quest, or reaching a clear percentage such as 80%.
+- **XP supply.** The total XP the quests supply is expected to **exceed 180,000 raw XP**. The 180,000 active / 209,100 target ledger of 2026-10-17 and the "existing rewards are not reduced" principle no longer bind the redesign. The owner also notes that XP requirements may grow exponentially, so reward scale must be set with that in mind, and that the current early-game supply (about 7,800 raw XP across EARLY and EARLY_MID) is too low.
+- **Objective direction.** Quests should be clearable as a natural by-product of normal play; difficulty is lowered and rewards raised. Pure distance, tool-wear and bulk-placement count objectives are the main redesign targets (inputs: `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md`, which stays valid as input unless the redesign explicitly replaces an entry).
+- **Roster size.** The fixed 200-quest roster (the 2026-10-21 "preserve 200 slots through replacement" policy) is **no longer a binding constraint**; the redesign may add or remove quests.
+- **No migration.** There is no official release, so existing players' claim state needs no migration or grandfathering.
+- **Rewards are prepared together with the redesign.**
+
+### Deferred (not decided; do not implement or assume)
+
+- The chapter list and order, branch layout, and the exact quest-to-chapter mapping.
+- Which unlock condition applies to each chapter transition, and all thresholds.
+- Whether quests in a not-yet-unlocked chapter accumulate progress or are hidden.
+- The new total XP, per-chapter budgets and per-quest values.
+- Whether non-XP rewards exist (currently the claim grants raw XP only).
+
+### Unchanged
+
+Server-authoritative claim-once transaction with rollback, exact raw-XP grants, `ProgressionBrowseScreen`/`ProgressionTreeCanvas` presentation, the six owner-locked tracking policies, and the registration rule (each quest registers only after its own automated test passes). Implementation and live validation are pending.
