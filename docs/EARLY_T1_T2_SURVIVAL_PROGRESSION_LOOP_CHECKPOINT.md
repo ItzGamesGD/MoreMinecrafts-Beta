@@ -57,6 +57,10 @@ Its identity is:
 
 T1 does **not** require a special T1 boss or a mandatory dedicated dungeon gate.
 
+### 3.0 Where the main loop starts — owner clarification 2026-11-29
+
+Defeating the Ender Dragon with **T1 vanilla equipment, a small amount of Enhancement and, with luck, accessories** is the **start** of MoreMinecrafts' main loop, not its end. After that the player explores custom mobs and custom structures and grows into T2, then T3 and T4 equipment. Progression and quest pacing must therefore treat the vanilla path up to the dragon as the opening part of the game, with most content after it. T3/T4 identity and progression remain deferred as recorded in the authority index.
+
 ### 3.1 Two parallel equipment-growth axes
 
 T1 ordinary equipment growth has two primary axes:
