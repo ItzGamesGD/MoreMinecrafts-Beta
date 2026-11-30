@@ -728,7 +728,31 @@ Base rosters 171 quests, plus REP 11, PLC 47, LIFE 24 and VER 14 = **about 267 q
 - **Etherium ore distribution is not touched** (audit item 3). It stays as is; the Etherium quests are adjusted on the quest side only if the owner approves that later.
 - **Reward direction (amends reward direction rules 1 and 3):** in the later chapters quest item rewards **do not include diamonds**, and are **mostly Enhancement Stones**. Which chapters count as "later" and the exact amounts are open; the audit's reward table is **not** approved as written.
 - **Etherium as a reward is allowed, in very small amounts (owner decision, later 2026-11-30).** The owner kept it because both the ingot and the raw ore are expensive. This is a specific exception to reward direction rule 2; the exact quests and amounts are set with the reward table.
+- **Item reward table (owner approved 2026-11-30 as provisional; amounts may change).** "Later chapters" for the no-diamond rule is taken as **chapter 4 onward** (agent assumption, accepted with the table). Amounts are per claim; strong clear rewards stay on the clear quests.
+
+| 챕터 | 퀘스트 | 아이템 보상 |
+|---|---|---|
+| 1 | C4 첫 용광로 | 석탄 16 |
+| 1 | C7 심층암 광맥 | 레드스톤 16, 청금석 16 |
+| 1 | G4 강화 +5 | 강화석 8 |
+| 1 | C8 (클리어) | 다이아 3, 청금석 32, 강화석 8 |
+| 2 | G10 마법부여대 | 청금석 32 |
+| 2 | G9 강화 +10 | 강화석 12 |
+| 2 | N7 (클리어) | 다이아 5, 청금석 32, 강화석 16 |
+| 3 | V2 로켓 비행 | 불꽃놀이 로켓 16 |
+| 3 | Y3 강화 +15 | 강화석 16 |
+| 3 | E7 (클리어) | 다이아 5, 청금석 32 |
+| 4 | G1 강화 +20 | 강화석 16 |
+| 4 | X (클리어) | 청금석 48, 강화석 24 |
+| 5 | T1 T2 강화 +5 | 강화석 8 |
+| 5 | X (클리어) | 강화석 16, 이더리움 1 |
+| 6 | P3 4단계 신호기 (분기) | 강화석 16 |
+| 6 | G1 T2 강화 +15 | 강화석 16 |
+| 6 | X (클리어) | 강화석 24, 이더리움 1 |
+| 7 | X (클리어) | 강화석 16, 이더리움 1 |
+
+Totals: Enhancement Stone about 196, Lapis about 190, Etherium 3, Diamonds 13 (chapters 1 to 3 only). Quests not listed have no item reward yet. Implementation note: item rewards need an inventory-full rule and rollback in the claim transaction, to be decided at implementation.
 
 ### Still open
-- Item reward assignment per quest (revised table pending owner confirmation); which chapters count as "later" for the no-diamond rule.
+- Final item reward values are expected to be revisited (see the provisional reward table above).
 - Final-audit checklist items 3 (chapter 7 withheld XP), 4 (vanilla overlap) and 6 (tracker work list); fishing review hold; the 5 AUD quests; per-quest XP rebalancing for the full roster.
