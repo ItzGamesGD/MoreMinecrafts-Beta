@@ -63,3 +63,15 @@ Construction: only seed 7026 was built (`state_at_entry=RESERVED final_state=VER
 - Reserved regions: 0.88% (101 / 11,500). The 95% relative precision of that rate is about +-20% (Poisson, 101 events).
 - ROLL_WON_PREFLIGHT_FAILED: one roll was won and the post-roll final-terrain preflight failed. By the approved rules the roll is not repeated; recorded as a single observed case, not a trend.
 - Still not measured: construction results across seeds (only one arena was built, in the local run), the 50/25/25 variant split, restart/reload consistency, memory, live-client behaviour. A02/A03 owner gates remain unrecorded.
+
+## Construction results recovered from existing artifacts (partial, 2026-11-30)
+The scan phase of every seed already builds an arena when a virtual player stands within 192 blocks of a reservation, so the uploaded `st05.log` files hold construction outcomes. 316 of about 430 artifacts could be downloaded; the rest failed with `HTTP 503: Egress is over the account limit` (GitHub artifact download bandwidth). The figures below are therefore a partial sample (seeds 7031-7460 subset), not the full batches.
+- Reservations in the sample: 80. Variants computed from the ids (`ArenaDesign.variantOf`, cross-checked against the Java code on five ids): INTACT 36 (45%), RUINED_PARTIAL_DOME 21 (26%), RUINED_NATURAL_CEILING 23 (29%), against the designed 50/25/25.
+- Constructions logged: 40 (the other reservations were outside the 192-block trigger). Final states: VERIFIED 34 (85%), QUARANTINED 4 (10%), CONSTRUCTION_FAILED 2 (5%). Plan mismatches 0. Construction time: median 3.6 s, max 14.4 s.
+- QUARANTINED reasons (all from `Verify`): `CORRIDOR_CLEARANCE_OR_FLOOR_BAD` (x4 to x14 per arena, 4 arenas), plus `ROUTE_NOT_WALKABLE_WITHIN_CAP` and `ARENA_TO_CAVE_NOT_CONNECTED` in two of them. Two arenas ended CONSTRUCTION_FAILED with no verify output (seeds not yet traced).
+- Reading: the failures are the fail-closed behaviour the approved rules ask for (corridor clearance and a traversable path of at most 32 blocks), not crashes. But about 15% of reserved arenas do not end up built, which lowers the effective placement frequency below the reservation rate, and the cause (terrain, corridor routing or verification strictness) is not diagnosed. This needs the implementer or owner; it is an observation, not a verdict on acceptance.
+- The restart check (phase C) was only run for one seed locally (seed 7026): no construction after restart, region and construction hashes unchanged.
+
+## Tooling changes (BUILD=1)
+- `run_sampling.sh` with `BUILD=1` adds a phase B (restart with virtual players at the reservations that were not built in phase A) and phase C (restart again; the arena state must not change). It also records the server's peak memory and each phase's duration. `aggregate_build.py` summarises construction, restart, variants, memory and time; the CI aggregate job prints it.
+- Download the single `st05-sampling-aggregate` artifact instead of hundreds of per-seed artifacts: per-seed downloads hit the egress limit above.

@@ -1,21 +1,36 @@
 #!/usr/bin/env bash
-# ST-05 natural generation: reservation sampling over many seeds (Stage 3 of the staged handoff).
-# Usage: run_sampling.sh <seed>...        env: GRID (default 3, GRID x GRID regions scanned), SETTLE (default 90 s with no new record), MAX_WAIT (default 3600 s)
-# Runs the normal dedicated server (runServer, NOT a gametest/probe server) with virtual players (-Dmm.st05.natural.focus) at the centres of a GRID x GRID block of
-# 256-block ownership regions, waits until the per-region decision records stop changing, stops the server and copies the records.
-# Output: build/st05-natural-sampling/<seed>/records/r_*.txt and server.log. Aggregate with aggregate.py. Requires JAVA_HOME = JDK 25.
-# STATUS: written but NOT yet validated end to end (see docs/st05/ST05_NATURAL_SAMPLING_PLAN.md).
+# ST-05 natural generation sampling over many seeds.
+# Usage: run_sampling.sh <seed>...
+# env:   GRID (default 3: GRID x GRID ownership regions are scanned), SETTLE (default 90 s without a new record), MAX_WAIT (default 3600 s),
+#        BUILD=1 (default 0): after the scan, restart on the same world with virtual players at every reservation so the driver builds the arenas (phase B),
+#        then restart again (phase C) to check that a restart rebuilds nothing and changes no record.
+# Runs the normal dedicated server (runSt05NaturalSampling, NOT a gametest/probe server). The driver is activated by virtual players (-Dmm.st05.natural.focus).
+# Output per seed in build/st05-natural-sampling/<seed>/: records/r_*.txt, server_<A|B|C>.log, st05_<A|B|C>.log (ST05 lines only), metrics.txt, restart.txt.
+# Requires JAVA_HOME = JDK 25. The server is stopped with SIGTERM (Loom's runServer does not forward stdin).
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
-grid=${GRID:-3}; settle=${SETTLE:-90}; max_wait=${MAX_WAIT:-3600}
+grid=${GRID:-3}; settle=${SETTLE:-90}; max_wait=${MAX_WAIT:-3600}; build=${BUILD:-0}
 run="$root/build/st05-natural-sampling/run"
+natural="$run/world/data/moreminecrafts-st05/natural"
 [ $# -ge 1 ] || { echo "usage: $0 <seed>..."; exit 2; }
+trap 'pkill -TERM -f "fabric.dli.config=.*loom-cache" || true' EXIT   # never leave an orphan server behind
+
+stop_server() { pkill -TERM -f "fabric.dli.config=.*loom-cache" || true; wait "$1" 2>/dev/null || true; }
+rss_kb() { ps -o rss= -p "$(pgrep -f 'fabric.dli.config=.*loom-cache' | head -1)" 2>/dev/null | tr -d ' ' || true; }
+# hash of every file below a directory (order independent of mtime)
+tree_hash() { (cd "$1" 2>/dev/null && find . -type f -print0 | sort -z | xargs -0 -r sha256sum | sha256sum | cut -c1-16) || echo none; }
+# launch <focus> <logfile>: starts the server in the background, sets $gpid
+launch() {
+  ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$1" ./gradlew --no-daemon -q runSt05NaturalSampling < /dev/null > "$2" 2>&1 ) &
+  gpid=$!
+}
+
 focus=""
 half=$((grid / 2))
 for ((i = -half; i < grid - half; i++)); do for ((j = -half; j < grid - half; j++)); do
   focus+="$((i * 256 + 128)),$((j * 256 + 128));"; done; done
 focus=${focus%;}
-trap 'pkill -TERM -f "fabric.dli.config=.*loom-cache" || true' EXIT   # never leave an orphan server behind
+
 for seed in "$@"; do
   out="$root/build/st05-natural-sampling/$seed"; rm -rf "$out" "$run"; mkdir -p "$out/records" "$run"
   echo "eula=true" > "$run/eula.txt"
@@ -32,23 +47,55 @@ max-tick-time=-1
 pause-when-empty-seconds=-1
 enable-status=false
 PROPS
-  fifo="$out/stdin.fifo"; mkfifo "$fifo"
-  ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$focus" ./gradlew --no-daemon -q runSt05NaturalSampling < "$fifo" > "$out/server.log" 2>&1 ) &
-  gpid=$!
-  exec 3> "$fifo"
-  rec="$run/world/data/moreminecrafts-st05/natural/regions"
-  waited=0; last=-1; stable=0
+  : > "$out/metrics.txt"; : > "$out/restart.txt"
+
+  # ---- phase A: scan GRID x GRID regions, reserve, wait for the records to settle
+  t0=$(date +%s); launch "$focus" "$out/server_A.log"
+  rec="$natural/regions"; waited=0; last=-1; stable=0; maxrss=0
   while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt "$max_wait" ]; do
     sleep 10; waited=$((waited + 10))
     n=$( (find "$rec" -name 'r_*.txt' 2>/dev/null || true) | wc -l)   # the record dir does not exist yet at first: must not trip pipefail/set -e
     if [ "$n" -ge $((grid * grid)) ] && [ "$n" -eq "$last" ]; then stable=$((stable + 10)); else stable=0; fi
     last=$n
+    r=$(rss_kb); [ -n "${r:-}" ] && [ "$r" -gt "$maxrss" ] && maxrss=$r
     [ "$stable" -ge "$settle" ] && break
   done
-  # Loom's runServer does not forward stdin to the server, so stop it with SIGTERM (Minecraft's shutdown hook saves the world).
-  exec 3>&-
-  pkill -TERM -f "fabric.dli.config=.*loom-cache" || true
-  wait "$gpid" 2>/dev/null || true
-  cp -r "$rec"/. "$out/records/" 2>/dev/null || echo "seed $seed: NO RECORDS (see $out/server.log)"
-  rm -f "$fifo"; echo "seed $seed: $(find "$out/records" -name 'r_*.txt' | wc -l) region records, waited ${waited}s"
+  stop_server "$gpid"
+  cp -r "$rec"/. "$out/records/" 2>/dev/null || echo "seed $seed: NO RECORDS (see $out/server_A.log)"
+  echo "phase=A seconds=$(( $(date +%s) - t0 )) max_rss_kb=$maxrss regions=$(find "$out/records" -name 'r_*.txt' | wc -l)" >> "$out/metrics.txt"
+
+  # ---- phase B / C: build every reservation, then prove that a restart changes nothing
+  reserved=$( (cat "$out"/records/r_*.txt 2>/dev/null || true) | grep -c '^RES ' || true)
+  built_a=$( (grep -c 'construction id=' "$out/server_A.log" 2>/dev/null || true))
+  need_b=$((reserved - ${built_a:-0})); [ "$need_b" -lt 0 ] && need_b=0
+  if [ "$build" = "1" ] && [ "$reserved" -gt 0 ]; then
+    # Reservations within 192 blocks of a phase-A virtual player were already built in phase A; only the others need phase B.
+    bfocus=$( (cat "$out"/records/r_*.txt | awk '/^RES /{printf "%s%s,%s", (n++?";":""), $3, $4}') )
+    if [ "$need_b" -gt 0 ]; then
+      t0=$(date +%s); launch "$bfocus" "$out/server_B.log"; waited=0; maxrss=0
+      while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt "${BUILD_WAIT:-600}" ]; do
+        sleep 10; waited=$((waited + 10))
+        r=$(rss_kb); [ -n "${r:-}" ] && [ "$r" -gt "$maxrss" ] && maxrss=$r
+        done_n=$( (grep -c 'construction id=' "$out/server_B.log" 2>/dev/null || true))
+        [ "${done_n:-0}" -ge "$need_b" ] && break
+      done
+      sleep 5; stop_server "$gpid"
+      echo "phase=B seconds=$(( $(date +%s) - t0 )) max_rss_kb=$maxrss reserved=$reserved built_in_A=$built_a need_B=$need_b constructions_logged=$( (grep -c 'construction id=' "$out/server_B.log" || true))" >> "$out/metrics.txt"
+    else
+      echo "phase=B skipped reserved=$reserved built_in_A=$built_a need_B=0" >> "$out/metrics.txt"
+    fi
+    hb_rec=$(tree_hash "$natural/regions"); hb_con=$(tree_hash "$natural/construction")
+
+    t0=$(date +%s); launch "$bfocus" "$out/server_C.log"; waited=0
+    while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt 90 ]; do sleep 10; waited=$((waited + 10)); done
+    stop_server "$gpid"
+    hc_rec=$(tree_hash "$natural/regions"); hc_con=$(tree_hash "$natural/construction")
+    echo "phase=C seconds=$(( $(date +%s) - t0 ))" >> "$out/metrics.txt"
+    {
+      echo "constructions_logged_after_restart=$( (grep -c 'construction id=' "$out/server_C.log" || true))"
+      echo "regions_hash_equal=$([ "$hb_rec" = "$hc_rec" ] && echo true || echo false) construction_hash_equal=$([ "$hb_con" = "$hc_con" ] && echo true || echo false)"
+    } >> "$out/restart.txt"
+  fi
+  for p in A B C; do [ -f "$out/server_$p.log" ] && grep -h 'ST05-NATURAL' "$out/server_$p.log" > "$out/st05_$p.log" || true; done
+  echo "seed $seed: $(find "$out/records" -name 'r_*.txt' | wc -l) region records, reserved=$reserved built_in_A=${built_a:-0}"
 done

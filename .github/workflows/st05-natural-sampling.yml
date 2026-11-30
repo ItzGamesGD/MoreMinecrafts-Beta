@@ -72,19 +72,20 @@ jobs:
         env:
           GRID: ${{ github.event_name == 'push' && '3' || inputs.grid }}
           SETTLE: '45'
+          BUILD: '1'
           MAX_WAIT: '1800'
         run: |
           set -euo pipefail
           chmod +x tools/st05-natural-sampling/run_sampling.sh
           tools/st05-natural-sampling/run_sampling.sh "${{ matrix.seed }}"
-      - name: Keep only the records and the ST05 log lines
+      - name: Keep only records, ST05 log lines and the small result files
         if: always()
         run: |
           set -euo pipefail
           out=build/st05-natural-sampling/${{ matrix.seed }}
           mkdir -p upload/${{ matrix.seed }}
           cp -r "$out/records" "upload/${{ matrix.seed }}/" 2>/dev/null || echo "no records"
-          grep -h "ST05-NATURAL" "$out/server.log" > "upload/${{ matrix.seed }}/st05.log" 2>/dev/null || true
+          for f in st05_A.log st05_B.log st05_C.log metrics.txt restart.txt; do cp "$out/$f" "upload/${{ matrix.seed }}/" 2>/dev/null || true; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -115,7 +116,7 @@ jobs:
             mkdir -p "build/st05-natural-sampling/$seed"
             cp -r "$d"/. "build/st05-natural-sampling/$seed/" 2>/dev/null || true
           done
-          python3 -I tools/st05-natural-sampling/aggregate.py build/st05-natural-sampling | tee aggregate.txt
+          { python3 -I tools/st05-natural-sampling/aggregate.py build/st05-natural-sampling; echo; echo '== construction / restart / variants =='; python3 -I tools/st05-natural-sampling/aggregate_build.py build/st05-natural-sampling; } | tee aggregate.txt
       - uses: actions/upload-artifact@v4
         with:
           name: st05-sampling-aggregate
