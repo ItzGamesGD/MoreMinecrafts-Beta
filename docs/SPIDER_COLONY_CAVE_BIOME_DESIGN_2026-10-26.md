@@ -1,5 +1,7 @@
 # ST-04 Spider Colony Cave — design decisions (2026-10-26)
 
+> **REMOVED by owner (2026-11-30):** ST-04 Spider Colony Cave was removed from the mod (code, resources, CI). This document is preserved as a historical design record only and is no longer current authority.
+
 Status: OWNER APPROVED concept, DESIGN ONLY. Implementation deferred.
 
 ## Portfolio change
