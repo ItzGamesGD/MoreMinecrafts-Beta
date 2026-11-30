@@ -84,16 +84,25 @@ PROPS
     else
       echo "phase=B skipped reserved=$reserved built_in_A=$built_a need_B=0" >> "$out/metrics.txt"
     fi
-    hb_rec=$(tree_hash "$natural/regions"); hb_con=$(tree_hash "$natural/construction")
+    hb_con=$(tree_hash "$natural/construction")
+    # Records that exist after phase B: a restart may ADD records (the driver scans regions near its virtual players) but must not lose a reservation or change an existing record.
+    (cd "$natural/regions" && sha256sum r_*.txt) > "$out/regions_B.sha" 2>/dev/null || : > "$out/regions_B.sha"
+    (cat "$natural"/regions/r_*.txt 2>/dev/null || true) | grep '^RES ' | sort -u > "$out/res_B.txt" || true
 
     t0=$(date +%s); launch "$bfocus" "$out/server_C.log"; waited=0
     while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt 90 ]; do sleep 10; waited=$((waited + 10)); done
     stop_server "$gpid"
-    hc_rec=$(tree_hash "$natural/regions"); hc_con=$(tree_hash "$natural/construction")
+    hc_con=$(tree_hash "$natural/construction")
+    changed=$( (cd "$natural/regions" && sha256sum -c "$out/regions_B.sha" 2>/dev/null | grep -vc ': OK$') || true)
+    (cat "$natural"/regions/r_*.txt 2>/dev/null || true) | grep '^RES ' | sort -u > "$out/res_C.txt" || true
+    lost=$(comm -23 "$out/res_B.txt" "$out/res_C.txt" | wc -l)
+    added=$(comm -13 "$out/res_B.txt" "$out/res_C.txt" | wc -l)
+    new_files=$(( $(find "$natural/regions" -name 'r_*.txt' | wc -l) - $(wc -l < "$out/regions_B.sha") ))
     echo "phase=C seconds=$(( $(date +%s) - t0 ))" >> "$out/metrics.txt"
     {
       echo "constructions_logged_after_restart=$( (grep -c 'construction id=' "$out/server_C.log" || true))"
-      echo "regions_hash_equal=$([ "$hb_rec" = "$hc_rec" ] && echo true || echo false) construction_hash_equal=$([ "$hb_con" = "$hc_con" ] && echo true || echo false)"
+      echo "existing_records_changed=${changed:-0} reservations_lost_after_restart=$lost reservations_added_after_restart=$added new_records_after_restart=$new_files"
+      echo "construction_hash_equal=$([ "$hb_con" = "$hc_con" ] && echo true || echo false)"
     } >> "$out/restart.txt"
   fi
   for p in A B C; do [ -f "$out/server_$p.log" ] && grep -h 'ST05-NATURAL' "$out/server_$p.log" > "$out/st05_$p.log" || true; done
