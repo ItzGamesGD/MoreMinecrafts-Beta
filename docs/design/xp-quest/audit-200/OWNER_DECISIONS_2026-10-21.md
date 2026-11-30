@@ -781,3 +781,27 @@ Totals: Enhancement Stone about 196, Lapis about 190, Etherium 3, Diamonds 13 (c
 Unchanged: C3 1,750; S1 1,100; S2 1,300; S6 1,500; S7 1,300; C4 1,700; T1 1,300; T2 1,300; G1 1,300; G2 1,500. The core path (C1 → C2 → C3 → S1 → S2 → S6 → K2 → X) totals 8,750 raw XP before the clear reward.
 
 **Implementation notes (not decisions).** New trackers: kills inside a 60-second window, death-free Trial Chamber completion, sky tower summit detection, Warden-not-awakened in the Ancient City (fall back to "zero shrieker activations" if detection is unreliable), and kills made with the T2 active skill. A1's stealth objective may count against final-audit checklist item 4 (overlap with vanilla gameplay).
+
+## Z2. XP Quest chapter 3 style revision approved (2026-11-30)
+
+**Authority:** owner approval ("좋아 승인") on 2026-11-30 of the chapter 3 style revision proposed in the final audit (section Y). Design-decision log only; no catalog, code, registration, test or live acceptance change. This section supersedes the objectives and XP of the named rows of the chapter 3 table in section R; every other row, the core path (E1 → E2 → E3 → E4 → E5 → E6 → E7), the clear reward (5,450) and the FUTURE reserve (12,000) are unchanged. The published pool stays **18,750** raw XP.
+
+| ID | 목표 변경 | XP (이전 → 이후) |
+|---|---|---:|
+| E2 코러스 과일 | 변경 없음 | 600 → 500 |
+| E4 엔드 시티 | 첫 진입 → **엔드 시티 탑 꼭대기까지 도달** | 950 → 1,400 |
+| E5 엔드 보물 | 변경 없음 | 950 → 800 |
+| E6 셜커 껍데기 | 변경 없음 | 950 → 1,100 |
+| R1 드래곤 알 | 변경 없음 | 950 → 600 |
+| R2 엔드 크리스탈 | 변경 없음 | 600 → 500 |
+| T1 세 도시 | 변경 없음 | 950 → 1,300 |
+| T2 셜커 사냥 | 5마리 처치 → **한 번의 도시 방문에서 셜커 5마리 처치** | 800 → 1,200 |
+| T3 엔드 함선 | 변경 없음 | 800 → 1,100 |
+| U1 큰 배낭 | 변경 없음 | 1,100 → 900 |
+| U2 셜커 상자 | 변경 없음 | 600 → 500 |
+| Y1 / Y2 / Y5 | 변경 없음 | 950 → 800 |
+| Y4 / Y6 | 변경 없음 | 800 → 700 |
+
+Unchanged: E1 800; E3 800; T4 1,100; V1 800; V2 600; Y3 950.
+
+**Implementation notes (not decisions).** New trackers: End City tower-top detection (height or region) and per-visit Shulker kill counting; the boundary of a "visit" (continuous stay inside the End City structure area) is defined at implementation. The clear quest E7 still needs an End Ship (audit item A4: tooltip guidance, unchanged).
