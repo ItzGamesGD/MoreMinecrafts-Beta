@@ -42,3 +42,11 @@ Construction: only seed 7026 was built (`state_at_entry=RESERVED final_state=VER
 - Does not show: placement frequency (3 reservations in ~49 km2 of sampled area is too few to estimate), the 50/25/25 variant split (one built arena), restart/reload consistency, spacing behaviour (one REJECTED_SPACING), memory, or any live-client check.
 - 33 BLOCKED_BY_UNRESOLVED decisions are scan-edge effects of the 5x5 universe; the driver retries those with a larger universe, so they are not final outcomes.
 - A first interrupted batch (container restart) was resumed from seed 7013; seed 7013 was rerun from scratch.
+
+## Parallel CI batch — seeds 7031-7060 (run 46380467325, 2026-11-30)
+- Workflow `.github/workflows/st05-natural-sampling.yml`: one job per seed (max 10 in parallel), plus plan and aggregate jobs. Triggered by pushes to this branch (`tools/st05-natural-sampling/batch.env` or the workflow file).
+- The first two attempts failed: the workflow was not on the default branch (manual dispatch 404), and the plan job did not check out the repository. Both fixed; the successful run is the reference.
+- Wall time: 14 min for 30 seeds; per-seed job median 232 s (min 169, max 287).
+- Results: 750 regions; 8 PLACEMENT_RESERVED, 3 ROLL_FAILED (11 rolls = 73%); BLOCKED_BY_UNRESOLVED 25; no job failures.
+- Combined with the local run (7001-7030): 15 rolls, 11 reserved (73%). Still too few to claim the designed 75% rate.
+- Artifacts total about 235 KB.
