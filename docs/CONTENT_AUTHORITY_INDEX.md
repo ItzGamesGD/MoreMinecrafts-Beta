@@ -345,3 +345,7 @@ Do not implement or infer missing design from this idea entry. A dedicated desig
 Items marked LIVE PENDING in the Stage 2/Stage 3 reconciliation documents remain live-test work rather than documentation defects.
 
 Headless CI must not be treated as proof of combat feel, visual presentation, interaction feel, or economy balance.
+
+## Sea/Nether elite mob skill authority — 2026-11-30
+
+Owner-approved structure and skill list for the 10 sea and nether elite mobs are recorded in [SEA_NETHER_ELITE_SKILLS_2026-11-30.md](design/SEA_NETHER_ELITE_SKILLS_2026-11-30.md). Key points: each elite has two or more basic-attack patterns (no cooldown) and three or more skills (10–14 s cooldown). The Armored Leviathan Lamprey's blood-drain healing is removed. Defense values and spawn weights remain pending. Design only; no stats, AI, drops, or spawns are implemented.
