@@ -2,6 +2,11 @@ name: ST05 natural generation sampling (parallel seeds)
 # Manual only. Each seed runs in its own job: normal dedicated server with the natural driver, GRID x GRID regions.
 # Records are uploaded as small artifacts; the aggregate job prints the per-status table. Not part of CI gating.
 on:
+  push:
+    branches: [claude/quest-redesign-task-review-d4fj3x]
+    paths:
+      - '.github/workflows/st05-natural-sampling.yml'
+      - 'tools/st05-natural-sampling/batch.env'
   workflow_dispatch:
     inputs:
       seed_start:
@@ -27,10 +32,18 @@ jobs:
     steps:
       - id: make
         env:
-          START: ${{ inputs.seed_start }}
-          COUNT: ${{ inputs.seed_count }}
+          EVENT: ${{ github.event_name }}
+          IN_START: ${{ inputs.seed_start }}
+          IN_COUNT: ${{ inputs.seed_count }}
         run: |
           set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            # Push trigger (the workflow is not on the default branch, so manual dispatch is unavailable): batch from the committed file.
+            . tools/st05-natural-sampling/batch.env
+          else
+            START=$IN_START; COUNT=$IN_COUNT
+          fi
+          export START COUNT
           seeds=$(python3 -c 'import json,os; s=int(os.environ["START"]); n=int(os.environ["COUNT"]); print(json.dumps([str(x) for x in range(s, s+n)]))')
           echo "seeds=$seeds" >> "$GITHUB_OUTPUT"
           echo "Planned seeds: $seeds"
@@ -54,7 +67,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run one seed
         env:
-          GRID: ${{ inputs.grid }}
+          GRID: ${{ github.event_name == 'push' && '3' || inputs.grid }}
           SETTLE: '45'
           MAX_WAIT: '1800'
         run: |
