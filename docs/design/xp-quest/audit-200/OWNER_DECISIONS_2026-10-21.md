@@ -352,15 +352,15 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 | T2 | 셜커 사냥 | 셜커 5마리 처치 | E4 | 800 | 신규 |
 | T3 | 엔드 함선 | 엔드 함선 진입 | E4 | 800 | 신규(구조물 진입 트래커) |
 | T4 | 도시 약탈 | 서로 다른 엔드 도시 상자 4개 전리품 | E4 | 1,100 | xpq.dim.end_city_loot_10 축소 |
-| U1 | 큰 배낭 | 큰 배낭 제작 | E6 | 1,100 | 신규(제작 퀘스트) |
+| U1 | 큰 배낭 | 큰 배낭 제작 | E6 | 1,100 | xpq.cft.backpack_large (ID 통합) |
 | U2 | 셜커 상자 | 셜커 상자 제작 | E6 | 600 | 신규 |
 | V1 | 첫 활공 | 겉날개로 500블록 활공 | E7 | 800 | K57 카운터 축소 |
 | V2 | 로켓 비행 | 폭죽 로켓으로 겉날개 가속 비행 | V1 | 600 | 신규 |
 | Y1 | 연구 10 | 서로 다른 연구 노드 10개 보유 | E4 | 950 | xpq.grw.research_10 |
 | Y2 | 지식 35 | Knowledge 35개 해금 | E4 | 950 | xpq.grw.knowledge_35 |
-| Y3 | 강화 +15 | 강화 +15 장비 보유 | E4 | 950 | 신규 |
-| Y4 | 첫 장신구 | 장신구 1개 장착 | E4 | 800 | 신규 |
-| Y5 | 네더라이트 장비 | 네더라이트 검 또는 곡괭이 제작 | E4 | 950 | 신규 |
+| Y3 | 강화 +15 | 강화 +15 장비 보유 | E4 | 950 | xpq.eqp.enhance_15 (ID 통합) |
+| Y4 | 첫 장신구 | 장신구 1개 장착 | E4 | 800 | xpq.eqp.accessory_first (ID 통합) |
+| Y5 | 네더라이트 장비 | 네더라이트 검 또는 곡괭이 제작 | E4 | 950 | xpq.cft.netherite_tools와 관련(목표 차이는 구현 시 조정) |
 | Y6 | 인챈트 다섯 | 인챈트 스킬 트리 노드 5개 구매 | E4 | 800 | 신규 |
 | E7 | **엘리트라 획득 (챕터 클리어 퀘스트)** | 엔드 함선에서 엘리트라 획득 | E6 | **5,450** | 신규 |
 
@@ -402,7 +402,7 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 | V3 | 달인과의 거래 | 숙련도 Master 주민과 거래 | V2 | 1,800 | xpq.frm.master_trade |
 | V4 | 습격 첫 승리 | 습격 1회 승리 | M1 | 1,500 | 신규(raids_3 축소) |
 | V5 | 습격 연전 | 습격 3회 승리 | V4 | 2,050 | xpq.cmb.raids_3 |
-| V6 | 파괴수 사냥 | 파괴수 5마리 처치 | V4 | 2,050 | xpq.cmb.ravagers_5 |
+| V6 | 파괴수 사냥 | 파괴수 3마리 처치 | V4 | 2,050 | xpq.cmb.ravagers_5 (섹션 E: 5→3 감소) |
 | V7 | 마을의 영웅 | 마을의 영웅 효과 획득 | V4 | 1,800 | 신규 |
 | B1 | 첫 현상금 | 현상금 계약 1건 수락 | M1 | 1,200 | 신규(현상금 시스템 연동) |
 | B2 | 현상금 사냥꾼 | 현상금 계약 3건 완료 | B1 | 1,800 | 신규 |
@@ -417,9 +417,9 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 | C3 | 몬스터 도감 25 | 서로 다른 몬스터 25종 처치 | C2 | 2,350 | xpq.cmb.bestiary_25 |
 | C4 | 서식지 탐방 | 다섯 서식지 그룹 각각 지정 바이옴에서 처치 | C2 | 2,350 | xpq.cmb.habitats_5 (섹션 A 승인) |
 | O1 | 전초기지 약탈 | 약탈자 전초기지 상자 전리품 | M3 | 1,500 | 신규 |
-| G1 | 강화 +20 | 강화 +20(최대) 장비 보유 | M4 | 2,050 | 신규 |
-| G2 | 연구 20 | 서로 다른 연구 노드 20개 보유 | M4 | 1,800 | 신규 |
-| G3 | 지식 50 | Knowledge 50개 해금 | M4 | 1,800 | 신규 |
+| G1 | 강화 +20 | 강화 +20(최대) 장비 보유 | M4 | 2,050 | xpq.eqp.enhance_20 (ID 통합) |
+| G2 | 연구 20 | 서로 다른 연구 노드 20개 보유 | M4 | 1,800 | xpq.grw.research_25 (ID 통합, 목표 20으로 조정) |
+| G3 | 지식 50 | Knowledge 50개 해금 | M4 | 1,800 | xpq.grw.knowledge_50 (ID 통합) |
 | G4 | 장신구 셋 | 장신구 3개 동시 장착 | M4 | 1,800 | 신규 |
 | X | **거대 구조물 정복 (챕터 클리어 퀘스트)** | 정복 조건 중 하나: 피라미드 왕실 상자 개봉 / 삼림 대저택 에보커 처치 / 약탈자 본거지 사령관 건물 상자 개봉(본거지는 경로 구현 후 활성화) | M5 | **9,350** | 신규 |
 
@@ -469,7 +469,7 @@ The first-core quest C4 is a **branch**, not part of the core path, so a chance-
 | K3 | 불길한 금고 | 불길한 시련 금고 서로 다른 5개 개방 | K1 | 1,750 | xpq.dim.ominous_vaults_5 |
 | A1 | 고대 도시 | 고대 도시 서로 다른 상자 3곳 전리품 | C3 | 1,500 | xpq.dim.ancient_city_loot |
 | A2 | 무덤 수호자 | ST-01 무덤 수호자 처치 | C3 | 1,750 | 신규(ST-01 보스) |
-| C4 | 첫 코어 | 원소 코어 1종 첫 획득 (태풍의 눈·천둥의 심장·고대의 심장 중 하나) — 분기 | C3 | 1,700 | 신규(코어 획득 트래커; 제작법 해금과 연동) |
+| C4 | 첫 코어 | 원소 코어 1종 첫 획득 (태풍의 눈·천둥의 심장·고대의 심장 중 하나) — 분기 | C3 | 1,700 | xpq.eqp.first_t2_core (ID 통합) |
 | W5 | 돌풍 파편 | 돌풍 파편 제작 | C3 | 1,500 | 신규 |
 | W1 | 바람 활 | 바람 활 제작 | X | 1,500 | 신규 |
 | W2 | 바람을 가르는 검 | 바람을 가르는 검 제작 | X | 1,500 | 신규 |
@@ -480,8 +480,8 @@ The first-core quest C4 is a **branch**, not part of the core path, so a chance-
 | T3 | 원소 스킬 | T2 무기 우클릭 액티브 스킬 10회 사용 | X | 1,300 | 신규 |
 | T4 | 깃털 부적 | 깃털 부적 제작 | W5 | 1,300 | 신규 |
 | G1 | T2 연구 다섯 | T2 연구 5개 보유 | C4 | 1,300 | 신규 |
-| G2 | T3 연구 | T3 연구 1레벨 구매 | C4 | 1,500 | 신규 |
-| X | **첫 T2 무기 제작 (챕터 클리어 퀘스트)** | T2 무기 아무거나 1종 제작 (바람 활은 원소 코어가 필요 없어 확률 드롭 없이 가능) | C3 | **9,350** | 신규 |
+| G2 | T3 연구 | T3 연구 1레벨 구매 | C4 | 1,500 | xpq.grw.first_t3 (ID 통합) |
+| X | **첫 T2 무기 제작 (챕터 클리어 퀘스트)** | T2 무기 아무거나 1종 제작 (바람 활은 원소 코어가 필요 없어 확률 드롭 없이 가능) | C3 | **9,350** | xpq.eqp.first_t2_weapon (ID 통합) |
 
 **FUTURE reserve (10,000):** Flame Sword and Flowing Water Sword (their bosses are unbuilt), the three flying mobs, the Floating Jellyfish, and the deferred Dark Energy Staff.
 
@@ -518,7 +518,7 @@ The first-core quest C4 is a **branch**, not part of the core path, so a chance-
 | B5 | 습격 연승 | 불길한 징조 습격 3회 승리 | P4 | 5,250 | 신규(챌린지) |
 | B6 | 수호자의 잠 | 워든 처치 | P2 | 1,950 | xpq.boss.warden (쉬워서 분기로 강등) |
 | G1 | T2 강화 +15 | T2 무기 강화 +15 | P2 | 3,300 | 신규 |
-| G2 | T3 연구 다섯 | T3 연구 5레벨 구매 | P2 | 3,300 | 신규 |
+| G2 | T3 연구 다섯 | T3 연구 5레벨 구매 | P2 | 3,300 | xpq.grw.t3_5와 통합 검토(목표 차이 조정) |
 | X | **재소환된 엔더 드래곤 처치 (챕터 클리어 퀘스트)** | 재소환된 엔더 드래곤 처치 | P4 | **7,800** | xpq.boss.dragon_rematch |
 
 ### Chapter 7 — 고대 투기장 (budget 28,950: clear 4,350, published pool 24,600; all VERIFY)
@@ -546,3 +546,173 @@ At the final audit the agent must raise each item with the owner:
 4. **Overlap with vanilla gameplay** in quests such as stealth, bow or mace skill goals and generic growth quests.
 5. **Item rewards** for chapters 1 to 7 are not assigned yet (deferred by the owner).
 6. **Tracker work list** and the verification items recorded in each chapter's notes.
+
+## X. XP Quest redesign — old catalog reconciliation approved (2026-11-29)
+
+**Authority:** owner approval ("전체 승인") on 2026-11-29 of the reconciliation of the 200-quest catalog with the seven chapter rosters (sections Q to W). Design-decision log only; no catalog, code, registration, test or live acceptance change.
+
+### Approved decisions
+- **V1.** Chapter 4's Ravager quest is **3 kills** (section E), not 5.
+- **V2.** Quests that the rosters called "new" but that already exist in the catalog **reuse the old quest IDs** (listed as DUP below and noted in the chapter tables); where objectives or targets differ, the new roster's parameters win and the difference is settled at implementation (identifiers that contain a count need a migration review).
+- **V3.** The 11 owner-approved replacement objectives (REP) take the chapter slots listed below.
+- **V4.** The long lifetime counters (LIFE) are collected in a **chapter 6 "누적 기록" branch**, as ladders by category (for example ore 1,000 → 5,000 → 20,000); the first rung of each ladder hangs under chapter 6's Wither quest (P2). Counters accumulate from the start of play; claiming follows the ladder order.
+- **V5 (agent default under "전체 승인").** The approved chapter budgets are **unchanged for the base rosters**; each added quest keeps its **provisional old XP** on top, so the total quest XP is about **414,000 raw XP** (base 307,800 including reserves, plus 106,500 for the added REP, PLC, LIFE and VER quests). Per-quest XP rebalancing is a final-audit item.
+- **V6.** Quests marked FUTURE only because their feature was unbuilt when the catalog was written (auto farm, portable furnace, large backpack, mining drill, potion injector, gauntlet, mob capture, accessories) are re-classed as **NOW pending tests** (they still register only after their own automated test passes). Tactical ammunition (no code), the full seven-weapon T2 arsenal (two bosses unbuilt) and the two T3 Special quests stay FUTURE. Mob-capture quests also depend on the unresolved Knowledge K51 gate.
+- **Deletions are final.** The 9 deleted quests need no replacement: the roster size is no longer fixed, which supersedes the "replace, do not delete" rule of section N.
+- **Parent assignment.** Added branch quests attach to the core node named in "제안 위치"; the exact parent chain is completed during implementation preparation.
+- **Not placed now:** the 5 final-audit (AUD) quests and the 14 fishing quests (section M review is on hold).
+
+### Resulting roster size
+Base rosters 171 quests, plus REP 11, PLC 47, LIFE 24 and VER 14 = **about 267 quests** (not counting 14 held fishing quests, 4 FUTURE and 5 audit quests). This is **above the working target of about 200 quests**; trimming is a final-audit item.
+
+### Additions to the final-audit checklist
+7. Roster size (about 267) versus the working target of about 200.
+8. Rebalance per-quest XP for the added quests and confirm the total (about 414,000) against XP demand.
+9. Complete parent assignment for every added branch quest.
+10. Decide the 5 audit quests (long-range shots, mace smashes, block-placement counts) and resume the fishing review.
+
+### Disposition of the 141 old quests not placed in sections Q to W
+
+| 코드 | 기존 ID | 티어 | XP | 목표 | 제안 위치 | 비고 |
+|---|---|---|---:|---|---|---|
+| AUD | bld.place_10000 | MID | 500 | 블록 10,000개 설치 | 최종 감사 | 블록 설치 수 재설계 미결(섹션 4장 초안 때 지적) |
+| AUD | bld.place_200000 | ENDGAME | 3,150 | 블록 200,000개 설치 | 최종 감사 | 블록 설치 수 재설계 미결 |
+| AUD | bld.place_50000 | LATE | 1,100 | 블록 50,000개 설치 | 최종 감사 | 블록 설치 수 재설계 미결 |
+| AUD | cmb.long_shot_25 | MID_LATE | 850 | 30블록 이상 거리에서 활/석궁으로 적대 몹 25마리 처치 | 5장 또는 최종 감사 | 바닐라 겹침 우려(최종 감사 항목 4) |
+| AUD | cmb.mace_smash_10 | MID_LATE | 750 | 철퇴 낙하 공격(smash)으로 적대 몹 10마리 처치 | 5장 또는 최종 감사 | 바닐라 겹침 우려 |
+| DEL | boss.warden_3 | ENDGAME | 3,150 | 워든 3마리 처치 | - | 섹션 H 삭제 승인 |
+| DEL | cmb.dagger_100 | MID | 500 | 단검으로 적대 몹 100마리 처치 | - | 섹션 D 삭제 승인 |
+| DEL | cmb.greatsword_100 | MID | 500 | 대검으로 적대 몹 100마리 처치 | - | 섹션 D 삭제 승인 |
+| DEL | cmb.mm_arms | EARLY | 250 | 단검과 대검으로 각각 적대 몹 1마리 처치 | - | 섹션 F 삭제 승인 |
+| DEL | cmb.netherite_blades | LATE | 1,100 | 네더라이트 단검과 네더라이트 대검으로 각각 적대 몹 처치 | - | 섹션 F 삭제 승인 |
+| DEL | cft.all_daggers | MID | 500 | 나무·돌·구리·철·금·다이아몬드·네더라이트 단검 7종 제작 | - | 섹션 N: 기존 목표 거부. 슬롯 유지 규칙은 로스터 고정 해제로 소멸 → 확인 필요 |
+| DEL | cft.all_greatswords | LATE | 1,100 | 대검 7종 전부 제작 | - | 섹션 N: 위와 같음 |
+| DEL | dim.shulker_boxes | LATE | 1,000 | 셜커 상자 서로 다른 색 4종 제작 | - | 섹션 G 삭제 승인(큰 배낭 제작이 3장에 별도 존재) |
+| DEL | min.pickaxe_5000 | MID_LATE | 700 | 곡괭이 내구도 5,000 사용 | - | 섹션 I 삭제 승인 |
+| DUP | cmb.elemental_skills | LATE | 1,250 | T2 액티브 스킬 5종 각각 적중 | 5장 T3(원소 스킬 10회) | 같은 목표. ID 통합 |
+| DUP | cft.backpack_large | MID | 500 | 대형 배낭 획득 | 3장 U1 큰 배낭 | 같은 목표. ID 통합 |
+| DUP | cft.mm_metallurgy | LATE | 1,350 | 티타늄 주괴·텅스텐 주괴·미스릴·에테리움·아다만티움 주괴 각 획득 | 5장 광물 분기(M1·M4 등) | 같은 목표 일부. ID 통합 검토 |
+| DUP | cft.netherite_tools | LATE | 1,100 | 네더라이트 검·곡괭이·도끼·삽·괭이 모두 보유 | 3장 Y5 네더라이트 장비 | 같은 목표. ID 통합 |
+| DUP | eqp.accessory_first | MID | 500 | 장신구 1개 장착 | 3장 Y4 첫 장신구 | 같은 목표. ID 통합 |
+| DUP | eqp.enhance_15 | MID_LATE | 750 | 강화 +15 이상 장비 보유 | 3장 Y3 강화 +15 | 같은 목표. ID 통합 |
+| DUP | eqp.enhance_20 | LATE | 1,250 | 강화 +20 장비 보유 | 4장 G1 강화 +20 | 같은 목표. ID 통합 |
+| DUP | eqp.first_t2_core | LATE | 1,250 | T2 코어 아무거나 1종 획득 | 5장 C4 첫 코어 | 같은 목표. ID 통합 |
+| DUP | eqp.first_t2_weapon | LATE | 1,350 | T2 무기 7종 중 1종 획득 | 5장 X 첫 T2 무기 | 같은 목표. ID 통합 |
+| DUP | grw.first_t3 | LATE | 1,250 | T3 연구 1레벨 구매 | 5장 G2 T3 연구 | 같은 목표. ID 통합 |
+| DUP | grw.knowledge_50 | LATE | 1,100 | Knowledge 50개 해금 | 4장 G3 지식 50 | 같은 목표. ID 통합 |
+| DUP | grw.research_25 | LATE | 1,100 | 연구 노드 25개 보유 | 4장 G2 연구 20 | 목표 20 vs 25: 25로 통일 검토 |
+| DUP | grw.t3_5 | ENDGAME | 3,150 | T3 연구 5개 보유 | 6장 G2 T3 연구 다섯 | 같은 목표. ID 통합 |
+| FUT | cmb.tactical_ammo | MID | 500 | 특수 탄약으로 적대 몹 처치 | - | 전술 탄약 코드 없음: FUTURE 유지 |
+| FUT | eqp.t2_arsenal | ENDGAME | 4,050 | T2 무기 7종 전부 획득 | - | 7종 중 불꽃검·물의 검은 보스 미구현 |
+| FUT | eqp.t3_set | ENDGAME | 4,050 | LOCKED T3 Special 7종 중 5종 획득 | - | T3 설계 보류 |
+| FUT | eqp.t3_special | LATE | 1,350 | LOCKED T3 Special 7종 중 1종 획득 | - | T3 설계 보류 |
+| HOLD | fsh.catch_500 | LATE | 1,100 | 낚시 성공 500회 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.emerald_500 | LATE | 1,100 | 어류 판매로 에메랄드 누적 500개 획득 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.first_module | EARLY | 250 | 낚싯대에 Reel/Minnow/Crankbait 중 하나라도 II 단계 장착 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.fish_trap | MID | 500 | 통발로 물고기 획득 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.full_catalogue | LATE | 1,350 | 12종 전부 낚기 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.giant_catch | LATE | 1,100 | 어종 최대 길이의 90% 이상인 물고기 낚기 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.grade_five | MID_LATE | 750 | 등급 V 물고기 낚기 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.grade_five_5 | ENDGAME | 3,150 | 서로 다른 5종에서 등급 V 낚기 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.grade_four | MID | 500 | 등급 IV 이상 물고기 낚기 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.multi_catch | MID | 450 | Multi Catch로 한 번의 챌린지에서 2마리 이상 획득 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.ocean_trio | MID_LATE | 850 | 참다랑어·황새치·청새치 낚기 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.sale_64 | MID | 500 | 물고기 누적 64마리 판매 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.tier3_rig | MID | 500 | Reel III·Minnow III·Crankbait III 동시 장착 낚싯대 보유 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| HOLD | fsh.water_biomes_8 | MID | 500 | 서로 다른 수역 생물군계 8곳에서 낚기 성공 | 낚시 보류(섹션 M) | 낚시 탭 전체 검토 보류 |
+| LIFE | alc.potions_250 | LATE | 1,100 | 물약 250개 양조 | 누적 기록 |  |
+| LIFE | cmb.hostile_2000 | LATE | 1,100 | 적대 몹 2,000마리 처치 | 누적 기록 | 위와 같음 |
+| LIFE | cmb.hostile_500 | MID | 500 | 적대 몹 500마리 처치 | 누적 기록 | 섹션 D: 100/500/2,000/5,000 사다리 유지 승인 |
+| LIFE | cmb.hostile_5000 | ENDGAME | 1,900 | 적대 몹 5,000마리 처치 | 누적 기록 | 위와 같음 |
+| LIFE | cft.anvil_50 | MID | 450 | 모루 수리 50회 | 누적 기록 | 레벨 제거 반영 필요(XP 환산) |
+| LIFE | cft.mm_blocks | ENDGAME | 3,150 | MM 금속 블록 5종 각 1개 이상 제작 | 6장 누적 분기 |  |
+| LIFE | cft.recipes_200 | MID_LATE | 750 | 서로 다른 레시피 ID 200종 제작(결과 수거 기준) | 누적 기록 |  |
+| LIFE | cft.redstone_100 | MID | 450 | 레드스톤 부품 100개 설치 | 누적 기록 |  |
+| LIFE | cft.smelt_1000 | MID | 500 | 화로/용광로/훈연기 산출물 1,000개 수거 | 누적 기록 |  |
+| LIFE | eqp.accessory_all | ENDGAME | 3,750 | 장신구 12종 전부 획득 | 6장 누적 분기 | 12종 전부 |
+| LIFE | eqp.enhance_20_armor | ENDGAME | 3,750 | 방어구 4부위 각 +20을 동시에 보유(착용 또는 인벤토리) | 6장 누적 분기 | 방어구 4부위 +20 |
+| LIFE | frm.breed_200 | MID | 500 | 동물 200회 번식 | 누적 기록 | 1장 F3는 20회 축소판 |
+| LIFE | frm.harvest_1000 | MID | 500 | 작물 1,000회 수확 | 누적 기록 |  |
+| LIFE | frm.harvest_5000 | LATE | 1,100 | 작물 5,000회 수확 | 누적 기록 |  |
+| LIFE | frm.trades_200 | LATE | 1,100 | 주민 거래 200회 | 누적 기록 | 섹션 L 유지 |
+| LIFE | grw.discipline_complete | ENDGAME | 3,750 | 한 분야의 모든 연구를 최대 레벨 | 6장 누적 분기 |  |
+| LIFE | grw.knowledge_complete | ENDGAME | 3,750 | 미해결(unresolved) 제외 Knowledge 전부 해금 | 6장 누적 분기 |  |
+| LIFE | grw.research_50 | ENDGAME | 3,450 | 연구 노드 50개 보유 | 6장 누적 분기 |  |
+| LIFE | grw.spent_50k | LATE | 1,250 | 보유 연구 가치 50,000 이상 | 6장 누적 분기 |  |
+| LIFE | min.logs_1000 | MID | 500 | 자연 생성 원목 1,000개 채굴 | 누적 기록 | 섹션 I 유지 |
+| LIFE | min.ore_1000 | MID | 500 | 자연 생성 광석 블록(플레이어 설치 광석 제외) 1,000개 채굴 | 누적 기록 | 섹션 I 유지 |
+| LIFE | min.ore_20000 | ENDGAME | 3,150 | 자연 생성 광석 블록(플레이어 설치 광석 제외) 20,000개 채굴 | 누적 기록 | 섹션 I 유지 |
+| LIFE | min.ore_5000 | LATE | 1,100 | 자연 생성 광석 블록(플레이어 설치 광석 제외) 5,000개 채굴 | 누적 기록 | 섹션 I 유지 |
+| LIFE | min.stone_10000 | MID | 500 | 돌 계열 블록 10,000개 채굴 | 누적 기록 | 섹션 I 유지 |
+| PLC | alc.enhanced_3 | MID_LATE | 750 | 물약 3종에 대해 강화(II)판과 연장판을 모두 양조 | 5장 양조 분기 | 2장 A5는 1쌍 축소판 |
+| PLC | alc.injector | MID_LATE | 750 | 포션 주입기로 효과 적용 10회 | 5장 양조 분기 | 포션 주입기 구현됨. FUTURE 표기 낡음 |
+| PLC | alc.shock_potion | MID | 500 | Shock 물약 양조 | 2장 양조 분기 |  |
+| PLC | alc.splash_lingering | MID | 500 | 투척 물약 3종과 잔류 물약 3종 양조 | 5장 양조 분기 |  |
+| PLC | alc.types_12 | MID | 500 | 서로 다른 물약 종류 12종 양조 | 5장 양조 분기 |  |
+| PLC | bld.copper_ages | MID | 450 | 구리 블록 4단계 산화 상태(일반·풍화 시작·풍화·산화) 각각 설치 | 4장 건축 분기 |  |
+| PLC | bld.storage_50 | MID | 400 | 상자·통·셜커 상자 합계 50개 설치 | 4장 건축 분기 |  |
+| PLC | bld.variety_150 | LATE | 1,100 | 서로 다른 블록 150종 설치 | 4장 건축 분기 |  |
+| PLC | cmb.brutes_3 | LATE | 1,000 | 피글린 야수 3마리 처치 | 2장 보루 분기(P2) |  |
+| PLC | cmb.elemental_100 | LATE | 1,100 | T2 무기로 적대 몹 100마리 처치 | 5장 T2 성장 분기 | FUTURE 표기가 낡음: T2 무기 구현됨 |
+| PLC | cmb.gauntlet_50 | MID_LATE | 750 | 건틀릿으로 적대 몹 50마리 처치 | 5장 T2 성장 분기 | 건틀릿 구현됨. FUTURE 표기 낡음 |
+| PLC | cmb.guardians_30 | MID | 450 | 가디언 30마리 처치 | 6장 해저 분기(B2) |  |
+| PLC | cmb.lesser_wither_10 | MID_LATE | 700 | lesser_wither_skeleton 10마리 처치 | 6장 위더 분기 |  |
+| PLC | cmb.shield_500 | MID | 450 | 방패로 공격 500회 막기 | 4장 습격 분기 | 목표를 100회 방어로 축소(섹션 D 승인) |
+| PLC | cmb.trident_50 | MID | 450 | 삼지창 투척으로 적대 몹 50마리 처치 | 6장 해저 분기 |  |
+| PLC | cmb.vanilla_species_20 | MID | 500 | 서로 다른 바닐라 적대 몹 20종 처치 | 4장 몬스터 도감 분기 |  |
+| PLC | cft.conduit | MID_LATE | 850 | 전달체 제작 후 활성화(프리즈머린 구조 완성) | 6장 해저 분기 |  |
+| PLC | cft.parachute | MID | 400 | 낙하산 제작 | 3장 비행 분기 |  |
+| PLC | cft.portable_furnace | MID | 500 | 휴대용 화로로 아이템 64개 제련 | 4장 성장 분기 | 휴대용 화로 구현됨. FUTURE 표기 낡음 |
+| PLC | dim.blaze_rods_32 | MID | 400 | 블레이즈 막대 누적 32개 획득(최초 획득 시점 이후 증가분) | 2장 사냥 분기 | 2장 N3는 7개 축소판 |
+| PLC | eqp.accessory_full | LATE | 1,250 | 장신구 슬롯 5개 모두 장착 | 5장 성장 분기 | FUTURE 표기가 낡음: 장신구 구현됨 |
+| PLC | eqp.all_t2_cores | ENDGAME | 3,750 | T2 코어 5종 전부 획득 | 6장 누적 분기 | 불·바다 코어는 보스 미구현이라 일부 FUTURE |
+| PLC | eqp.enhance_trio | MID_LATE | 850 | 무기·도구·방어구 각 +10 이상을 동시에 보유 | 4장 성장 분기 |  |
+| PLC | eqp.t2_cores_3 | LATE | 1,250 | T2 코어 서로 다른 3종 획득 | 5장 코어 분기 |  |
+| PLC | eqp.t2_plus20 | ENDGAME | 3,750 | T2 무기 +20 | 6장 성장 분기 | T2 무기 +20 |
+| PLC | exp.archaeology_30 | MID | 500 | 고고학 솔질로 아이템 30개 획득 | 4장 탐험 분기 | 섹션 B 유지 |
+| PLC | exp.biomes_25 | MID | 500 | 서로 다른 생물군계 25종 방문 | 4장 탐험 분기 | 섹션 B 유지 |
+| PLC | exp.biomes_40 | LATE | 1,150 | 생물군계 40종 방문 | 6장 누적 분기 | 섹션 B 유지 |
+| PLC | exp.grand_expedition | LATE | 1,450 | stronghold, ancient_city, monument, mansion, trial_chambers  | 6장 탐험 분기 | LATE 1,450 |
+| PLC | exp.height_extremes | MID | 400 | Y≥300 지점과 Y≤-60 지점에 각각 서기(오버월드) | 2장 분기 | 섹션 B 유지 |
+| PLC | exp.ocean_relics | MID | 500 | shipwreck(supply/map/treasure 중 1), underwater_ruin(1), buri | 4장 탐험 분기 | 섹션 B 유지 |
+| PLC | exp.sherds_15 | LATE | 1,150 | 서로 다른 도자기 조각 15종 획득 | 4장 탐험 분기 | 섹션 B 유지 |
+| PLC | frm.ancient_harvest | MID_LATE | 750 | 횃불꽃과 투구꽃(벌레잡이) 작물을 다 자란 상태로 수확 | 4장 농사 분기 |  |
+| PLC | frm.auto_farm | MID | 500 | 자동 농장 설치·가동(산출 1회) | 4장 농사 분기 | 자동 농장 구현됨. FUTURE 표기 낡음 |
+| PLC | frm.capture_10 | LATE | 1,100 | 서로 다른 몹 10종 포획 | 5장 성장 분기 | 위와 같음 |
+| PLC | frm.first_capture | MID | 500 | 포획 도구로 몹 포획 | 4장 성장 분기 | 포획 구현됨. FUTURE 표기 낡음(K51 미해결 게이트 확인 필요) |
+| PLC | frm.harvest_all_crops | EARLY | 250 | 다 자란 밀·당근·감자·비트·수박·호박·네더 사마귀·코코아·달콤한 열매 수확 | 4장 농사 분기 | 1장 F1은 4종 축소판 |
+| PLC | frm.honey_32 | MID | 450 | 꿀병 32개 수집 | 4장 목축 분기 |  |
+| PLC | frm.tame_5 | EARLY_MID | 350 | 늑대·고양이·앵무새·말·라마 5종 모두 길들이기(여우는 길들일 수 없어 제외) | 4장 목축 분기 | 1장 F4는 늑대·고양이 축소판 |
+| PLC | grw.discipline_breadth | MID_LATE | 850 | 7개 분야 각각 루트 외 연구 1개 이상 보유 | 3장 성장 분기 |  |
+| PLC | grw.spent_10k | MID_LATE | 750 | 보유 연구의 승인 원장 원시 XP 합계(보유 연구 가치) 10,000 이상 | 5장 성장 분기 | 연구 가치 합계 |
+| PLC | min.adamantium_10 | LATE | 1,250 | 자연 생성 아다만티움 잔해 10개 채굴(설치 잔해 제외) | 5장 광물 분기 |  |
+| PLC | min.adamantium_debris | MID_LATE | 750 | 아다만티움 잔해 획득 | 5장 광물 분기 |  |
+| PLC | min.all_wood | MID_LATE | 750 | 원목/줄기 12종(참나무~창백한 참나무, 진홍·뒤틀린 줄기) 획득 | 2장 분기 | 네더 줄기 포함 |
+| PLC | min.debris_16 | LATE | 1,100 | 자연 생성 고대 잔해 16개 채굴(설치 잔해 제외) | 2장 네더라이트 분기(P4 이후) |  |
+| PLC | min.diamond_ore_64 | LATE | 1,100 | 자연 생성 다이아몬드 광석(일반+심층암) 64개 채굴(설치 광석 제외) | 2장 광물 분기 |  |
+| PLC | min.drill_1000 | LATE | 1,100 | 채굴 드릴로 블록 1,000개 파괴 | 4장 성장 분기 | FUTURE 표기가 낡음: 채굴 드릴 구현됨 |
+| REP | dim.nether_travel_50k | ENDGAME | 2,500 | 네더 차원에서 지급된 이동 통계(cm) 합계 50,000블록 | 6장 탐험 분기 | 네더의 비밀(섹션 G), ENDGAME 2,500 |
+| REP | exp.elytra_25k | LATE | 1,100 | 겉날개 비행 25,000블록 | 5장 하늘 분기 | 하늘에서 본 세계 |
+| REP | exp.explorer_maps | MID | 500 | 바다·삼림·시련 탐험 지도 3종 각각 인벤토리 획득 | 4장 지도꾼 분기(M3 이후) | 지도 제작자의 발자취, MID→LATE, 지도→방문 순서 |
+| REP | exp.rare_biomes | MID | 600 | mushroom_fields, ice_spikes, eroded_badlands, bamboo_jungle, | 4장 탐험 분기 | 희귀 경관, MID→LATE, 5종 모두 |
+| REP | exp.ride_10k | LATE | 1,000 | 말 이동 거리 10,000블록 | 4장 탐험 분기 | 육로의 개척자 |
+| REP | exp.sail_20k | LATE | 1,150 | 보트 이동 거리 20,000블록 | 6장 해저 분기 | 일곱 바다의 탐험가(섹션 B) |
+| REP | exp.travel_250k | ENDGAME | 3,150 | 모든 이동 통계(걷기·달리기·보트·말·겉날개·헤엄) 합계 250,000블록 | 6장 탐험 분기 | 세계의 끝을 향하여(ENDGAME) |
+| REP | exp.walk_50k | LATE | 1,150 | 통계 WALK+SPRINT+CROUCH 합계 50,000블록 | 5장 분기 | 지하 세계의 비밀(딥 다크·고대 도시·폐광), 이전 6장 초안에서 빠짐 |
+| REP | frm.mending_book | MID | 450 | 사서 주민 거래로 수선 마법부여 책 획득 | 2장 마법부여 분기 | Mending 경험 퀘스트(섹션 L) |
+| REP | frm.till_1000 | MID | 400 | 경작지 1,000칸 만들기 | 4장 농사 분기 | 풍요로운 농장(800 수확, 섹션 K) |
+| REP | min.amethyst_spyglass | MID | 400 | 자수정 조각 32개 획득 후 망원경 제작 | 1장 동굴 분기 | 자수정 탐사대(섹션 J) |
+| VER | alc.shock_10 | MID_LATE | 700 | Shock 효과를 몹 10마리에게 부여 | 5장 양조 분기(VERIFY 유지) |  |
+| VER | eqp.custom_enchant_5 | LATE | 1,100 | 서로 다른 MM 인챈트 5종 보유 이력 | 5장 성장 분기(VERIFY 유지) |  |
+| VER | eqp.custom_enchant_all | ENDGAME | 3,150 | MM 인챈트 11종 전부 보유 이력 | 6장(VERIFY 유지) |  |
+| VER | exp.biomes_all_overworld | ENDGAME | 3,150 | 고정 목록(26.3 바닐라 자연 생성 생물군계 — 오버월드·네더·엔드, the_void 제외) 전부 방문.  | 6장(VERIFY 유지) | 완전한 지도, 3차원 로스터 |
+| VER | exp.parachute_landing | MID | 500 | 낙하산을 펼친 상태로 60블록 이상 낙하 후 피해 없이 착지 | 3장 비행 분기(VERIFY 유지) |  |
+| VER | exp.sleeping_bag_biomes | MID | 500 | 탐험용 침낭으로 서로 다른 생물군계 5곳에서 수면(밤 넘김) | 4장 탐험 분기(VERIFY 유지) |  |
+| VER | frm.soil_study_harvest | LATE | 1,100 | Soil Study 연구 효과가 적용된 수확 500회 | 4장 농사 분기(VERIFY 유지) |  |
+| VER | frm.villager_discount_20 | MID_LATE | 750 | Villager Trading 연구 할인이 적용된 거래 20회 | 4장 거래 분기(VERIFY 유지) |  |
+| VER | grw.climbing_100 | MID | 450 | Climbing 연구 효과로 벽 100블록 등반 | 4장 성장 분기(VERIFY 유지) |  |
+| VER | grw.fall_roll_20 | MID_LATE | 700 | Fall Roll로 낙하 피해 경감 20회 | 4장 성장 분기(VERIFY 유지) |  |
+| VER | grw.throwable_pickaxe | MID_LATE | 700 | Throwable Pickaxe로 원거리 블록 100개 파괴 | 4장 성장 분기(VERIFY 유지) |  |
+| VER | grw.wall_jump_50 | MID_LATE | 700 | Wall Jump 50회 | 4장 성장 분기(VERIFY 유지) |  |
+| VER | min.lumberjack_200 | MID_LATE | 750 | Lumberjack 인챈트로 추가 파괴된 원목 200개 | 4장 성장 분기(VERIFY 유지) | 섹션 J |
+| VER | min.vein_500 | MID_LATE | 750 | Vein Mining 인챈트로 추가 파괴된 블록 500개 | 4장 성장 분기(VERIFY 유지) | 섹션 J |
