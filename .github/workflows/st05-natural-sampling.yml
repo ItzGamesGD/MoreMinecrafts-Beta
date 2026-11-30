@@ -1,0 +1,107 @@
+name: ST05 natural generation sampling (parallel seeds)
+# Manual only. Each seed runs in its own job: normal dedicated server with the natural driver, GRID x GRID regions.
+# Records are uploaded as small artifacts; the aggregate job prints the per-status table. Not part of CI gating.
+on:
+  workflow_dispatch:
+    inputs:
+      seed_start:
+        description: First seed
+        required: true
+        default: '7031'
+      seed_count:
+        description: Number of seeds (one job each)
+        required: true
+        default: '30'
+      grid:
+        description: Regions per side (GRID)
+        required: true
+        default: '3'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      seeds: ${{ steps.make.outputs.seeds }}
+    steps:
+      - id: make
+        env:
+          START: ${{ inputs.seed_start }}
+          COUNT: ${{ inputs.seed_count }}
+        run: |
+          set -euo pipefail
+          seeds=$(python3 -c 'import json,os; s=int(os.environ["START"]); n=int(os.environ["COUNT"]); print(json.dumps([str(x) for x in range(s, s+n)]))')
+          echo "seeds=$seeds" >> "$GITHUB_OUTPUT"
+          echo "Planned seeds: $seeds"
+  sample:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        seed: ${{ fromJSON(needs.plan.outputs.seeds) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run one seed
+        env:
+          GRID: ${{ inputs.grid }}
+          SETTLE: '45'
+          MAX_WAIT: '1800'
+        run: |
+          set -euo pipefail
+          chmod +x tools/st05-natural-sampling/run_sampling.sh
+          tools/st05-natural-sampling/run_sampling.sh "${{ matrix.seed }}"
+      - name: Keep only the records and the ST05 log lines
+        if: always()
+        run: |
+          set -euo pipefail
+          out=build/st05-natural-sampling/${{ matrix.seed }}
+          mkdir -p upload/${{ matrix.seed }}
+          cp -r "$out/records" "upload/${{ matrix.seed }}/" 2>/dev/null || echo "no records"
+          grep -h "ST05-NATURAL" "$out/server.log" > "upload/${{ matrix.seed }}/st05.log" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st05-sampling-seed-${{ matrix.seed }}
+          path: upload/${{ matrix.seed }}
+          retention-days: 14
+          if-no-files-found: ignore
+  aggregate:
+    needs: sample
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: st05-sampling-seed-*
+          path: collected
+          merge-multiple: false
+      - name: Aggregate
+        run: |
+          set -euo pipefail
+          mkdir -p build/st05-natural-sampling
+          for d in collected/st05-sampling-seed-*; do
+            seed=${d##*-}
+            mkdir -p "build/st05-natural-sampling/$seed"
+            cp -r "$d"/. "build/st05-natural-sampling/$seed/" 2>/dev/null || true
+          done
+          python3 -I tools/st05-natural-sampling/aggregate.py build/st05-natural-sampling | tee aggregate.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: st05-sampling-aggregate
+          path: aggregate.txt
+          retention-days: 30
