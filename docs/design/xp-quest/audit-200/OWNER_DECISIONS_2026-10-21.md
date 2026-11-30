@@ -432,9 +432,63 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 
 ## U. XP Quest chapter 5 is organized by goal — T2 acquisition (2026-11-29, owner decision)
 
-**Authority:** owner decision on 2026-11-29 (option B). Design-decision log only; the chapter 5 quest table is not yet drafted for approval and is **not recorded**.
+**Authority:** owner decision on 2026-11-29 (option B). Design-decision log only; the chapter 5 quest table was approved later the same day and is recorded in section V.
 
 - **Chapter 5 is the T2 acquisition chapter, organized by player goal rather than by region.** It gathers the places where T2 materials come from: the sky islands (Sky Feather, Gale Shard), the Trial Chambers (Breeze Rods; Eye of the Typhoon and Heart of Thunder from vaults), the Ancient City and the ST-01 Tomb Guardian (Ancient Heart), the Etherium chain (ore, shard, ingot), and the crafting of the T2 weapons. It replaces the earlier region-only "Sky and T2" chapter.
 - **Budget unchanged:** 62,200 raw XP, clear reward 9,350 (the figures of section R).
 - **Chapter 6** keeps the name "지하 시련" for now; its content (ST-05 Ancient Colosseum and deeper underground content) and its budget share are **open**, because the Trial Chambers and the Ancient City move to chapter 5.
 - Quests for T2 weapons that depend on unbuilt content (Flame Sword and Flowing Water Sword need unbuilt bosses; Dark Energy Staff is deferred) stay FUTURE reserve.
+
+
+## V. XP Quest redesign — chapter 5 (T2 acquisition) approved; pacing principle and deferred final audit (2026-11-29)
+
+**Authority:** owner approval on 2026-11-29. Design-decision log only; no catalog, code, registration, test or live acceptance change.
+
+### Chapter 5 — T2 획득 (budget 62,200 raw XP: clear 9,350, FUTURE reserve 10,000, published pool 42,850)
+
+The first-core quest C4 is a **branch**, not part of the core path, so a chance-based drop (5% / 5% / 3%) never blocks the chapter; the core path ends C1 → C2 → C3 → clear.
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| C1 | 이더리움 광석 | 이더리움 광석 채굴 | - | 1,300 | 신규 |
+| C2 | 이더리움 파편 | 이더리움 광석을 제련해 파편 획득 | C1 | 1,100 | 신규 |
+| C3 | 이더리움 주괴 | 이더리움 주괴 제작 (파편·티타늄 주괴·미스릴·네더라이트 주괴·금·다이아) | C2 | 1,750 | 신규 |
+| M1 | 티타늄 주괴 | 티타늄 주괴 제작 | C1 | 1,100 | 신규 |
+| M2 | 광석 조사 | MoreMinecrafts 광석 4종 채굴 | C1 | 1,100 | xpq.min.custom_ore_survey |
+| M3 | 심층의 광맥 | 네 MM 광석의 심층암 변종 4종 채굴 | M2 | 1,300 | xpq.min.deepslate_custom |
+| M4 | 아다만티움 | 아다만티움 주괴 제작 | C1 | 1,300 | 신규 |
+| S1 | 하늘로 | 하늘섬에 처음 착지 | C2 | 1,100 | 신규(하늘섬 영역 트래커) |
+| S2 | 부유 유적 | 부유 유적 진입 | S1 | 1,300 | 신규(구조물 진입) |
+| S3 | 천공 신전 | 천공 신전 진입 | S2 | 1,300 | 신규(구조물 진입) |
+| S4 | 하늘 탑 입성 | 공중 시련탑 진입 | S3 | 1,300 | 신규(구조물 진입) |
+| S5 | 하늘의 금고 | 하늘 탑 금고 1곳 개방 | S4 | 1,500 | 신규 |
+| S6 | 천공의 깃털 | 천공의 깃털 2개 획득 | S2 | 1,500 | 신규(획득 경로 검증 후 공개: VERIFY) |
+| S7 | 하늘 몬스터 | 하늘 몬스터 3종 처치 | S1 | 1,300 | 신규(SKY-MOB 그룹 C) |
+| K1 | 시련의 방 | 일반 시련 금고 서로 다른 5개 개방 | C3 | 1,300 | xpq.dim.trial_vaults_5 |
+| K2 | 브리즈 사냥 | 브리즈 10마리 처치 | C3 | 1,100 | xpq.cmb.breeze_10 |
+| K3 | 불길한 금고 | 불길한 시련 금고 서로 다른 5개 개방 | K1 | 1,750 | xpq.dim.ominous_vaults_5 |
+| A1 | 고대 도시 | 고대 도시 서로 다른 상자 3곳 전리품 | C3 | 1,500 | xpq.dim.ancient_city_loot |
+| A2 | 무덤 수호자 | ST-01 무덤 수호자 처치 | C3 | 1,750 | 신규(ST-01 보스) |
+| C4 | 첫 코어 | 원소 코어 1종 첫 획득 (태풍의 눈·천둥의 심장·고대의 심장 중 하나) — 분기 | C3 | 1,700 | 신규(코어 획득 트래커; 제작법 해금과 연동) |
+| W5 | 돌풍 파편 | 돌풍 파편 제작 | C3 | 1,500 | 신규 |
+| W1 | 바람 활 | 바람 활 제작 | X | 1,500 | 신규 |
+| W2 | 바람을 가르는 검 | 바람을 가르는 검 제작 | X | 1,500 | 신규 |
+| W3 | 대지의 철퇴 | 대지의 철퇴 제작 (헤비 코어 필요: 구현 단계 확인) | X | 1,500 | 신규 |
+| W4 | 번개의 검 | 번개의 검 제작 | X | 1,500 | 신규 |
+| T1 | T2 강화 | T2 무기 강화 +5 | X | 1,300 | 신규 |
+| T2 | T2 인챈트 | T2 무기에 인챈트 스킬 트리 노드 3개 구매 | X | 1,300 | 신규 |
+| T3 | 원소 스킬 | T2 무기 우클릭 액티브 스킬 10회 사용 | X | 1,300 | 신규 |
+| T4 | 깃털 부적 | 깃털 부적 제작 | W5 | 1,300 | 신규 |
+| G1 | T2 연구 다섯 | T2 연구 5개 보유 | C4 | 1,300 | 신규 |
+| G2 | T3 연구 | T3 연구 1레벨 구매 | C4 | 1,500 | 신규 |
+| X | **첫 T2 무기 제작 (챕터 클리어 퀘스트)** | T2 무기 아무거나 1종 제작 (바람 활은 원소 코어가 필요 없어 확률 드롭 없이 가능) | C3 | **9,350** | 신규 |
+
+**FUTURE reserve (10,000):** Flame Sword and Flowing Water Sword (their bosses are unbuilt), the three flying mobs, the Floating Jellyfish, and the deferred Dark Energy Staff.
+
+**Notes.** The Etherium Ingot recipe needs an Etherium Shard, Titanium Ingot, Mythril, Netherite Ingot, Gold Ingot and Diamond (not Adamantium, which is a Flame Sword ingredient). The Earth Mace needs a vanilla Heavy Core, which is believed to be a rare ominous-vault reward and must be verified at implementation. The Sky Tower vault loot audit records that tower vaults do not yet give Sky Feathers or Gale Shards; S6 stays VERIFY until the route works. New trackers include Etherium, sky island region, structure entry, vault opening, core acquisition and weapon crafting. **Open:** the content and budget share of chapter 6 and the matching adjustment of chapters 6 and 7.
+
+### Pacing principle and deferred final audit (owner direction)
+
+- **Intended pacing:** early quests clear fast; later quests take progressively more time and pay larger rewards.
+- **Finding to act on:** even allowing that Etherium is hard to find, chapter 5 still reads like chapter 1 in style (mostly "obtain or craft X"). The owner flagged that this is **not specific to chapter 5** and applies to other chapters and quest items too.
+- **Deferred:** at the **final audit**, the agent must remind the owner and ask for a **quest-direction revision** across all chapters and items, checking that quest style escalates with the chapter (longer, multi-step, skill- or challenge-based objectives rather than the same obtain/craft shape). No quest style change is made now.
