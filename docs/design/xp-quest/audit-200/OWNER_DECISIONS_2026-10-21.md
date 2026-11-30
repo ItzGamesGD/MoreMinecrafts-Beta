@@ -805,3 +805,32 @@ Unchanged: C3 1,750; S1 1,100; S2 1,300; S6 1,500; S7 1,300; C4 1,700; T1 1,300;
 Unchanged: E1 800; E3 800; T4 1,100; V1 800; V2 600; Y3 950.
 
 **Implementation notes (not decisions).** New trackers: End City tower-top detection (height or region) and per-visit Shulker kill counting; the boundary of a "visit" (continuous stay inside the End City structure area) is defined at implementation. The clear quest E7 still needs an End Ship (audit item A4: tooltip guidance, unchanged).
+
+## Z3. XP Quest chapter 6 style revision approved (2026-11-30)
+
+**Authority:** owner approval ("이렇게 승인할게") on 2026-11-30 of the chapter 6 style revision from the final audit, including the owner-prompted fixes to P2b and B1. Design-decision log only; no catalog, code, registration, test or live acceptance change. This section supersedes the objectives and XP of the named rows of the chapter 6 table in section W and the Beacon wording of section Y; every other row, the core path (P1 → P2 → P3 → P4 → X), the clear reward (7,800) and the section X "누적 기록" branch are unchanged. The published pool stays **44,050** raw XP.
+
+### Owner principle
+**Exploits and strategies are not restricted.** Difficulty concerns about the vanilla bosses are handled only by tuning the **reward**, not by adding conditions that police clever or exploit strategies (for example trapping the Wither on bedrock). This answers final-audit checklist item 2 for chapter 6.
+
+| ID | 목표 | 선행 | XP (이전 → 이후) |
+|---|---|---|---:|
+| P1 위더의 재료 | 변경 없음 | - | 2,000 → 1,500 |
+| P2 위더 처치 | 변경 없음 | P1 | 3,950 |
+| **P2b 위더 도전 (신규 분기)** | **엔드 밖(오버월드·네더)에서** 위더를 사망 없이 5분 안에 처치 | P2 | 2,000 |
+| P3 신호기 | **1단계 신호기 활성화** (섹션 Y) | P2 | 3,950 → 1,500 |
+| **P3b 신호기 4단계 (신규 분기)** | 4단계 신호기 활성화. 아이템 보상: 강화석 16 | P3 | 3,500 |
+| P4 불길한 습격 | 변경 없음 | P3 | 5,900 → 5,200 |
+| B1 쌍둥이 보스 | **재소환한 엔더 드래곤과 위더를 같은 차원에 동시에 존재시킨 상태에서 둘 다 처치** (공략 허용) | P2 | 2,650 → 3,200 |
+| B2 해저 신전 | 변경 없음 | P2 | 3,950 → 3,500 |
+| B3 엘더 가디언 | **해저 신전 공략을 입장 후 10분 안에 완료** | B2 | 1,950 → 2,500 |
+| B4 신전 정복자 | 변경 없음 | B2 | 5,900 → 4,900 |
+| B5 습격 연승 | 변경 없음 | P4 | 5,250 → 4,750 |
+| B6 수호자의 잠 | 변경 없음 | P2 | 1,950 |
+| G1 T2 강화 +15 | 변경 없음 | P2 | 3,300 → 2,800 |
+| G2 T3 연구 5 | 변경 없음 | P2 | 3,300 → 2,800 |
+| X 재소환된 엔더 드래곤 처치 (클리어) | 변경 없음 | P4 | 7,800 |
+
+**Why B1 changed.** The dragon is already killed by chapter 2's clear quest, so the old "kill the Dragon and the Wither" objective became free once P2 was claimed; it now requires the rematch Dragon. The XP order is deliberate: the twin-boss quest (3,200) pays more than the single-boss timed challenge (2,000).
+
+**Implementation notes (not decisions).** New trackers: Wither kill without a death and elapsed time, Wither kill dimension, Beacon level, simultaneous presence of both bosses in one dimension, and time from Ocean Monument entry to Elder Guardian clearance. The 5-minute and 10-minute values are provisional and may be tuned in live validation. The "outside the End" condition on P2b was part of the approved proposal; if the owner's principle above is meant to remove it as well, it can be dropped without changing the XP.
