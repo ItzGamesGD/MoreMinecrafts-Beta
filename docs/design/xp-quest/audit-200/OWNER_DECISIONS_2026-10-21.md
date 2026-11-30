@@ -843,7 +843,7 @@ Unchanged: E1 800; E3 800; T4 1,100; V1 800; V2 600; Y3 950.
 - **Ranged and mace AUD quests become T2-weapon branch quests**, because the old objectives overlap with vanilla advancements (long-range kills, mace smashes) and add little:
   - `xpq.cmb.long_shot_25` → "Kill 25 hostile mobs from 30+ blocks away with the **Wind Bow**" as a branch of chapter 5's Wind Bow quest (W1). XP stays 850.
   - `xpq.cmb.mace_smash_10` → "Kill 10 hostile mobs with **Earth Mace** smash attacks" as a branch of chapter 5's Earth Mace quest (W3). XP stays 750.
-- **The three bulk block-placement AUD quests are deleted:** `xpq.bld.place_10000` (500 XP), `xpq.bld.place_50000` (1,100 XP) and `xpq.bld.place_200000` (3,150 XP). Chapter 1's B1 (1,000 blocks) and B2 (50 block types) remain. The deleted XP (4,750) leaves the total supply. Like other deletions, no replacement is owed (section X).
+- **The three bulk block-placement AUD quests are deleted:** `xpq.bld.place_10000` (500 XP), `xpq.bld.place_50000` (1,100 XP) and `xpq.bld.place_200000` (3,150 XP). Chapter 1's B1 (1,000 blocks) and B2 (50 block types) remain. The AUD quests were never part of the planned total (section X, "not placed now"), so deleting them leaves the roughly 414,000 total unchanged, and the two conversions add 1,600 XP to it. Like other deletions, no replacement is owed (section X).
 - **Check result, no change:** the opening chapters 1–2 overlap vanilla progress by design; late quests that mirror vanilla advancements (Hero of the Village, first raid win, Wither kill, level-1 Beacon) stay as they are, and the Warden-avoidance quest (chapter 5, A1) stays because it has no vanilla counterpart.
 
 ### Effect on the checklist
