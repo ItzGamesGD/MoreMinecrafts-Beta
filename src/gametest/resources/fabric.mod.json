@@ -21,14 +21,12 @@
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D4TickBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D6PrepareBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D8MapTradeBench",
-      "dev.itzgamesgd.moreminecrafts.worldgenprobe.SkyTowerPhase2Probe",
-      "dev.itzgamesgd.moreminecrafts.worldgenprobe.SpiderColonyProbe"
+      "dev.itzgamesgd.moreminecrafts.worldgenprobe.SkyTowerPhase2Probe"
     ],
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03TerrainGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03WorldgenAndGameplayGameTests",
-      "dev.itzgamesgd.moreminecrafts.spidercolony.SpiderColonyGameTests",
       "dev.itzgamesgd.moreminecrafts.accessory.T2AccessoryGameTests",
       "dev.itzgamesgd.moreminecrafts.accessory.ArtifactCoreGameTests",
       "dev.itzgamesgd.moreminecrafts.colosseum.T2GladiatorDropGameTests",
@@ -150,8 +148,7 @@
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.stage0f.St05ArenaVisualClientGameTest",
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryClientGameTest",
       "dev.itzgamesgd.moreminecrafts.mob.pyramid.PyramidMobClientCapture",
-      "dev.itzgamesgd.moreminecrafts.boss.TombGuardianClientCapture",
-      "dev.itzgamesgd.moreminecrafts.spidercolony.SpiderColonyClientCapture"
+      "dev.itzgamesgd.moreminecrafts.boss.TombGuardianClientCapture"
     ]
   },
   "mixins": [

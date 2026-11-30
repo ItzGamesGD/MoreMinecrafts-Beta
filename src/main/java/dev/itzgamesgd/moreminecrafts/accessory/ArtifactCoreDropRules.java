@@ -42,7 +42,7 @@ public final class ArtifactCoreDropRules {
         if (!(entity instanceof Mob)) return null;
         Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         if (matches(id, "minecraft", "elder_guardian", "warden")
-                || matches(id, "moreminecrafts", "mother_spider", "tomb_guardian", "immortal_gladiator")) return Tier.BOSS;
+                || matches(id, "moreminecrafts", "tomb_guardian", "immortal_gladiator")) return Tier.BOSS;
         if (matches(id, "minecraft", "ravager", "ghast")) return Tier.HIGH_ELITE;
         if (matches(id, "minecraft", "enderman", "blaze", "wither_skeleton", "vindicator", "witch", "breeze")
                 || matches(id, "moreminecrafts", "large_zombie", "armored_skeleton", "bandit_warrior",
