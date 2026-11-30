@@ -756,3 +756,28 @@ Totals: Enhancement Stone about 196, Lapis about 190, Etherium 3, Diamonds 13 (c
 ### Still open
 - Final item reward values are expected to be revisited (see the provisional reward table above).
 - Final-audit checklist items 3 (chapter 7 withheld XP), 4 (vanilla overlap) and 6 (tracker work list); fishing review hold; the 5 AUD quests; per-quest XP rebalancing for the full roster.
+
+## Z. XP Quest chapter 5 style revision approved (2026-11-30)
+
+**Authority:** owner approval ("승인") on 2026-11-30 of the chapter 5 style revision proposed in the final audit (section Y). Design-decision log only; no catalog, code, registration, test or live acceptance change. This section supersedes the objectives and XP of the named rows of the chapter 5 table in section V; every other row, the core path of section Y, the clear reward (9,350) and the FUTURE reserve (10,000) are unchanged. The published pool stays **42,850** raw XP.
+
+| ID | 목표 변경 | XP (이전 → 이후) |
+|---|---|---:|
+| C1 이더리움 광석 | 변경 없음 | 1,300 → 800 |
+| C2 이더리움 파편 | 변경 없음 | 1,100 → 600 |
+| K2 브리즈 | 10마리 처치 → **60초 안에 브리즈 3마리 처치** | 1,100 → 1,700 |
+| S3 천공 신전 | 변경 없음 | 1,300 → 1,000 |
+| S4 공중 시련탑 | 변경 없음 | 1,300 → 1,000 |
+| S5 하늘의 금고 | 금고 1곳 개방 → **하늘 탑 정상 금고 개방** | 1,500 → 2,000 |
+| K1 시련의 방 | 일반 금고 5개 → **시련의 방 한 곳을 사망 없이 완주** | 1,300 → 2,300 |
+| K3 불길한 금고 | 5개 → **서로 다른 3개 개방** | 1,750 → 2,000 |
+| A1 고대 도시 | 상자 3곳 → **워든을 깨우지 않고 상자 3곳 전리품** | 1,500 → 2,100 |
+| A2 무덤 수호자 | 변경 없음 | 1,750 → 2,400 |
+| T3 원소 스킬 | 스킬 10회 사용 → **스킬로 적 30마리 처치** | 1,300 → 1,600 |
+| M1 / M2 / M3 / M4 | 변경 없음 | 1,100 / 1,100 / 1,300 / 1,300 → 800 / 900 / 1,100 / 1,100 |
+| W5, T4 | 변경 없음 | 1,500, 1,300 → 1,100, 1,100 |
+| W1 / W2 / W3 / W4 | 변경 없음 | 1,500 → 1,300 |
+
+Unchanged: C3 1,750; S1 1,100; S2 1,300; S6 1,500; S7 1,300; C4 1,700; T1 1,300; T2 1,300; G1 1,300; G2 1,500. The core path (C1 → C2 → C3 → S1 → S2 → S6 → K2 → X) totals 8,750 raw XP before the clear reward.
+
+**Implementation notes (not decisions).** New trackers: kills inside a 60-second window, death-free Trial Chamber completion, sky tower summit detection, Warden-not-awakened in the Ancient City (fall back to "zero shrieker activations" if detection is unreliable), and kills made with the T2 active skill. A1's stealth objective may count against final-audit checklist item 4 (overlap with vanilla gameplay).
