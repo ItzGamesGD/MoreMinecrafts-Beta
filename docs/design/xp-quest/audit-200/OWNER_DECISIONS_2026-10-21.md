@@ -850,3 +850,15 @@ Unchanged: E1 800; E3 800; T4 1,100; V1 800; V2 600; Y3 950.
 Item 4 (vanilla overlap) and the AUD part of item 10 are settled. Still open: item 3 (chapter 7 withheld XP), item 6 (tracker work list), item 7–9 (roster size, XP rebalancing for the added quests, parent assignment of added branch quests), and the fishing review.
 
 **Implementation notes (not decisions).** The two converted quests need weapon-specific kill trackers (distance-qualified Wind Bow kills, Earth Mace smash kills); neither exists yet.
+
+## Z5. XP Quest final audit — roster size and XP supply (2026-11-30)
+
+**Authority:** owner decisions on 2026-11-30 for final-audit checklist items 7 and 8. Design-decision log only; no catalog, code, registration, test or live acceptance change.
+
+### Approved
+- **Roster size: about 267 quests is kept** (base 171, REP 11, PLC 47, LIFE 24, VER 14, plus the two T2-weapon AUD conversions of section Z4; held fishing and FUTURE quests are not counted). The roster is implemented and registered chapter by chapter; VERIFY quests stay unregistered until validated.
+- **Added-quest XP is not reduced.** The proposal to halve the XP of the added quests was **rejected**: the added quests keep their provisional old XP (section X, V5), so total quest XP stays at about **414,000 raw XP** (about 416,000 with the two converted AUD quests).
+- **Direction: the surplus is handled by adding XP sinks, not by cutting quest XP.** The owner will revise the design toward more XP sinks; which sinks and their costs are **not decided here** and remain future design work.
+
+### Effect on the checklist
+Items 7 and 8 are settled. Item 9 (parent assignment of the added branch quests) is still open and is the next design step; items 3 (chapter 7 withheld XP, unchanged: section W stands), 6 (tracker list) and the fishing review also remain open.
