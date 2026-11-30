@@ -272,3 +272,9 @@ These rules are the default the agent follows when it assigns rewards to individ
 - **Everything off the core path may branch (owner correction).** Not only rare structures: **any quest that is not on a chapter's core path may be placed in a branch**. This is what lets the roster hold **about 200 quests**, which is the working target size.
   4. The 50% offer chance of the approved ST-01 cartographer map trade is compensated on the quest side, for example with a step that has the player trade with more than one cartographer. The exact step is still open.
 - **Deferred:** T2 armor differentiation.
+
+### Addendum — End exploration is its own chapter (chapter order) — 2026-11-29 (owner decision)
+
+- **Vanilla End City exploration gets its own chapter, placed right after the opening.** The post-dragon chapter order is now: **3 End exploration** (vanilla End Cities, End ships, Elytra, Shulkers), **4 large overworld structures**, **5 sky and T2**, **6 underground trials**. This replaces the earlier plan that put End Cities in a final "End expansion" chapter.
+- Concept-only End structures (ST-07 to ST-10, and the ST-06 End City remake) are **future branches of chapter 3**: they are added when they exist and never block the released chapter.
+- **Open:** the exact share of the post-dragon budget that chapter 3 receives (the former End-expansion share is split between chapter 3 and the others), and where vanilla bosses other than the dragon (Wither, Warden, Elder Guardian, raids) belong.
