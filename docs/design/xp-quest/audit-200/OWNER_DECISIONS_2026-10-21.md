@@ -862,3 +862,92 @@ Item 4 (vanilla overlap) and the AUD part of item 10 are settled. Still open: it
 
 ### Effect on the checklist
 Items 7 and 8 are settled. Item 9 (parent assignment of the added branch quests) is still open and is the next design step; items 3 (chapter 7 withheld XP, unchanged: section W stands), 6 (tracker list) and the fishing review also remain open.
+
+## Z6. XP Quest final audit — parent assignment of the added quests (2026-11-30)
+
+**Authority:** owner approval ("승인") on 2026-11-30 of the parent table for the added quests (96 quests plus the two AUD conversions), settling final-audit checklist item 9. Design-decision log only; no catalog, code, registration, test or live acceptance change. The chapter each quest sits in is unchanged (section X); this section fixes only which quest must be **claimed** first. "N장 ID" is a quest of that chapter's table. A parent may sit in an earlier chapter; the child is claimable once the parent is claimed and its own chapter is unlocked. How a child under a parent in another chapter is displayed is decided at implementation.
+
+### PLC — alchemy, building, combat, equipment, exploration, farming, growth, mining
+| Quest | Parent |
+|---|---|
+| alc.shock_potion, alc.types_12 | 2장 A3 |
+| alc.splash_lingering | 2장 A4 |
+| alc.enhanced_3 | 2장 A5 |
+| alc.injector | 2장 A6 |
+| bld.storage_50, bld.copper_ages | 1장 B1, 1장 B2 |
+| bld.variety_150 | 1장 B2 |
+| cmb.brutes_3 | 2장 P2 |
+| cmb.shield_500 | 4장 V4 |
+| cmb.vanilla_species_20 | 4장 C2 |
+| cmb.gauntlet_50 | 5장 T1 |
+| cmb.elemental_100 | 5장 T3 |
+| cmb.lesser_wither_10 | 6장 P1 |
+| cmb.guardians_30, cmb.trident_50, cft.conduit | 6장 B2 |
+| cft.parachute | 3장 V1 |
+| cft.portable_furnace | 1장 C4 |
+| dim.blaze_rods_32 | 2장 N3 |
+| eqp.enhance_trio | 2장 G9 |
+| eqp.accessory_full | 4장 G4 |
+| eqp.t2_cores_3 | 5장 C4 |
+| eqp.all_t2_cores | eqp.t2_cores_3 |
+| eqp.t2_plus20 | 6장 G1 |
+| exp.archaeology_30, exp.sherds_15 | 4장 P2 |
+| exp.biomes_25 | 4장 V1 |
+| exp.biomes_40 | exp.biomes_25 |
+| exp.grand_expedition, exp.ocean_relics | 4장 W3 |
+| exp.height_extremes | 2장 E1 |
+| frm.harvest_all_crops, frm.auto_farm | 1장 F1 |
+| frm.ancient_harvest | frm.harvest_all_crops |
+| frm.honey_32 | 1장 F3 |
+| frm.tame_5 | 1장 F4 |
+| frm.first_capture | 4장 C2 |
+| frm.capture_10 | frm.first_capture |
+| grw.discipline_breadth | 3장 Y1 |
+| grw.spent_10k | 5장 G1 |
+| min.all_wood | 1장 C1 |
+| min.diamond_ore_64 | 1장 C8 |
+| min.drill_1000 | 1장 E5 |
+| min.debris_16 | 2장 P4 |
+| min.adamantium_debris | 5장 M4 |
+| min.adamantium_10 | min.adamantium_debris |
+
+### REP — replacement objectives
+| Quest | Parent |
+|---|---|
+| min.amethyst_spyglass | 1장 E1 |
+| frm.till_1000 | 1장 F1 |
+| frm.mending_book | 2장 V1 |
+| dim.nether_travel_50k | 2장 N1 |
+| exp.explorer_maps | 4장 M3 |
+| exp.ride_10k | 4장 V1 |
+| exp.rare_biomes | exp.biomes_25 |
+| exp.walk_50k | 5장 A1 |
+| exp.travel_250k | exp.walk_50k |
+| exp.elytra_25k | 3장 V1 |
+| exp.sail_20k | 6장 B2 |
+
+### VER — validation pending (stay unregistered until validated)
+| Quest | Parent |
+|---|---|
+| eqp.custom_enchant_5 | 1장 G5 |
+| eqp.custom_enchant_all | eqp.custom_enchant_5 |
+| min.lumberjack_200, min.vein_500 | 1장 G5 |
+| grw.climbing_100, grw.fall_roll_20, grw.throwable_pickaxe, grw.wall_jump_50, frm.soil_study_harvest | 1장 G3 |
+| exp.sleeping_bag_biomes | 1장 X1 |
+| frm.villager_discount_20 | 2장 V1 |
+| alc.shock_10 | alc.shock_potion |
+| exp.parachute_landing | cft.parachute |
+| exp.biomes_all_overworld | exp.biomes_40 |
+
+### LIFE — chapter 6 "누적 기록" (six ladders; each first rung hangs under 6장 P2, section X V4)
+- **채굴:** min.logs_1000 → min.stone_10000 → min.ore_1000 → min.ore_5000 → min.ore_20000
+- **전투:** cmb.hostile_500 → cmb.hostile_2000 → cmb.hostile_5000
+- **농사·목축·거래:** frm.harvest_1000 → frm.harvest_5000 → frm.breed_200 → frm.trades_200
+- **제작·양조:** cft.redstone_100 → cft.anvil_50 → cft.smelt_1000 → alc.potions_250 → cft.recipes_200
+- **성장:** grw.research_50 → grw.spent_50k → grw.knowledge_complete → grw.discipline_complete
+- **장비:** cft.mm_blocks → eqp.accessory_all → eqp.enhance_20_armor
+
+### AUD conversions (section Z4)
+`cmb.long_shot_25` → 5장 W1; `cmb.mace_smash_10` → 5장 W3.
+
+**Notes.** No dependency cycle exists: parents are either earlier ladder rungs or quests of equal or earlier stage. `frm.first_capture` and `frm.capture_10` stay unregistered until the Knowledge K51 gate is resolved.
