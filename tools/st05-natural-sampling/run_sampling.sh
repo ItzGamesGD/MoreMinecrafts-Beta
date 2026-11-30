@@ -15,6 +15,7 @@ half=$((grid / 2))
 for ((i = -half; i < grid - half; i++)); do for ((j = -half; j < grid - half; j++)); do
   focus+="$((i * 256 + 128)),$((j * 256 + 128));"; done; done
 focus=${focus%;}
+trap 'pkill -TERM -f "fabric.dli.config=.*loom-cache" || true' EXIT   # never leave an orphan server behind
 for seed in "$@"; do
   out="$root/build/st05-natural-sampling/$seed"; rm -rf "$out" "$run"; mkdir -p "$out/records" "$run"
   echo "eula=true" > "$run/eula.txt"
@@ -39,7 +40,7 @@ PROPS
   waited=0; last=-1; stable=0
   while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt "$max_wait" ]; do
     sleep 10; waited=$((waited + 10))
-    n=$(find "$rec" -name 'r_*.txt' 2>/dev/null | wc -l)
+    n=$( (find "$rec" -name 'r_*.txt' 2>/dev/null || true) | wc -l)   # the record dir does not exist yet at first: must not trip pipefail/set -e
     if [ "$n" -ge $((grid * grid)) ] && [ "$n" -eq "$last" ]; then stable=$((stable + 10)); else stable=0; fi
     last=$n
     [ "$stable" -ge "$settle" ] && break
