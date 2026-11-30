@@ -31,7 +31,7 @@ max-tick-time=-1
 enable-status=false
 PROPS
   fifo="$out/stdin.fifo"; mkfifo "$fifo"
-  ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$focus" ./gradlew --no-daemon -q runServer < "$fifo" > "$out/server.log" 2>&1 ) &
+  ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$focus" ./gradlew --no-daemon -q runSt05NaturalSampling < "$fifo" > "$out/server.log" 2>&1 ) &
   gpid=$!
   exec 3> "$fifo"
   rec="$run/world/data/moreminecrafts-st05/natural"
