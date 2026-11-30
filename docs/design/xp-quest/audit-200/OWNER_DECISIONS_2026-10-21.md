@@ -330,7 +330,7 @@ _Amended 2026-11-29: the Nether biome visit quest (P6) was removed by the owner 
 | 2 | 개막: 네더와 엔드 | 39,850 | 5,950 |
 | 3 | 엔드 탐험 | 36,200 | 5,450 |
 | 4 | 지상 거대 구조물 | 62,250 | 9,350 |
-| 5 | 하늘과 T2 | 62,200 | 9,350 |
+| 5 | T2 획득 (하늘·시련·고대 도시) — renamed 2026-11-29, see section U | 62,200 | 9,350 |
 | 6 | 지하 시련 | 51,850 | 7,800 |
 | 7 | 정점 (보스) | 28,950 | 4,350 |
 
@@ -428,3 +428,13 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 - **New trackers needed** (non-exhaustive): villager level, map acquisition, structure entry (Pyramid, Headquarters, Mansion), bounty contract accept and complete, Hero of the Village, first raid win, structure-qualified monster kills.
 - **To verify:** whether `xpq.cmb.bandits_20` counts only Headquarters mobs, and the cartographer level at which vanilla sells the Woodland Explorer Map.
 - **Open:** details of the bounty-contract map reward and when to design them (approved only as a direction); item rewards; chapters 5 to 7 drafts.
+
+
+## U. XP Quest chapter 5 is organized by goal — T2 acquisition (2026-11-29, owner decision)
+
+**Authority:** owner decision on 2026-11-29 (option B). Design-decision log only; the chapter 5 quest table is not yet drafted for approval and is **not recorded**.
+
+- **Chapter 5 is the T2 acquisition chapter, organized by player goal rather than by region.** It gathers the places where T2 materials come from: the sky islands (Sky Feather, Gale Shard), the Trial Chambers (Breeze Rods; Eye of the Typhoon and Heart of Thunder from vaults), the Ancient City and the ST-01 Tomb Guardian (Ancient Heart), the Etherium chain (ore, shard, ingot), and the crafting of the T2 weapons. It replaces the earlier region-only "Sky and T2" chapter.
+- **Budget unchanged:** 62,200 raw XP, clear reward 9,350 (the figures of section R).
+- **Chapter 6** keeps the name "지하 시련" for now; its content (ST-05 Ancient Colosseum and deeper underground content) and its budget share are **open**, because the Trial Chambers and the Ancient City move to chapter 5.
+- Quests for T2 weapons that depend on unbuilt content (Flame Sword and Flowing Water Sword need unbuilt bosses; Dark Energy Staff is deferred) stay FUTURE reserve.
