@@ -374,9 +374,57 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 
 ## S. XP Quest chapter 4 — direction so far (2026-11-29, chapter draft not yet approved)
 
-**Authority:** owner statements on 2026-11-29 while the chapter 4 (large overworld structures) draft was under review. Design-decision log only; the chapter 4 quest table itself is **not approved and not recorded**.
+**Authority:** owner statements on 2026-11-29 while the chapter 4 (large overworld structures) draft was under review. Design-decision log only; the chapter 4 quest table was approved later the same day and is recorded in section T.
 
 - **Entry scope.** The chapter's "enter a large structure" step covers **all large structures**, not the ST-01 Pyramid alone, so the core path never depends on one rare structure. The exact structure list and each structure's conquest condition are still open.
 - **Finding the Pyramid: guide, do not retune.** The approved ST-01 cartographer map trade (level 4, 50% appearance, 16 emeralds + 1 compass) is **left unchanged**. Instead, the quest's own tooltip description tells the player that explorer maps can be obtained **from cartographers and from bounty contracts**. No probability change, no pity rule and no quest-reward map are adopted.
 - **Tooltip content rule.** The text lists only the routes that exist at release, and notes that whether a given cartographer sells the map varies from villager to villager (the 50% roll is made once per villager), so the player knows to try another cartographer instead of assuming a fault.
 - **Open:** the large-structure list and conquest conditions; the details of the bounty-contract map reward (approved only as a direction in the authority index); the rest of the chapter 4 draft.
+
+
+## T. XP Quest redesign — chapter 4 (large overworld structures) approved (2026-11-29)
+
+**Authority:** owner approval on 2026-11-29 of the chapter 4 draft (core path, branches and the reserve), with the revised structure scope of section S. Design-decision log only; no catalog, code, registration, test or live acceptance change. This section supersedes the "not yet approved" status of the chapter 4 table in section S.
+
+**Budget:** 62,250 raw XP = clear reward 9,350 + **6,000 reserve for the ST-04 Spider Colony (concept connected to worldgen later; its quests stay FUTURE until it generates)** + published pool 46,900.
+
+**Large-structure list:** ST-01 Colossal Pyramid, ST-03 Pillager Headquarters, Woodland Mansion. Entry credit follows the approved rule (actual entry inside the generated structure). The Pillager Headquarters options activate when a map route (cartographer trade or bounty contract) is implemented; until then the Pyramid and the Mansion satisfy the same quests.
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| M1 | 첫 거래 | 주민과 거래 1회 | - | 800 | 신규 |
+| M2 | 지도꾼 육성 | 주민을 지도꾼으로 육성해 레벨 4 달성 | M1 | 1,600 | 신규(주민 레벨 트래커 필요) |
+| M3 | 탐험가 지도 | 거대 구조물 지도 1장 획득 (피라미드·대저택·본거지 중 아무거나. 본거지 지도는 경로 구현 후 활성화) | M2 | 1,600 | 신규(지도 획득 트래커) |
+| M4 | 거대 구조물 입성 | 거대 구조물 3종(피라미드·본거지·대저택) 중 1곳 진입 (본거지는 경로 구현 후 활성화) | M3 | 1,850 | 신규(구조물 진입 트래커) |
+| M5 | 수호자들 | 입성한 구조물 안에서 몬스터 3종 처치 | M4 | 1,850 | 신규 |
+| V1 | 다섯 문화의 마을 | 평원·사막·사바나·설원·타이가 마을 각각 방문 | M1 | 1,600 | xpq.exp.villages_5 (섹션 B 승인) |
+| V2 | 직업 다섯 | 서로 다른 직업 주민 5종과 거래 | M1 | 1,300 | xpq.frm.professions_10 축소 |
+| V3 | 달인과의 거래 | 숙련도 Master 주민과 거래 | V2 | 1,600 | xpq.frm.master_trade |
+| V4 | 습격 첫 승리 | 습격 1회 승리 | M1 | 1,300 | 신규(raids_3 축소) |
+| V5 | 습격 연전 | 습격 3회 승리 | V4 | 1,850 | xpq.cmb.raids_3 |
+| V6 | 파괴수 사냥 | 파괴수 5마리 처치 | V4 | 1,850 | xpq.cmb.ravagers_5 |
+| V7 | 마을의 영웅 | 마을의 영웅 효과 획득 | V4 | 1,600 | 신규 |
+| B1 | 첫 현상금 | 현상금 계약 1건 수락 | M1 | 1,050 | 신규(현상금 시스템 연동) |
+| B2 | 현상금 사냥꾼 | 현상금 계약 3건 완료 | B1 | 1,600 | 신규 |
+| W1 | 대저택 지도 | 삼림 대저택 탐험가 지도 구입 | M3 | 1,600 | 신규 |
+| W2 | 대저택 입성 | 삼림 대저택 진입 | W1 | 1,850 | 신규(구조물 진입) |
+| W3 | 구조물 열다섯 | 서로 다른 구조물 15종 진입 | M4 | 2,100 | xpq.exp.structures_15 |
+| P1 | 왕실 상자들 | 피라미드 상자 3개 전리품 | M4 | 1,600 | 신규 |
+| P2 | 신전 약탈 | 사막 피라미드와 정글 신전 각각 전리품 | M4 | 1,300 | xpq.exp.temples |
+| H1 | 산적 소탕 | 산적 계열 몹 20마리 처치 | M4 | 1,850 | xpq.cmb.bandits_20 (본거지 몹 여부 검증 필요) |
+| C1 | 동굴 거주자 | 동굴 몹 6종 각각 처치 | M2 | 1,600 | xpq.cmb.cave_dwellers (섹션 A 승인) |
+| C2 | 몬스터 도감 10 | MoreMinecrafts 몬스터 10종 처치 | M2 | 1,550 | xpq.cmb.bestiary_10 |
+| C3 | 몬스터 도감 25 | 서로 다른 몬스터 25종 처치 | C2 | 2,100 | xpq.cmb.bestiary_25 |
+| C4 | 서식지 탐방 | 다섯 서식지 그룹 각각 지정 바이옴에서 처치 | C2 | 2,100 | xpq.cmb.habitats_5 (섹션 A 승인) |
+| O1 | 전초기지 약탈 | 약탈자 전초기지 상자 전리품 | M3 | 1,300 | 신규 |
+| G1 | 강화 +20 | 강화 +20(최대) 장비 보유 | M4 | 1,850 | 신규 |
+| G2 | 연구 20 | 서로 다른 연구 노드 20개 보유 | M4 | 1,550 | 신규 |
+| G3 | 지식 50 | Knowledge 50개 해금 | M4 | 1,550 | 신규 |
+| G4 | 장신구 셋 | 장신구 3개 동시 장착 | M4 | 1,550 | 신규 |
+| X | **거대 구조물 정복 (챕터 클리어 퀘스트)** | 정복 조건 중 하나: 피라미드 왕실 상자 개봉 / 삼림 대저택 에보커 처치 / 약탈자 본거지 사령관 건물 상자 개봉(본거지는 경로 구현 후 활성화) | M5 | **9,350** | 신규 |
+
+### Notes
+- Quest IDs, trackers and per-quest tests are decided at implementation; the registration rule still applies.
+- **New trackers needed** (non-exhaustive): villager level, map acquisition, structure entry (Pyramid, Headquarters, Mansion), bounty contract accept and complete, Hero of the Village, first raid win, structure-qualified monster kills.
+- **To verify:** whether `xpq.cmb.bandits_20` counts only Headquarters mobs, and the cartographer level at which vanilla sells the Woodland Explorer Map.
+- **Open:** details of the bounty-contract map reward and when to design them (approved only as a direction); item rewards; chapters 5 to 7 drafts.
