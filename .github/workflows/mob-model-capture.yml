@@ -1,0 +1,144 @@
+name: Mob Model In-Game Capture
+
+# Renders the custom-geometry mob entities in a real Minecraft 26.3 client (software GL under Xvfb) and uploads the
+# screenshots as an artifact, so models can be reviewed without a local game. Capture-only: no pass/fail on looks.
+on:
+  push:
+    branches:
+      - claude/inspiring-hypatia-e0k1mb
+    paths:
+      - ".github/workflows/mob-model-capture.yml"
+      - "scripts/visual_validation/capture_mob_models.sh"
+      - "src/client/java/dev/itzgamesgd/moreminecrafts/client/mob/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/mob/**"
+      - "src/main/resources/assets/moreminecrafts/models/entity/**"
+      - "src/main/resources/assets/moreminecrafts/textures/entity/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mob-model-capture:
+    name: mob-model-capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile client sources
+        run: ./gradlew compileClientJava
+
+      - name: Install isolated display dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox xdotool x11-utils scrot python3-pil libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1
+
+      - name: Prepare deterministic test server
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p run mob-capture-results
+          printf 'eula=true\n' > run/eula.txt
+          RCON_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          echo "::add-mask::$RCON_PASSWORD"
+          cat > run/server.properties <<EOF2
+          level-name=mob-capture-world
+          level-seed=2632026
+          server-ip=127.0.0.1
+          server-port=25565
+          online-mode=false
+          white-list=false
+          enforce-whitelist=false
+          enable-rcon=true
+          rcon.port=25575
+          rcon.password=$RCON_PASSWORD
+          spawn-protection=0
+          spawn-radius=0
+          max-players=2
+          spawn-monsters=true
+          motd=MoreMinecrafts mob model capture
+          EOF2
+          echo "RCON_PASSWORD=$RCON_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Start server and capture each scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          MOREMINECRAFTS_VISUAL_VALIDATION=1 setsid timeout 1500s ./gradlew -I scripts/visual_validation/visual-validation.init.gradle runServer --args="--safeMode" > mob-capture-results/server.log 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill -TERM -- "-$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          server_ready=0
+          for attempt in $(seq 1 150); do
+            if grep -Fq "Done (" mob-capture-results/server.log; then server_ready=1; break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat mob-capture-results/server.log
+              echo "Minecraft test server exited before becoming ready."
+              exit 1
+            fi
+            sleep 2
+          done
+          if [ "$server_ready" -ne 1 ]; then
+            cat mob-capture-results/server.log
+            echo "Timed out waiting for Minecraft test server readiness."
+            exit 1
+          fi
+
+          python3 scripts/visual_validation/rcon.py \
+            "setworldspawn 0 64 12" \
+            "forceload add -12 -12 12 18" \
+            "time set noon" \
+            "weather clear 1000000" \
+            "fill -12 63 -12 12 63 18 minecraft:smooth_stone" \
+            "fill -12 64 -12 12 80 18 minecraft:air" \
+            "fill -12 64 -12 12 70 -12 minecraft:stone_bricks"
+          sleep 3
+
+          # Scene A: front / three-quarter / back, side by side, ~4-5 blocks from the camera.
+          python3 scripts/visual_validation/rcon.py \
+            "summon moreminecrafts:basalt_colossus_golem -3.5 64 8.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[40f,0f]}" \
+            "summon moreminecrafts:basalt_colossus_golem 0.5 64 8.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[0f,0f]}" \
+            "summon moreminecrafts:basalt_colossus_golem 4.5 64 8.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}"
+          sleep 2
+          rm -rf run/screenshots
+          printf 'guiScale:2\ntutorialStep:none\nlang:en_us\n' > run/options.txt
+          bash scripts/visual_validation/capture_mob_models.sh \
+            mob-capture-results 127.0.0.1:25565 MobCaptureA basalt_colossus_row.png "0.5 64 13.5" \
+            || echo "scene A capture failed"
+
+          # Scene B: single front close-up.
+          python3 scripts/visual_validation/rcon.py "kill @e[type=moreminecrafts:basalt_colossus_golem]"
+          sleep 1
+          python3 scripts/visual_validation/rcon.py \
+            "summon moreminecrafts:basalt_colossus_golem 0.5 64 9.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[0f,0f]}"
+          sleep 2
+          rm -rf run/screenshots
+          bash scripts/visual_validation/capture_mob_models.sh \
+            mob-capture-results 127.0.0.1:25565 MobCaptureB basalt_colossus_closeup.png "0.5 64 13.0" \
+            || echo "scene B capture failed"
+
+      - name: Upload screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mob-model-capture-${{ github.run_id }}
+          path: mob-capture-results/
+          if-no-files-found: warn
+          retention-days: 14
