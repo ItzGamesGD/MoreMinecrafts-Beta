@@ -28,13 +28,14 @@ simulation-distance=2
 spawn-monsters=false
 spawn-animals=false
 max-tick-time=-1
+pause-when-empty-seconds=-1
 enable-status=false
 PROPS
   fifo="$out/stdin.fifo"; mkfifo "$fifo"
   ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$focus" ./gradlew --no-daemon -q runSt05NaturalSampling < "$fifo" > "$out/server.log" 2>&1 ) &
   gpid=$!
   exec 3> "$fifo"
-  rec="$run/world/data/moreminecrafts-st05/natural"
+  rec="$run/world/data/moreminecrafts-st05/natural/regions"
   waited=0; last=-1; stable=0
   while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt "$max_wait" ]; do
     sleep 10; waited=$((waited + 10))
@@ -43,7 +44,9 @@ PROPS
     last=$n
     [ "$stable" -ge "$settle" ] && break
   done
-  echo "stop" >&3 || true; exec 3>&-
+  # Loom's runServer does not forward stdin to the server, so stop it with SIGTERM (Minecraft's shutdown hook saves the world).
+  exec 3>&-
+  pkill -TERM -f "fabric.dli.config=.*loom-cache" || true
   wait "$gpid" 2>/dev/null || true
   cp -r "$rec"/. "$out/records/" 2>/dev/null || echo "seed $seed: NO RECORDS (see $out/server.log)"
   rm -f "$fifo"; echo "seed $seed: $(find "$out/records" -name 'r_*.txt' | wc -l) region records, waited ${waited}s"
