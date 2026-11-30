@@ -716,3 +716,18 @@ Base rosters 171 quests, plus REP 11, PLC 47, LIFE 24 and VER 14 = **about 267 q
 | VER | grw.wall_jump_50 | MID_LATE | 700 | Wall Jump 50회 | 4장 성장 분기(VERIFY 유지) |  |
 | VER | min.lumberjack_200 | MID_LATE | 750 | Lumberjack 인챈트로 추가 파괴된 원목 200개 | 4장 성장 분기(VERIFY 유지) | 섹션 J |
 | VER | min.vein_500 | MID_LATE | 750 | Vein Mining 인챈트로 추가 파괴된 블록 500개 | 4장 성장 분기(VERIFY 유지) | 섹션 J |
+
+## Y. XP Quest final-audit decisions — core paths, style direction, reward direction (2026-11-30)
+
+**Authority:** owner approval on 2026-11-30 of items 1 and 2 of the final-audit report, the instruction to leave item 3 untouched, and a reward-direction change. Design-decision log only; no catalog, code, registration, test or live acceptance change. Where this section differs from the chapter tables in sections V and W it supersedes the named rows; quest IDs, trackers and tests are still decided at implementation.
+
+### Approved
+- **Chapter 5 core path (audit finding A1).** The first-weapon clear quest X must not rest on content outside the core path. The Wind Bow needs 2 Sky Feathers (sky island chests and vaults), 4 Breeze Rods (Trial Chambers) and 2 Etherium Ingots (one for the Gale Shard). The core path is therefore **C1 → C2 → C3 → S1 → S2 → S6 → K2 → X** (S6 is Sky Feather x2; K2 is the Breeze kills; the Gale Shard quest W5 stays a branch, and X's predecessor changes from C3 to K2). **Consequence:** S6 is still VERIFY (the sky tower vault route has a recorded loot defect), so chapter 5 is held back until that route works and S6 passes its own test, like other chapters that depend on unfinished content.
+- **Chapter 6 core path (audit finding A2).** The 4-level Beacon (164 blocks, about 1,476 iron ingots) is a grind. P3 on the core path becomes a **level-1 Beacon** (9 blocks) and the level-4 Beacon moves to a **branch** with its own larger reward (amount open).
+- **Quest style revision for chapters 3, 5 and 6.** Quest style must escalate with the chapter (section V). The revision is approved in direction; the audit's examples are the starting basis only and are **not** final objectives: chapter 3 (End City tower top, shulkers in one visit), chapter 5 (one Trial Chamber cleared without dying, three Breezes in one fight, the sky tower's top vault) and chapter 6 (a timed or no-death Wither branch, three Elder Guardians at once). Exact objectives and per-chapter XP rebalancing are proposed per chapter and approved before they are recorded. Because XP is no longer lost on death, "no death" conditions are meaningful.
+- **Etherium ore distribution is not touched** (audit item 3). It stays as is; the Etherium quests are adjusted on the quest side only if the owner approves that later.
+- **Reward direction (amends reward direction rules 1 and 3):** in the later chapters quest item rewards **do not include diamonds**, and are **mostly Enhancement Stones**. Which chapters count as "later" and the exact amounts are open; the audit's reward table is **not** approved as written.
+
+### Still open
+- Item reward assignment per quest (revised table pending owner confirmation); whether Etherium may be a reward (rule 2 exception).
+- Final-audit checklist items 3 (chapter 7 withheld XP), 4 (vanilla overlap) and 6 (tracker work list); fishing review hold; the 5 AUD quests; per-quest XP rebalancing for the full roster.
