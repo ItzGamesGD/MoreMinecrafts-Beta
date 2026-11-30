@@ -1,6 +1,6 @@
 # ST-05 natural generation — Stage 3 sampling plan (2026-11-30)
 
-**Status: PLAN + UNVALIDATED TOOLING. Nothing here is evidence.** No sampling has been run. It does not approve, accept or declare any ST-05 stage done.
+**Status: PLAN + FIRST SAMPLING RUN (reservation decisions only). Not acceptance evidence.** It does not approve, accept or declare any ST-05 stage done. The A02/A03 owner gate is still unrecorded.
 
 ## What already exists (verified by reading the code at `checkpoint/grand-unified-20261123`)
 - `worldgenprobe/stage0f/St05NaturalGeneration` is initialised from `MoreMinecrafts.java:34`. It scans a 5x5 universe per 256x256 ownership region, applies the approved spacing and ONE 75% roll per spacing survivor, persists per-region records under `<world>/data/moreminecrafts-st05/natural/r_<rx>_<rz>.txt`, then builds arenas through the journaled Stage 0-F path.
@@ -10,14 +10,35 @@
 ## What the handoff (`docs/design/ST05_WORLDGEN_STAGED_IMPLEMENTATION_HANDOFF_2026-10-30.md`, Stage 3) still asks for
 Start with 30 seeds and extend when eligible-cavern counts are low. Log: denominator, fit-eligible caverns, roll wins, spacing conflicts, actual placements, all three variants (50/25/25), timing, memory, reload and restart consistency. One reproducible BLOCKER stops acceptance.
 
-## Tooling added (unvalidated)
+## Tooling added
 - `tools/st05-natural-sampling/run_sampling.sh <seed>...` runs the normal dedicated server per seed with virtual players on a GRID x GRID block of regions, waits for the records to settle, stops the server and copies the records.
 - `tools/st05-natural-sampling/aggregate.py` counts decision statuses and reservations from the copied records.
 
 ## Known limits of this tooling
 - Covers only the **reservation decisions** (chambers, statuses, reservations). It does not yet measure construction results, the three variants, timing, memory or restart consistency: those need the construction journal and server log, which the script only copies.
-- `stop` is written to the server's stdin through a FIFO; whether Loom's `runServer` forwards stdin has not been checked.
-- It could not be compiled or run in the authoring environment: Maven Central answered HTTP 429 for `commons-parent`/`guava-parent` POMs on two attempts, so even `compileJava` failed. First step on a machine or CI with working dependency access: run one seed with `GRID=1`.
+- Loom's `runServer` does not forward stdin, so the runner stops the server with SIGTERM; the empty server must not pause (`pause-when-empty-seconds=-1`).
 
 ## Open gates still not recorded as passed
 A02 (deterministic cavern identity across restarts and chunk order) and A03 (plan before chunk writes, atomic failure behaviour) are listed OPEN in the handoff. Later code implements the pipeline, but no document found records the owner passing the gates. Ask the owner before presenting sampling as acceptance evidence.
+
+## First sampling run — 2026-11-30 (JDK 25, Minecraft 26.3, `GRID=3`, seeds 7001-7030)
+Raw per-seed output lives in `build/st05-natural-sampling/` (git-ignored); only this summary is committed. Reproduce with `tools/st05-natural-sampling/run_sampling.sh 7001 ... 7030` then `aggregate.py`.
+
+| Measure | Value |
+|---|---|
+| Seeds / region records | 30 / 750 (each region 256x256 blocks) |
+| Chamber decisions (records) | 343 |
+| NOT_QUALIFYING / REJECTED_STRUCTURE / BLOCKED_BY_UNRESOLVED | 254 / 49 / 33 |
+| OUTSIDE_UNIVERSE / REJECTED_SPACING | 2 / 1 |
+| Roll outcomes: PLACEMENT_RESERVED / ROLL_FAILED | 3 / 1 (4 rolls; 75% is the designed rate, but n=4 says nothing about it) |
+| Seeds with a reservation | 7020, 7026, 7028 (one each) |
+| Scan time per region scan (779 scans, incl. 29 retries) | mean 4.6 s, median 3.0 s, p95 10.8 s, max 35.3 s |
+| Server errors/exceptions in logs | 0; no orphan server after the run |
+
+Construction: only seed 7026 was built (`state_at_entry=RESERVED final_state=VERIFIED verify_failures=[] plan_mismatches=0`, 3.3 s). Seeds 7020 and 7028 reserved an arena but no construction line appears; the likely reason (not checked) is that the driver builds only when a virtual player is within 192 blocks and the sampling focus points were not that close.
+
+### What this does and does not show
+- Shows: the natural driver starts in a normal server, scans, persists records, builds one arena to VERIFIED, and shuts down cleanly across 30 worlds with no errors.
+- Does not show: placement frequency (3 reservations in ~49 km2 of sampled area is too few to estimate), the 50/25/25 variant split (one built arena), restart/reload consistency, spacing behaviour (one REJECTED_SPACING), memory, or any live-client check.
+- 33 BLOCKED_BY_UNRESOLVED decisions are scan-edge effects of the 5x5 universe; the driver retries those with a larger universe, so they are not final outcomes.
+- A first interrupted batch (container restart) was resumed from seed 7013; seed 7013 was rerun from scratch.
