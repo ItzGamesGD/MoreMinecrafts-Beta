@@ -371,3 +371,12 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 - **The growth branch stays as drafted.** Concern that it refunds XP spent on growth is accepted for now and is a live-validation item.
 - **Item rewards are deferred.** No quest in chapters 1–3 has an item reward yet; assignment is a later task under the approved reward direction.
 - **Open:** the quest drafts for chapters 4–7.
+
+## S. XP Quest chapter 4 — direction so far (2026-11-29, chapter draft not yet approved)
+
+**Authority:** owner statements on 2026-11-29 while the chapter 4 (large overworld structures) draft was under review. Design-decision log only; the chapter 4 quest table itself is **not approved and not recorded**.
+
+- **Entry scope.** The chapter's "enter a large structure" step covers **all large structures**, not the ST-01 Pyramid alone, so the core path never depends on one rare structure. The exact structure list and each structure's conquest condition are still open.
+- **Finding the Pyramid: guide, do not retune.** The approved ST-01 cartographer map trade (level 4, 50% appearance, 16 emeralds + 1 compass) is **left unchanged**. Instead, the quest's own tooltip description tells the player that explorer maps can be obtained **from cartographers and from bounty contracts**. No probability change, no pity rule and no quest-reward map are adopted.
+- **Tooltip content rule.** The text lists only the routes that exist at release, and notes that whether a given cartographer sells the map varies from villager to villager (the 50% roll is made once per villager), so the player knows to try another cartographer instead of assuming a fault.
+- **Open:** the large-structure list and conquest conditions; the details of the bounty-contract map reward (approved only as a direction in the authority index); the rest of the chapter 4 draft.
