@@ -30,6 +30,9 @@ jobs:
     outputs:
       seeds: ${{ steps.make.outputs.seeds }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - id: make
         env:
           EVENT: ${{ github.event_name }}
