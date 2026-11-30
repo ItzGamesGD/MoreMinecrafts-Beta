@@ -50,3 +50,16 @@ Construction: only seed 7026 was built (`state_at_entry=RESERVED final_state=VER
 - Results: 750 regions; 8 PLACEMENT_RESERVED, 3 ROLL_FAILED (11 rolls = 73%); BLOCKED_BY_UNRESOLVED 25; no job failures.
 - Combined with the local run (7001-7030): 15 rolls, 11 reserved (73%). Still too few to claim the designed 75% rate.
 - Artifacts total about 235 KB.
+
+## Parallel CI batches A and B — seeds 7161-7460 (runs 46428467748 and 46428505987, 2026-11-30)
+- `max-parallel` was raised to 256, so concurrency was limited only by the account: 20 sample jobs ran at the same time. A matrix is limited to 256 jobs per run, so 300 seeds were split into 150 + 150 and pushed as two runs.
+- Wall time: 60 min for 300 seeds (13:27 -> 14:26 UTC). All 300 sample jobs succeeded.
+- Batch A (7161-7310): 3,750 regions; 40 PLACEMENT_RESERVED, 15 ROLL_FAILED, 142 BLOCKED_BY_UNRESOLVED, 1 REJECTED_SPACING.
+- Batch B (7311-7460): 3,750 regions; 34 PLACEMENT_RESERVED, 11 ROLL_FAILED, 1 ROLL_WON_PREFLIGHT_FAILED, 135 BLOCKED_BY_UNRESOLVED, 8 REJECTED_SPACING.
+- These 300 seeds: 74 reserved / 26 roll failures = 74.0% of rolls; 0.99% of regions reserved.
+
+### Cumulative, 460 seeds (7001-7460), 11,500 regions
+- 101 PLACEMENT_RESERVED, 36 ROLL_FAILED, 1 ROLL_WON_PREFLIGHT_FAILED: 73.7% of rolls reserved (102 of 138 rolls won, 73.9%), against the designed 75%.
+- Reserved regions: 0.88% (101 / 11,500). The 95% relative precision of that rate is about +-20% (Poisson, 101 events).
+- ROLL_WON_PREFLIGHT_FAILED: one roll was won and the post-roll final-terrain preflight failed. By the approved rules the roll is not repeated; recorded as a single observed case, not a trend.
+- Still not measured: construction results across seeds (only one arena was built, in the local run), the 50/25/25 variant split, restart/reload consistency, memory, live-client behaviour. A02/A03 owner gates remain unrecorded.
