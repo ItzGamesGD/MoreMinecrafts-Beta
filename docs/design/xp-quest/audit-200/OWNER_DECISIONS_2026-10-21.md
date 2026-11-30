@@ -727,7 +727,8 @@ Base rosters 171 quests, plus REP 11, PLC 47, LIFE 24 and VER 14 = **about 267 q
 - **Quest style revision for chapters 3, 5 and 6.** Quest style must escalate with the chapter (section V). The revision is approved in direction; the audit's examples are the starting basis only and are **not** final objectives: chapter 3 (End City tower top, shulkers in one visit), chapter 5 (one Trial Chamber cleared without dying, three Breezes in one fight, the sky tower's top vault) and chapter 6 (a timed or no-death Wither branch, three Elder Guardians at once). Exact objectives and per-chapter XP rebalancing are proposed per chapter and approved before they are recorded. Because XP is no longer lost on death, "no death" conditions are meaningful.
 - **Etherium ore distribution is not touched** (audit item 3). It stays as is; the Etherium quests are adjusted on the quest side only if the owner approves that later.
 - **Reward direction (amends reward direction rules 1 and 3):** in the later chapters quest item rewards **do not include diamonds**, and are **mostly Enhancement Stones**. Which chapters count as "later" and the exact amounts are open; the audit's reward table is **not** approved as written.
+- **Etherium as a reward is allowed, in very small amounts (owner decision, later 2026-11-30).** The owner kept it because both the ingot and the raw ore are expensive. This is a specific exception to reward direction rule 2; the exact quests and amounts are set with the reward table.
 
 ### Still open
-- Item reward assignment per quest (revised table pending owner confirmation); whether Etherium may be a reward (rule 2 exception).
+- Item reward assignment per quest (revised table pending owner confirmation); which chapters count as "later" for the no-diamond rule.
 - Final-audit checklist items 3 (chapter 7 withheld XP), 4 (vanilla overlap) and 6 (tracker work list); fishing review hold; the 5 AUD quests; per-quest XP rebalancing for the full roster.
