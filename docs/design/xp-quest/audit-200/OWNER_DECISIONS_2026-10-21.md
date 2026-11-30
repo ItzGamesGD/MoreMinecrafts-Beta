@@ -227,3 +227,91 @@ D H D
 The intermediate **Backpack (27 slots)** remains as approved in section O (Small Backpack ×1, Chest ×1, Iron Ingot ×4); **Portable Furnace** remains Chest ×1, Furnace ×1, Iron Ingot ×4. All four recipe ingredient sets and layouts are now owner-approved. Implementation remains separate: validate registry IDs, data recipe codec and unlock conditions against the actual integration branch, craftability, equipment/shared-storage and furnace persistence tests, and quest attribution. Do not claim recipe JSON was added, PR merged or FUTURE quest flags activated by this documentation change.
 
 Resume crafting XP Quest review after recipe implementation preparation; replace old dagger/greatsword crafting quests rather than delete slots, per section N.
+
+
+## Q. XP Quest redesign — chapter 1 and chapter 2 drafts approved (2026-11-29)
+
+**Authority:** owner approval on 2026-11-29 of the chapter 1 and chapter 2 drafts produced during the XP Quest redesign (rules: [XP Quest progression redesign amendment](../../../UI_ADVANCEMENT_INTEGRATION_APPROVED_2026-10-10.md#xp-quest-progression-redesign--chapters-branches-and-ordered-claiming--2026-11-29-owner-decisions-design-only)). This is a **design-decision log, not an implementation order**: no catalog, code, registration, test or live acceptance change was made. Quest IDs, exact tracker semantics and per-quest automated tests are decided at implementation; the registration rule (each quest registers only after its own automated test passes) still applies.
+
+**How to read the tables.** "선행" is the quest that must be **claimed** before this one can be claimed (progress accumulates regardless). Quests whose source names an existing `xpq.` ID reuse that quest's objective; "축소" means the same idea with a smaller target; "K# 카운터 재사용" means the objective follows that Knowledge counter's condition. XP values are provisional allocations of the chapter budget by effort weight, in 50-XP units (largest remainder).
+
+### Chapter 1 — 개막: 지상과 동굴 (budget 26,550 raw XP; clear reward 4,000)
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| C1 | 첫 나무 | 원목 10개 채굴 | - | 400 | 신규 |
+| C2 | 작업대와 곡괭이 | 작업대와 나무 곡괭이 제작 | C1 | 400 | 신규 |
+| C3 | 돌의 시대 | 돌 곡괭이와 돌 검 제작 | C2 | 600 | 신규 |
+| C4 | 첫 용광로 | 철 주괴 8개 제련해 수거 | C3 | 950 | 신규(트래커 필요) |
+| C5 | 철 곡괭이 | 철 곡괭이 제작 | C4 | 950 | 신규 |
+| C6 | 철 방어구 | 철 방어구 한 벌 착용 | C5 | 1,150 | 신규(철 이상 판정 필요) |
+| C7 | 심층암 광맥 | 심층암 광석 1개 채굴 | C6 | 1,150 | 신규 |
+| F1 | 첫 수확 | 밀·당근·감자·비트 4종 수확 | C3 | 800 | 신규 |
+| F2 | 집밥 | 케이크·쿠키·빵 등 5종 제작 | C3 | 800 | xpq.frm.composite_foods |
+| F3 | 목장 시작 | 동물 20회 번식 | C3 | 800 | 신규(breed_200 축소) |
+| F4 | 첫 동료 | 늑대와 고양이 길들이기 | C3 | 600 | 신규(tame_5 축소) |
+| S1 | 첫 낚시 | 물고기 5마리 낚기 | C2 | 400 | 신규 |
+| S2 | 민물 도감 | 민물 어종 4종 낚기 | S1 | 800 | xpq.fsh.freshwater_4 |
+| S3 | 첫 판매 | 어부에게 물고기 1마리 판매 | S1 | 400 | xpq.fsh.first_sale |
+| E1 | 지하 탐험가 | 덩굴 동굴과 점적석 동굴 진입 | C4 | 950 | 교체 승인된 xpq.exp.walk_10k (섹션 B) |
+| E2 | 폐광의 흔적 | 폐광 상자 전리품 1회 | C4 | 600 | xpq.exp.mineshaft_loot |
+| E3 | 지하 감옥 | 던전 상자 전리품 1회 | C4 | 600 | xpq.exp.dungeon_loot |
+| E4 | 첫 보물상자 | 구조물 전리품 상자 첫 개봉 | C4 | 400 | xpq.exp.first_structure_loot |
+| E5 | 광석 5종 채굴 | 서로 다른 광석 5종 채굴 | C5 | 750 | K1 카운터 재사용 |
+| M1 | 새로운 광석 | MoreMinecrafts 광석 1개 채굴 | C6 | 600 | xpq.min.first_custom_ore |
+| G1 | 지식의 시작 | Knowledge 10개 해금 | C5 | 750 | xpq.grw.knowledge_10 |
+| G2 | 첫 연구 루트 | 연구 분야 루트 1개 구매 | C5 | 600 | 신규 |
+| G3 | 첫 연구 | 루트가 아닌 연구 1레벨 구매 | G2 | 750 | xpq.grw.first_research |
+| G4 | 장비 강화 | 강화 +5 장비 보유 | C5 | 950 | xpq.eqp.enhance_5 |
+| G5 | 나만의 인챈트 | MoreMinecrafts 인챈트 장비 보유 | G4 | 950 | xpq.eqp.custom_enchant |
+| K1 | 사냥 입문 | 적대 몹 25마리 처치 | C6 | 600 | 신규(hostile_100 축소) |
+| K2 | 새로운 이웃 | MoreMinecrafts 적대 몹 5종 처치 | K1 | 950 | xpq.cmb.bestiary_5 |
+| K3 | 백 마리 사냥 | 적대 몹 100마리 처치 | K2 | 1,150 | xpq.cmb.hostile_100 |
+| X1 | 야영 준비 | 탐험용 침낭 제작 | C5 | 400 | xpq.cft.sleeping_bag |
+| B1 | 첫 건축 | 블록 1,000개 설치 | C3 | 600 | xpq.bld.place_1000 |
+| B2 | 건축 도감 | 서로 다른 블록 50종 설치 | B1 | 750 | xpq.bld.variety_50 |
+| C8 | **다이아몬드 획득 (챕터 클리어 퀘스트)** | 다이아몬드 광석 채굴 | C7 | **4,000** | 신규 |
+
+### Chapter 2 — 개막: 네더와 엔드 (budget 39,850 raw XP; clear reward 5,950)
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| N1 | 네더로 | 네더 차원 첫 진입 | - | 900 | 신규 |
+| N2 | 요새의 상자 | 네더 요새 상자 전리품 1회 | N1 | 1,150 | xpq.dim.fortress_loot |
+| N3 | 블레이즈 막대 | 블레이즈 막대 7개 획득 | N2 | 1,150 | 신규(blaze_rods_32 축소) |
+| N4 | 엔더의 눈 | 엔더의 눈 12개 제작 | N3 | 1,350 | 신규 |
+| N5 | 엔드 요새 | 엔드 요새(구조물) 진입 | N4 | 1,350 | 신규 |
+| N6 | 엔드로 | 엔드 차원 첫 진입 | N5 | 1,350 | 신규 |
+| A1 | 첫 양조 | 물약 1개 양조 | N3 | 900 | 신규 |
+| A2 | 재료 수집 | 양조 재료 5종 획득 | N3 | 900 | xpq.alc.ingredients_all 축소 |
+| A3 | 물약 도감 | 서로 다른 물약 5종 양조 | A1 | 1,150 | K64 카운터 재사용 |
+| A4 | 투척 물약 | 투척 물약 양조 | A1 | 900 | K65 카운터 재사용 |
+| A5 | 물약 강화 | 강화(II)판과 연장판 1쌍 양조 | A3 | 1,150 | 신규(enhanced_3 축소) |
+| A6 | 상태 효과 체험 | 상태 효과 8종 경험 | A3 | 1,100 | xpq.alc.effects_16 축소 |
+| P1 | 피글린 거래 | 피글린 물물교환 20회 | N1 | 1,100 | xpq.frm.barter_200 축소 |
+| P2 | 보루 약탈 | 보루 상자 1종 전리품 | N1 | 900 | xpq.dim.bastion_all 축소 |
+| P3 | 흑요석 비축 | 흑요석 64개 채굴 | N1 | 900 | xpq.min.obsidian_64 |
+| P4 | 고대 잔해 | 고대 잔해 1개 채굴 | N2 | 1,350 | 신규 |
+| P5 | 네더라이트 | 네더라이트 주괴 제작 | P4 | 1,350 | 신규 |
+| P6 | 네더 탐방 | 네더 바이옴 3종 방문 | N1 | 900 | 신규 |
+| Q1 | 엔더맨 사냥 | 엔더맨 15마리 처치 | N4 | 1,100 | K45 카운터 재사용 |
+| Q2 | 블레이즈 사냥 | 블레이즈 20마리 처치 | N3 | 900 | 신규 |
+| Q3 | 가스트 사냥 | 가스트 처치 | N3 | 1,100 | 신규 |
+| G6 | 지식 20 | Knowledge 20개 해금 | N2 | 1,100 | xpq.grw.knowledge_20 |
+| G7 | 일곱 갈래 | 7개 분야 루트 연구 모두 구매 | N2 | 1,100 | xpq.grw.seven_roots |
+| G8 | 첫 T2 연구 | T2 연구 1레벨 구매 | G7 | 1,350 | xpq.grw.first_t2 |
+| G9 | 강화 +10 | 강화 +10 장비 보유 | N2 | 1,350 | xpq.eqp.enhance_10 |
+| G10 | 마법부여대 | 책장 15개 이상의 마법부여대에서 마법부여 1회 | N2 | 900 | xpq.cft.enchanting_30 재작성(레벨 제거 반영) |
+| G11 | 다이아 장비 | 다이아몬드 방어구 한 벌 착용 | N2 | 1,350 | 신규 |
+| G12 | 책 옵션 | 책 옵션 첫 적용 | G9 | 1,100 | 신규 |
+| G13 | 인챈트 트리 | 인챈트 스킬 트리 노드 1개 구매 | N2 | 900 | 신규 |
+| V1 | 주민 거래 | 주민 거래 30회 | N2 | 900 | K61 카운터 재사용 |
+| E1 | 구조물 탐방 | 서로 다른 구조물 5곳 방문 | N1 | 900 | K60 카운터 재사용 |
+| N7 | **엔더 드래곤 처치 (챕터 클리어 퀘스트)** | 엔더 드래곤 처치 | N6 | **5,950** | 신규 |
+
+### Implementation notes and open items
+
+- **New trackers needed** (non-exhaustive): smelted-output collection, iron-or-better armor worn, blaze rod gain, Eye of Ender crafting, stronghold structure entry, dimension entry, Nether biome visits, Ender Dragon kill, first Book Option application.
+- **Level rule.** `xpq.cft.enchanting_30` (30 levels) conflicts with the 2026-11-29 decision that levels are no longer a cost unit; chapter 2 restates it as one enchantment at an enchanting table with 15+ bookshelves.
+- **Knowledge counters.** Counters stop at the largest target; objectives that reuse one need a matching "count"-style tracker.
+- **Open: placement of vanilla End City exploration.** It belongs to neither chapter 1 nor chapter 2; its chapter is not decided here.
