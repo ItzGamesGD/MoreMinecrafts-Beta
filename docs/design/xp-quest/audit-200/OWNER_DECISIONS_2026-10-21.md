@@ -834,3 +834,19 @@ Unchanged: E1 800; E3 800; T4 1,100; V1 800; V2 600; Y3 950.
 **Why B1 changed.** The dragon is already killed by chapter 2's clear quest, so the old "kill the Dragon and the Wither" objective became free once P2 was claimed; it now requires the rematch Dragon. The XP order is deliberate: the twin-boss quest (3,200) pays more than the single-boss timed challenge (2,000).
 
 **Implementation notes (not decisions).** New trackers: Wither kill without a death and elapsed time, Wither kill dimension, Beacon level, simultaneous presence of both bosses in one dimension, and time from Ocean Monument entry to Elder Guardian clearance. The 5-minute and 10-minute values are provisional and may be tuned in live validation. The "outside the End" condition on P2b was part of the approved proposal; if the owner's principle above is meant to remove it as well, it can be dropped without changing the XP.
+
+## Z4. XP Quest final audit — vanilla overlap and the five AUD quests (2026-11-30)
+
+**Authority:** owner approval ("승인") on 2026-11-30 of both proposals from the vanilla-overlap check (final-audit checklist item 4, and the AUD part of item 10). Design-decision log only; no catalog, code, registration, test or live acceptance change.
+
+### Approved
+- **Ranged and mace AUD quests become T2-weapon branch quests**, because the old objectives overlap with vanilla advancements (long-range kills, mace smashes) and add little:
+  - `xpq.cmb.long_shot_25` → "Kill 25 hostile mobs from 30+ blocks away with the **Wind Bow**" as a branch of chapter 5's Wind Bow quest (W1). XP stays 850.
+  - `xpq.cmb.mace_smash_10` → "Kill 10 hostile mobs with **Earth Mace** smash attacks" as a branch of chapter 5's Earth Mace quest (W3). XP stays 750.
+- **The three bulk block-placement AUD quests are deleted:** `xpq.bld.place_10000` (500 XP), `xpq.bld.place_50000` (1,100 XP) and `xpq.bld.place_200000` (3,150 XP). Chapter 1's B1 (1,000 blocks) and B2 (50 block types) remain. The deleted XP (4,750) leaves the total supply. Like other deletions, no replacement is owed (section X).
+- **Check result, no change:** the opening chapters 1–2 overlap vanilla progress by design; late quests that mirror vanilla advancements (Hero of the Village, first raid win, Wither kill, level-1 Beacon) stay as they are, and the Warden-avoidance quest (chapter 5, A1) stays because it has no vanilla counterpart.
+
+### Effect on the checklist
+Item 4 (vanilla overlap) and the AUD part of item 10 are settled. Still open: item 3 (chapter 7 withheld XP), item 6 (tracker work list), item 7–9 (roster size, XP rebalancing for the added quests, parent assignment of added branch quests), and the fishing review.
+
+**Implementation notes (not decisions).** The two converted quests need weapon-specific kill trackers (distance-qualified Wind Bow kills, Earth Mace smash kills); neither exists yet.
