@@ -285,3 +285,9 @@ These rules are the default the agent follows when it assigns rewards to individ
 - **Budgets are approved as provisional figures** in `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md` section R, together with the approved chapter 1–3 quest drafts (sections Q and R). The 25% opening share, the chapter 3 figure of 36,200 raw XP and its 12,000 reserve for concept-only End structures, and a chapter 7 share of about 12% of the post-dragon budget (28,950) are owner-approved; chapters 4–6 give up the corresponding amount proportionally.
 - **Deferred:** item reward assignment (chapters 1–3 carry none yet) and the quest drafts for chapters 4–7.
 
+### Addendum — chapter 6 and 7 content, Spider Colony removed — 2026-11-29 (owner decisions)
+
+- **Chapter order update:** chapter 6 is "boss trials" (vanilla bosses with effort-based challenge) and chapter 7 is "Ancient Colosseum" (ST-05; entirely VERIFY until it is implemented and validated). The earlier labels "underground trials" and "the peak" are replaced. Budgets are unchanged.
+- **ST-04 Spider Colony is excluded from quest planning** (being deleted by the owner); its chapter 4 reserve was released.
+- The quest tables and the **final-audit checklist** (quest style and pacing, vanilla boss difficulty, withheld chapter 7 XP, vanilla overlap, item rewards) are in `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md` sections T to W.
+

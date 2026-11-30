@@ -331,8 +331,8 @@ _Amended 2026-11-29: the Nether biome visit quest (P6) was removed by the owner 
 | 3 | 엔드 탐험 | 36,200 | 5,450 |
 | 4 | 지상 거대 구조물 | 62,250 | 9,350 |
 | 5 | T2 획득 (하늘·시련·고대 도시) — renamed 2026-11-29, see section U | 62,200 | 9,350 |
-| 6 | 지하 시련 | 51,850 | 7,800 |
-| 7 | 정점 (보스) | 28,950 | 4,350 |
+| 6 | 보스 시련 (swapped 2026-11-29, section W) | 51,850 | 7,800 |
+| 7 | 고대 투기장 (swapped 2026-11-29, section W) | 28,950 | 4,350 |
 
 Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); chapters 3–7 share the remainder plus T2 regrowth (241,450 in total). **Chapter 7 ("정점") is new** and collects the vanilla bosses other than the dragon (Wither, Warden, Elder Guardian, raids, twin bosses, Dragon rematch); its quest draft is not written yet. T3/T4 content has no budget (deferred). Chapter 3 includes a **12,000 reserve for the concept-only ST-06 to ST-10 End structures**, held back until they exist.
 
@@ -386,41 +386,41 @@ Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); ch
 
 **Authority:** owner approval on 2026-11-29 of the chapter 4 draft (core path, branches and the reserve), with the revised structure scope of section S. Design-decision log only; no catalog, code, registration, test or live acceptance change. This section supersedes the "not yet approved" status of the chapter 4 table in section S.
 
-**Budget:** 62,250 raw XP = clear reward 9,350 + **6,000 reserve for the ST-04 Spider Colony (concept connected to worldgen later; its quests stay FUTURE until it generates)** + published pool 46,900.
+**Budget:** 62,250 raw XP = clear reward 9,350 + published pool 52,900. *Amended 2026-11-29:* the 6,000 reserve for the ST-04 Spider Colony is **released** because the owner is deleting that structure; the pool grew from 46,900 to 52,900 and every published quest was re-allocated with the same effort weights (about +12.8%), so the chapter total is unchanged.
 
 **Large-structure list:** ST-01 Colossal Pyramid, ST-03 Pillager Headquarters, Woodland Mansion. Entry credit follows the approved rule (actual entry inside the generated structure). The Pillager Headquarters options activate when a map route (cartographer trade or bounty contract) is implemented; until then the Pyramid and the Mansion satisfy the same quests.
 
 | ID | 이름 | 목표 | 선행 | XP | 출처 |
 |---|---|---|---|---:|---|
-| M1 | 첫 거래 | 주민과 거래 1회 | - | 800 | 신규 |
-| M2 | 지도꾼 육성 | 주민을 지도꾼으로 육성해 레벨 4 달성 | M1 | 1,600 | 신규(주민 레벨 트래커 필요) |
-| M3 | 탐험가 지도 | 거대 구조물 지도 1장 획득 (피라미드·대저택·본거지 중 아무거나. 본거지 지도는 경로 구현 후 활성화) | M2 | 1,600 | 신규(지도 획득 트래커) |
-| M4 | 거대 구조물 입성 | 거대 구조물 3종(피라미드·본거지·대저택) 중 1곳 진입 (본거지는 경로 구현 후 활성화) | M3 | 1,850 | 신규(구조물 진입 트래커) |
-| M5 | 수호자들 | 입성한 구조물 안에서 몬스터 3종 처치 | M4 | 1,850 | 신규 |
-| V1 | 다섯 문화의 마을 | 평원·사막·사바나·설원·타이가 마을 각각 방문 | M1 | 1,600 | xpq.exp.villages_5 (섹션 B 승인) |
-| V2 | 직업 다섯 | 서로 다른 직업 주민 5종과 거래 | M1 | 1,300 | xpq.frm.professions_10 축소 |
-| V3 | 달인과의 거래 | 숙련도 Master 주민과 거래 | V2 | 1,600 | xpq.frm.master_trade |
-| V4 | 습격 첫 승리 | 습격 1회 승리 | M1 | 1,300 | 신규(raids_3 축소) |
-| V5 | 습격 연전 | 습격 3회 승리 | V4 | 1,850 | xpq.cmb.raids_3 |
-| V6 | 파괴수 사냥 | 파괴수 5마리 처치 | V4 | 1,850 | xpq.cmb.ravagers_5 |
-| V7 | 마을의 영웅 | 마을의 영웅 효과 획득 | V4 | 1,600 | 신규 |
-| B1 | 첫 현상금 | 현상금 계약 1건 수락 | M1 | 1,050 | 신규(현상금 시스템 연동) |
-| B2 | 현상금 사냥꾼 | 현상금 계약 3건 완료 | B1 | 1,600 | 신규 |
-| W1 | 대저택 지도 | 삼림 대저택 탐험가 지도 구입 | M3 | 1,600 | 신규 |
-| W2 | 대저택 입성 | 삼림 대저택 진입 | W1 | 1,850 | 신규(구조물 진입) |
-| W3 | 구조물 열다섯 | 서로 다른 구조물 15종 진입 | M4 | 2,100 | xpq.exp.structures_15 |
-| P1 | 왕실 상자들 | 피라미드 상자 3개 전리품 | M4 | 1,600 | 신규 |
-| P2 | 신전 약탈 | 사막 피라미드와 정글 신전 각각 전리품 | M4 | 1,300 | xpq.exp.temples |
-| H1 | 산적 소탕 | 산적 계열 몹 20마리 처치 | M4 | 1,850 | xpq.cmb.bandits_20 (본거지 몹 여부 검증 필요) |
-| C1 | 동굴 거주자 | 동굴 몹 6종 각각 처치 | M2 | 1,600 | xpq.cmb.cave_dwellers (섹션 A 승인) |
-| C2 | 몬스터 도감 10 | MoreMinecrafts 몬스터 10종 처치 | M2 | 1,550 | xpq.cmb.bestiary_10 |
-| C3 | 몬스터 도감 25 | 서로 다른 몬스터 25종 처치 | C2 | 2,100 | xpq.cmb.bestiary_25 |
-| C4 | 서식지 탐방 | 다섯 서식지 그룹 각각 지정 바이옴에서 처치 | C2 | 2,100 | xpq.cmb.habitats_5 (섹션 A 승인) |
-| O1 | 전초기지 약탈 | 약탈자 전초기지 상자 전리품 | M3 | 1,300 | 신규 |
-| G1 | 강화 +20 | 강화 +20(최대) 장비 보유 | M4 | 1,850 | 신규 |
-| G2 | 연구 20 | 서로 다른 연구 노드 20개 보유 | M4 | 1,550 | 신규 |
-| G3 | 지식 50 | Knowledge 50개 해금 | M4 | 1,550 | 신규 |
-| G4 | 장신구 셋 | 장신구 3개 동시 장착 | M4 | 1,550 | 신규 |
+| M1 | 첫 거래 | 주민과 거래 1회 | - | 900 | 신규 |
+| M2 | 지도꾼 육성 | 주민을 지도꾼으로 육성해 레벨 4 달성 | M1 | 1,800 | 신규(주민 레벨 트래커 필요) |
+| M3 | 탐험가 지도 | 거대 구조물 지도 1장 획득 (피라미드·대저택·본거지 중 아무거나. 본거지 지도는 경로 구현 후 활성화) | M2 | 1,800 | 신규(지도 획득 트래커) |
+| M4 | 거대 구조물 입성 | 거대 구조물 3종(피라미드·본거지·대저택) 중 1곳 진입 (본거지는 경로 구현 후 활성화) | M3 | 2,050 | 신규(구조물 진입 트래커) |
+| M5 | 수호자들 | 입성한 구조물 안에서 몬스터 3종 처치 | M4 | 2,050 | 신규 |
+| V1 | 다섯 문화의 마을 | 평원·사막·사바나·설원·타이가 마을 각각 방문 | M1 | 1,800 | xpq.exp.villages_5 (섹션 B 승인) |
+| V2 | 직업 다섯 | 서로 다른 직업 주민 5종과 거래 | M1 | 1,500 | xpq.frm.professions_10 축소 |
+| V3 | 달인과의 거래 | 숙련도 Master 주민과 거래 | V2 | 1,800 | xpq.frm.master_trade |
+| V4 | 습격 첫 승리 | 습격 1회 승리 | M1 | 1,500 | 신규(raids_3 축소) |
+| V5 | 습격 연전 | 습격 3회 승리 | V4 | 2,050 | xpq.cmb.raids_3 |
+| V6 | 파괴수 사냥 | 파괴수 5마리 처치 | V4 | 2,050 | xpq.cmb.ravagers_5 |
+| V7 | 마을의 영웅 | 마을의 영웅 효과 획득 | V4 | 1,800 | 신규 |
+| B1 | 첫 현상금 | 현상금 계약 1건 수락 | M1 | 1,200 | 신규(현상금 시스템 연동) |
+| B2 | 현상금 사냥꾼 | 현상금 계약 3건 완료 | B1 | 1,800 | 신규 |
+| W1 | 대저택 지도 | 삼림 대저택 탐험가 지도 구입 | M3 | 1,800 | 신규 |
+| W2 | 대저택 입성 | 삼림 대저택 진입 | W1 | 2,050 | 신규(구조물 진입) |
+| W3 | 구조물 열다섯 | 서로 다른 구조물 15종 진입 | M4 | 2,350 | xpq.exp.structures_15 |
+| P1 | 왕실 상자들 | 피라미드 상자 3개 전리품 | M4 | 1,800 | 신규 |
+| P2 | 신전 약탈 | 사막 피라미드와 정글 신전 각각 전리품 | M4 | 1,500 | xpq.exp.temples |
+| H1 | 산적 소탕 | 산적 계열 몹 20마리 처치 | M4 | 2,050 | xpq.cmb.bandits_20 (본거지 몹 여부 검증 필요) |
+| C1 | 동굴 거주자 | 동굴 몹 6종 각각 처치 | M2 | 1,800 | xpq.cmb.cave_dwellers (섹션 A 승인) |
+| C2 | 몬스터 도감 10 | MoreMinecrafts 몬스터 10종 처치 | M2 | 1,800 | xpq.cmb.bestiary_10 |
+| C3 | 몬스터 도감 25 | 서로 다른 몬스터 25종 처치 | C2 | 2,350 | xpq.cmb.bestiary_25 |
+| C4 | 서식지 탐방 | 다섯 서식지 그룹 각각 지정 바이옴에서 처치 | C2 | 2,350 | xpq.cmb.habitats_5 (섹션 A 승인) |
+| O1 | 전초기지 약탈 | 약탈자 전초기지 상자 전리품 | M3 | 1,500 | 신규 |
+| G1 | 강화 +20 | 강화 +20(최대) 장비 보유 | M4 | 2,050 | 신규 |
+| G2 | 연구 20 | 서로 다른 연구 노드 20개 보유 | M4 | 1,800 | 신규 |
+| G3 | 지식 50 | Knowledge 50개 해금 | M4 | 1,800 | 신규 |
+| G4 | 장신구 셋 | 장신구 3개 동시 장착 | M4 | 1,800 | 신규 |
 | X | **거대 구조물 정복 (챕터 클리어 퀘스트)** | 정복 조건 중 하나: 피라미드 왕실 상자 개봉 / 삼림 대저택 에보커 처치 / 약탈자 본거지 사령관 건물 상자 개봉(본거지는 경로 구현 후 활성화) | M5 | **9,350** | 신규 |
 
 ### Notes
@@ -492,3 +492,57 @@ The first-core quest C4 is a **branch**, not part of the core path, so a chance-
 - **Intended pacing:** early quests clear fast; later quests take progressively more time and pay larger rewards.
 - **Finding to act on:** even allowing that Etherium is hard to find, chapter 5 still reads like chapter 1 in style (mostly "obtain or craft X"). The owner flagged that this is **not specific to chapter 5** and applies to other chapters and quest items too.
 - **Deferred:** at the **final audit**, the agent must remind the owner and ask for a **quest-direction revision** across all chapters and items, checking that quest style escalates with the chapter (longer, multi-step, skill- or challenge-based objectives rather than the same obtain/craft shape). No quest style change is made now.
+
+## W. XP Quest redesign — chapters 6 and 7 approved, Spider Colony removed, final-audit checklist (2026-11-29)
+
+**Authority:** owner approval on 2026-11-29. Design-decision log only; no catalog, code, registration, test or live acceptance change. Quest IDs, trackers and per-quest tests are decided at implementation.
+
+### Owner decisions
+- **Chapters 6 and 7 swap content.** Chapter 6 is now **"보스 시련"** (vanilla bosses with effort-based challenge) and chapter 7 is **"고대 투기장"** (the ST-05 ladder, the only boss designed for T2-level difficulty). The Warden is **not** a boss fight (it is easy to kill) and is only a small branch. The approved budgets are unchanged (chapter 6: 51,850; chapter 7: 28,950).
+- **Chapter 7 is entirely VERIFY** until ST-05 generates in worldgen, has a map route and passes live validation; being last, it never blocks an earlier chapter.
+- **ST-04 Spider Colony is removed from quest planning** (the owner is deleting it). Its 6,000 reserve in chapter 4 was released and re-allocated across chapter 4's published quests (see section T). The structure documents themselves are not changed by this log.
+- **No extra challenge conditions are added to chapter 6 now.** The concerns below go to the final audit.
+
+### Chapter 6 — 보스 시련 (budget 51,850: clear 7,800, published pool 44,050)
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| P1 | 위더의 재료 | 위더 스켈레톤 해골 3개 획득 | - | 2,000 | xpq.cmb.wither_skulls_3 |
+| P2 | 위더 처치 | 위더 처치 | P1 | 3,950 | xpq.boss.wither |
+| P3 | 신호기 | 4단계 신호기 피라미드를 세우고 신호기 활성화 | P2 | 3,950 | 신규(장기 건설 과제) |
+| P4 | 불길한 습격 | 불길한 징조 III 이상 습격 승리 | P3 | 5,900 | xpq.boss.omen_raid |
+| B1 | 쌍둥이 보스 | 엔더 드래곤과 위더 모두 처치 | P2 | 2,650 | xpq.boss.twin_bosses |
+| B2 | 해저 신전 공략 | 해저 신전 1곳 공략(엘더 가디언 전멸) | P2 | 3,950 | xpq.boss.monument_clear [VERIFY] |
+| B3 | 엘더 가디언 | 엘더 가디언 처치 | B2 | 1,950 | xpq.boss.elder_guardian |
+| B4 | 신전 정복자 | 서로 다른 해저 신전 3곳 공략 | B2 | 5,900 | xpq.boss.monuments_3 [VERIFY, 시간 소모 큼] |
+| B5 | 습격 연승 | 불길한 징조 습격 3회 승리 | P4 | 5,250 | 신규(챌린지) |
+| B6 | 수호자의 잠 | 워든 처치 | P2 | 1,950 | xpq.boss.warden (쉬워서 분기로 강등) |
+| G1 | T2 강화 +15 | T2 무기 강화 +15 | P2 | 3,300 | 신규 |
+| G2 | T3 연구 다섯 | T3 연구 5레벨 구매 | P2 | 3,300 | 신규 |
+| X | **재소환된 엔더 드래곤 처치 (챕터 클리어 퀘스트)** | 재소환된 엔더 드래곤 처치 | P4 | **7,800** | xpq.boss.dragon_rematch |
+
+### Chapter 7 — 고대 투기장 (budget 28,950: clear 4,350, published pool 24,600; all VERIFY)
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| K1 | 투기장 입성 | 고대 투기장 진입 [VERIFY] | - | 1,500 | 신규(ST-05) |
+| K2 | 첫 라운드 | 1라운드 클리어 | K1 | 1,500 | 신규 |
+| K3 | 변칙의 라운드 | 3라운드(특수 혼합) 클리어 | K2 | 2,000 | 신규 |
+| K4 | 정예의 시험 | 5라운드(정예) 클리어 | K3 | 2,500 | 신규 |
+| K6 | 불길한 금고 | 투기장 중앙 불길한 금고 개방 | K2 | 2,000 | 신규 |
+| K7 | 한 명도 쓰러지지 않고 | 탈락·사망 없이 7라운드 완주 | K4 | 3,500 | 신규(챌린지) |
+| K8 | 시간과의 싸움 | 시작 후 30분 안에 7라운드 완주 | K4 | 3,500 | 신규(챌린지) |
+| K9 | 홀로 | 혼자서 7라운드 완주 | K4 | 4,050 | 신규(챌린지) |
+| K10 | 연승 | 서로 다른 시도 3회 완주(65분 대기) | K4 | 4,050 | 신규(챌린지, 시간 소모 큼) |
+| X | **불멸의 검투사 처치 (챕터 클리어 퀘스트)** | 투기장 7라운드 보스(불멸의 검투사) 처치 | K4 | **4,350** | 신규(ST-05 R7) |
+
+The 65-minute trial limit and 65-minute cooldown come from the ST-05 authority; the 30-minute target of K8 is a provisional figure.
+
+### Final-audit checklist (deferred by the owner)
+At the final audit the agent must raise each item with the owner:
+1. **Quest style and pacing.** Do later chapters escalate in time, effort and challenge (section V)? Chapter 5 and others still read like chapter 1.
+2. **Vanilla bosses may be easy at T2 gear.** Chapter 6 difficulty rests on construction and repeated effort (Beacon, three monuments, raid streaks); consider timed or conditional challenges.
+3. **Chapter 7 XP is withheld until ST-05 is verified**, so total XP supply is lower until then.
+4. **Overlap with vanilla gameplay** in quests such as stealth, bow or mace skill goals and generic growth quests.
+5. **Item rewards** for chapters 1 to 7 are not assigned yet (deferred by the owner).
+6. **Tracker work list** and the verification items recorded in each chapter's notes.
