@@ -274,36 +274,37 @@ Resume crafting XP Quest review after recipe implementation preparation; replace
 
 ### Chapter 2 — 개막: 네더와 엔드 (budget 39,850 raw XP; clear reward 5,950)
 
+_Amended 2026-11-29: the Nether biome visit quest (P6) was removed by the owner because it duplicates the approved late quest 네더의 비밀 (section G); its XP is redistributed across the other chapter 2 quests, so the chapter budget is unchanged._
+
 | ID | 이름 | 목표 | 선행 | XP | 출처 |
 |---|---|---|---|---:|---|
-| N1 | 네더로 | 네더 차원 첫 진입 | - | 900 | 신규 |
+| N1 | 네더로 | 네더 차원 첫 진입 | - | 950 | 신규 |
 | N2 | 요새의 상자 | 네더 요새 상자 전리품 1회 | N1 | 1,150 | xpq.dim.fortress_loot |
 | N3 | 블레이즈 막대 | 블레이즈 막대 7개 획득 | N2 | 1,150 | 신규(blaze_rods_32 축소) |
-| N4 | 엔더의 눈 | 엔더의 눈 12개 제작 | N3 | 1,350 | 신규 |
-| N5 | 엔드 요새 | 엔드 요새(구조물) 진입 | N4 | 1,350 | 신규 |
-| N6 | 엔드로 | 엔드 차원 첫 진입 | N5 | 1,350 | 신규 |
-| A1 | 첫 양조 | 물약 1개 양조 | N3 | 900 | 신규 |
-| A2 | 재료 수집 | 양조 재료 5종 획득 | N3 | 900 | xpq.alc.ingredients_all 축소 |
+| N4 | 엔더의 눈 | 엔더의 눈 12개 제작 | N3 | 1,400 | 신규 |
+| N5 | 엔드 요새 | 엔드 요새(구조물) 진입 | N4 | 1,400 | 신규 |
+| N6 | 엔드로 | 엔드 차원 첫 진입 | N5 | 1,400 | 신규 |
+| A1 | 첫 양조 | 물약 1개 양조 | N3 | 950 | 신규 |
+| A2 | 재료 수집 | 양조 재료 5종 획득 | N3 | 950 | xpq.alc.ingredients_all 축소 |
 | A3 | 물약 도감 | 서로 다른 물약 5종 양조 | A1 | 1,150 | K64 카운터 재사용 |
 | A4 | 투척 물약 | 투척 물약 양조 | A1 | 900 | K65 카운터 재사용 |
 | A5 | 물약 강화 | 강화(II)판과 연장판 1쌍 양조 | A3 | 1,150 | 신규(enhanced_3 축소) |
-| A6 | 상태 효과 체험 | 상태 효과 8종 경험 | A3 | 1,100 | xpq.alc.effects_16 축소 |
-| P1 | 피글린 거래 | 피글린 물물교환 20회 | N1 | 1,100 | xpq.frm.barter_200 축소 |
+| A6 | 상태 효과 체험 | 상태 효과 8종 경험 | A3 | 1,150 | xpq.alc.effects_16 축소 |
+| P1 | 피글린 거래 | 피글린 물물교환 20회 | N1 | 1,150 | xpq.frm.barter_200 축소 |
 | P2 | 보루 약탈 | 보루 상자 1종 전리품 | N1 | 900 | xpq.dim.bastion_all 축소 |
 | P3 | 흑요석 비축 | 흑요석 64개 채굴 | N1 | 900 | xpq.min.obsidian_64 |
-| P4 | 고대 잔해 | 고대 잔해 1개 채굴 | N2 | 1,350 | 신규 |
-| P5 | 네더라이트 | 네더라이트 주괴 제작 | P4 | 1,350 | 신규 |
-| P6 | 네더 탐방 | 네더 바이옴 3종 방문 | N1 | 900 | 신규 |
-| Q1 | 엔더맨 사냥 | 엔더맨 15마리 처치 | N4 | 1,100 | K45 카운터 재사용 |
+| P4 | 고대 잔해 | 고대 잔해 1개 채굴 | N2 | 1,400 | 신규 |
+| P5 | 네더라이트 | 네더라이트 주괴 제작 | P4 | 1,400 | 신규 |
+| Q1 | 엔더맨 사냥 | 엔더맨 15마리 처치 | N4 | 1,150 | K45 카운터 재사용 |
 | Q2 | 블레이즈 사냥 | 블레이즈 20마리 처치 | N3 | 900 | 신규 |
-| Q3 | 가스트 사냥 | 가스트 처치 | N3 | 1,100 | 신규 |
-| G6 | 지식 20 | Knowledge 20개 해금 | N2 | 1,100 | xpq.grw.knowledge_20 |
-| G7 | 일곱 갈래 | 7개 분야 루트 연구 모두 구매 | N2 | 1,100 | xpq.grw.seven_roots |
-| G8 | 첫 T2 연구 | T2 연구 1레벨 구매 | G7 | 1,350 | xpq.grw.first_t2 |
-| G9 | 강화 +10 | 강화 +10 장비 보유 | N2 | 1,350 | xpq.eqp.enhance_10 |
+| Q3 | 가스트 사냥 | 가스트 처치 | N3 | 1,150 | 신규 |
+| G6 | 지식 20 | Knowledge 20개 해금 | N2 | 1,150 | xpq.grw.knowledge_20 |
+| G7 | 일곱 갈래 | 7개 분야 루트 연구 모두 구매 | N2 | 1,150 | xpq.grw.seven_roots |
+| G8 | 첫 T2 연구 | T2 연구 1레벨 구매 | G7 | 1,400 | xpq.grw.first_t2 |
+| G9 | 강화 +10 | 강화 +10 장비 보유 | N2 | 1,400 | xpq.eqp.enhance_10 |
 | G10 | 마법부여대 | 책장 15개 이상의 마법부여대에서 마법부여 1회 | N2 | 900 | xpq.cft.enchanting_30 재작성(레벨 제거 반영) |
-| G11 | 다이아 장비 | 다이아몬드 방어구 한 벌 착용 | N2 | 1,350 | 신규 |
-| G12 | 책 옵션 | 책 옵션 첫 적용 | G9 | 1,100 | 신규 |
+| G11 | 다이아 장비 | 다이아몬드 방어구 한 벌 착용 | N2 | 1,400 | 신규 |
+| G12 | 책 옵션 | 책 옵션 첫 적용 | G9 | 1,150 | 신규 |
 | G13 | 인챈트 트리 | 인챈트 스킬 트리 노드 1개 구매 | N2 | 900 | 신규 |
 | V1 | 주민 거래 | 주민 거래 30회 | N2 | 900 | K61 카운터 재사용 |
 | E1 | 구조물 탐방 | 서로 다른 구조물 5곳 방문 | N1 | 900 | K60 카운터 재사용 |
@@ -315,3 +316,58 @@ Resume crafting XP Quest review after recipe implementation preparation; replace
 - **Level rule.** `xpq.cft.enchanting_30` (30 levels) conflicts with the 2026-11-29 decision that levels are no longer a cost unit; chapter 2 restates it as one enchantment at an enchanting table with 15+ bookshelves.
 - **Knowledge counters.** Counters stop at the largest target; objectives that reuse one need a matching "count"-style tracker.
 - **Open: placement of vanilla End City exploration.** It belongs to neither chapter 1 nor chapter 2; its chapter is not decided here.
+
+
+## R. XP Quest redesign — chapter 3 (End exploration) approved, chapter 7 added, budgets (2026-11-29)
+
+**Authority:** owner approval on 2026-11-29. Design-decision log only; no catalog, code, registration, test or live acceptance change. Quest IDs, tracker semantics and per-quest tests are decided at implementation.
+
+### Chapter list and budgets (provisional)
+
+| 챕터 | 내용 | 예산 (raw XP) | 클리어 보상 (15%) |
+|---|---|---:|---:|
+| 1 | 개막: 지상과 동굴 | 26,550 | 4,000 |
+| 2 | 개막: 네더와 엔드 | 39,850 | 5,950 |
+| 3 | 엔드 탐험 | 36,200 | 5,450 |
+| 4 | 지상 거대 구조물 | 62,250 | 9,350 |
+| 5 | 하늘과 T2 | 62,200 | 9,350 |
+| 6 | 지하 시련 | 51,850 | 7,800 |
+| 7 | 정점 (보스) | 28,950 | 4,350 |
+
+Chapters 1–2 are the vanilla opening (about 25% of current-systems demand); chapters 3–7 share the remainder plus T2 regrowth (241,450 in total). **Chapter 7 ("정점") is new** and collects the vanilla bosses other than the dragon (Wither, Warden, Elder Guardian, raids, twin bosses, Dragon rematch); its quest draft is not written yet. T3/T4 content has no budget (deferred). Chapter 3 includes a **12,000 reserve for the concept-only ST-06 to ST-10 End structures**, held back until they exist.
+
+### Chapter 3 — 엔드 탐험 (budget 36,200: clear 5,450, FUTURE reserve 12,000, published pool 18,750)
+
+| ID | 이름 | 목표 | 선행 | XP | 출처 |
+|---|---|---|---|---:|---|
+| E1 | 게이트웨이 | 엔드 게이트웨이를 통과해 외곽 엔드 섬 도착 | - | 800 | 신규(트래커 필요) |
+| E2 | 코러스 과일 | 코러스 과일 4개 획득 | E1 | 600 | 신규 |
+| E3 | 코러스 순간이동 | 코러스 과일을 먹고 순간이동 3회 성공 | E2 | 800 | 신규(섭취 트래커 필요; 성공한 순간이동만 인정) |
+| E4 | 엔드 시티 입성 | 엔드 시티 첫 진입 | E3 | 950 | xpq.dim.end_cities_3 축소 |
+| E5 | 엔드 보물 | 엔드 시티 상자 전리품 1회 | E4 | 950 | xpq.dim.end_city_loot_10 축소 |
+| E6 | 셜커 껍데기 | 셜커 껍데기 2개 획득 | E5 | 950 | 신규 |
+| R1 | 드래곤 알 | 드래곤 알 획득 | E1 | 950 | 신규 |
+| R2 | 엔드 크리스탈 | 엔드 크리스탈 제작 | E1 | 600 | 신규 |
+| T1 | 세 도시 | 서로 다른 엔드 도시 3곳 진입 | E4 | 950 | xpq.dim.end_cities_3 (승인된 원안) |
+| T2 | 셜커 사냥 | 셜커 5마리 처치 | E4 | 800 | 신규 |
+| T3 | 엔드 함선 | 엔드 함선 진입 | E4 | 800 | 신규(구조물 진입 트래커) |
+| T4 | 도시 약탈 | 서로 다른 엔드 도시 상자 4개 전리품 | E4 | 1,100 | xpq.dim.end_city_loot_10 축소 |
+| U1 | 큰 배낭 | 큰 배낭 제작 | E6 | 1,100 | 신규(제작 퀘스트) |
+| U2 | 셜커 상자 | 셜커 상자 제작 | E6 | 600 | 신규 |
+| V1 | 첫 활공 | 겉날개로 500블록 활공 | E7 | 800 | K57 카운터 축소 |
+| V2 | 로켓 비행 | 폭죽 로켓으로 겉날개 가속 비행 | V1 | 600 | 신규 |
+| Y1 | 연구 10 | 서로 다른 연구 노드 10개 보유 | E4 | 950 | xpq.grw.research_10 |
+| Y2 | 지식 35 | Knowledge 35개 해금 | E4 | 950 | xpq.grw.knowledge_35 |
+| Y3 | 강화 +15 | 강화 +15 장비 보유 | E4 | 950 | 신규 |
+| Y4 | 첫 장신구 | 장신구 1개 장착 | E4 | 800 | 신규 |
+| Y5 | 네더라이트 장비 | 네더라이트 검 또는 곡괭이 제작 | E4 | 950 | 신규 |
+| Y6 | 인챈트 다섯 | 인챈트 스킬 트리 노드 5개 구매 | E4 | 800 | 신규 |
+| E7 | **엘리트라 획득 (챕터 클리어 퀘스트)** | 엔드 함선에서 엘리트라 획득 | E6 | **5,450** | 신규 |
+
+### Owner decisions recorded with chapter 3
+
+- **E3 is chorus-fruit teleporting** (replacing a meaningless End-biome visit objective); only successful teleports count.
+- **Large Backpack is an ordinary crafting quest.** The earlier idea of using it to fill the deleted `xpq.dim.shulker_boxes` slot is dropped: the roster size is no longer fixed, so no replacement is owed and that quest stays deleted (sections G and H).
+- **The growth branch stays as drafted.** Concern that it refunds XP spent on growth is accepted for now and is a live-validation item.
+- **Item rewards are deferred.** No quest in chapters 1–3 has an item reward yet; assignment is a later task under the approved reward direction.
+- **Open:** the quest drafts for chapters 4–7.

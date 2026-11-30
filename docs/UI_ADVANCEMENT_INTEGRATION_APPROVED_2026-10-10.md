@@ -278,3 +278,10 @@ These rules are the default the agent follows when it assigns rewards to individ
 - **Vanilla End City exploration gets its own chapter, placed right after the opening.** The post-dragon chapter order is now: **3 End exploration** (vanilla End Cities, End ships, Elytra, Shulkers), **4 large overworld structures**, **5 sky and T2**, **6 underground trials**. This replaces the earlier plan that put End Cities in a final "End expansion" chapter.
 - Concept-only End structures (ST-07 to ST-10, and the ST-06 End City remake) are **future branches of chapter 3**: they are added when they exist and never block the released chapter.
 - **Open:** the exact share of the post-dragon budget that chapter 3 receives (the former End-expansion share is split between chapter 3 and the others), and where vanilla bosses other than the dragon (Wither, Warden, Elder Guardian, raids) belong.
+
+### Addendum — seven chapters, chapter 7 and budgets — 2026-11-29 (owner decisions)
+
+- **Seven chapters.** 1 opening: surface and caves; 2 opening: Nether and End up to the dragon; 3 End exploration; 4 large overworld structures; 5 sky and T2; 6 underground trials; **7 the peak (vanilla bosses other than the dragon)**. This stays inside the 5–7 chapter limit.
+- **Budgets are approved as provisional figures** in `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md` section R, together with the approved chapter 1–3 quest drafts (sections Q and R). The 25% opening share, the chapter 3 figure of 36,200 raw XP and its 12,000 reserve for concept-only End structures, and a chapter 7 share of about 12% of the post-dragon budget (28,950) are owner-approved; chapters 4–6 give up the corresponding amount proportionally.
+- **Deferred:** item reward assignment (chapters 1–3 carry none yet) and the quest drafts for chapters 4–7.
+
