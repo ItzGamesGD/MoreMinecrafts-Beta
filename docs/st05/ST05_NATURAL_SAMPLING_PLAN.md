@@ -111,3 +111,24 @@ Six failing arenas (seeds 7031, 7373, 7166, 7252, 7266, 7407) were reproduced lo
 - Not yet checked: a larger batch in CI (the 200-seed batch had 6 quarantined, 2 NO_FIT; the expectation is that the quarantines disappear), and whether the work budget (`ROUTE_WORK`) is ever exhausted more often because of the extra rejections.
 
 **Still open: CONSTRUCTION_FAILED_NO_FIT (about 4% of reserved arenas).** The reservation step excludes structure pieces but not natural dungeons or sculk patches; the planner then rejects the site because of protected blocks and the roll is not repeated. That needs an owner decision (exclude those sites before the roll, or accept the loss).
+
+## Result of the corridor fix in CI — seeds 7461-7660 rerun (run 46569359539, 2026-12-01)
+Same seeds and settings as run 46473072614, with the self-overlap fix (`78d25fa4`). 200 jobs succeeded; 45 min wall time.
+
+| | before the fix | after the fix |
+|---|---|---|
+| arenas built | 50 | 50 (49 in the aggregate plus seed 7643, see below) |
+| VERIFIED | 42 | 48 (47 in the aggregate plus 7643) |
+| QUARANTINED | 6 | 0 |
+| CONSTRUCTION_FAILED (protected blocks, NO_FIT) | 2 | 2 |
+| verify failures | 6 arenas | 0 |
+
+- Reservations and variants are unchanged (the fix is after the reservation step): 49 reservations in the aggregate, the same ones as before minus seed 7643.
+- Share of built arenas that verify: 96% (48 of 50), against 84% before. The two CONSTRUCTION_FAILED arenas are the open protected-block case described above.
+- Restart check (44 seeds with a reservation in the aggregate): 0 constructions after restart, construction state hash equal, 0 existing records changed, 0 reservations lost in 44/44. The restarted server added 56 records and 2 reservations in regions it had not scanned before, which is expected because it scans around its virtual players. This explains the earlier whole-directory hash differences.
+- Server memory: scan phase median 3.0 GB, max 4.2 GB.
+- Seed 7643: its CI job ended after 40 s with no records and still showed success (server start failure, cause not recorded because the log was not uploaded). Rerun locally it produced 25 records and one reservation, built and VERIFIED in phase B (restart check clean). The runner now retries once when no records are produced and fails the job otherwise (`99dc69f2`).
+
+## Status after this work
+- Done: reservation sampling over 860 seeds worth of regions in total (seeds 7001-7660 plus reruns), construction and restart measured in CI, corridor self-overlap fixed and verified.
+- Open: CONSTRUCTION_FAILED_NO_FIT (about 4% of reserved arenas; dungeons and sculk are not excluded before the roll): owner decision. A02/A03 owner gates still unrecorded. No live-client check has been done.
