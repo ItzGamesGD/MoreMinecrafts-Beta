@@ -94,6 +94,8 @@
       "dev.itzgamesgd.moreminecrafts.progression.SoilStudyGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.VillagerTradingGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.XpQuestTrackingGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestOrderedClaimGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterOneTwoTrackerGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.XpQuestEventTrackingGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestOreRestartGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestStructureLootGameTests",

@@ -283,7 +283,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": true,
+   "registered": false,
    "chapter": "ch1",
    "branch": "farming",
    "layer": "BASE",

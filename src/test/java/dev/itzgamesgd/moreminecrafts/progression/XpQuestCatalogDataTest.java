@@ -140,7 +140,6 @@ final class XpQuestCatalogDataTest {
             "xpq.eqp.diamond_armor",
             "xpq.eqp.iron_armor",
             "xpq.frm.breed_20",
-            "xpq.frm.composite_foods",
             "xpq.frm.first_harvest",
             "xpq.fsh.first_catch",
             "xpq.grw.first_root",

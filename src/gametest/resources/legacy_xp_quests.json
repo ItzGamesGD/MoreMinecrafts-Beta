@@ -158,5 +158,18 @@
    "key": "set.ominous_vault_rewards"
   },
   "registered": true
+ },
+ {
+  "id": "xpq.cmb.mace_smash_10",
+  "tab": "combat",
+  "tier": "MID_LATE",
+  "status": "NOW",
+  "rewardRawXp": 750,
+  "target": 10,
+  "tracker": {
+   "kind": "counter",
+   "key": "kills_mace_smash"
+  },
+  "registered": true
  }
 ]

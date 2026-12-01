@@ -84,9 +84,6 @@ public final class QuestChapterOneTwoTrackerGameTests {
         cases.add(new Case("xpq.eqp.diamond_armor",
                 p -> wear(p, false, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS),
                 p -> wear(p, true, Items.DIAMOND_HELMET, Items.NETHERITE_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)));
-        cases.add(new Case("xpq.frm.composite_foods", p -> crafted(p, Items.CAKE, 1), p -> {
-            crafted(p, Items.BREAD, 1); crafted(p, Items.COOKIE, 1); crafted(p, Items.PUMPKIN_PIE, 1); crafted(p, Items.RABBIT_STEW, 1);
-        }));
         cases.add(new Case("xpq.min.obsidian_64", p -> mined(p, Blocks.OBSIDIAN, 63), p -> mined(p, Blocks.OBSIDIAN, 1)));
         // de-duplicate repeated ids (keep the first)
         List<Case> unique = new ArrayList<>();

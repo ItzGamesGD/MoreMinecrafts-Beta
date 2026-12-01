@@ -104,6 +104,27 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                     BuiltInRegistries.ITEM.getValue(Identifier.parse(t.entries().get(0)))), amount);
             case "stat_custom" -> player.getStats().setValue(player, Stats.CUSTOM.get(
                     BuiltInRegistries.CUSTOM_STAT.getValue(Identifier.parse(t.entries().get(0)))), amount * t.divisor());
+            case "armor_worn" -> {
+                var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
+                        net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS,
+                        net.minecraft.world.entity.EquipmentSlot.FEET};
+                String[] parts = {"helmet", "chestplate", "leggings", "boots"};
+                for (int i = 0; i < slots.length; i++)
+                    player.setItemSlot(slots[i], i < amount ? new net.minecraft.world.item.ItemStack(
+                            BuiltInRegistries.ITEM.getValue(Identifier.parse(t.entries().get(0) + parts[i]))) : net.minecraft.world.item.ItemStack.EMPTY);
+            }
+            case "advancement" -> {
+                if (amount >= 1) {
+                    var holder = player.level().getServer().getAdvancements().get(Identifier.parse(t.key()));
+                    var progress = player.getAdvancements().getOrStartProgress(holder);
+                    for (String criterion : List.copyOf((java.util.Collection<String>) progress.getRemainingCriteria()))
+                        player.getAdvancements().award(holder, criterion);
+                }
+            }
+            case "research_roots" -> {
+                var roots = ResearchCatalog.allCatalogEntries().stream().filter(XpQuestResearchValue::isRoot).toList();
+                for (int i = 0; i < amount; i++) s = s.with("research." + roots.get(i).id(), 1);
+            }
             default -> throw new IllegalStateException("No injector for " + t.kind());
         }
         KnowledgeRuntime.updateState(player, s);
