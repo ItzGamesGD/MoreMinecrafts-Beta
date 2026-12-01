@@ -85,7 +85,7 @@ jobs:
           out=build/st05-natural-sampling/${{ matrix.seed }}
           mkdir -p upload/${{ matrix.seed }}
           cp -r "$out/records" "upload/${{ matrix.seed }}/" 2>/dev/null || echo "no records"
-          for f in st05_A.log st05_B.log st05_C.log metrics.txt restart.txt; do cp "$out/$f" "upload/${{ matrix.seed }}/" 2>/dev/null || true; done
+          for f in st05_A.log st05_B.log st05_C.log metrics.txt restart.txt server_A.tail; do cp "$out/$f" "upload/${{ matrix.seed }}/" 2>/dev/null || true; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

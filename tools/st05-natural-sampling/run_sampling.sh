@@ -31,6 +31,7 @@ for ((i = -half; i < grid - half; i++)); do for ((j = -half; j < grid - half; j+
   focus+="$((i * 256 + 128)),$((j * 256 + 128));"; done; done
 focus=${focus%;}
 
+failed_seeds=()
 for seed in "$@"; do
   out="$root/build/st05-natural-sampling/$seed"; rm -rf "$out" "$run"; mkdir -p "$out/records" "$run"
   echo "eula=true" > "$run/eula.txt"
@@ -49,21 +50,30 @@ enable-status=false
 PROPS
   : > "$out/metrics.txt"; : > "$out/restart.txt"
 
-  # ---- phase A: scan GRID x GRID regions, reserve, wait for the records to settle
-  t0=$(date +%s); launch "$focus" "$out/server_A.log"
-  rec="$natural/regions"; waited=0; last=-1; stable=0; maxrss=0
-  while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt "$max_wait" ]; do
-    sleep 10; waited=$((waited + 10))
-    n=$( (find "$rec" -name 'r_*.txt' 2>/dev/null || true) | wc -l)   # the record dir does not exist yet at first: must not trip pipefail/set -e
-    if [ "$n" -ge $((grid * grid)) ] && [ "$n" -eq "$last" ]; then stable=$((stable + 10)); else stable=0; fi
-    last=$n
-    r=$(rss_kb); [ -n "${r:-}" ] && [ "$r" -gt "$maxrss" ] && maxrss=$r
-    [ "$stable" -ge "$settle" ] && break
+  # ---- phase A: scan GRID x GRID regions, reserve, wait for the records to settle (one retry when the server produced no records at all: an infrastructure failure, not a result)
+  for attempt in 1 2; do
+    rm -rf "$run/world"; : > "$out/metrics.txt"
+    t0=$(date +%s); launch "$focus" "$out/server_A.log"
+    rec="$natural/regions"; waited=0; last=-1; stable=0; maxrss=0
+    while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt "$max_wait" ]; do
+      sleep 10; waited=$((waited + 10))
+      n=$( (find "$rec" -name 'r_*.txt' 2>/dev/null || true) | wc -l)   # the record dir does not exist yet at first: must not trip pipefail/set -e
+      if [ "$n" -ge $((grid * grid)) ] && [ "$n" -eq "$last" ]; then stable=$((stable + 10)); else stable=0; fi
+      last=$n
+      r=$(rss_kb); [ -n "${r:-}" ] && [ "$r" -gt "$maxrss" ] && maxrss=$r
+      [ "$stable" -ge "$settle" ] && break
+    done
+    stop_server "$gpid"
+    rm -rf "$out/records"; mkdir -p "$out/records"
+    cp -r "$rec"/. "$out/records/" 2>/dev/null || true
+    nrec=$(find "$out/records" -name 'r_*.txt' | wc -l)
+    echo "phase=A attempt=$attempt seconds=$(( $(date +%s) - t0 )) max_rss_kb=$maxrss regions=$nrec" >> "$out/metrics.txt"
+    [ "$nrec" -gt 0 ] && break
+    tail -n 60 "$out/server_A.log" > "$out/server_A.tail" 2>/dev/null || true
+    echo "seed $seed: attempt $attempt produced no records (see server_A.tail)"
   done
-  stop_server "$gpid"
-  cp -r "$rec"/. "$out/records/" 2>/dev/null || echo "seed $seed: NO RECORDS (see $out/server_A.log)"
   [ "${KEEP_CONSTRUCTION:-0}" = "1" ] && cp -r "$natural/construction" "$out/construction" 2>/dev/null || true   # local diagnosis only: journals and plans are not uploaded by CI
-  echo "phase=A seconds=$(( $(date +%s) - t0 )) max_rss_kb=$maxrss regions=$(find "$out/records" -name 'r_*.txt' | wc -l)" >> "$out/metrics.txt"
+  if [ "$nrec" -eq 0 ]; then echo "seed $seed: FAILED, no records after two attempts" >&2; failed_seeds+=("$seed"); continue; fi
 
   # ---- phase B / C: build every reservation, then prove that a restart changes nothing
   reserved=$( (cat "$out"/records/r_*.txt 2>/dev/null || true) | grep -c '^RES ' || true)
@@ -109,3 +119,4 @@ PROPS
   for p in A B C; do [ -f "$out/server_$p.log" ] && grep -h 'ST05-NATURAL' "$out/server_$p.log" > "$out/st05_$p.log" || true; done
   echo "seed $seed: $(find "$out/records" -name 'r_*.txt' | wc -l) region records, reserved=$reserved built_in_A=${built_a:-0}"
 done
+[ "${#failed_seeds[@]}" -eq 0 ] || { echo "seeds without records: ${failed_seeds[*]}" >&2; exit 1; }

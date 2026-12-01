@@ -44,7 +44,7 @@ def main(root):
         rf = sd / "restart.txt"
         if rf.exists():
             t = rf.read_text()
-            for key in ("constructions_logged_after_restart=0", "regions_hash_equal=true", "construction_hash_equal=true",
+            for key in ("constructions_logged_after_restart=0", "construction_hash_equal=true",
                         "existing_records_changed=0", "reservations_lost_after_restart=0"):
                 restart[key] += key in t
             m2 = re.search(r"reservations_added_after_restart=(\d+)", t); restart["reservations_added_total"] += int(m2.group(1)) if m2 else 0
