@@ -94,8 +94,6 @@
       "dev.itzgamesgd.moreminecrafts.progression.SoilStudyGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.VillagerTradingGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.XpQuestTrackingGameTests",
-      "dev.itzgamesgd.moreminecrafts.progression.QuestOrderedClaimGameTests",
-      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterOneTwoTrackerGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.XpQuestEventTrackingGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestOreRestartGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestStructureLootGameTests",
@@ -131,7 +129,9 @@
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryRestartGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyVariantMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.pyramid.PyramidMobGameTests",
-      "dev.itzgamesgd.moreminecrafts.trade.PiglinTradeGameTests"
+      "dev.itzgamesgd.moreminecrafts.trade.PiglinTradeGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestOrderedClaimGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterOneTwoTrackerGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",

@@ -567,6 +567,48 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
         assertQuestThreshold(ctx, "xpq.frm.harvest_5000");
     }
 
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_frm_barter_20(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.frm.barter_20");
+    }
+
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_cmb_ravagers_3(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.cmb.ravagers_3");
+    }
+
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_dim_ominous_vaults_3(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.dim.ominous_vaults_3");
+    }
+
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_alc_ingredients_5(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.alc.ingredients_5");
+    }
+
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_alc_effects_8(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.alc.effects_8");
+    }
+
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_dim_trial_chamber_clear(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.dim.trial_chamber_clear");
+    }
+
+    /** Replacement for a retired roster quest; stays a NOW quest until its own tracker test registers it. */
+    @GameTest
+    public void threshold_cmb_breeze_burst(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.cmb.breeze_burst");
+    }
+
     @GameTest
     public void threshold_fsh_first_sale(GameTestHelper ctx) {
         assertQuestThreshold(ctx, "xpq.fsh.first_sale");

@@ -126,6 +126,7 @@ public final class QuestChapterOneTwoTrackerGameTests {
 
     /** Chapter 1/2 quests registered before the redesign, each with an earlier gate in the Q1 GameTests. */
     private static final java.util.Set<String> PRE_EXISTING_GATES = java.util.Set.of("xpq.fsh.first_sale",
-            "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot", "xpq.exp.first_structure_loot", "xpq.min.first_custom_ore",
-            "xpq.cmb.bestiary_5", "xpq.cmb.hostile_100", "xpq.bld.place_1000", "xpq.bld.variety_50", "xpq.dim.fortress_loot");
+            "xpq.fsh.first_catch", "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot", "xpq.exp.first_structure_loot", "xpq.min.first_custom_ore",
+            "xpq.cmb.bestiary_5", "xpq.cmb.hostile_100", "xpq.bld.place_1000", "xpq.bld.variety_50", "xpq.dim.fortress_loot",
+            "xpq.dim.end_city_chest_1", "xpq.dim.end_city_chests_4", "xpq.dim.bastion_chest");
 }
