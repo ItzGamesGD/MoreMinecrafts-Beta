@@ -92,6 +92,7 @@ public final class St05Stage0FLive {
     }
 
     static final IdentityHashMap<BlockState, Kind> KIND = new IdentityHashMap<>();
+    static final Map<String, Integer> DIAG_PROT = new TreeMap<>(); static final Map<String, String> DIAG_FIRST = new TreeMap<>();
     static Kind classify(BlockState s) {
         Kind k = KIND.get(s);
         if (k != null) return k;
@@ -144,6 +145,7 @@ public final class St05Stage0FLive {
         int y0 = baseFloorY - 20, y1 = baseFloorY + 34;
         Terrain.Grid g = new Terrain.Grid(cx - R, y0, cz - R, 2 * R + 1, y1 - y0 + 1, 2 * R + 1, Kind.UNKNOWN);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        DIAG_PROT.clear(); DIAG_FIRST.clear();
         for (int chx = Math.floorDiv(cx - R, 16); chx <= Math.floorDiv(cx + R, 16); chx++)
             for (int chz = Math.floorDiv(cz - R, 16); chz <= Math.floorDiv(cz + R, 16); chz++) {
                 ChunkAccess ch = level.getChunk(chx, chz, ChunkStatus.FULL, generate);
@@ -153,6 +155,7 @@ public final class St05Stage0FLive {
                         for (int y = y0; y <= y1; y++) {
                             BlockState bs = ch.getBlockState(p.set(x, y, z));
                             Kind kk = classify(bs);
+                            if (kk == Kind.PROTECTED) { int ddx = x - cx, ddz = z - cz; if (ddx * ddx + ddz * ddz <= 38 * 38) { String bid = BuiltInRegistries.BLOCK.getKey(bs.getBlock()).getPath() + (bs.hasBlockEntity() ? "(be)" : "(unbreakable)"); DIAG_PROT.merge(bid, 1, Integer::sum); DIAG_FIRST.putIfAbsent(bid, x + "," + y + "," + z); } }
                             if (kk == Kind.PROTECTED && pv != null && bs.hasBlockEntity()) {
                                 if (naturalPatchBlock(level, ch, p, bs, pv)) kk = Kind.ROCK;
                                 else pv.count("protected_block_entity_" + BuiltInRegistries.BLOCK.getKey(bs.getBlock()).getPath());
@@ -160,6 +163,7 @@ public final class St05Stage0FLive {
                             g.set(x, y, z, kk);
                         }
             }
+        if (!DIAG_PROT.isEmpty()) System.err.println("[DIAG] snapshot center=" + cx + "," + cz + " protected within r38: " + DIAG_PROT + " first=" + DIAG_FIRST);
         return new Snap(g, cx, cz, y0, y1);
     }
 

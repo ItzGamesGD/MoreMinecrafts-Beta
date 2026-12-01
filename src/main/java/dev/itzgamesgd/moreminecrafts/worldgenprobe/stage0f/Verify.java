@@ -142,12 +142,12 @@ public final class Verify {
         // 5. vault count (identity is checked by the caller on real block ids)
         measured.put("vault_blocks_expected", vaultCount);
         // 6. corridors: 5x5 minimum clearance everywhere, walkable, within 32 steps of the entrance exterior, ending in a qualified natural cave
-        int corr = 0;
+        int corr = 0; java.util.TreeMap<String,Integer> dbad = new java.util.TreeMap<>(); String dfirst = null;
         for (Corridors.Route R : routes) {
             for (Corridors.Cell c : R.cells) {
                 int lx = -ArenaDesign.DIR[c.h][1], lz = ArenaDesign.DIR[c.h][0];
-                for (int l = -2; l <= 2; l++) for (int v = 1; v <= 5; v++) if (after.kind(c.x + lx * l, c.yf + v, c.z + lz * l) != Kind.AIR) corr++;
-                for (int l = -2; l <= 2; l++) if (after.kind(c.x + lx * l, c.yf, c.z + lz * l) != Kind.ROCK) corr++;
+                for (int l = -2; l <= 2; l++) for (int v = 1; v <= 5; v++) { Kind kk0 = after.kind(c.x + lx * l, c.yf + v, c.z + lz * l); if (kk0 != Kind.AIR) { corr++; dbad.merge("above:" + kk0, 1, Integer::sum); if (dfirst == null) dfirst = (c.x + lx * l) + "," + (c.yf + v) + "," + (c.z + lz * l); } }
+                for (int l = -2; l <= 2; l++) { Kind kk1 = after.kind(c.x + lx * l, c.yf, c.z + lz * l); if (kk1 != Kind.ROCK) { corr++; dbad.merge("floor:" + kk1, 1, Integer::sum); if (dfirst == null) dfirst = (c.x + lx * l) + "," + c.yf + "," + (c.z + lz * l); } }
             }
             Corridors.Cell s0 = R.cells.get(0), sN = R.cells.get(R.cells.size() - 1);
             int dist = walk(after, s0.x, s0.yf, s0.z, java.util.Set.of(Plan.pack(sN.x, sN.yf, sN.z)), 40);
@@ -159,7 +159,7 @@ public final class Verify {
             if (inside < 0) f.add("ARENA_TO_CAVE_NOT_CONNECTED dir=" + R.dir);
             measured.put("walk_arena_to_cave_dir" + R.dir, inside);
         }
-        if (corr > 0) f.add("CORRIDOR_CLEARANCE_OR_FLOOR_BAD x" + corr);
+        if (corr > 0) { System.err.println("[DIAG] corridor bad cells by kind " + dbad + " first=" + dfirst + " center=" + cx + "," + cz); f.add("CORRIDOR_CLEARANCE_OR_FLOOR_BAD x" + corr); }
         measured.put("corridors", routes.size());
         return f;
     }
