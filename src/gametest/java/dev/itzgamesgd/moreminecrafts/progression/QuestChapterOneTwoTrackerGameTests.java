@@ -128,5 +128,6 @@ public final class QuestChapterOneTwoTrackerGameTests {
     private static final java.util.Set<String> PRE_EXISTING_GATES = java.util.Set.of("xpq.fsh.first_sale",
             "xpq.fsh.first_catch", "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot", "xpq.exp.first_structure_loot", "xpq.min.first_custom_ore",
             "xpq.cmb.bestiary_5", "xpq.cmb.hostile_100", "xpq.bld.place_1000", "xpq.bld.variety_50", "xpq.dim.fortress_loot",
-            "xpq.dim.end_city_chest_1", "xpq.dim.end_city_chests_4", "xpq.dim.bastion_chest");
+            "xpq.dim.end_city_chest_1", "xpq.dim.end_city_chests_4", "xpq.dim.bastion_chest",
+            "xpq.cmb.brutes_3", "xpq.min.debris_16", "xpq.min.diamond_ore_64");
 }
