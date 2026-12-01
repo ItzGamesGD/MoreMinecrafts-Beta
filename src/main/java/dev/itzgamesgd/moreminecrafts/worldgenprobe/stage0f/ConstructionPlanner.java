@@ -63,6 +63,19 @@ public final class ConstructionPlanner {
         return res;
     }
 
+    /** LOCAL MEASUREMENT ONLY (candidate set B2): 4 centre heights + 4 horizontal shifts of 3 blocks at floor 0. Same cave and selection rule as plan(). */
+    public static final int[][] ALT_CANDS = {{0, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, 0, 2}, {3, 0, 0}, {-3, 0, 0}, {0, 3, 0}, {0, -3, 0}};
+    public static Result planAlt(Terrain t, long id, int cx, int cz, int baseFloorY, List<int[]> boxes) {
+        Result res = new Result();
+        int r = BODY_R + 2 * Corridors.PATH_CAP + 16;
+        res.cave = Corridors.findCave(t, cx, cz, cx - r, cx + r, cz - r, cz + r, baseFloorY - 16, baseFloorY + 30);
+        for (int i = 0; i < ALT_CANDS.length; i++)
+            res.cands.add(evaluate(t, res.cave, id, cx + ALT_CANDS[i][0], cz + ALT_CANDS[i][1], baseFloorY + ALT_CANDS[i][2], i, boxes, r));
+        for (Cand c : res.cands) if (c.ok && (res.chosen == null || c.scoreMilli > res.chosen.scoreMilli)) res.chosen = c;
+        res.status = res.chosen != null ? "PLAN_READY" : "CONSTRUCTION_FAILED_NO_FIT";
+        return res;
+    }
+
     static Cand evaluate(Terrain t, Cave cave, long id, int cx, int cz, int floorY, int idx, List<int[]> boxes, int inspectR) {
         Cand c = new Cand();
         c.idx = idx; c.floorY = floorY;
