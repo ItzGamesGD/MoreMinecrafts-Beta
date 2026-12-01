@@ -80,7 +80,7 @@
      "minecraft:pale_oak_log"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -100,7 +100,7 @@
      "minecraft:wooden_pickaxe"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -122,7 +122,7 @@
      "minecraft:stone_sword"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -143,7 +143,7 @@
      "minecraft:iron_ingot"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -170,7 +170,7 @@
      "minecraft:iron_pickaxe"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -193,7 +193,7 @@
      "minecraft:netherite_"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -221,7 +221,7 @@
      "minecraft:deepslate_emerald_ore"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -255,7 +255,7 @@
      "minecraft:beetroots"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "farming",
    "layer": "BASE",
@@ -283,7 +283,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "farming",
    "layer": "BASE",
@@ -305,7 +305,7 @@
     ],
     "divisor": 1
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "farming",
    "layer": "BASE",
@@ -343,7 +343,7 @@
     "key": "fishing_successes",
     "seedCondition": "fishing_successes"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "fishing",
    "layer": "BASE",
@@ -543,7 +543,7 @@
    "tracker": {
     "kind": "research_roots"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -623,7 +623,7 @@
     "kind": "stat_killed_monsters",
     "key": ""
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "combat",
    "layer": "BASE",
@@ -751,7 +751,7 @@
      "minecraft:deepslate_diamond_ore"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "misc",
    "layer": "BASE",
@@ -802,7 +802,7 @@
     "kind": "advancement",
     "key": "minecraft:nether/root"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "misc",
    "layer": "BASE",
@@ -840,7 +840,7 @@
      "minecraft:blaze_rod"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "misc",
    "layer": "BASE",
@@ -861,7 +861,7 @@
      "minecraft:ender_eye"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "misc",
    "layer": "BASE",
@@ -880,7 +880,7 @@
     "kind": "advancement",
     "key": "minecraft:story/follow_ender_eye"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "misc",
    "layer": "BASE",
@@ -899,7 +899,7 @@
     "kind": "advancement",
     "key": "minecraft:story/enter_the_end"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "misc",
    "layer": "BASE",
@@ -918,7 +918,7 @@
     "kind": "advancement",
     "key": "minecraft:nether/brew_potion"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "BASE",
@@ -934,7 +934,20 @@
    "rewardRawXp": 950,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "knowledge_seen",
+    "key": "brewing_ingredients_acquired",
+    "entries": [
+     "minecraft:nether_wart",
+     "minecraft:blaze_powder",
+     "minecraft:redstone",
+     "minecraft:glowstone_dust",
+     "minecraft:ghast_tear",
+     "minecraft:magma_cream",
+     "minecraft:spider_eye",
+     "minecraft:pufferfish",
+     "minecraft:golden_carrot",
+     "minecraft:rabbit_foot"
+    ]
    },
    "registered": false,
    "chapter": "ch2",
@@ -1006,7 +1019,9 @@
    "rewardRawXp": 1150,
    "target": 8,
    "tracker": {
-    "kind": "pending"
+    "kind": "knowledge_seen",
+    "key": "effect_types_experienced",
+    "entries": []
    },
    "registered": false,
    "chapter": "ch2",
@@ -1024,7 +1039,9 @@
    "rewardRawXp": 1150,
    "target": 20,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "piglin_barters",
+    "seedCondition": "piglin_barters"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1042,9 +1059,16 @@
    "rewardRawXp": 900,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.structure_loot_tables",
+    "entries": [
+     "minecraft:chests/bastion_bridge",
+     "minecraft:chests/bastion_hoglin_stable",
+     "minecraft:chests/bastion_other",
+     "minecraft:chests/bastion_treasure"
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "nether",
    "layer": "BASE",
@@ -1065,7 +1089,7 @@
      "minecraft:obsidian"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "nether",
    "layer": "BASE",
@@ -1086,7 +1110,7 @@
      "minecraft:ancient_debris"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "nether",
    "layer": "BASE",
@@ -1107,7 +1131,7 @@
      "minecraft:netherite_ingot"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "nether",
    "layer": "BASE",
@@ -1128,7 +1152,7 @@
      "minecraft:enderman"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "hunting",
    "layer": "BASE",
@@ -1149,7 +1173,7 @@
      "minecraft:blaze"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "hunting",
    "layer": "BASE",
@@ -1170,7 +1194,7 @@
      "minecraft:ghast"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "hunting",
    "layer": "BASE",
@@ -1295,7 +1319,7 @@
      "minecraft:netherite_"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1388,7 +1412,7 @@
      "minecraft:ender_dragon"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "misc",
    "layer": "BASE",
@@ -1704,9 +1728,10 @@
    "rewardRawXp": 800,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.structure_loot_end_city"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",
@@ -1831,9 +1856,10 @@
    "rewardRawXp": 1100,
    "target": 4,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.structure_loot_end_city"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "end_city",
    "layer": "BASE",
@@ -2317,7 +2343,10 @@
    "rewardRawXp": 2050,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_killed",
+    "entries": [
+     "minecraft:ravager"
+    ]
    },
    "registered": false,
    "chapter": "ch4",
@@ -3696,7 +3725,8 @@
    "rewardRawXp": 2000,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.ominous_vault_rewards"
    },
    "registered": false,
    "chapter": "ch5",

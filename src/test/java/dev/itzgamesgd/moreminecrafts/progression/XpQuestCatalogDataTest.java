@@ -116,6 +116,40 @@ final class XpQuestCatalogDataTest {
     static final java.util.Set<String> Q1C_VAULT_REGISTERED = java.util.Set.of(
             "xpq.dim.trial_vaults_5", "xpq.dim.ominous_vaults_5");
 
+    /** Chapter 1/2 quests registered by the redesign; each has a case in QuestChapterOneTwoTrackerGameTests or the structure-loot GameTests. */
+    static final java.util.Set<String> REDESIGN_GATED = java.util.Set.of(
+            "xpq.alc.first_brew",
+            "xpq.boss.ender_dragon",
+            "xpq.cft.first_pickaxe",
+            "xpq.cft.first_smelting",
+            "xpq.cft.iron_pickaxe",
+            "xpq.cft.netherite_ingot",
+            "xpq.cft.stone_tools",
+            "xpq.cmb.blazes_20",
+            "xpq.cmb.endermen_15",
+            "xpq.cmb.ghast",
+            "xpq.cmb.hostile_25",
+            "xpq.dim.bastion_chest",
+            "xpq.dim.blaze_rods_7",
+            "xpq.dim.end_city_chest_1",
+            "xpq.dim.end_city_chests_4",
+            "xpq.dim.enter_end",
+            "xpq.dim.enter_nether",
+            "xpq.dim.enter_stronghold",
+            "xpq.dim.eyes_12",
+            "xpq.eqp.diamond_armor",
+            "xpq.eqp.iron_armor",
+            "xpq.frm.breed_20",
+            "xpq.frm.composite_foods",
+            "xpq.frm.first_harvest",
+            "xpq.fsh.first_catch",
+            "xpq.grw.first_root",
+            "xpq.min.ancient_debris",
+            "xpq.min.first_deepslate_ore",
+            "xpq.min.first_diamond",
+            "xpq.min.first_logs",
+            "xpq.min.obsidian_64");
+
     @Test void onlyQuestsWithTheirOwnTestGateAreRegistered() {
         java.util.Set<String> registered = new java.util.TreeSet<>();
         CATALOG.quests().stream().filter(XpQuestCatalogData.Spec::registered).forEach(q -> registered.add(q.id()));
@@ -124,6 +158,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(Q1C_VAULT_REGISTERED);
         approved.addAll(Q1C_STRUCTURE_REGISTERED);
         approved.addAll(Q1C_COMBAT_REGISTERED);
+        approved.addAll(REDESIGN_GATED);
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
         assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()

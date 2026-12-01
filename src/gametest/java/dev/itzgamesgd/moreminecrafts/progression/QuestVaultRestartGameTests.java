@@ -24,6 +24,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
  * players and vault chunk, a second JVM reopens them (a clean shutdown and restart, not a JVM kill).
  */
 public final class QuestVaultRestartGameTests implements CustomTestMethodInvoker {
+    static { LegacyQuestFixtures.registerAll(); }
     private static final String NORMAL = "set.normal_vault_rewards";
     private static final String OMINOUS = "set.ominous_vault_rewards";
     private static final UUID PLAYER_ID = UUID.fromString("5b0c0d1e-6f1a-4a39-9d71-0b3a5c2f7e01");

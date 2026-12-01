@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
  * file, counters and completion in the player record; both must come back together.
  */
 public final class QuestCombatRestartGameTests implements CustomTestMethodInvoker {
+    static { LegacyQuestFixtures.registerAll(); }
     private static final UUID PLAYER_ID = UUID.fromString("a41f6d02-97b3-4e5b-b6f0-2a7d9c1e5501");
     private static final String NAME = "xpq-combat-restart";
 

@@ -23,6 +23,7 @@ import net.minecraft.world.item.Items;
 
 /** C3 combat attribution: real deaths through the vanilla kill-credit path, per-player evidence. */
 public final class QuestCombatGameTests implements CustomTestMethodInvoker {
+    static { LegacyQuestFixtures.registerAll(); }
     private static ServerLevel level;
 
     private static <T extends net.minecraft.world.entity.Entity> T spawn(GameTestHelper ctx, EntityType<T> type, BlockPos local) {
