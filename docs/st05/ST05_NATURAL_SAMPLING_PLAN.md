@@ -132,3 +132,6 @@ Same seeds and settings as run 46473072614, with the self-overlap fix (`78d25fa4
 ## Status after this work
 - Done: reservation sampling over 860 seeds worth of regions in total (seeds 7001-7660 plus reruns), construction and restart measured in CI, corridor self-overlap fixed and verified.
 - Open: CONSTRUCTION_FAILED_NO_FIT (about 4% of reserved arenas; dungeons and sculk are not excluded before the roll): owner decision. A02/A03 owner gates still unrecorded. No live-client check has been done.
+
+## No-fit measurement (2026-12-01)
+Seeds 7031 and 7373 (CONSTRUCTION_FAILED_NO_FIT) were re-run with a temporary diagnostic (commits d3503bd9 and a1cd8a7e, reverted). In both, the planner rejected all eight height candidates because of a few protected blocks at the edge of the arena body (7031: two chests and a spawner at 32-33 blocks from the centre; 7373: one `potent_sulfur` block-entity block at 33.97 blocks, y=-12). Re-planning with the centre shifted by 3-6 blocks passed in 10 of 24 positions (7031) and 14 of 24 (7373). Planner only, two seeds; details and limits in `ST05_NO_FIT_DECISION_BRIEF_2026-12-01.md`.

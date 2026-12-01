@@ -138,32 +138,6 @@ public final class St05Stage0FLive {
         return true;
     }
 
-
-    /** LOCAL DIAGNOSTIC ONLY (not committed): which protected blocks block the body, and would a horizontally shifted centre fit? */
-    static void diagNoFit(ServerLevel level, Snap snap, long id, Res r, List<int[]> boxes) {
-        Map<String, Integer> cnt = new TreeMap<>(); Map<String, Double> minD = new TreeMap<>();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = r.cx() - 40; x <= r.cx() + 40; x++) for (int z = r.cz() - 40; z <= r.cz() + 40; z++) {
-            double d = Math.hypot(x - r.cx(), z - r.cz()); if (d > 40) continue;
-            for (int y = snap.y0; y <= snap.y1; y++) {
-                if (snap.grid.kind(x, y, z) != Kind.PROTECTED) continue;
-                String b = BuiltInRegistries.BLOCK.getKey(level.getBlockState(p.set(x, y, z)).getBlock()).getPath();
-                cnt.merge(b, 1, Integer::sum); minD.merge(b, d, Math::min); if (cnt.get(b) <= 12) System.err.println("[DIAG-POS] " + b + " " + x + "," + y + "," + z + " dx=" + (x - r.cx()) + " dz=" + (z - r.cz()) + " d=" + String.format("%.1f", d) + " kindClass=" + snap.grid.kind(x, y, z) + " blockEntity=" + level.getBlockState(p).hasBlockEntity() + " destroySpeed=" + level.getBlockState(p).getDestroySpeed(level, p));
-            }
-        }
-        StringBuilder md = new StringBuilder(); for (var e : minD.entrySet()) md.append(e.getKey()).append("=").append(String.format("%.1f", e.getValue())).append(" ");
-        System.err.println("[DIAG-NOFIT] id=" + r.id() + " center=" + r.cx() + "," + r.cz() + " protected(r<=40)=" + cnt + " minHorizontalDist=" + md);
-        int[] offs = {-6, -3, 0, 3, 6}; int tried = 0, pass = 0; StringBuilder passes = new StringBuilder(); Map<String, Integer> why = new TreeMap<>();
-        for (int dx : offs) for (int dz : offs) {
-            if (dx == 0 && dz == 0) continue; tried++;
-            ConstructionPlanner.Result rr = ConstructionPlanner.plan(snap.grid, id, r.cx() + dx, r.cz() + dz, r.floorY(), boxes);
-            if (dx == 0 && dz == 6 || dx == 6 && dz == 0) { StringBuilder cr = new StringBuilder(); for (ConstructionPlanner.Cand cc : rr.cands) cr.append(cc.floorY).append(':').append(cc.ok ? "OK" : cc.reason).append(' '); System.err.println("[DIAG-CAND] shift=" + dx + "," + dz + " " + cr); }
-            if (rr.chosen != null) { pass++; passes.append("(" + dx + "," + dz + " floorY=" + rr.chosen.floorY + " score=" + rr.chosen.scoreMilli + ") "); }
-            else why.merge(rr.status.replace('\n', ' '), 1, Integer::sum);
-        }
-        System.err.println("[DIAG-NOFIT] id=" + r.id() + " shifted centres tried=" + tried + " fit=" + pass + " passing=" + passes + " failures=" + why);
-    }
-
     static Snap snapshot(ServerLevel level, int cx, int cz, int baseFloorY, boolean generate) { return snapshot(level, cx, cz, baseFloorY, generate, null); }
 
     static Snap snapshot(ServerLevel level, int cx, int cz, int baseFloorY, boolean generate, Prov pv) {
@@ -332,7 +306,6 @@ public final class St05Stage0FLive {
         d.put("candidates", cs);
         d.put("cave_components", pr.cave.components); d.put("cave_qualified_components", pr.cave.qualified);
         if (pr.chosen == null) {
-            try { diagNoFit(level, snap, id, r, boxes); } catch (Throwable ex) { System.err.println("[DIAG] diag failed " + ex); }
             j.append(r.id(), "CONSTRUCTION_FAILED " + pr.status.replace('\n', ' '));
             d.put("action", "CONSTRUCTION_FAILED_NO_FIT"); d.put("status", pr.status);
             forceChunks(level, r, false);
