@@ -1,0 +1,166 @@
+package dev.itzgamesgd.moreminecrafts.mob.elite;
+
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Scripted elite/regular mob for the sea and nether roster. Stats, actions and skill scripts come from {@link EliteDefs}
+ * (provisional tuning, no defense). The current action id and tick are synced so the client can animate it.
+ * Summon-only: no natural spawns.
+ */
+public final class EliteMob extends Monster {
+    private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(EliteMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ACTION_TICKS = SynchedEntityData.defineId(EliteMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> PINNED = SynchedEntityData.defineId(EliteMob.class, EntityDataSerializers.INT);
+
+    private final EliteDef def;
+    private final int[] cooldowns = new int[8];
+    private int reductionTicks;
+    private float reduction;
+    /** Script scratch state (reset when an action starts). */
+    Vec3 anchor = Vec3.ZERO;
+    LivingEntity mark;
+    int scratch;
+    final Set<UUID> hitSet = new HashSet<>();
+
+    public EliteMob(EntityType<? extends EliteMob> type, Level level) {
+        super(type, level);
+        this.def = EliteDefs.get(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath());
+    }
+
+    static AttributeSupplier.Builder attributes(EliteDef def) {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, def.health())
+                .add(Attributes.MOVEMENT_SPEED, def.speed())
+                .add(Attributes.KNOCKBACK_RESISTANCE, def.knockbackResistance())
+                .add(Attributes.FOLLOW_RANGE, def.followRange());
+    }
+
+    EliteDef def() { return def; }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ACTION, 0);
+        builder.define(ACTION_TICKS, 0);
+        builder.define(PINNED, -1);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(1, new EliteCombatGoal(this));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    // ------------------------------------------------------------------ action state
+    public int actionId() { return entityData.get(ACTION); }
+    public int actionTicks() { return entityData.get(ACTION_TICKS); }
+
+    public int actionDuration() {
+        EliteDef.Action a = def.action(actionId());
+        return a == null ? 1 : a.duration();
+    }
+
+    /** Animation progress 0..1; a pinned pose (test command) overrides the live value. */
+    public float actionProgress(float partialTick) {
+        int pinned = entityData.get(PINNED);
+        if (pinned >= 0) return pinned / 100.0F;
+        return Math.min(1.0F, (actionTicks() + partialTick) / actionDuration());
+    }
+
+    boolean busy() { return actionId() != 0; }
+
+    boolean ready(int id) { return cooldowns[id] <= 0; }
+
+    /** Starts an action (skills also start their cooldown). Returns false when already busy or unknown. */
+    boolean start(int id, boolean ignoreCooldown) {
+        EliteDef.Action a = def.action(id);
+        if (a == null || busy() || (!ignoreCooldown && a.isSkill() && !ready(id))) return false;
+        entityData.set(ACTION, id);
+        entityData.set(ACTION_TICKS, 0);
+        entityData.set(PINNED, -1);
+        if (a.isSkill()) cooldowns[id] = a.cooldown();
+        hitSet.clear();
+        mark = null;
+        scratch = 0;
+        anchor = Vec3.ZERO;
+        return true;
+    }
+
+    /** Test hook: show an action's pose frozen at the given progress percent (-1 releases). */
+    public void pin(int id, int percent) {
+        if (id == 0) {
+            entityData.set(ACTION, 0);
+            entityData.set(PINNED, -1);
+        } else {
+            entityData.set(ACTION, id);
+            entityData.set(PINNED, percent);
+        }
+    }
+
+    void shield(float fraction, int ticks) {
+        reduction = fraction;
+        reductionTicks = ticks;
+    }
+
+    boolean shielded() { return reductionTicks > 0; }
+
+    LivingEntity resolveTarget() {
+        LivingEntity t = getTarget();
+        if (t != null && t.isAlive()) return t;
+        List<LivingEntity> near = EliteKit.victimsIn(this, getBoundingBox().inflate(16.0));
+        return near.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(this))).orElse(null);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) return;
+        for (int i = 0; i < cooldowns.length; i++) if (cooldowns[i] > 0) cooldowns[i]--;
+        if (reductionTicks > 0 && --reductionTicks == 0) reduction = 0;
+        int id = actionId();
+        if (id == 0 || entityData.get(PINNED) >= 0) return;
+        EliteDef.Action a = def.action(id);
+        int t = actionTicks();
+        LivingEntity target = resolveTarget();
+        if (a != null && target != null) a.script().tick(this, target, t);
+        if (a == null || t + 1 >= a.duration()) {
+            entityData.set(ACTION, 0);
+            entityData.set(ACTION_TICKS, 0);
+        } else {
+            entityData.set(ACTION_TICKS, t + 1);
+        }
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (reductionTicks > 0) amount *= (1.0F - reduction);
+        return super.hurtServer(level, source, amount);
+    }
+}

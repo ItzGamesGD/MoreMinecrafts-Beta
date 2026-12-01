@@ -25,7 +25,7 @@ for spec in "${SPECS[@]}"; do
   if [ "$#" -gt 0 ] && [[ ! " $* " == *" $mob "* ]]; then continue; fi
   read -r x1 x2 x3 <<< "$xs"
   python3 scripts/visual_validation/rcon.py \
-    "kill @e[type=!minecraft:player]" \
+    "kill @e[type=!minecraft:player]" "kill @e[type=minecraft:item]" \
     "summon moreminecrafts:$mob $x1 64 $mz {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[40f,0f]}" \
     "summon moreminecrafts:$mob $x2 64 $mz {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[0f,0f]}" \
     "summon moreminecrafts:$mob $x3 64 $mz {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}"

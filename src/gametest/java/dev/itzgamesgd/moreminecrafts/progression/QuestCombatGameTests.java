@@ -429,7 +429,8 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
         List<Identifier> custom = BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(t -> t.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .map(BuiltInRegistries.ENTITY_TYPE::getKey)
-                .filter(k -> k.getNamespace().equals("moreminecrafts")).sorted().toList();
+                .filter(k -> k.getNamespace().equals("moreminecrafts"))
+                .filter(k -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.ROSTER_IDS.contains(k.toString())).sorted().toList();
         System.out.println("QUEST_BESTIARY_AUDIT monster-category MoreMinecrafts types=" + custom.size() + " " + custom);
         // 37 audited roster types plus Tomb Guardian and Immortal Gladiator (existing registry-driven bestiary rule).
         ctx.assertTrue(custom.size() == 39, "the actual registry contains all 39 Monster-category MoreMinecrafts types: " + custom.size());
@@ -534,6 +535,7 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
         List<EntityType<?>> monsters = BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
+                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isRosterType(type))
                 .sorted(java.util.Comparator.comparing(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()))
                 .toList();
         ctx.assertTrue(monsters.size() == 39, "the live registry supplies all 39 eligible bestiary types");

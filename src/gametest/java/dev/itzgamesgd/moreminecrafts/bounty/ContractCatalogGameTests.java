@@ -89,7 +89,8 @@ public final class ContractCatalogGameTests implements CustomTestMethodInvoker {
         List<String> outsideRoster = List.of("moreminecrafts:tomb_guardian", "moreminecrafts:tomb_vfx", "moreminecrafts:tomb_statue_collider", "moreminecrafts:immortal_gladiator");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:immortal_gladiator")), "arena boss is never pooled into ordinary contracts");
         BuiltInRegistries.ENTITY_TYPE.keySet().forEach(id -> {
-            if (id.getNamespace().equals("moreminecrafts") && !outsideRoster.contains(id.toString())) registered.add(id.toString());
+            if (id.getNamespace().equals("moreminecrafts") && !outsideRoster.contains(id.toString())
+                    && !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.ROSTER_IDS.contains(id.toString())) registered.add(id.toString()); // sea/nether roster: not in contracts yet
         });
         ctx.assertTrue(registered.size() == 40, "40 registered MM entities, found " + registered.size());
         ctx.assertTrue(accounted.size() == 40, "40 accounted, found " + accounted.size());

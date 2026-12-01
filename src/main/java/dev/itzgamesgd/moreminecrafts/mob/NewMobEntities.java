@@ -1,6 +1,9 @@
 package dev.itzgamesgd.moreminecrafts.mob;
 
 import dev.itzgamesgd.moreminecrafts.core.ModIds;
+import dev.itzgamesgd.moreminecrafts.mob.elite.EliteCommand;
+import dev.itzgamesgd.moreminecrafts.mob.elite.EliteDefs;
+import dev.itzgamesgd.moreminecrafts.mob.elite.EliteMob;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,64 +12,49 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-/** Entity types for the sea/nether custom-geometry mob roster. Currently preview stubs only (see each class). */
+/**
+ * Entity types for the sea/nether custom-geometry mob roster. Summon-only (no natural spawns).
+ * Stats, actions and skill scripts: {@link EliteDefs}. Drops: data/moreminecrafts/loot_table/entities/.
+ */
 public final class NewMobEntities {
-    public static final EntityType<BasaltColossusGolem> BASALT_COLOSSUS_GOLEM;
-    public static final EntityType<PreviewMonster> ABYSSAL_CRAB_JUGGERNAUT;
-    public static final EntityType<PreviewMonster> MAGMA_WYRM_GUARD;
-    public static final EntityType<PreviewMonster> CRIMSON_PYRE_EXECUTIONER;
-    public static final EntityType<PreviewMonster> ABYSSAL_TRIDENT_GUARD;
-    public static final EntityType<PreviewMonster> MAGMA_CORE_SIEGE_GOLEM;
-    public static final EntityType<PreviewMonster> CORAL_CRESTED_HARPOONER;
-    public static final EntityType<PreviewMonster> EMBER_BLAZE_HOUND;
+    public static final EntityType<EliteMob> BASALT_COLOSSUS_GOLEM = type("basalt_colossus_golem", 1.8F, 2.8F, 2.45F, true);
+    public static final EntityType<EliteMob> ABYSSAL_CRAB_JUGGERNAUT = type("abyssal_crab_juggernaut", 3.0F, 3.5F, 3.2F, false);
+    public static final EntityType<EliteMob> MAGMA_WYRM_GUARD = type("magma_wyrm_guard", 2.0F, 3.0F, 2.6F, true);
+    public static final EntityType<EliteMob> CRIMSON_PYRE_EXECUTIONER = type("crimson_pyre_executioner", 1.2F, 2.6F, 2.3F, true);
+    public static final EntityType<EliteMob> ABYSSAL_TRIDENT_GUARD = type("abyssal_trident_guard", 1.0F, 2.6F, 2.3F, false);
+    public static final EntityType<EliteMob> MAGMA_CORE_SIEGE_GOLEM = type("magma_core_siege_golem", 2.2F, 3.0F, 2.6F, true);
+    public static final EntityType<EliteMob> CORAL_CRESTED_HARPOONER = type("coral_crested_harpooner", 1.0F, 2.4F, 2.0F, false);
+    public static final EntityType<EliteMob> EMBER_BLAZE_HOUND = type("ember_blaze_hound", 1.3F, 1.6F, 1.3F, true);
 
-    static {
-        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("basalt_colossus_golem"));
-        BASALT_COLOSSUS_GOLEM = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
-                EntityType.Builder.<BasaltColossusGolem>of(BasaltColossusGolem::new, MobCategory.MONSTER)
-                        .sized(1.8F, 2.8F).eyeHeight(2.45F).fireImmune().clientTrackingRange(10).noLootTable()
-                        .build(key));
-        ResourceKey<EntityType<?>> crabKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("abyssal_crab_juggernaut"));
-        ABYSSAL_CRAB_JUGGERNAUT = Registry.register(BuiltInRegistries.ENTITY_TYPE, crabKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(3.0F, 3.5F).eyeHeight(3.2F).clientTrackingRange(10).noLootTable().build(crabKey));
-        ResourceKey<EntityType<?>> wyrmKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("magma_wyrm_guard"));
-        MAGMA_WYRM_GUARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, wyrmKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(2.0F, 3.0F).eyeHeight(2.6F).fireImmune().clientTrackingRange(10).noLootTable().build(wyrmKey));
-        ResourceKey<EntityType<?>> execKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("crimson_pyre_executioner"));
-        CRIMSON_PYRE_EXECUTIONER = Registry.register(BuiltInRegistries.ENTITY_TYPE, execKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(1.2F, 2.6F).eyeHeight(2.3F).fireImmune().clientTrackingRange(10).noLootTable().build(execKey));
-        ResourceKey<EntityType<?>> tridentKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("abyssal_trident_guard"));
-        ABYSSAL_TRIDENT_GUARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, tridentKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(1.0F, 2.6F).eyeHeight(2.3F).clientTrackingRange(10).noLootTable().build(tridentKey));
-        ResourceKey<EntityType<?>> magma_core_siege_golemKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("magma_core_siege_golem"));
-        MAGMA_CORE_SIEGE_GOLEM = Registry.register(BuiltInRegistries.ENTITY_TYPE, magma_core_siege_golemKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(2.2F, 3.0F).eyeHeight(2.6F).fireImmune().clientTrackingRange(10).noLootTable().build(magma_core_siege_golemKey));
-        ResourceKey<EntityType<?>> coral_crested_harpoonerKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("coral_crested_harpooner"));
-        CORAL_CRESTED_HARPOONER = Registry.register(BuiltInRegistries.ENTITY_TYPE, coral_crested_harpoonerKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(1.0F, 2.4F).eyeHeight(2.0F).clientTrackingRange(10).noLootTable().build(coral_crested_harpoonerKey));
-        ResourceKey<EntityType<?>> ember_blaze_houndKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("ember_blaze_hound"));
-        EMBER_BLAZE_HOUND = Registry.register(BuiltInRegistries.ENTITY_TYPE, ember_blaze_houndKey,
-                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
-                        .sized(1.3F, 1.6F).eyeHeight(1.3F).fireImmune().clientTrackingRange(10).noLootTable().build(ember_blaze_houndKey));
-    }
+    /**
+     * Entity ids of this roster. Until the owner decides otherwise they are NOT part of the registry-driven bestiary
+     * quest nor the contract roster accounting (both enumerate the namespace), so those paths skip them via
+     * {@link #isRosterType(EntityType)}.
+     */
+    public static final java.util.Set<String> ROSTER_IDS = java.util.Set.of(
+            "moreminecrafts:basalt_colossus_golem", "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:magma_wyrm_guard",
+            "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem",
+            "moreminecrafts:coral_crested_harpooner", "moreminecrafts:ember_blaze_hound");
 
     private NewMobEntities() {}
 
+    public static boolean isRosterType(EntityType<?> type) {
+        return ROSTER_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+    }
+
+    private static EntityType<EliteMob> type(String id, float width, float height, float eye, boolean fireImmune) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id(id));
+        EntityType.Builder<EliteMob> builder = EntityType.Builder.<EliteMob>of(EliteMob::new, MobCategory.MONSTER)
+                .sized(width, height).eyeHeight(eye).clientTrackingRange(10);
+        if (fireImmune) builder.fireImmune();
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+    }
+
     public static void initialize() {
-        FabricDefaultAttributeRegistry.register(BASALT_COLOSSUS_GOLEM, BasaltColossusGolem.createAttributes());
-        // Placeholder preview attributes, not approved design values.
-        FabricDefaultAttributeRegistry.register(ABYSSAL_CRAB_JUGGERNAUT, PreviewMonster.createAttributes(95.0, 9.0, 0.23, 0.8));
-        FabricDefaultAttributeRegistry.register(MAGMA_WYRM_GUARD, PreviewMonster.createAttributes(110.0, 9.0, 0.29, 0.75));
-        FabricDefaultAttributeRegistry.register(CRIMSON_PYRE_EXECUTIONER, PreviewMonster.createAttributes(100.0, 10.0, 0.28, 0.65));
-        FabricDefaultAttributeRegistry.register(ABYSSAL_TRIDENT_GUARD, PreviewMonster.createAttributes(75.0, 7.0, 0.28, 0.5));
-        FabricDefaultAttributeRegistry.register(MAGMA_CORE_SIEGE_GOLEM, PreviewMonster.createAttributes(130.0, 11.0, 0.21, 0.9));
-        FabricDefaultAttributeRegistry.register(CORAL_CRESTED_HARPOONER, PreviewMonster.createAttributes(26.0, 4.0, 0.26, 0.0));
-        FabricDefaultAttributeRegistry.register(EMBER_BLAZE_HOUND, PreviewMonster.createAttributes(28.0, 5.0, 0.31, 0.0));
+        for (EntityType<EliteMob> t : java.util.List.of(BASALT_COLOSSUS_GOLEM, ABYSSAL_CRAB_JUGGERNAUT, MAGMA_WYRM_GUARD,
+                CRIMSON_PYRE_EXECUTIONER, ABYSSAL_TRIDENT_GUARD, MAGMA_CORE_SIEGE_GOLEM, CORAL_CRESTED_HARPOONER, EMBER_BLAZE_HOUND)) {
+            FabricDefaultAttributeRegistry.register(t, EliteDefs.attributes(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath()));
+        }
+        EliteCommand.register();
     }
 }

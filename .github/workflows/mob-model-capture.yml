@@ -10,6 +10,9 @@ on:
       - ".github/workflows/mob-model-capture.yml"
       - "scripts/visual_validation/capture_mob_models.sh"
       - "scripts/visual_validation/capture_mob_scenes.sh"
+      - "scripts/visual_validation/capture_mob_poses.sh"
+      - "scripts/visual_validation/elite_*.py"
+      - "src/main/resources/data/moreminecrafts/loot_table/entities/**"
       - "tools/mob-models/**"
       - "src/client/java/dev/itzgamesgd/moreminecrafts/client/mob/**"
       - "src/main/java/dev/itzgamesgd/moreminecrafts/mob/**"
@@ -24,7 +27,7 @@ jobs:
   mob-model-capture:
     name: mob-model-capture
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 80
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -71,6 +74,7 @@ jobs:
           spawn-radius=0
           max-players=2
           spawn-monsters=true
+          pause-when-empty-seconds=-1
           motd=MoreMinecrafts mob model capture
           EOF2
           echo "RCON_PASSWORD=$RCON_PASSWORD" >> "$GITHUB_ENV"
@@ -105,6 +109,11 @@ jobs:
 
           # One screenshot per mob: front / three-quarter / back side by side (see capture_mob_scenes.sh).
           bash scripts/visual_validation/capture_mob_scenes.sh mob-capture-results
+          # Each scripted action frozen at 55 % progress, side by side (animation check).
+          bash scripts/visual_validation/capture_mob_poses.sh mob-capture-results 55
+          # Server-side action and AI probes (informational: failures are recorded, they do not fail the capture job).
+          python3 scripts/visual_validation/elite_action_probe.py 2>&1 | tee mob-capture-results/elite_action_probe.txt || true
+          python3 scripts/visual_validation/elite_ai_probe.py 2>&1 | tee mob-capture-results/elite_ai_probe.txt || true
 
       - name: Upload screenshots and diagnostics
         if: always()
