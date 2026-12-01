@@ -148,7 +148,7 @@ public final class St05Stage0FLive {
             for (int y = snap.y0; y <= snap.y1; y++) {
                 if (snap.grid.kind(x, y, z) != Kind.PROTECTED) continue;
                 String b = BuiltInRegistries.BLOCK.getKey(level.getBlockState(p.set(x, y, z)).getBlock()).getPath();
-                cnt.merge(b, 1, Integer::sum); minD.merge(b, d, Math::min);
+                cnt.merge(b, 1, Integer::sum); minD.merge(b, d, Math::min); if (cnt.get(b) <= 12) System.err.println("[DIAG-POS] " + b + " " + x + "," + y + "," + z + " dx=" + (x - r.cx()) + " dz=" + (z - r.cz()) + " d=" + String.format("%.1f", d) + " kindClass=" + snap.grid.kind(x, y, z) + " blockEntity=" + level.getBlockState(p).hasBlockEntity() + " destroySpeed=" + level.getBlockState(p).getDestroySpeed(level, p));
             }
         }
         StringBuilder md = new StringBuilder(); for (var e : minD.entrySet()) md.append(e.getKey()).append("=").append(String.format("%.1f", e.getValue())).append(" ");
@@ -157,6 +157,7 @@ public final class St05Stage0FLive {
         for (int dx : offs) for (int dz : offs) {
             if (dx == 0 && dz == 0) continue; tried++;
             ConstructionPlanner.Result rr = ConstructionPlanner.plan(snap.grid, id, r.cx() + dx, r.cz() + dz, r.floorY(), boxes);
+            if (dx == 0 && dz == 6 || dx == 6 && dz == 0) { StringBuilder cr = new StringBuilder(); for (ConstructionPlanner.Cand cc : rr.cands) cr.append(cc.floorY).append(':').append(cc.ok ? "OK" : cc.reason).append(' '); System.err.println("[DIAG-CAND] shift=" + dx + "," + dz + " " + cr); }
             if (rr.chosen != null) { pass++; passes.append("(" + dx + "," + dz + " floorY=" + rr.chosen.floorY + " score=" + rr.chosen.scoreMilli + ") "); }
             else why.merge(rr.status.replace('\n', ' '), 1, Integer::sum);
         }
