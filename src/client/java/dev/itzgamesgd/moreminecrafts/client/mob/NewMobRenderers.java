@@ -71,5 +71,33 @@ public final class NewMobRenderers {
             torso.getChild("arm_upper_left_bone").xRot = walk(s, 0, 0.45F);
             look(torso.getChild("head_bone"), s, 0.6F);
         });
+        BbMobRenderer.register(NewMobEntities.MAGMA_CORE_SIEGE_GOLEM, "magma_core_siege_golem", "magma_core_siege_golem", 1.4F, (m, s) -> {
+            ModelPart root = m.part("root"), body = root.getChild("body");
+            root.getChild("leg_right").xRot = walk(s, 0, 0.6F);
+            root.getChild("leg_left").xRot = walk(s, (float) Math.PI, 0.6F);
+            body.getChild("arm_right").xRot = walk(s, (float) Math.PI, 0.4F);
+            body.getChild("arm_left").xRot = walk(s, 0, 0.4F);
+            look(body.getChild("head"), s, 0.4F);
+        });
+        BbMobRenderer.register(NewMobEntities.CORAL_CRESTED_HARPOONER, "coral_crested_harpooner", "coral_crested_harpooner", 0.6F, (m, s) -> {
+            ModelPart body = m.part("root", "body");
+            body.getChild("arm_right").xRot = walk(s, (float) Math.PI, 0.3F);
+            body.getChild("arm_left").xRot = walk(s, 0, 0.3F);
+            look(body.getChild("head"), s, 0.6F);
+            ModelPart tail = body.getChild("tail1");
+            for (int i = 1; i <= 4; i++) {
+                tail.xRot = (float) Math.sin(s.ageInTicks * 0.15F - i * 0.7F) * 0.12F;
+                if (i < 4) tail = tail.getChild("tail" + (i + 1));
+            }
+        });
+        BbMobRenderer.register(NewMobEntities.EMBER_BLAZE_HOUND, "ember_blaze_hound", "ember_blaze_hound", 0.7F, (m, s) -> {
+            ModelPart body = m.part("root", "body");
+            body.getChild("leg_front_right").xRot = walk(s, 0, 0.8F);
+            body.getChild("leg_rear_left").xRot = walk(s, 0, 0.8F);
+            body.getChild("leg_front_left").xRot = walk(s, (float) Math.PI, 0.8F);
+            body.getChild("leg_rear_right").xRot = walk(s, (float) Math.PI, 0.8F);
+            look(body.getChild("head"), s, 0.6F);
+            body.getChild("tail").yRot = (float) Math.sin(s.ageInTicks * 0.2F) * 0.2F;
+        });
     }
 }

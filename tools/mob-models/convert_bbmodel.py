@@ -104,39 +104,91 @@ def wyrm():
         pv("tail%d" % i, prev, [0, center(t)[1], t["from"][2]]); prev = "tail%d" % i
     CFG.update(scale=2.0)
 
-def executioner():
+import re
+BRIGHT_RULE = ["warm"]
+
+def flat(rules, pivots, full_emissive=(), bright=(), bright_rule="warm"):
+    """Flat file (all cubes in one group): assign by first matching regex; pivots: bone -> (parent, fn(cube lookup))."""
     byname = {e["name"]: e for e in d["elements"]}
-    def put(bone, *ns):
-        for n in ns:
-            if n in byname: assign[byname[n]["uuid"]] = bone
-            else: print("WARN missing cube", n)
-    for s in ("right", "left"):
-        put("arm_" + s, "pauldron_" + s, "pauldron_top_" + s, "pauldron_lip_" + s, "upper_arm_" + s)
-        put("forearm_" + s, "bracer_" + s, "forearm_" + s, "hand_" + s)
-        put("chain_" + s, "wrist_chain_" + s, "wrist_chain_loop_" + s, "chain_link_a_" + s, "chain_link_b_" + s,
-            "chain_link_c_" + s, "wrist_chain_lower_" + s)
-        put("leg_" + s, "leg_" + s, "knee_pad_" + s, "boot_" + s)
-        put("head", "horn_base_" + s, "horn_mid_" + s, "horn_tip_" + s, "tusk_" + s, "helmet_side_" + s)
-        put("body", "tatter_front_" + s, "tatter_side_" + s, "tatter_back_" + s)
-    put("head", "head", "snout", "helmet_top", "helmet_ridge", "helmet_brow", "helmet_back")
-    put("body", "skirt", "belt", "buckle", "torso", "chest_plate", "back_plate", "collar")
-    put("cleaver", "cleaver_handle", "cleaver_guard", "cleaver_blade", "cleaver_edge", "cleaver_tip_notch")
     for e in d["elements"]:
-        if e["uuid"] not in assign: print("WARN unassigned -> body:", e["name"]); assign[e["uuid"]] = "body"
-        if any(k in e["name"] for k in ("cleaver_edge", "chain_link", "wrist_chain_lower", "wrist_chain_loop")):
-            bright_emissive.add(e["uuid"])
+        bone = next((b for b, rx in rules if re.search(rx, e["name"])), "body")
+        if not any(re.search(rx, e["name"]) for _, rx in rules): print("WARN default -> body:", e["name"])
+        assign[e["uuid"]] = bone
+        if any(re.search(rx, e["name"]) for rx in full_emissive): emissive.add(e["uuid"])
+        elif any(re.search(rx, e["name"]) for rx in bright): bright_emissive.add(e["uuid"])
     c = lambda n: byname[n]
-    def pv(bone, parent, p): bones[bone] = {"pivot": list(p), "parent": parent}
-    pv("root", None, [0, 0, 0]); pv("body", "root", [0, 14, 0]); pv("head", "body", [0, 26, 0])
-    for s in ("right", "left"):
-        ua, fa, lg = c("upper_arm_" + s), c("forearm_" + s), c("leg_" + s)
-        cx = center(ua)[0]
-        pv("arm_" + s, "body", [cx, ua["to"][1], 0])
-        pv("forearm_" + s, "arm_" + s, [cx, ua["from"][1], 0])
-        pv("chain_" + s, "forearm_" + s, [cx, fa["to"][1], 0])
-        pv("leg_" + s, "root", [center(lg)[0], lg["to"][1], 0])
-    h = c("cleaver_handle"); pv("cleaver", "forearm_right", h["origin"])
+    bones["root"] = {"pivot": [0, 0, 0], "parent": None}
+    for bone, (parent, fn) in pivots.items():
+        bones[bone] = {"pivot": list(fn(c)), "parent": parent}
+    BRIGHT_RULE[0] = bright_rule
     CFG.update(scale=None)
+
+top = lambda e: [center(e)[0], e["to"][1], center(e)[2]]
+sides = ("right", "left")
+
+def executioner():
+    rules = [("cleaver", r"^cleaver_"), ("head", r"^(head|snout|tusk|helmet|horn)")]
+    for s in sides:
+        rules += [("chain_" + s, rf"^(wrist_chain|chain_link).*_{s}$"),
+                  ("forearm_" + s, rf"^(bracer|forearm|hand|knuckle_guard).*_{s}$"),
+                  ("arm_" + s, rf"^(pauldron|upper_arm).*_{s}$"),
+                  ("leg_" + s, rf"^(leg|knee_pad|boot|greave).*_{s}$")]
+    rules += [("body", r".")]
+    pv = {"body": ("root", lambda c: [0, 14, 0]), "head": ("body", lambda c: [0, 26, 0])}
+    for s in sides:
+        pv["arm_" + s] = ("body", lambda c, s=s: [center(c("upper_arm_" + s))[0], c("upper_arm_" + s)["to"][1], 0])
+        pv["forearm_" + s] = ("arm_" + s, lambda c, s=s: [center(c("upper_arm_" + s))[0], c("upper_arm_" + s)["from"][1], 0])
+        pv["chain_" + s] = ("forearm_" + s, lambda c, s=s: [center(c("forearm_" + s))[0], c("forearm_" + s)["to"][1], 0])
+        pv["leg_" + s] = ("root", lambda c, s=s: [center(c("leg_" + s))[0], c("leg_" + s)["to"][1], 0])
+    pv["cleaver"] = ("forearm_right", lambda c: c("cleaver_handle")["origin"])
+    flat(rules, pv, bright=[r"cleaver_edge", r"chain_link", r"wrist_chain_(lower|loop)", r"chest_emblem"])
+
+def siege_golem():
+    rules = [("hatch", r"^chest_hatch$"), ("head", r"^head")]
+    for s in sides:
+        rules += [("arm_" + s, rf"^(shoulder|upper_arm|wrist_band|fist).*_{s}$"),
+                  ("leg_" + s, rf"^(foot|leg_lower|leg_upper)_{s}$")]
+    rules += [("body", r".")]
+    pv = {"body": ("root", lambda c: [0, 20, 0]), "head": ("body", lambda c: [0, 34, -5]),
+          "hatch": ("body", lambda c: c("chest_hatch")["origin"])}
+    for s in sides:
+        pv["arm_" + s] = ("body", lambda c, s=s: [center(c("upper_arm_" + s))[0], c("shoulder_" + s)["to"][1] - 3, 0])
+        pv["leg_" + s] = ("root", lambda c, s=s: top(c("leg_upper_" + s)))
+    flat(rules, pv, full_emissive=[r"glow", r"lava", r"chest_core"])
+
+def harpooner():
+    rules = [("crossbow", r"^(crossbow|stock_butt|trigger|limb_tip|bolt)"),
+             ("tail4", r"^(fluke|tail_tip)"), ("tail3", r"^tail(_dorsal)?_3$"),
+             ("tail2", r"^(tail(_dorsal)?_2|tail_side_fin)"), ("tail1", r"^(tail(_dorsal)?_1|tail_belly)$"),
+             ("head", r"^(head|brow|nose|jaw|cheek|gill|ear_spike|crest|spike)")]
+    for s in sides:
+        rules += [("forearm_" + s, rf"^(forearm|arm_fin|hand)_{s}$"),
+                  ("arm_" + s, rf"^(shoulder|upper_arm|upper_fin).*_{s}$")]
+    rules += [("body", r".")]
+    pv = {"body": ("root", lambda c: [0, 20, 0]), "head": ("body", lambda c: [0, 28.5, 0]),
+          "tail1": ("body", lambda c: top(c("tail_1"))), "tail2": ("tail1", lambda c: top(c("tail_2"))),
+          "tail3": ("tail2", lambda c: top(c("tail_3"))), "tail4": ("tail3", lambda c: top(c("tail_tip"))),
+          "crossbow": ("forearm_right", lambda c: top(c("hand_right")))}
+    for s in sides:
+        pv["arm_" + s] = ("body", lambda c, s=s: top(c("upper_arm_" + s)))
+        pv["forearm_" + s] = ("arm_" + s, lambda c, s=s: top(c("forearm_" + s)))
+    flat(rules, pv, bright=[r"^(crest|spike|gill|bolt_head)"], bright_rule="any")
+
+def blaze_hound():
+    rules = [("jaw", r"^(lower_jaw|mouth_glow)$"),
+             ("head", r"^(neck|head|brow|ear|snout|nose|flame_head|flame_cheek)"),
+             ("tail", r"^(tail|tail_flame)")]
+    for s in sides:
+        rules += [("leg_front_" + s, rf"^(paw_front|leg_front)_{s}$|^shoulder_{s}$"),
+                  ("leg_rear_" + s, rf"^(paw_rear|leg_rear)_{s}$|^hip_{s}$")]
+    rules += [("body", r".")]
+    pv = {"body": ("root", lambda c: [0, 15, 0]), "head": ("body", lambda c: [0, 18, -12]),
+          "jaw": ("head", lambda c: [0, 15, c("lower_jaw")["to"][2]]),
+          "tail": ("body", lambda c: [0, center(c("tail"))[1], c("tail")["from"][2]])}
+    for s in sides:
+        pv["leg_front_" + s] = ("body", lambda c, s=s: top(c("shoulder_" + s)))
+        pv["leg_rear_" + s] = ("body", lambda c, s=s: top(c("hip_" + s)))
+    flat(rules, pv, full_emissive=[r"flame", r"glow", r"^rod_"])
 
 def groups_rig():
     """Bedrock-style file with a real bone hierarchy: top-level 'groups' (name/origin) + nested outliner."""
@@ -152,7 +204,8 @@ def groups_rig():
         if any(k in els[u]["name"] for k in ("glow", "gem")): emissive.add(u)
     CFG.update(scale=None)
 
-{"abyssal_crab_juggernaut": crab, "magma_wyrm_guard": wyrm, "crimson_pyre_executioner": executioner, "abyssal_trident_guard": groups_rig}[MOB]()
+{"abyssal_crab_juggernaut": crab, "magma_wyrm_guard": wyrm, "crimson_pyre_executioner": executioner, "abyssal_trident_guard": groups_rig,
+ "magma_core_siege_golem": siege_golem, "coral_crested_harpooner": harpooner, "ember_blaze_hound": blaze_hound}[MOB]()
 used = [u for u in assign]
 cubes = [els[u] for u in used]
 ground = min(e["from"][1] for e in cubes)
@@ -228,7 +281,7 @@ for i, e in enumerate(cubes):
         if e["uuid"] in emissive: emis[y0:y0 + th, x0:x0 + tw] = img
         elif e["uuid"] in bright_emissive:
             lum = img[..., :3].astype(int).max(axis=2)
-            m = (lum > 170) & (img[..., 0] > 150)
+            m = (lum > 170) & ((img[..., 0] > 150) if BRIGHT_RULE[0] == "warm" else True)
             region = emis[y0:y0 + th, x0:x0 + tw]; region[m] = img[m]
 
 # ------------------------------------------------------------------ tree

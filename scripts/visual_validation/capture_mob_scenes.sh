@@ -10,6 +10,9 @@ SPECS=(
   "abyssal_crab_juggernaut|-6.5 0.5 7.5|6.5|15.5"
   "crimson_pyre_executioner|-3.5 0.5 4.5|8.5|13.5"
   "abyssal_trident_guard|-3.5 0.5 4.5|8.5|13.5"
+  "magma_core_siege_golem|-5 0.5 6|8.5|15"
+  "coral_crested_harpooner|-3.5 0.5 4.5|8.5|13.5"
+  "ember_blaze_hound|-4 0.5 5|8|14"
 )
 mkdir -p "$RESULTS_DIR"
 python3 scripts/visual_validation/rcon.py \
