@@ -14,6 +14,8 @@ public final class NewMobEntities {
     public static final EntityType<BasaltColossusGolem> BASALT_COLOSSUS_GOLEM;
     public static final EntityType<PreviewMonster> ABYSSAL_CRAB_JUGGERNAUT;
     public static final EntityType<PreviewMonster> MAGMA_WYRM_GUARD;
+    public static final EntityType<PreviewMonster> CRIMSON_PYRE_EXECUTIONER;
+    public static final EntityType<PreviewMonster> ABYSSAL_TRIDENT_GUARD;
 
     static {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("basalt_colossus_golem"));
@@ -29,6 +31,14 @@ public final class NewMobEntities {
         MAGMA_WYRM_GUARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, wyrmKey,
                 EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
                         .sized(2.0F, 3.0F).eyeHeight(2.6F).fireImmune().clientTrackingRange(10).noLootTable().build(wyrmKey));
+        ResourceKey<EntityType<?>> execKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("crimson_pyre_executioner"));
+        CRIMSON_PYRE_EXECUTIONER = Registry.register(BuiltInRegistries.ENTITY_TYPE, execKey,
+                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
+                        .sized(1.2F, 2.6F).eyeHeight(2.3F).fireImmune().clientTrackingRange(10).noLootTable().build(execKey));
+        ResourceKey<EntityType<?>> tridentKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("abyssal_trident_guard"));
+        ABYSSAL_TRIDENT_GUARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, tridentKey,
+                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
+                        .sized(1.0F, 2.6F).eyeHeight(2.3F).clientTrackingRange(10).noLootTable().build(tridentKey));
     }
 
     private NewMobEntities() {}
@@ -38,5 +48,7 @@ public final class NewMobEntities {
         // Placeholder preview attributes, not approved design values.
         FabricDefaultAttributeRegistry.register(ABYSSAL_CRAB_JUGGERNAUT, PreviewMonster.createAttributes(95.0, 9.0, 0.23, 0.8));
         FabricDefaultAttributeRegistry.register(MAGMA_WYRM_GUARD, PreviewMonster.createAttributes(110.0, 9.0, 0.29, 0.75));
+        FabricDefaultAttributeRegistry.register(CRIMSON_PYRE_EXECUTIONER, PreviewMonster.createAttributes(100.0, 10.0, 0.28, 0.65));
+        FabricDefaultAttributeRegistry.register(ABYSSAL_TRIDENT_GUARD, PreviewMonster.createAttributes(75.0, 7.0, 0.28, 0.5));
     }
 }

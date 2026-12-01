@@ -30,6 +30,7 @@ def center(e): return [(e["from"][i] + e["to"][i]) / 2 for i in range(3)]
 bones = {}      # name -> {"pivot": [x,y,z], "parent": name|None}
 assign = {}     # element uuid -> bone name
 emissive = set()
+bright_emissive = set()   # only the bright texels of these cubes go to the emissive layer
 CFG = {}
 
 def crab():
@@ -103,29 +104,96 @@ def wyrm():
         pv("tail%d" % i, prev, [0, center(t)[1], t["from"][2]]); prev = "tail%d" % i
     CFG.update(scale=2.0)
 
-{"abyssal_crab_juggernaut": crab, "magma_wyrm_guard": wyrm}[MOB]()
-S = CFG["scale"]
+def executioner():
+    byname = {e["name"]: e for e in d["elements"]}
+    def put(bone, *ns):
+        for n in ns:
+            if n in byname: assign[byname[n]["uuid"]] = bone
+            else: print("WARN missing cube", n)
+    for s in ("right", "left"):
+        put("arm_" + s, "pauldron_" + s, "pauldron_top_" + s, "pauldron_lip_" + s, "upper_arm_" + s)
+        put("forearm_" + s, "bracer_" + s, "forearm_" + s, "hand_" + s)
+        put("chain_" + s, "wrist_chain_" + s, "wrist_chain_loop_" + s, "chain_link_a_" + s, "chain_link_b_" + s,
+            "chain_link_c_" + s, "wrist_chain_lower_" + s)
+        put("leg_" + s, "leg_" + s, "knee_pad_" + s, "boot_" + s)
+        put("head", "horn_base_" + s, "horn_mid_" + s, "horn_tip_" + s, "tusk_" + s, "helmet_side_" + s)
+        put("body", "tatter_front_" + s, "tatter_side_" + s, "tatter_back_" + s)
+    put("head", "head", "snout", "helmet_top", "helmet_ridge", "helmet_brow", "helmet_back")
+    put("body", "skirt", "belt", "buckle", "torso", "chest_plate", "back_plate", "collar")
+    put("cleaver", "cleaver_handle", "cleaver_guard", "cleaver_blade", "cleaver_edge", "cleaver_tip_notch")
+    for e in d["elements"]:
+        if e["uuid"] not in assign: print("WARN unassigned -> body:", e["name"]); assign[e["uuid"]] = "body"
+        if any(k in e["name"] for k in ("cleaver_edge", "chain_link", "wrist_chain_lower", "wrist_chain_loop")):
+            bright_emissive.add(e["uuid"])
+    c = lambda n: byname[n]
+    def pv(bone, parent, p): bones[bone] = {"pivot": list(p), "parent": parent}
+    pv("root", None, [0, 0, 0]); pv("body", "root", [0, 14, 0]); pv("head", "body", [0, 26, 0])
+    for s in ("right", "left"):
+        ua, fa, lg = c("upper_arm_" + s), c("forearm_" + s), c("leg_" + s)
+        cx = center(ua)[0]
+        pv("arm_" + s, "body", [cx, ua["to"][1], 0])
+        pv("forearm_" + s, "arm_" + s, [cx, ua["from"][1], 0])
+        pv("chain_" + s, "forearm_" + s, [cx, fa["to"][1], 0])
+        pv("leg_" + s, "root", [center(lg)[0], lg["to"][1], 0])
+    h = c("cleaver_handle"); pv("cleaver", "forearm_right", h["origin"])
+    CFG.update(scale=None)
+
+def groups_rig():
+    """Bedrock-style file with a real bone hierarchy: top-level 'groups' (name/origin) + nested outliner."""
+    g = {x["uuid"]: x for x in d["groups"]}
+    def walk(n, parent):
+        gi = g[n["uuid"]]
+        bones[gi["name"]] = {"pivot": gi["origin"], "parent": parent}
+        for c in n["children"]:
+            if isinstance(c, str): assign[c] = gi["name"]
+            else: walk(c, gi["name"])
+    walk(d["outliner"][0], None)
+    for u in assign:
+        if any(k in els[u]["name"] for k in ("glow", "gem")): emissive.add(u)
+    CFG.update(scale=None)
+
+{"abyssal_crab_juggernaut": crab, "magma_wyrm_guard": wyrm, "crimson_pyre_executioner": executioner, "abyssal_trident_guard": groups_rig}[MOB]()
 used = [u for u in assign]
 cubes = [els[u] for u in used]
 ground = min(e["from"][1] for e in cubes)
-print("cubes kept", len(cubes), "of", len(els), "ground y", ground, "scale", S)
 
-# ------------------------------------------------------------------ box-UV allocation
-def pw(e):
-    dx, dy, dz = [abs(v) * S for v in dims(e)]
-    return int(math.ceil(2 * (dz + dx))) + 2, int(math.ceil(dz + dy)) + 2
-order = sorted(range(len(cubes)), key=lambda i: -pw(cubes[i])[1])
-for SZ in (128, 256, 512, 1024, 2048):
-    pos = {}; x = y = rowh = 0; ok = True
-    for i in order:
-        w, h = pw(cubes[i])
-        if w > SZ: ok = False; break
-        if x + w > SZ: x = 0; y += rowh; rowh = 0
-        if y + h > SZ: ok = False; break
-        pos[i] = (x, y); x += w; rowh = max(rowh, h)
-    if ok: break
-assert ok
-print("atlas", SZ)
+def density():
+    import statistics
+    r = []
+    for e in cubes:
+        if any(e.get("rotation", [0, 0, 0])): continue
+        dx, dy, dz = dims(e)
+        for fn, (w, h) in {"north": (dx, dy), "east": (dz, dy), "up": (dx, dz)}.items():
+            f = e["faces"].get(fn)
+            if f and f.get("uv") and w > 1 and h > 1:
+                u1, v1, u2, v2 = f["uv"]; r += [abs(u2 - u1) / w, abs(v2 - v1) / h]
+    return statistics.median(r) if r else 1.0
+
+def alloc(S):
+    def pw(e):
+        dx, dy, dz = [abs(v) * S for v in dims(e)]
+        return int(math.ceil(2 * (dz + dx))) + 2, int(math.ceil(dz + dy)) + 2
+    order = sorted(range(len(cubes)), key=lambda i: -pw(cubes[i])[1])
+    for SZ in (128, 256, 512, 1024, 2048):
+        pos = {}; x = y = rowh = 0; ok = True
+        for i in order:
+            w, h = pw(cubes[i])
+            if w > SZ: ok = False; break
+            if x + w > SZ: x = 0; y += rowh; rowh = 0
+            if y + h > SZ: ok = False; break
+            pos[i] = (x, y); x += w; rowh = max(rowh, h)
+        if ok: return SZ, pos
+    return None
+
+S = CFG["scale"]
+if S is None:
+    dens = round(density() * 2) / 2
+    for cand in (dens, 3.0, 2.0, 1.5, 1.0):
+        if cand > dens: continue
+        if alloc(cand): S = cand; break
+    print("auto scale: density", dens, "->", S)
+SZ, pos = alloc(S)
+print("cubes kept", len(cubes), "of", len(els), "ground y", ground, "scale", S, "atlas", SZ)
 atlas = np.zeros((SZ, SZ, 4), np.uint8); emis = np.zeros((SZ, SZ, 4), np.uint8)
 
 def sample(face, tw, th):
@@ -158,6 +226,10 @@ for i, e in enumerate(cubes):
         if fname == "down": img = img[::-1, ::-1]
         atlas[y0:y0 + th, x0:x0 + tw] = img
         if e["uuid"] in emissive: emis[y0:y0 + th, x0:x0 + tw] = img
+        elif e["uuid"] in bright_emissive:
+            lum = img[..., :3].astype(int).max(axis=2)
+            m = (lum > 170) & (img[..., 0] > 150)
+            region = emis[y0:y0 + th, x0:x0 + tw]; region[m] = img[m]
 
 # ------------------------------------------------------------------ tree
 f6 = lambda v: round(float(v), 4)

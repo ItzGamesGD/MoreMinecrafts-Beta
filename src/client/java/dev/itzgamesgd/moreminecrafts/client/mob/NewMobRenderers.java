@@ -55,5 +55,21 @@ public final class NewMobRenderers {
                 if (i < 7) tail = tail.getChild("tail" + (i + 1));
             }
         });
+        BbMobRenderer.register(NewMobEntities.CRIMSON_PYRE_EXECUTIONER, "crimson_pyre_executioner", "crimson_pyre_executioner", 0.9F, (m, s) -> {
+            ModelPart root = m.part("root"), body = root.getChild("body");
+            root.getChild("leg_right").xRot = walk(s, 0, 0.7F);
+            root.getChild("leg_left").xRot = walk(s, (float) Math.PI, 0.7F);
+            body.getChild("arm_right").xRot = walk(s, (float) Math.PI, 0.45F);
+            body.getChild("arm_left").xRot = walk(s, 0, 0.45F);
+            look(body.getChild("head"), s, 0.6F);
+        });
+        BbMobRenderer.register(NewMobEntities.ABYSSAL_TRIDENT_GUARD, "abyssal_trident_guard", "abyssal_trident_guard", 0.8F, (m, s) -> {
+            ModelPart hips = m.part("root", "hips_bone"), torso = hips.getChild("torso_bone");
+            hips.getChild("leg_upper_right_bone").xRot = walk(s, 0, 0.7F);
+            hips.getChild("leg_upper_left_bone").xRot = walk(s, (float) Math.PI, 0.7F);
+            torso.getChild("arm_upper_right_bone").xRot = walk(s, (float) Math.PI, 0.45F);
+            torso.getChild("arm_upper_left_bone").xRot = walk(s, 0, 0.45F);
+            look(torso.getChild("head_bone"), s, 0.6F);
+        });
     }
 }
