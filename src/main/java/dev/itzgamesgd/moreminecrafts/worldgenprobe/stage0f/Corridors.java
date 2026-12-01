@@ -196,6 +196,7 @@ public final class Corridors {
                     int ns = n.s + 1;
                     if (ns + cave.h(nx, nz) > PATH_CAP) continue;           // cannot reach any cave within the cap from here
                     if (!boxOk(t, nx, nz, ny, h, ns, cx, cz, blocked, R)) continue;
+                    if (overlapsOwnRoute(n, nx, nz, ny, h, ns)) continue;
                     Node m = new Node();
                     m.x = nx; m.z = nz; m.y = ny; m.h = h; m.s = ns; m.dy = dy; m.prev = n; m.seq = seq++;
                     m.ld = dy == 0 ? 0 : dy > 0 ? 1 : 2;
@@ -209,6 +210,29 @@ public final class Corridors {
         }
         R.reason = "NO_CAVE_WITHIN_PATH_CAP";
         return R;
+    }
+
+    /**
+     * True when the cross-section of a new cell would delete the floor of a cell already on this path (or have its own floor deleted by it). Cells carve their air box in a later
+     * phase than floors are written, so a floor tile that lies inside another cell's air box is lost. The existing corner rule keeps neighbouring cells level; this also stops the
+     * path from doubling back beside itself (two turns in a row), which produced 5-11 missing floor cells in the arenas that ended QUARANTINED.
+     */
+    static boolean overlapsOwnRoute(Node prev, int x, int z, int yf, int h, int s) {
+        for (Node a = prev; a != null; a = a.prev)
+            if (crossSectionsConflict(a.x, a.z, a.y, a.h, a.s, x, z, yf, h, s)) return true;
+        return false;
+    }
+
+    /** Cross-sections (a line of width {@code widthAt(s)} across the heading, floor row at yf, air box above it) of two cells that share a column and where one floor lies inside the other's air box. */
+    static boolean crossSectionsConflict(int x1, int z1, int y1, int h1, int s1, int x2, int z2, int y2, int h2, int s2) {
+        int half1 = widthAt(s1) / 2, half2 = widthAt(s2) / 2;
+        boolean xAxis1 = (h1 & 1) == 0, xAxis2 = (h2 & 1) == 0;       // even headings run along z, so their cross-section extends along x
+        int a0 = xAxis1 ? x1 - half1 : x1, a1 = xAxis1 ? x1 + half1 : x1, b0 = xAxis1 ? z1 : z1 - half1, b1 = xAxis1 ? z1 : z1 + half1;
+        int c0 = xAxis2 ? x2 - half2 : x2, c1 = xAxis2 ? x2 + half2 : x2, d0 = xAxis2 ? z2 : z2 - half2, d1 = xAxis2 ? z2 : z2 + half2;
+        if (a1 < c0 || c1 < a0 || b1 < d0 || d1 < b0) return false;   // no shared column
+        boolean floor2InBox1 = y2 >= y1 + 1 && y2 <= y1 + heightAt(s1);
+        boolean floor1InBox2 = y1 >= y2 + 1 && y1 <= y2 + heightAt(s2);
+        return floor2InBox1 || floor1InBox2;
     }
 
     /** All cells of the cross-section must be placeable: never PROTECTED/UNKNOWN, outside the arena body and other corridors. */
