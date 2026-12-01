@@ -951,3 +951,33 @@ Items 7 and 8 are settled. Item 9 (parent assignment of the added branch quests)
 `cmb.long_shot_25` → 5장 W1; `cmb.mace_smash_10` → 5장 W3.
 
 **Notes.** No dependency cycle exists: parents are either earlier ladder rungs or quests of equal or earlier stage. `frm.first_capture` and `frm.capture_10` stay unregistered until the Knowledge K51 gate is resolved.
+
+## Z7. XP Quest final audit — fishing tab placement (2026-11-30)
+
+**Authority:** owner approval ("승인") of the fishing-tab placement proposal, which resumes the review put on hold in section M. Design-decision log only; no catalog, code, registration, test or live acceptance change.
+
+### Approved
+- **Placement.** The 14 held fishing quests are placed as branches off the chapter 1 fishing quests (S1 첫 낚시, S2 민물 도감, S3 첫 판매). Quest XP stays at the original catalog values (section Z5: added-quest XP is not reduced), so the planned total grows by 12,600 raw XP to about **428,600**.
+
+| 장 | 퀘스트 (XP) | 부모 |
+|---|---|---|
+| 2장 | fsh.first_module (250) | 1장 S1 |
+| 2장 | fsh.grade_four (500) | fsh.first_module |
+| 2장 | fsh.sale_64 (500) | 1장 S3 |
+| 4장 | fsh.water_biomes_8 (500) | 1장 S2 |
+| 4장 | fsh.tier3_rig (500) | fsh.first_module |
+| 4장 | fsh.multi_catch (450) | fsh.first_module |
+| 4장 | fsh.fish_trap (500) | 1장 S1 |
+| 5장 | fsh.grade_five (750) | fsh.grade_four |
+| 5장 | fsh.ocean_trio (850) | fsh.water_biomes_8 |
+| 5장 | fsh.giant_catch (1,100) | fsh.grade_five |
+| 6장 누적 기록 (seventh ladder; first rung under 6장 P2) | fsh.catch_500 (1,100) → fsh.emerald_500 (1,100) → fsh.full_catalogue (1,350) → fsh.grade_five_5 (3,150) | previous rung |
+
+- **`xpq.fsh.ocean_trio` wording fix.** The objective names the catchable species: **yellowfin tuna (황다랑어), swordfish and blue marlin**. The earlier "참다랑어" text did not match the species roster or the catalog tracker.
+- **`xpq.fsh.fish_trap` is re-classed from FUTURE to NOW pending tests**, because the Fish Trap block and its loot table exist (the same rule as section X, V6). It still registers only after its own automated test passes.
+
+### Still held (section M prerequisites stand)
+All 14 fishing quests stay **unregistered** (VERIFY) until the review prerequisites of section M are met: minigame flow validated in gameplay, fishing UI crash repaired and regression-tested, modules, grades, species and rewards verified against the actual mechanics, and server-authoritative tracking with live acceptance. Specific target values wait for: the fish-sale emerald conversion (`emerald_500`), the final species roster (`full_catalogue`, currently 12), and the per-species length distributions (`giant_catch`).
+
+### Effect on the checklist
+The fishing review is resumed and the fishing quests are placed. The quest-roster items of the final audit are settled; the only item left is whether to record the implementation-prep tracker list in the repository.
