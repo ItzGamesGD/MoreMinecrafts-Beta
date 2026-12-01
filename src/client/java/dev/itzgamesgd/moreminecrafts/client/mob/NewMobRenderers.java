@@ -1,0 +1,59 @@
+package dev.itzgamesgd.moreminecrafts.client.mob;
+
+import dev.itzgamesgd.moreminecrafts.mob.NewMobEntities;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+
+/** Registers renderers and placeholder animations (walk cycle, idle sway) for the custom-geometry mob roster. */
+public final class NewMobRenderers {
+    private NewMobRenderers() {}
+
+    private static final float DEG = (float) Math.PI / 180F;
+
+    private static float walk(LivingEntityRenderState s, float phase, float amp) {
+        return (float) Math.cos(s.walkAnimationPos * 0.5F + phase) * amp * Math.min(1.0F, s.walkAnimationSpeed * 2.0F);
+    }
+
+    private static void look(ModelPart head, LivingEntityRenderState s, float k) {
+        head.yRot = s.yRot * DEG * k;
+        head.xRot = s.xRot * DEG * k;
+    }
+
+    public static void register() {
+        BbMobRenderer.register(NewMobEntities.BASALT_COLOSSUS_GOLEM, "basalt_colossus_golem", "basalt_colossus", 1.2F, (m, s) -> {
+            ModelPart root = m.part("root"), body = root.getChild("body");
+            root.getChild("leg_left").xRot = walk(s, 0, 0.7F);
+            root.getChild("leg_right").xRot = walk(s, (float) Math.PI, 0.7F);
+            body.getChild("arm_left").xRot = walk(s, (float) Math.PI, 0.5F);
+            body.getChild("arm_right").xRot = walk(s, 0, 0.5F);
+            look(body.getChild("head"), s, 0.6F);
+        });
+        BbMobRenderer.register(NewMobEntities.ABYSSAL_CRAB_JUGGERNAUT, "abyssal_crab_juggernaut", "abyssal_crab_juggernaut", 1.6F, (m, s) -> {
+            ModelPart body = m.part("root", "body");
+            float idle = (float) Math.sin(s.ageInTicks * 0.08F) * 0.04F;
+            body.getChild("claw_left").xRot = idle + walk(s, 0, 0.25F);
+            body.getChild("claw_right").xRot = -idle + walk(s, (float) Math.PI, 0.25F);
+            body.getChild("leg_front_left").xRot = walk(s, 0, 0.6F);
+            body.getChild("leg_rear_right").xRot = walk(s, 0, 0.6F);
+            body.getChild("leg_front_right").xRot = walk(s, (float) Math.PI, 0.6F);
+            body.getChild("leg_rear_left").xRot = walk(s, (float) Math.PI, 0.6F);
+        });
+        BbMobRenderer.register(NewMobEntities.MAGMA_WYRM_GUARD, "magma_wyrm_guard", "magma_wyrm_guard", 1.4F, (m, s) -> {
+            ModelPart body = m.part("root", "body");
+            body.getChild("fl_right").xRot = walk(s, 0, 0.6F);
+            body.getChild("fl_left").xRot = walk(s, (float) Math.PI, 0.6F);
+            body.getChild("hl_right").xRot = walk(s, (float) Math.PI, 0.6F);
+            body.getChild("hl_left").xRot = walk(s, 0, 0.6F);
+            ModelPart neck1 = body.getChild("neck1"), neck2 = neck1.getChild("neck2"), neck3 = neck2.getChild("neck3");
+            neck1.xRot = (float) Math.sin(s.ageInTicks * 0.07F) * 0.03F;
+            look(neck3.getChild("head"), s, 0.5F);
+            body.getChild("wing_right").zRot = (float) Math.sin(s.ageInTicks * 0.1F) * 0.06F;
+            body.getChild("wing_left").zRot = -(float) Math.sin(s.ageInTicks * 0.1F) * 0.06F;
+            ModelPart tail = body.getChild("tail1");
+            for (int i = 1; i <= 7; i++) {
+                tail.yRot = (float) Math.sin(s.ageInTicks * 0.1F - i * 0.5F) * 0.12F;
+                if (i < 7) tail = tail.getChild("tail" + (i + 1));
+            }
+        });
+    }
+}

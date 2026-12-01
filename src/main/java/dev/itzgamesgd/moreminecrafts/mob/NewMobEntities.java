@@ -12,6 +12,8 @@ import net.minecraft.world.entity.MobCategory;
 /** Entity types for the sea/nether custom-geometry mob roster. Currently preview stubs only (see each class). */
 public final class NewMobEntities {
     public static final EntityType<BasaltColossusGolem> BASALT_COLOSSUS_GOLEM;
+    public static final EntityType<PreviewMonster> ABYSSAL_CRAB_JUGGERNAUT;
+    public static final EntityType<PreviewMonster> MAGMA_WYRM_GUARD;
 
     static {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("basalt_colossus_golem"));
@@ -19,11 +21,22 @@ public final class NewMobEntities {
                 EntityType.Builder.<BasaltColossusGolem>of(BasaltColossusGolem::new, MobCategory.MONSTER)
                         .sized(1.8F, 2.8F).eyeHeight(2.45F).fireImmune().clientTrackingRange(10).noLootTable()
                         .build(key));
+        ResourceKey<EntityType<?>> crabKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("abyssal_crab_juggernaut"));
+        ABYSSAL_CRAB_JUGGERNAUT = Registry.register(BuiltInRegistries.ENTITY_TYPE, crabKey,
+                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
+                        .sized(3.0F, 3.5F).eyeHeight(3.2F).clientTrackingRange(10).noLootTable().build(crabKey));
+        ResourceKey<EntityType<?>> wyrmKey = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id("magma_wyrm_guard"));
+        MAGMA_WYRM_GUARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, wyrmKey,
+                EntityType.Builder.<PreviewMonster>of(PreviewMonster::new, MobCategory.MONSTER)
+                        .sized(2.0F, 3.0F).eyeHeight(2.6F).fireImmune().clientTrackingRange(10).noLootTable().build(wyrmKey));
     }
 
     private NewMobEntities() {}
 
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(BASALT_COLOSSUS_GOLEM, BasaltColossusGolem.createAttributes());
+        // Placeholder preview attributes, not approved design values.
+        FabricDefaultAttributeRegistry.register(ABYSSAL_CRAB_JUGGERNAUT, PreviewMonster.createAttributes(95.0, 9.0, 0.23, 0.8));
+        FabricDefaultAttributeRegistry.register(MAGMA_WYRM_GUARD, PreviewMonster.createAttributes(110.0, 9.0, 0.29, 0.75));
     }
 }

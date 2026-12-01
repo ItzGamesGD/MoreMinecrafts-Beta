@@ -9,6 +9,8 @@ on:
     paths:
       - ".github/workflows/mob-model-capture.yml"
       - "scripts/visual_validation/capture_mob_models.sh"
+      - "scripts/visual_validation/capture_mob_scenes.sh"
+      - "tools/mob-models/**"
       - "src/client/java/dev/itzgamesgd/moreminecrafts/client/mob/**"
       - "src/main/java/dev/itzgamesgd/moreminecrafts/mob/**"
       - "src/main/resources/assets/moreminecrafts/models/entity/**"
@@ -22,7 +24,7 @@ jobs:
   mob-model-capture:
     name: mob-model-capture
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -77,7 +79,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          MOREMINECRAFTS_VISUAL_VALIDATION=1 setsid timeout 1500s ./gradlew -I scripts/visual_validation/visual-validation.init.gradle runServer --args="--safeMode" > mob-capture-results/server.log 2>&1 &
+          MOREMINECRAFTS_VISUAL_VALIDATION=1 setsid timeout 2400s ./gradlew -I scripts/visual_validation/visual-validation.init.gradle runServer --args="--safeMode" > mob-capture-results/server.log 2>&1 &
           server_pid=$!
           cleanup() {
             kill -TERM -- "-$server_pid" 2>/dev/null || true
@@ -101,38 +103,8 @@ jobs:
             exit 1
           fi
 
-          python3 scripts/visual_validation/rcon.py \
-            "setworldspawn 0 64 12" \
-            "forceload add -12 -12 12 18" \
-            "time set noon" \
-            "weather clear 1000000" \
-            "fill -12 63 -12 12 63 18 minecraft:smooth_stone" \
-            "fill -12 64 -12 12 80 18 minecraft:air" \
-            "fill -12 64 -12 12 70 -12 minecraft:stone_bricks"
-          sleep 3
-
-          # Scene A: front / three-quarter / back, side by side, ~4-5 blocks from the camera.
-          python3 scripts/visual_validation/rcon.py \
-            "summon moreminecrafts:basalt_colossus_golem -3.5 64 8.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[40f,0f]}" \
-            "summon moreminecrafts:basalt_colossus_golem 0.5 64 8.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[0f,0f]}" \
-            "summon moreminecrafts:basalt_colossus_golem 4.5 64 8.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}"
-          sleep 2
-          rm -rf run/screenshots
-          printf 'guiScale:2\ntutorialStep:none\nlang:en_us\n' > run/options.txt
-          bash scripts/visual_validation/capture_mob_models.sh \
-            mob-capture-results 127.0.0.1:25565 MobCaptureA basalt_colossus_row.png "0.5 64 13.5" \
-            || echo "scene A capture failed"
-
-          # Scene B: single front close-up.
-          python3 scripts/visual_validation/rcon.py "kill @e[type=moreminecrafts:basalt_colossus_golem]"
-          sleep 1
-          python3 scripts/visual_validation/rcon.py \
-            "summon moreminecrafts:basalt_colossus_golem 0.5 64 9.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[0f,0f]}"
-          sleep 2
-          rm -rf run/screenshots
-          bash scripts/visual_validation/capture_mob_models.sh \
-            mob-capture-results 127.0.0.1:25565 MobCaptureB basalt_colossus_closeup.png "0.5 64 13.0" \
-            || echo "scene B capture failed"
+          # One screenshot per mob: front / three-quarter / back side by side (see capture_mob_scenes.sh).
+          bash scripts/visual_validation/capture_mob_scenes.sh mob-capture-results
 
       - name: Upload screenshots and diagnostics
         if: always()

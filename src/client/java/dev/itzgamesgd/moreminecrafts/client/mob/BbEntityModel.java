@@ -12,11 +12,14 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
 /**
- * Builds a vanilla {@link LayerDefinition} from the box-UV JSON produced by tools/mob-models/build_*.py.
+ * Builds a vanilla {@link LayerDefinition} from the box-UV JSON produced by tools/mob-models/*.py.
  * Every cube becomes its own child part (c0, c1, ...) so per-cube pivots and rotations are preserved.
+ * If the JSON has "scale" != 1, geometry was authored scale times larger (to keep texture density) and the
+ * mesh is scaled back down here.
  */
 final class BbEntityModel {
     private BbEntityModel() {}
@@ -27,7 +30,9 @@ final class BbEntityModel {
             JsonObject json = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             MeshDefinition mesh = new MeshDefinition();
             addPart(mesh.getRoot(), json.getAsJsonObject("root"));
-            return LayerDefinition.create(mesh, json.get("texture_width").getAsInt(), json.get("texture_height").getAsInt());
+            LayerDefinition layer = LayerDefinition.create(mesh, json.get("texture_width").getAsInt(), json.get("texture_height").getAsInt());
+            float scale = json.has("scale") ? json.get("scale").getAsFloat() : 1.0F;
+            return scale == 1.0F ? layer : layer.apply(MeshTransformer.scaling(1.0F / scale));
         } catch (IOException e) {
             throw new IllegalStateException("Cannot read model resource " + resourcePath, e);
         }
