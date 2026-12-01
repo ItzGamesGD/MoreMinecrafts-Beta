@@ -295,10 +295,6 @@ public final class St05Stage0FLive {
         long id = Long.parseUnsignedLong(r.id(), 16);
         long t1 = System.nanoTime();
         ConstructionPlanner.Result pr = ConstructionPlanner.plan(snap.grid, id, r.cx(), r.cz(), r.floorY(), boxes);
-        ConstructionPlanner.Result alt = ConstructionPlanner.planAlt(snap.grid, id, r.cx(), r.cz(), r.floorY(), boxes);
-        System.err.println("[ST05-NATURAL] candset id=" + r.id() + " center=" + r.cx() + "," + r.cz()
-            + " cur=" + (pr.chosen == null ? "NOFIT" : "floorY=" + pr.chosen.floorY + " score=" + pr.chosen.scoreMilli + " ok=" + pr.cands.stream().filter(x -> x.ok).count())
-            + " alt=" + (alt.chosen == null ? "NOFIT" : "shift=" + ConstructionPlanner.ALT_CANDS[alt.chosen.idx][0] + "," + ConstructionPlanner.ALT_CANDS[alt.chosen.idx][1] + " floorY=" + alt.chosen.floorY + " score=" + alt.chosen.scoreMilli + " ok=" + alt.cands.stream().filter(x -> x.ok).count()));
         d.put("planning_ms", (System.nanoTime() - t1) / 1_000_000);
         List<Object> cs = new ArrayList<>();
         for (ConstructionPlanner.Cand c : pr.cands) {
