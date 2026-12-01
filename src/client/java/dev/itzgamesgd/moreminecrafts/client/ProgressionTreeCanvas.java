@@ -642,7 +642,9 @@ public final class ProgressionTreeCanvas {
             if (level == QuestLevelOfDetail.Level.SUB_BRANCH) {
                 String status = preview == null ? "NOW" : preview.statusOf(node.id());
                 boolean complete = quest != null && quest.complete();
-                int fill = quest != null && quest.claimed() ? 0xFF55CC88 : complete ? 0xFFD8B04C : "FUTURE".equals(status) ? 0xFF4A463E : 0xFF9C968A;
+                boolean locked = preview == null && quest != null && !quest.claimed()
+                        && ProgressionClientApi.questLock(node.id()) != dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE;
+                int fill = quest != null && quest.claimed() ? 0xFF55CC88 : complete ? (locked ? 0xFF8A7A5A : 0xFFD8B04C) : "FUTURE".equals(status) ? 0xFF4A463E : 0xFF9C968A;
                 int half = MARKER_SIZE / 2;
                 graphics.fill(sx - half, sy - half, sx + half, sy + half, fill);
                 if ("VERIFY".equals(status)) graphics.outline(sx - half - 1, sy - half - 1, MARKER_SIZE + 2, MARKER_SIZE + 2, 0xFFC8A040);
@@ -1103,7 +1105,9 @@ public final class ProgressionTreeCanvas {
         graphics.item(icon, -8, -8);
         graphics.pose().popMatrix();
         if (quest != null && quest.complete()) {
-            int color = quest.claimed() ? 0xFF55CC88 : 0xFFFFCC44;
+            boolean locked = !quest.claimed() && preview == null && ProgressionClientApi.questLock(node.id())
+                    != dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE;
+            int color = quest.claimed() ? 0xFF55CC88 : locked ? 0xFF8A7A5A : 0xFFFFCC44;
             graphics.outline(left, top, size, size, color);
             graphics.fill(left + size - 6, top, left + size, top + 6, color);
         }
@@ -1258,8 +1262,26 @@ public final class ProgressionTreeCanvas {
                 questTitle(quest), quest.progress(), quest.target()).withStyle(ChatFormatting.WHITE), false));
         rows.add(new TooltipRow(Component.translatable("moreminecrafts.ui.quest.reward", quest.rewardRawXp())
                 .withStyle(ChatFormatting.GOLD), false));
+        var rewardSpec = dev.itzgamesgd.moreminecrafts.progression.XpQuestCatalogData.catalog().quests().stream()
+                .filter(spec -> spec.id().equals(quest.id())).findFirst().orElse(null);
+        if (rewardSpec != null && !rewardSpec.itemRewards().isEmpty()) {
+            var names = new StringBuilder();
+            for (var reward : rewardSpec.itemRewards()) {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getOptional(net.minecraft.resources.Identifier.parse(reward.item()));
+                if (item.isEmpty()) continue;
+                if (!names.isEmpty()) names.append(", ");
+                names.append(reward.count()).append("x ").append(new ItemStack(item.get()).getHoverName().getString());
+            }
+            if (!names.isEmpty()) rows.add(new TooltipRow(Component.translatable("moreminecrafts.ui.quest.reward_items",
+                    names.toString()).withStyle(ChatFormatting.GOLD), false));
+        }
         if (preview == null) {
+            var lock = quest.claimed() ? dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE
+                    : ProgressionClientApi.questLock(quest.id());
             String state = quest.claimed() ? "claimed" : ProgressionClientApi.claimPending(quest.id()) ? "pending"
+                    : lock == dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.PARENT ? "locked_parent"
+                    : lock == dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.CHAPTER ? "locked_chapter"
                     : quest.complete() ? "claim" : "incomplete";
             rows.add(new TooltipRow(Component.translatable("moreminecrafts.ui.quest." + state)
                     .withStyle(quest.claimed() ? ChatFormatting.GREEN : ChatFormatting.YELLOW), false));

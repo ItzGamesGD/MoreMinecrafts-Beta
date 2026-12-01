@@ -20,7 +20,7 @@ final class QuestWitherSkullQuestTest {
 
     @Test void approvedIdentityAndRewardAreUnchanged() {
         assertEquals(3, SPEC.target());
-        assertEquals(1_100, SPEC.rewardRawXp());
+        assertEquals(1_500, SPEC.rewardRawXp(), "chapter 6 allocation (OWNER_DECISIONS Z3)");
         assertEquals("NOW", SPEC.status());
         assertEquals("counter", SPEC.tracker().kind());
         assertEquals(QUEST_KEY, SPEC.tracker().key());

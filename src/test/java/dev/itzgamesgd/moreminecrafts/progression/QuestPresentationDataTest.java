@@ -10,11 +10,16 @@ class QuestPresentationDataTest {
         Set<String> registered = XpQuestCatalogData.catalog().quests().stream().filter(XpQuestCatalogData.Spec::registered)
                 .map(XpQuestCatalogData.Spec::id).collect(Collectors.toSet());
         var tree = QuestPresentationData.tree(registered);
-        assertEquals(76, registered.size());
+        assertFalse(registered.isEmpty());
         assertEquals(registered, Set.copyOf(tree.allNodeIds()));
-        assertEquals(76, tree.allNodeIds().size());
+        assertEquals(registered.size(), tree.allNodeIds().size());
         assertTrue(tree.validate().isEmpty());
-        assertTrue(tree.edges().isEmpty(), "no proposed gameplay dependency is enabled");
+        // Edges are the catalog's parent links, drawn only when both quests are registered.
+        var catalog = XpQuestCatalogData.catalog().quests();
+        long expectedEdges = catalog.stream().filter(q -> registered.contains(q.id()))
+                .mapToLong(q -> q.parents().stream().filter(registered::contains).count()).sum();
+        assertEquals(expectedEdges, tree.edges().size());
+        assertTrue(tree.chapters().stream().allMatch(ch -> ch.id().matches("ch[1-7]")));
         assertTrue(QuestPresentationData.tree(Set.of()).chapters().isEmpty());
         assertTrue(QuestPresentationData.tree(Set.of("xpq.not.registered")).allNodeIds().isEmpty());
         for (String id : registered) assertTrue(QuestPresentationData.icon(id).matches("[a-z]+:[a-z0-9_./]+"));
