@@ -981,3 +981,44 @@ All 14 fishing quests stay **unregistered** (VERIFY) until the review prerequisi
 
 ### Effect on the checklist
 The fishing review is resumed and the fishing quests are placed. The quest-roster items of the final audit are settled; the only item left is whether to record the implementation-prep tracker list in the repository.
+
+## Z8. XP Quest implementation-preparation list (2026-12-01)
+
+**Status:** work list compiled at the owner's request ("다음 작업 승인") from sections Q to Z7. It records **no new design decision** and does not authorise implementation: implementation, catalog changes and registration need a separate approval, and each quest still registers only after its own automated test passes. This closes final-audit checklist item 6.
+
+### 1. New trackers (about 36 kinds; structure entry is one parameterised tracker)
+| Area | Trackers |
+|---|---|
+| Chapters 1–2 | smelted-output collection, iron-or-better armor worn, blaze rod gain, Eye of Ender crafting, dimension entry, Ender Dragon kill (rematch included), first Book Option application |
+| Shared | structure entry (stronghold, End City, End Ship, Pyramid, Pillager Headquarters, Woodland Mansion, floating ruins, sky temple, sky tower, Colosseum, ...) |
+| Chapter 3 | End Gateway pass, successful chorus-fruit teleport, End City tower-top reach, Shulker kills per visit, Elytra glide distance and firework boost |
+| Chapter 4 | villager level, map acquisition, bounty contract accept and complete, Hero of the Village, raid wins (Bad Omen included), qualified kills inside a structure |
+| Chapter 5 | Etherium chain (ore, shard, ingot), sky island region, vault opening by type, elemental core acquisition, T2 weapon craft, enhance and enchant-tree nodes, 60-second kill window, death-free Trial Chamber completion, sky tower summit, Warden not awakened, kills with the T2 active skill, Wind Bow kills at 30+ blocks, Earth Mace smash kills |
+| Chapter 6 | Wither kill (deaths, elapsed time, dimension), Beacon level, simultaneous presence of both bosses in one dimension, Ocean Monument clearance and time from entry |
+| Chapter 7 | all ST-05 trackers (entry, rounds, central vault, no downed player, 30-minute limit, solo, three attempts, round-7 boss) |
+| Fishing | grade IV and V catches, grade V on five species, length at 90% of the species maximum, Multi Catch, Reel/Minnow/Crankbait tier checks, fish trap output (existing: catch counter, fish sold counter, species-caught set) |
+
+### 2. Quests that reuse an existing Knowledge counter (count-style tracker needed)
+K1 ore types, K45 Endermen, K57 gliding, K60 structures, K61 villager trades, K64 and K65 potions. A counter stops at its largest target, so a reusing objective needs a matching "count" tracker.
+
+### 3. Items to verify before the dependent quests register
+- **S6 Sky Feather route (blocks chapter 5, and therefore chapters 6 and 7 through the unlock chain).** The audit file `IMPLEMENTATION_GAPS.md` records Sky Tower vaults giving no Sky Feather or Gale Shard, but the code now has a vault reward mixin and a rooftop vault; whether feathers actually drop is **not verified** (the sandbox could not run the Gradle tests, so `SkyTowerVaultRewardsTest` and the Sky Islands GameTests are NOT RUN, and no in-game check was possible). Run both and confirm in game; update the audit file when settled.
+- Earth Mace needs a vanilla Heavy Core (believed to be a rare ominous-vault reward).
+- Which cartographer level sells the Woodland Explorer Map (affects 4장 M2).
+- Whether `xpq.cmb.bandits_20` counts only Pillager Headquarters mobs.
+- Ocean Monument clear (B2) and three monuments (B4) are VERIFY.
+- Warden-not-awakened detection (fall back to "zero shrieker activations").
+- Knowledge K51 gate for the two capture quests.
+- Chapter 7 is entirely VERIFY (ST-05 worldgen, map route, live validation).
+- Provisional timers: Wither 5 minutes, Monument 10 minutes, Colosseum 30 minutes.
+- Fishing: all review prerequisites of section M, plus the emerald conversion, the final species roster and the length distributions.
+
+### 4. System work that belongs to the same redesign
+- Ordered claiming (a quest is claimable only after its predecessors are claimed) and chapter unlocking by the designated clear quest.
+- Item rewards inside the claim transaction (inventory-full rule and rollback), using the provisional reward table of section Y.
+- Persistent raw-XP balance with no death loss; every former level cost converted at 10 raw XP per level; anvil rename 10; Equipment Maintenance floor 10; Book Option reset 1,000; XP shown as raw XP.
+- Catalog rebuild for the roster (about 267 quests plus the fishing placement), reuse of old IDs (DUP) with target differences settled per quest, migration review for identifiers that contain a count (no player migration, section X).
+- More XP sinks (owner direction of section Z5; sinks not yet designed).
+
+### 5. Suggested order and tests
+Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 7 wait for the section 3 verification items. Every quest needs its own automated test before registration.
