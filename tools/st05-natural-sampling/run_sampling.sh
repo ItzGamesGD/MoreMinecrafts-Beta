@@ -62,6 +62,7 @@ PROPS
   done
   stop_server "$gpid"
   cp -r "$rec"/. "$out/records/" 2>/dev/null || echo "seed $seed: NO RECORDS (see $out/server_A.log)"
+  [ "${KEEP_CONSTRUCTION:-0}" = "1" ] && cp -r "$natural/construction" "$out/construction" 2>/dev/null || true   # local diagnosis only: journals and plans are not uploaded by CI
   echo "phase=A seconds=$(( $(date +%s) - t0 )) max_rss_kb=$maxrss regions=$(find "$out/records" -name 'r_*.txt' | wc -l)" >> "$out/metrics.txt"
 
   # ---- phase B / C: build every reservation, then prove that a restart changes nothing
