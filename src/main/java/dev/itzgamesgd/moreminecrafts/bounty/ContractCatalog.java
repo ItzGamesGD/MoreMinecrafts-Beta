@@ -75,6 +75,8 @@ public final class ContractCatalog {
 
     /** Moreminecrafts hostile mobs for ordinary pools. */
     public static final List<Mob> MM_ORDINARY_MOBS = List.of(
+            new Mob("moreminecrafts:coral_crested_harpooner", Dimension.OVERWORLD, Strength.ORDINARY),
+            new Mob("moreminecrafts:ember_blaze_hound", Dimension.NETHER, Strength.ORDINARY),
             new Mob("moreminecrafts:swamp_zombie", Dimension.OVERWORLD, Strength.ORDINARY),
             new Mob("moreminecrafts:cave_zombie", Dimension.OVERWORLD, Strength.ORDINARY),
             new Mob("moreminecrafts:frozen_zombie", Dimension.OVERWORLD, Strength.ORDINARY),
@@ -105,6 +107,13 @@ public final class ContractCatalog {
 
     /** Approved strong MM roster (Decision A). */
     public static final List<Mob> MM_STRONG_MOBS = List.of(
+            // Elites: rare (1 in 50 chunks), so their contract minimum tier is ADVANCED.
+            new Mob("moreminecrafts:abyssal_trident_guard", Dimension.OVERWORLD, Strength.STRONG, ContractData.Tier.ADVANCED),
+            new Mob("moreminecrafts:abyssal_crab_juggernaut", Dimension.OVERWORLD, Strength.STRONG, ContractData.Tier.ADVANCED),
+            new Mob("moreminecrafts:basalt_colossus_golem", Dimension.NETHER, Strength.STRONG, ContractData.Tier.ADVANCED),
+            new Mob("moreminecrafts:crimson_pyre_executioner", Dimension.NETHER, Strength.STRONG, ContractData.Tier.ADVANCED),
+            new Mob("moreminecrafts:magma_wyrm_guard", Dimension.NETHER, Strength.STRONG, ContractData.Tier.ADVANCED),
+            new Mob("moreminecrafts:magma_core_siege_golem", Dimension.NETHER, Strength.STRONG, ContractData.Tier.ADVANCED),
             new Mob("moreminecrafts:large_zombie", Dimension.OVERWORLD, Strength.STRONG),
             new Mob("moreminecrafts:armored_skeleton", Dimension.OVERWORLD, Strength.STRONG),
             new Mob("moreminecrafts:lesser_wither_skeleton", Dimension.NETHER, Strength.STRONG),

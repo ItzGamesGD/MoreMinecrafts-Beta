@@ -27,19 +27,17 @@ public final class NewMobEntities {
     public static final EntityType<EliteMob> EMBER_BLAZE_HOUND = type("ember_blaze_hound", 1.3F, 1.6F, 1.3F, true);
 
     /**
-     * Entity ids of this roster. Until the owner decides otherwise they are NOT part of the registry-driven bestiary
-     * quest nor the contract roster accounting (both enumerate the namespace), so those paths skip them via
-     * {@link #isRosterType(EntityType)}.
+     * The six elites. They are excluded from the ordinary bestiary (they get their own elite bestiary) but are included
+     * in contracts as strong targets. The two regular roster mobs (harpooner, blaze hound) count in the ordinary bestiary.
      */
-    public static final java.util.Set<String> ROSTER_IDS = java.util.Set.of(
+    public static final java.util.Set<String> ELITE_IDS = java.util.Set.of(
             "moreminecrafts:basalt_colossus_golem", "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:magma_wyrm_guard",
-            "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem",
-            "moreminecrafts:coral_crested_harpooner", "moreminecrafts:ember_blaze_hound");
+            "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem");
 
     private NewMobEntities() {}
 
-    public static boolean isRosterType(EntityType<?> type) {
-        return ROSTER_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+    public static boolean isElite(EntityType<?> type) {
+        return ELITE_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
     }
 
     private static EntityType<EliteMob> type(String id, float width, float height, float eye, boolean fireImmune) {

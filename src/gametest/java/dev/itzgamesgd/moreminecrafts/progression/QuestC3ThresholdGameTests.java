@@ -36,7 +36,7 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
 
     private static List<EntityType<?>> monsters(String namespace) {
         return BuiltInRegistries.ENTITY_TYPE.stream().filter(t -> t.getCategory() == MobCategory.MONSTER)
-                .filter(t -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isRosterType(t))
+                .filter(t -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(t))
                 .filter(t -> namespace.isEmpty() || BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals(namespace))
                 .toList();
     }

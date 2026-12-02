@@ -430,10 +430,10 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
                 .filter(t -> t.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .map(BuiltInRegistries.ENTITY_TYPE::getKey)
                 .filter(k -> k.getNamespace().equals("moreminecrafts"))
-                .filter(k -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.ROSTER_IDS.contains(k.toString())).sorted().toList();
+                .filter(k -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.ELITE_IDS.contains(k.toString())).sorted().toList();
         System.out.println("QUEST_BESTIARY_AUDIT monster-category MoreMinecrafts types=" + custom.size() + " " + custom);
-        // 37 audited roster types plus Tomb Guardian and Immortal Gladiator (existing registry-driven bestiary rule).
-        ctx.assertTrue(custom.size() == 39, "the actual registry contains all 39 Monster-category MoreMinecrafts types: " + custom.size());
+        // 37 audited types, Tomb Guardian, Immortal Gladiator, and the two regular roster mobs (harpooner, blaze hound). Elites use their own bestiary.
+        ctx.assertTrue(custom.size() == 41, "the actual registry contains all 41 Monster-category MoreMinecrafts types: " + custom.size());
         for (String missing : List.of("small_cave_spider", "swamp_cave_spider"))
             ctx.assertTrue(!BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("moreminecrafts:" + missing)),
                     "cave_dwellers lists an id that is not registered: " + missing);
@@ -535,10 +535,10 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
         List<EntityType<?>> monsters = BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
-                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isRosterType(type))
+                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type))
                 .sorted(java.util.Comparator.comparing(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()))
                 .toList();
-        ctx.assertTrue(monsters.size() == 39, "the live registry supplies all 39 eligible bestiary types");
+        ctx.assertTrue(monsters.size() == 41, "the live registry supplies all 41 eligible bestiary types");
         for (EntityType<?> type : monsters.subList(0, 25)) setKills(hunter, type, 3);
         setKills(hunter, monsters.getFirst(), 99);
         setKills(hunter, mm("cave_bat"), 5);
@@ -550,12 +550,12 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
         ctx.assertTrue(state.get(XpQuestTracking.targetStatusKey("xpq.cmb.bestiary_25",
                         BuiltInRegistries.ENTITY_TYPE.getKey(monsters.getFirst()).toString())) == 1
                         && state.get(XpQuestTracking.targetStatusKey("xpq.cmb.bestiary_25", "moreminecrafts:cave_bat")) == 0,
-                "all 39 monster statuses are player-specific and cave_bat remains outside bestiary");
+                "all 41 monster statuses are player-specific and cave_bat remains outside bestiary");
         var bestiaryRow = ProgressionScreenData.quests(state, "combat").stream()
                 .filter(row -> row.id().equals("xpq.cmb.bestiary_25")).findFirst().orElseThrow();
-        ctx.assertTrue(bestiaryRow.groups().size() == 1 && bestiaryRow.groups().getFirst().targets().size() == 39
+        ctx.assertTrue(bestiaryRow.groups().size() == 1 && bestiaryRow.groups().getFirst().targets().size() == 41
                         && bestiaryRow.groups().getFirst().targets().stream().filter(ProgressionScreenData.QuestTarget::complete).count() == 25,
-                "the server-produced UI row exposes all 39 species and the player's 25 completed targets");
+                "the server-produced UI row exposes all 41 species and the player's 25 completed targets");
         var habitatRow = ProgressionScreenData.quests(state, "combat").stream()
                 .filter(row -> row.id().equals("xpq.cmb.habitats_5")).findFirst().orElseThrow();
         ctx.assertTrue(habitatRow.groups().size() == 5 && habitatRow.groups().stream()

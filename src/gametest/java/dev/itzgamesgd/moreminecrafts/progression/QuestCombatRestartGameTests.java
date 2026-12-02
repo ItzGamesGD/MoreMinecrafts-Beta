@@ -73,7 +73,7 @@ public final class QuestCombatRestartGameTests implements CustomTestMethodInvoke
         BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
-                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isRosterType(type))
+                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type))
                 .sorted(java.util.Comparator.comparing(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()))
                 .limit(25)
                 .forEach(type -> player.getStats().setValue(player, Stats.ENTITY_KILLED.get(type),
@@ -138,11 +138,11 @@ public final class QuestCombatRestartGameTests implements CustomTestMethodInvoke
         long persistedMonsterStats = BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
-                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isRosterType(type))
+                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type))
                 .filter(type -> killed(player, type) > 0).count();
-        ctx.assertTrue(bestiaryUi.groups().getFirst().targets().size() == 39
+        ctx.assertTrue(bestiaryUi.groups().getFirst().targets().size() == 41
                         && completedTargets == persistedMonsterStats && completedTargets >= 25,
-                "the restored player's checklist has all 39 entries and matches persisted kills: UI="
+                "the restored player's checklist has all 41 entries and matches persisted kills: UI="
                         + completedTargets + " stats=" + persistedMonsterStats);
         ResearchProgressState caveState = QuestCombatGameTests.reconcileCaveDwellersForTest(player);
         ctx.assertTrue(caveState.questProgress("xpq.cmb.cave_dwellers") == 6

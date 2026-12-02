@@ -349,3 +349,10 @@ Headless CI must not be treated as proof of combat feel, visual presentation, in
 ## Sea/Nether elite mob skill authority — 2026-11-30
 
 Owner-approved structure and skill list for the 10 sea and nether elite mobs are recorded in [SEA_NETHER_ELITE_SKILLS_2026-11-30.md](design/SEA_NETHER_ELITE_SKILLS_2026-11-30.md). Key points: each elite has two or more basic-attack patterns (no cooldown) and three or more skills (10–14 s cooldown). The Armored Leviathan Lamprey's blood-drain healing is removed. Defense values and spawn weights remain pending. Design only; no stats, AI, drops, or spawns are implemented.
+
+## Sea/Nether elite spawn, bestiary and contract inclusion — owner decision 2026-12-02
+
+- Defense for the sea/nether elites is 0 for now. Natural spawns for the six elites use a chunk roll of 1 in 50 (`EliteSpawnRoll`), one species per rolled chunk by biome.
+- The two regular roster mobs (coral-crested harpooner, ember-spit blaze-hound) spawn naturally with weights 6 and 5 (design baseline split per species) and count in the ordinary bestiary.
+- All eight are contract targets: the two regulars as ordinary, the six elites as strong with minimum tier ADVANCED. This extends the approved strong roster (Decision A).
+- The six elites are excluded from the ordinary bestiary; they belong to a separate elite bestiary, which is not yet implemented.

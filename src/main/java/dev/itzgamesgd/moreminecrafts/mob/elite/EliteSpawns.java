@@ -28,11 +28,28 @@ public final class EliteSpawns {
     private EliteSpawns() {}
 
     public static void initialize() {
+        // Regular roster mobs: ordinary weighted spawns (no chunk gate). Weights are the design baseline split per species.
+        registerRegular(NewMobEntities.CORAL_CRESTED_HARPOONER, 6, 1, 2, true, Biomes.DEEP_OCEAN);
+        registerRegular(NewMobEntities.EMBER_BLAZE_HOUND, 5, 1, 3, false, Biomes.BASALT_DELTAS, Biomes.CRIMSON_FOREST, Biomes.NETHER_WASTES);
         registerGroup(List.of(NewMobEntities.ABYSSAL_TRIDENT_GUARD, NewMobEntities.ABYSSAL_CRAB_JUGGERNAUT),
                 true, Biomes.DEEP_OCEAN);
         registerGroup(List.of(NewMobEntities.BASALT_COLOSSUS_GOLEM, NewMobEntities.CRIMSON_PYRE_EXECUTIONER,
                         NewMobEntities.MAGMA_WYRM_GUARD, NewMobEntities.MAGMA_CORE_SIEGE_GOLEM),
                 false, Biomes.BASALT_DELTAS, Biomes.CRIMSON_FOREST);
+    }
+
+    @SafeVarargs
+    @SuppressWarnings("unchecked")
+    private static void registerRegular(EntityType<? extends EliteMob> type, int weight, int minGroup, int maxGroup,
+                                        boolean water, net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>... biomes) {
+        EntityType<EliteMob> t = (EntityType<EliteMob>) type;
+        SpawnPlacementsInvoker.moreminecrafts$register(t,
+                water ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (ty, level, reason, pos, random) -> water
+                        ? level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
+                        : Monster.checkMonsterSpawnRules((EntityType) ty, level, reason, pos, random));
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biomes), MobCategory.MONSTER, t, weight, minGroup, maxGroup);
     }
 
     @SafeVarargs
