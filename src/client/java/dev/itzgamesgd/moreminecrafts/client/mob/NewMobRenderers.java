@@ -216,5 +216,25 @@ public final class NewMobRenderers {
                 default -> { }
             }
         });
+        // ---------------------------------------------------------------- Armored Leviathan Lamprey (segments seg1..seg6, seg6 = head)
+        BbMobRenderer.register(NewMobEntities.ARMORED_LEVIATHAN_LAMPREY, "armored_leviathan_lamprey", "armored_leviathan_lamprey", 0.9F, (m, s) -> {
+            ModelPart[] seg = new ModelPart[6];
+            ModelPart p = m.part("root");
+            for (int i = 0; i < 6; i++) { p = child(p, "seg" + (i + 1)); seg[i] = p; }
+            float wave = 0.22F * (float) Math.sin(s.ageInTicks * 0.12F);
+            for (int i = 0; i < 6; i++) seg[i].yRot = (float) Math.sin(s.ageInTicks * 0.12F - i * 0.7F) * 0.12F + (s.walkAnimationSpeed > 0.01F ? wave * (i + 1) / 6F : 0F);
+            ModelPart head = seg[5];
+            look(head, s, 0.5F);
+            float p2 = s.progress;
+            switch (s.action) {
+                case 1 -> { head.xRot = 0.5F * hold(p2, 0.3F, 0.5F, 0.7F); }
+                case 2 -> { head.yRot = lerp(-1.1F, 1.1F, ease(seg(p2, 0.3F, 0.6F))) * (1F - seg(p2, 0.8F, 1F)); }
+                case 3 -> { for (ModelPart sg : seg) sg.xRot = -0.25F * hold(p2, 0.05F, 0.3F, 0.8F); head.xRot = -0.5F * hold(p2, 0.05F, 0.3F, 0.8F); }
+                case 4 -> { for (int i = 0; i < 6; i++) seg[i].yRot += 0.6F * hold(p2, 0.05F, 0.2F, 0.85F) * (float) Math.sin(s.ageInTicks * 0.5F - i); }
+                case 5 -> { head.xRot = -0.6F * hold(p2, 0.1F, 0.25F, 0.4F); }
+                default -> { }
+            }
+        });
+
     }
 }

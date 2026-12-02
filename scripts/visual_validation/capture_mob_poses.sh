@@ -14,6 +14,7 @@ SPECS=(
   "magma_core_siege_golem|5|5|4|13.5"
   "coral_crested_harpooner|2|3.5|4|11"
   "ember_blaze_hound|3|4|4|11"
+  "armored_leviathan_lamprey|5|4|4|12"
 )
 mkdir -p "$RESULTS_DIR"
 python3 scripts/visual_validation/rcon.py \

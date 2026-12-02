@@ -23,6 +23,8 @@ def main():
     rcon(f"summon moreminecrafts:{mob} 0.5 64 0.5 {{PersistenceRequired:1b,Rotation:[0f,0f],Tags:[loopmob]}}",
          "summon minecraft:iron_golem 0.5 64 8.5 {NoAI:1b,Silent:1b,Tags:[loopvictim],PersistenceRequired:1b,Attributes:[{id:\"minecraft:max_health\",base:2000},{id:\"minecraft:knockback_resistance\",base:1}],Health:2000f}")
     time.sleep(1)
+    sel = "@e[type=minecraft:iron_golem,tag=loopvictim,limit=1]"
+    rcon(f"attribute {sel} minecraft:max_health base set 2000", f"data merge entity {sel} {{Health:2000f}}")
     rcon("mmelite target @e[type=moreminecrafts:" + mob + ",tag=loopmob,limit=1] @e[type=minecraft:iron_golem,tag=loopvictim,limit=1]")
     start = health("@e[type=minecraft:iron_golem,tag=loopvictim,limit=1]")
     time.sleep(secs)

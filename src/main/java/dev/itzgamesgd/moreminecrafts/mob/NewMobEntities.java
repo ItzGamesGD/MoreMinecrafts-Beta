@@ -25,6 +25,7 @@ public final class NewMobEntities {
     public static final EntityType<EliteMob> MAGMA_CORE_SIEGE_GOLEM = type("magma_core_siege_golem", 2.2F, 3.0F, 2.6F, true);
     public static final EntityType<EliteMob> CORAL_CRESTED_HARPOONER = type("coral_crested_harpooner", 1.0F, 2.4F, 2.0F, false);
     public static final EntityType<EliteMob> EMBER_BLAZE_HOUND = type("ember_blaze_hound", 1.3F, 1.6F, 1.3F, true);
+    public static final EntityType<EliteMob> ARMORED_LEVIATHAN_LAMPREY = type("armored_leviathan_lamprey", 1.4F, 3.0F, 2.5F, false);
 
     /**
      * Entity ids of this roster. Until the owner decides otherwise they are NOT part of the registry-driven bestiary
@@ -34,7 +35,8 @@ public final class NewMobEntities {
     public static final java.util.Set<String> ROSTER_IDS = java.util.Set.of(
             "moreminecrafts:basalt_colossus_golem", "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:magma_wyrm_guard",
             "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem",
-            "moreminecrafts:coral_crested_harpooner", "moreminecrafts:ember_blaze_hound");
+            "moreminecrafts:coral_crested_harpooner", "moreminecrafts:ember_blaze_hound",
+            "moreminecrafts:armored_leviathan_lamprey");
 
     private NewMobEntities() {}
 
@@ -52,7 +54,8 @@ public final class NewMobEntities {
 
     public static void initialize() {
         for (EntityType<EliteMob> t : java.util.List.of(BASALT_COLOSSUS_GOLEM, ABYSSAL_CRAB_JUGGERNAUT, MAGMA_WYRM_GUARD,
-                CRIMSON_PYRE_EXECUTIONER, ABYSSAL_TRIDENT_GUARD, MAGMA_CORE_SIEGE_GOLEM, CORAL_CRESTED_HARPOONER, EMBER_BLAZE_HOUND)) {
+                CRIMSON_PYRE_EXECUTIONER, ABYSSAL_TRIDENT_GUARD, MAGMA_CORE_SIEGE_GOLEM, CORAL_CRESTED_HARPOONER, EMBER_BLAZE_HOUND,
+                ARMORED_LEVIATHAN_LAMPREY)) {
             FabricDefaultAttributeRegistry.register(t, EliteDefs.attributes(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath()));
         }
         EliteCommand.register();

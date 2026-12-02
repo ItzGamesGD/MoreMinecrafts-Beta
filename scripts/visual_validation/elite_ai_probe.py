@@ -4,7 +4,7 @@ Needs a running test server with pause-when-empty-seconds=-1 and RCON_PASSWORD. 
 import os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOBS = ["abyssal_trident_guard", "abyssal_crab_juggernaut", "basalt_colossus_golem", "crimson_pyre_executioner",
-        "magma_wyrm_guard", "magma_core_siege_golem", "coral_crested_harpooner", "ember_blaze_hound"]
+        "magma_wyrm_guard", "magma_core_siege_golem", "coral_crested_harpooner", "ember_blaze_hound", "armored_leviathan_lamprey"]
 
 def rcon(*cmds):
     r = subprocess.run([sys.executable, os.path.join(HERE, "rcon.py"), *cmds], capture_output=True, text=True)
@@ -24,6 +24,8 @@ def main():
              f"summon moreminecrafts:{mob} 0.5 64 0.5 {{PersistenceRequired:1b,Silent:1b,Rotation:[0f,0f]}}",
              "summon minecraft:iron_golem 0.5 64 8.5 {NoAI:1b,Silent:1b,Tags:[victim],PersistenceRequired:1b,Attributes:[{id:\"minecraft:max_health\",base:2000},{id:\"minecraft:knockback_resistance\",base:1}],Health:2000f}")
         time.sleep(1)
+        vsel = "@e[type=minecraft:iron_golem,tag=victim,limit=1]"
+        rcon(f"attribute {vsel} minecraft:max_health base set 2000", f"data merge entity {vsel} {{Health:2000f}}")
         rcon(f"mmelite target @e[type=moreminecrafts:{mob}] @e[type=minecraft:iron_golem,tag=victim,limit=1]")
         start = golem_health()
         time.sleep(20)

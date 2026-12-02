@@ -171,6 +171,56 @@ public final class EliteDefs {
                 }),
                 act(5, "tail spin", 240, 0, 4, 24, around(12, 6, 3.0, bubble, knock(0.7, 0.1))));
 
+        // Armored Leviathan Lamprey: spec HP 85, damage 8, knockback resistance 60 %, defense deferred (0).
+        // Blood-drain healing was removed by owner decision (2026-11-30).
+        def("armored_leviathan_lamprey", 85, 0.28, 0.6, 32, 3.2, false,
+                act(1, "suction bite", 0, 0, 0, 16, cone(8, 8, 3.2, 40, NONE)),
+                act(2, "head side whip", 0, 0, 0, 18, cone(10, 7, 3.5, 100, knock(0.6, 0.1))),
+                act(3, "whirl dash", 200, 4, 14, 46, (m, t, tick) -> {
+                    // telegraph, dash 10 ticks (8 damage once per victim), then pull the victims within 2 blocks for 20 ticks
+                    if (tick < 16) {
+                        EliteKit.face(m, t); m.getNavigation().stop(); m.setDeltaMovement(0, m.getDeltaMovement().y, 0);
+                        if (tick % 2 == 0) EliteKit.burst(m, bubble, m.position(), 4, 0.6);
+                        if (tick == 15) m.anchor = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+                        return;
+                    }
+                    if (m.anchor.equals(Vec3.ZERO)) m.anchor = m.getLookAngle().multiply(1, 0, 1).normalize();
+                    if (tick < 26) {
+                        m.setDeltaMovement(m.anchor.x * 0.7, m.getDeltaMovement().y, m.anchor.z * 0.7);
+                        m.syncVelocity = true;
+                        for (LivingEntity e : EliteKit.victimsIn(m, m.getBoundingBox().inflate(0.7, 0.2, 0.7)))
+                            if (m.hitSet.add(e.getUUID()) && EliteKit.hurt(m, e, 8)) EliteKit.effect(e, MobEffects.SLOWNESS, 30, 0);
+                        return;
+                    }
+                    m.setDeltaMovement(0, m.getDeltaMovement().y, 0);
+                    EliteKit.burst(m, bubble, m.position(), 3, 1.2);
+                    if (tick >= 26 && tick < 46) {
+                        for (LivingEntity e : EliteKit.victimsIn(m, m.getBoundingBox().inflate(2.0, 1.0, 2.0))) {
+                            Vec3 in = m.position().subtract(e.position()).multiply(1, 0, 1);
+                            if (in.length() > 2.0 || in.length() < 0.5) continue;
+                            Vec3 step = in.normalize().scale(0.12);
+                            e.setDeltaMovement(e.getDeltaMovement().x * 0.5 + step.x, e.getDeltaMovement().y, e.getDeltaMovement().z * 0.5 + step.z);
+                            e.syncVelocity = true;
+                        }
+                    }
+                }),
+                act(4, "body coil", 260, 0, 3, 50, (m, t, tick) -> {
+                    // wraps the target for 2.5 s: slowness, a 2-damage squeeze every 20 ticks within 3 blocks
+                    if (tick < 10) EliteKit.face(m, t);
+                    m.getNavigation().stop();
+                    if (tick % 4 == 0) EliteKit.ring(m, bubble, m.position(), 1.5 + (tick % 8) * 0.2);
+                    if (tick >= 10 && (tick - 10) % 20 == 0)
+                        EliteKit.radius(m, m.position(), 3.0, e -> { if (EliteKit.hurt(m, e, 2)) EliteKit.effect(e, MobEffects.SLOWNESS, 60, 1); });
+                }),
+                act(5, "pressure spout", 240, 2, 6, 24, (m, t, tick) -> {
+                    // a 4-block cone of pressurised water that knocks back, after a short wind-up
+                    if (tick < 8) EliteKit.face(m, t);
+                    if (tick == 8) {
+                        EliteKit.burst(m, bubble, m.position().add(m.getLookAngle().scale(2)), 14, 0.6);
+                        EliteKit.cone(m, 4.0, 45, e -> { if (EliteKit.hurt(m, e, 4)) EliteKit.knock(m, e, 0.8, 0.25); });
+                    }
+                }));
+
         // ---------------------------------------------------------------- nether elites
         def("basalt_colossus_golem", 120, 0.22, 0.85, 32, 3.4, false,
                 act(1, "magma fist", 0, 0, 0, 20, cone(10, 11, 3.4, 50, knock(0.2, 0.5))),
