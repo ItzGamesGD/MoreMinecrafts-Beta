@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
@@ -37,6 +38,10 @@ public final class T1Operations {
         var holder=enchantment(player,id);
         if(!quote.allowed() || holder.isEmpty() || !RawXp.pay(player,quote.cost()))return false;
         EnchantmentHelper.updateEnchantments(stack,e->e.set(holder.get(),quote.nextLevel()));
+        if(player instanceof ServerPlayer serverPlayer){
+            XpQuestTracking.addCounter(serverPlayer,"enchant_tree_purchases",1);
+            XpQuestTracking.reconcile(serverPlayer);
+        }
         return true;
     }
     public static boolean canApply(ItemStack equipment,ItemStack source) {

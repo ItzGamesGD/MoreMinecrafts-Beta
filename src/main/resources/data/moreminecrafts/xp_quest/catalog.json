@@ -1696,7 +1696,8 @@
    "rewardRawXp": 800,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "chorus_teleports"
    },
    "registered": false,
    "chapter": "ch3",
@@ -1888,7 +1889,10 @@
    "rewardRawXp": 900,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_crafted_distinct",
+    "entries": [
+     "moreminecrafts:large_backpack"
+    ]
    },
    "registered": false,
    "chapter": "ch3",
@@ -2074,7 +2078,8 @@
    "rewardRawXp": 700,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "enchant_tree_purchases"
    },
    "registered": false,
    "chapter": "ch3",
