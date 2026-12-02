@@ -86,7 +86,9 @@ public final class ContractCatalogGameTests implements CustomTestMethodInvoker {
         accounted.addAll(ContractCatalog.MM_PENDING_VERIFICATION);
         List<String> registered = new ArrayList<>();
         // Dedicated encounter bosses/displays are outside the approved ordinary contract roster.
-        List<String> outsideRoster = List.of("moreminecrafts:tomb_guardian", "moreminecrafts:tomb_vfx", "moreminecrafts:tomb_statue_collider", "moreminecrafts:immortal_gladiator", "moreminecrafts:gold_guide_golem", "moreminecrafts:mother_spider", "moreminecrafts:juvenile_spider");
+        List<String> outsideRoster = List.of("moreminecrafts:tomb_guardian", "moreminecrafts:tomb_vfx", "moreminecrafts:tomb_statue_collider", "moreminecrafts:immortal_gladiator", "moreminecrafts:gold_guide_golem", "moreminecrafts:mother_spider", "moreminecrafts:juvenile_spider",
+                // Summon-only encounter bosses, their projectile and the two summon-only sky mobs are not ordinary contract mobs (no natural spawn yet).
+                "moreminecrafts:piglin_forgemaster", "moreminecrafts:deep_sea_poseidon", "moreminecrafts:poseidon_trident", "moreminecrafts:sky_wyvern", "moreminecrafts:floating_jellyfish");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:immortal_gladiator")), "arena boss is never pooled into ordinary contracts");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:mother_spider") || m.id().equals("moreminecrafts:juvenile_spider")), "nest-only spiders are not ordinary contract mobs");
         BuiltInRegistries.ENTITY_TYPE.keySet().forEach(id -> {
