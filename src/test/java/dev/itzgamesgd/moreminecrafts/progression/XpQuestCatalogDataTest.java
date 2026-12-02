@@ -118,6 +118,15 @@ final class XpQuestCatalogDataTest {
 
     /** Chapter 1/2 quests registered by the redesign; each has a case in QuestChapterOneTwoTrackerGameTests or the structure-loot GameTests. */
     static final java.util.Set<String> REDESIGN_GATED = java.util.Set.of(
+            "xpq.dim.chorus_fruit_4",
+            "xpq.dim.shulker_shells_2",
+            "xpq.boss.dragon_egg",
+            "xpq.cft.end_crystal",
+            "xpq.cft.shulker_box",
+            "xpq.exp.glide_500",
+            "xpq.cft.netherite_tools",
+            "xpq.grw.research_10",
+            "xpq.grw.knowledge_35",
             "xpq.alc.first_brew",
             "xpq.boss.ender_dragon",
             "xpq.cft.first_pickaxe",

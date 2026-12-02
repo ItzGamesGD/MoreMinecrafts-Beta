@@ -1679,7 +1679,7 @@
      "minecraft:chorus_fruit"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",
@@ -1755,7 +1755,7 @@
      "minecraft:shulker_shell"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",
@@ -1776,7 +1776,7 @@
      "minecraft:dragon_egg"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "end_relics",
    "layer": "BASE",
@@ -1797,7 +1797,7 @@
      "minecraft:end_crystal"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "end_relics",
    "layer": "BASE",
@@ -1910,7 +1910,7 @@
      "minecraft:shulker_box"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "storage",
    "layer": "BASE",
@@ -1932,7 +1932,7 @@
     ],
     "divisor": 100
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "flight",
    "layer": "BASE",
@@ -1975,7 +1975,7 @@
     "kind": "research_nodes",
     "key": "all"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "BASE",
@@ -1993,7 +1993,7 @@
    "tracker": {
     "kind": "knowledge_count"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "BASE",
@@ -2057,7 +2057,7 @@
      "minecraft:netherite_pickaxe"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "BASE",
