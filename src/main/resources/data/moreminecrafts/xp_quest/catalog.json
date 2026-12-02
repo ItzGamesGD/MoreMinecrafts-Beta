@@ -1658,9 +1658,10 @@
    "rewardRawXp": 800,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "advancement",
+    "key": "minecraft:end/enter_end_gateway"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",

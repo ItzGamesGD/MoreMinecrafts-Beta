@@ -118,6 +118,7 @@ final class XpQuestCatalogDataTest {
 
     /** Chapter 1/2 quests registered by the redesign; each has a case in QuestChapterOneTwoTrackerGameTests or the structure-loot GameTests. */
     static final java.util.Set<String> REDESIGN_GATED = java.util.Set.of(
+            "xpq.dim.gateway",
             "xpq.dim.chorus_fruit_4",
             "xpq.dim.shulker_shells_2",
             "xpq.boss.dragon_egg",
