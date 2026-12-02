@@ -1022,3 +1022,12 @@ K1 ore types, K45 Endermen, K57 gliding, K60 structures, K61 villager trades, K6
 
 ### 5. Suggested order and tests
 Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 7 wait for the section 3 verification items. Every quest needs its own automated test before registration.
+
+## Z9. XP Quest chapter 3 tracker semantics approved (2026-12-02)
+
+**Authority:** owner approval ("1번 네 제안으로 승인") of two tracker decisions raised while preparing chapter 3. Design-decision log only; no catalog, code, registration or test change is made by this entry.
+
+- **Achievement-recording, not inventory scanning.** Y3 강화 +15, Y4 첫 장신구 and E7 엘리트라 are completed by recording the **first achievement event** (the result is reached once; completion is never revoked). The owner's stated principle is that quests care about the outcome, so no "still holding" check is required. Scanning inventory each refresh is not the reason; the outcome model is.
+- **E7 엘리트라 detection.** E7 is completed when the player first obtains an Elytra **inside the End Ship region** (the same region trackers as chapter 3 T3 and the 4장 structure-entry tracker). Obtaining it elsewhere does not count. The region check is shared with the End Ship entry tracker.
+
+**Still open:** the implementation order of the chapter 3 trackers (raised in Z8 preparation and not yet approved).
