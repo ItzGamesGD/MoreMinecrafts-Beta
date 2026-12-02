@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HexFormat;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -267,7 +268,8 @@ public final class St05CavernIdentityProbe implements ModInitializer {
     private static void stageAnalysis(ServerLevel level, String mode, int r, Map<String, Object> doc) throws Exception {
         int chunks = 2 * r + 1;
         List<int[]> order = new ArrayList<>();
-        for (int cx = -r; cx <= r; cx++) for (int cz = -r; cz <= r; cz++) order.add(new int[]{cx, cz});
+        int ox = Integer.getInteger("mm.st05.ox", 0), oz = Integer.getInteger("mm.st05.oz", 0);   // window origin in chunks, away from spawn
+        for (int cx = -r; cx <= r; cx++) for (int cz = -r; cz <= r; cz++) order.add(new int[]{ox + cx, oz + cz});
         String sub = mode.substring(3);
         if (sub.equals("rev")) Collections.reverse(order);
         else if (sub.equals("shuf")) Collections.shuffle(order, new Random(12345));
@@ -275,12 +277,25 @@ public final class St05CavernIdentityProbe implements ModInitializer {
         List<Map<String, Object>> rows = new ArrayList<>();
         for (ChunkStatus st : ChunkStatus.getStatusList()) {
             for (int[] c : order) level.getChunk(c[0], c[1], st, true);
-            Mask m = finalMask(level, -r, -r, chunks);
+            // read only the chunks at this status (never generate here: finalMask would force FULL in its own fixed order)
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            long open = 0, fluid = 0, missing = 0;
+            for (int cx = ox - r; cx <= ox + r; cx++) for (int cz = oz - r; cz <= oz + r; cz++) {
+                ChunkAccess ch = level.getChunkSource().getChunk(cx, cz, st, false);
+                if (ch == null) { missing++; md.update((byte) 0); continue; }
+                md.update((byte) 1);
+                for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = Y0; y < Y1; y++) {
+                    String n = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ch.getBlockState(new BlockPos(cx * 16 + x, y, cz * 16 + z)).getBlock()).toString();
+                    md.update(n.getBytes(java.nio.charset.StandardCharsets.UTF_8)); md.update((byte) 10);
+                    if (n.equals("minecraft:air") || n.equals("minecraft:cave_air")) open++;
+                    if (n.equals("minecraft:water") || n.equals("minecraft:lava")) fluid++;
+                }
+            }
             Map<String, Object> row = new LinkedHashMap<>();
-            row.put("status", st.getName()); row.put("digest", Long.toHexString(digest(m))); row.put("open", count(m)); row.put("fluid", m.fluid());
+            row.put("status", st.getName()); row.put("digest", HexFormat.of().formatHex(md.digest()).substring(0, 16)); row.put("open", open); row.put("fluid", fluid); row.put("missing_chunks", missing);
             rows.add(row);
         }
-        doc.put("chunk_order", mode); doc.put("window_chunks", chunks); doc.put("stages", rows);
+        doc.put("chunk_order", mode); doc.put("window_chunks", chunks); doc.put("window_origin", List.of(ox, oz)); doc.put("stages", rows);
     }
 
     private static void finalAnalysis(MinecraftServer server, ServerLevel level, long seed, String mode, int r, Map<String, Object> doc) throws Exception {
