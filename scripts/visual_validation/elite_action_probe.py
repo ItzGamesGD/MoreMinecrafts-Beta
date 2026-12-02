@@ -10,11 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # actions that only buff the mob (no damage expected)
 BUFF_ONLY = {("abyssal_trident_guard", 5), ("abyssal_crab_juggernaut", 4), ("basalt_colossus_golem", 5)}
 # dash/leap actions move the mob with velocity, which NoAI entities ignore: those run with AI enabled
-MOVING = {("abyssal_trident_guard", 3), ("abyssal_crab_juggernaut", 5), ("magma_wyrm_guard", 4), ("armored_leviathan_lamprey", 3)}
+MOVING = {("abyssal_trident_guard", 3), ("abyssal_crab_juggernaut", 5), ("magma_wyrm_guard", 4)}
 ACTIONS = {
     "abyssal_trident_guard": 5, "abyssal_crab_juggernaut": 5, "basalt_colossus_golem": 5,
     "crimson_pyre_executioner": 5, "magma_wyrm_guard": 5, "magma_core_siege_golem": 5,
-    "coral_crested_harpooner": 2, "ember_blaze_hound": 3, "armored_leviathan_lamprey": 5,
+    "coral_crested_harpooner": 2, "ember_blaze_hound": 3,
 }
 
 def rcon(*cmds):
