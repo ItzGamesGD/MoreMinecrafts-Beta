@@ -1674,7 +1674,10 @@
    "rewardRawXp": 500,
    "target": 4,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_picked_up",
+    "entries": [
+     "minecraft:chorus_fruit"
+    ]
    },
    "registered": false,
    "chapter": "ch3",
@@ -1747,7 +1750,10 @@
    "rewardRawXp": 1100,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_picked_up",
+    "entries": [
+     "minecraft:shulker_shell"
+    ]
    },
    "registered": false,
    "chapter": "ch3",
@@ -1765,7 +1771,10 @@
    "rewardRawXp": 600,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_picked_up",
+    "entries": [
+     "minecraft:dragon_egg"
+    ]
    },
    "registered": false,
    "chapter": "ch3",
@@ -1783,7 +1792,10 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_crafted_distinct",
+    "entries": [
+     "minecraft:end_crystal"
+    ]
    },
    "registered": false,
    "chapter": "ch3",
@@ -1893,7 +1905,10 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_crafted_distinct",
+    "entries": [
+     "minecraft:shulker_box"
+    ]
    },
    "registered": false,
    "chapter": "ch3",
@@ -1911,7 +1926,11 @@
    "rewardRawXp": 800,
    "target": 500,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_custom",
+    "entries": [
+     "minecraft:aviate_one_cm"
+    ],
+    "divisor": 100
    },
    "registered": false,
    "chapter": "ch3",
@@ -2032,7 +2051,11 @@
    "rewardRawXp": 800,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_crafted_distinct",
+    "entries": [
+     "minecraft:netherite_sword",
+     "minecraft:netherite_pickaxe"
+    ]
    },
    "registered": false,
    "chapter": "ch3",

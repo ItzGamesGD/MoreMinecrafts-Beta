@@ -131,7 +131,8 @@
       "dev.itzgamesgd.moreminecrafts.mob.pyramid.PyramidMobGameTests",
       "dev.itzgamesgd.moreminecrafts.trade.PiglinTradeGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestOrderedClaimGameTests",
-      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterOneTwoTrackerGameTests"
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterOneTwoTrackerGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeTrackerGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",

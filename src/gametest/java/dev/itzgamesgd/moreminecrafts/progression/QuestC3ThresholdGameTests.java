@@ -125,6 +125,14 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                 var roots = ResearchCatalog.allCatalogEntries().stream().filter(XpQuestResearchValue::isRoot).toList();
                 for (int i = 0; i < amount; i++) s = s.with("research." + roots.get(i).id(), 1);
             }
+            case "research_nodes" -> {
+                var nodes = ResearchCatalog.allCatalogEntries().stream().filter(d -> !XpQuestResearchValue.isRoot(d)).toList();
+                for (int i = 0; i < amount; i++) s = s.with("research." + nodes.get(i).id(), 1);
+            }
+            case "knowledge_count" -> {
+                var entries = KnowledgeCatalog.entries();
+                for (int i = 0; i < amount; i++) s = s.with("knowledge." + entries.get(i).number(), 1);
+            }
             default -> throw new IllegalStateException("No injector for " + t.kind());
         }
         KnowledgeRuntime.updateState(player, s);
