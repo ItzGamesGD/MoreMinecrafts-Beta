@@ -247,6 +247,8 @@ public final class St05CavernIdentityProbe implements ModInitializer {
             server.saveAllChunks(true, true, true);
         } else if (mode.startsWith("c-")) {
             St05Stage0CStorageProbe.run(server, level, mode, out, doc);
+        } else if (mode.startsWith("st-")) {
+            stageAnalysis(level, mode, finalRadius, doc);
         } else if (mode.equals("plan")) {
             planAnalysis(level, seed, planRadius, doc);
         } else {
@@ -256,6 +258,29 @@ public final class St05CavernIdentityProbe implements ModInitializer {
         Files.createDirectories(out.getParent());
         Files.writeString(out, GSON.toJson(doc), StandardCharsets.UTF_8);
         LOG.info("ST05_PROBE_DONE mode={} seed={}", mode, seed);
+    }
+
+    /**
+     * LOCAL DIAGNOSTIC (A02 follow-up): generate the window one chunk status at a time, in the order of the mode (st-fwd, st-rev, st-shuf),
+     * and record a digest of the window after every status. The first status whose digest differs between orders is where order dependence enters.
+     */
+    private static void stageAnalysis(ServerLevel level, String mode, int r, Map<String, Object> doc) throws Exception {
+        int chunks = 2 * r + 1;
+        List<int[]> order = new ArrayList<>();
+        for (int cx = -r; cx <= r; cx++) for (int cz = -r; cz <= r; cz++) order.add(new int[]{cx, cz});
+        String sub = mode.substring(3);
+        if (sub.equals("rev")) Collections.reverse(order);
+        else if (sub.equals("shuf")) Collections.shuffle(order, new Random(12345));
+        else if (!sub.equals("fwd")) throw new IllegalArgumentException(mode);
+        List<Map<String, Object>> rows = new ArrayList<>();
+        for (ChunkStatus st : ChunkStatus.getStatusList()) {
+            for (int[] c : order) level.getChunk(c[0], c[1], st, true);
+            Mask m = finalMask(level, -r, -r, chunks);
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("status", st.getName()); row.put("digest", Long.toHexString(digest(m))); row.put("open", count(m)); row.put("fluid", m.fluid());
+            rows.add(row);
+        }
+        doc.put("chunk_order", mode); doc.put("window_chunks", chunks); doc.put("stages", rows);
     }
 
     private static void finalAnalysis(MinecraftServer server, ServerLevel level, long seed, String mode, int r, Map<String, Object> doc) throws Exception {
