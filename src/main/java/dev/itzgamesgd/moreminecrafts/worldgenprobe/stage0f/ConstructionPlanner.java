@@ -36,6 +36,8 @@ public final class ConstructionPlanner {
         public List<Route> routes = new ArrayList<>();
         public ArenaDesign.Layout layout;
         public long work;
+        public int cx, cz;                       // centre this candidate was evaluated at (the fallback may shift it)
+        public Corridors.Cave cave;
     }
 
     public static final class Result {
@@ -43,6 +45,14 @@ public final class ConstructionPlanner {
         public final List<Cand> cands = new ArrayList<>();
         public String status = "";
         public Cave cave;
+    }
+
+    /** Shifted centres tried only when all eight normal placements fail: horizontal shifts of 3 blocks, floor at the base height. */
+    public static final int[][] FALLBACK = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}, {3, 3}, {-3, -3}, {3, -3}, {-3, 3}};
+
+    static void pick(Result res) {
+        res.chosen = null;
+        for (Cand c : res.cands) if (c.ok && (res.chosen == null || c.scoreMilli > res.chosen.scoreMilli)) res.chosen = c;
     }
 
     /** Structure boxes: {minX,minY,minZ,maxX,maxY,maxZ} of other structures' actual pieces (WG-Q27); unknown occupancy must be passed as boxes. */
@@ -54,8 +64,18 @@ public final class ConstructionPlanner {
             Cand c = evaluate(t, res.cave, id, cx, cz, baseFloorY + DY[i], i, boxes, r);
             res.cands.add(c);
         }
-        for (Cand c : res.cands) if (c.ok && (res.chosen == null || c.scoreMilli > res.chosen.scoreMilli)) res.chosen = c;   // tie: lower index
-        if (res.chosen != null) { res.status = "PLAN_READY"; return res; }
+        pick(res);   // tie: lower index
+        if (res.chosen == null) {
+            // Fallback (owner interpretation of the eight-candidate cap, 2026-12-01): only when all eight placements above fail, try the shifted centres in FALLBACK.
+            // Each shifted centre gets its own cave search. Already-fitting caverns never reach this branch, so their placements are unchanged.
+            for (int i = 0; i < FALLBACK.length; i++) {
+                int fx = cx + FALLBACK[i][0], fz = cz + FALLBACK[i][1];
+                Corridors.Cave fc = Corridors.findCave(t, fx, fz, fx - r, fx + r, fz - r, fz + r, baseFloorY - 16, baseFloorY + 30);
+                res.cands.add(evaluate(t, fc, id, fx, fz, baseFloorY, DY.length + i, boxes, r));
+            }
+            pick(res);
+        }
+        if (res.chosen != null) { res.status = "PLAN_READY"; res.cave = res.chosen.cave; return res; }
         // failure reason = reason of the first candidate (deterministic) plus a histogram
         Map<String, Integer> h = new LinkedHashMap<>();
         for (Cand c : res.cands) h.merge(c.reason.split("[ (]")[0], 1, Integer::sum);
@@ -65,7 +85,7 @@ public final class ConstructionPlanner {
 
     static Cand evaluate(Terrain t, Cave cave, long id, int cx, int cz, int floorY, int idx, List<int[]> boxes, int inspectR) {
         Cand c = new Cand();
-        c.idx = idx; c.floorY = floorY;
+        c.idx = idx; c.floorY = floorY; c.cx = cx; c.cz = cz; c.cave = cave;
         if (floorY < BAND_MIN || floorY > BAND_MAX) { c.reason = "Y_BAND"; return c; }
         int yLo = floorY - 2, yHi = floorY + ArenaDesign.TOTAL_H;
         // body footprint: known terrain, no protected blocks, no structure collision

@@ -190,6 +190,7 @@ public final class St05Stage0FLive {
     // ------------------------------------------------------------------------------------------------ meta (routes + cave evidence)
     static String metaOf(ConstructionPlanner.Cand c, Corridors.Cave cave) {
         StringBuilder sb = new StringBuilder();
+        sb.append("center ").append(c.cx).append(' ').append(c.cz).append('\n');
         sb.append("variant ").append(c.layout.variant).append('\n');
         for (Corridors.Route r : c.routes) {
             sb.append("route ").append(r.dir).append(' ').append(r.cells.size()).append('\n');
@@ -201,14 +202,15 @@ public final class St05Stage0FLive {
         return sb.toString();
     }
 
-    static final class Meta { ArenaDesign.Variant variant; final List<Corridors.Route> routes = new ArrayList<>(); final Corridors.Cave cave = new Corridors.Cave(); }
+    static final class Meta { int cx = Integer.MIN_VALUE, cz; ArenaDesign.Variant variant; final List<Corridors.Route> routes = new ArrayList<>(); final Corridors.Cave cave = new Corridors.Cave(); }
 
     static Meta readMeta(String s) {
         Meta m = new Meta();
         Corridors.Route cur = null;
         for (String l : s.split("\n")) {
             String[] f = l.split(" ");
-            if (f[0].equals("variant")) m.variant = ArenaDesign.Variant.valueOf(f[1]);
+            if (f[0].equals("center")) { m.cx = Integer.parseInt(f[1]); m.cz = Integer.parseInt(f[2]); }
+            else if (f[0].equals("variant")) m.variant = ArenaDesign.Variant.valueOf(f[1]);
             else if (f[0].equals("route")) { cur = new Corridors.Route(); cur.dir = Integer.parseInt(f[1]); cur.ok = true; m.routes.add(cur); }
             else if (f[0].equals("cave")) m.cave.standing.add(Plan.pack(Integer.parseInt(f[1]), Integer.parseInt(f[2]), Integer.parseInt(f[3])));
             else if (f.length == 6 && cur != null) {
@@ -252,7 +254,7 @@ public final class St05Stage0FLive {
                 int mm = Construction.mismatches(plan, w, null);
                 d.put("action", "REVERIFIED_READ_ONLY"); d.put("plan_mismatches", mm);
                 Meta m = readMeta(Files.readString(j.file(r.id(), "meta")));
-                Snap after = snapshot(level, r.cx(), r.cz(), r.floorY(), false);
+                Snap after = snapshot(level, m.cx == Integer.MIN_VALUE ? r.cx() : m.cx, m.cx == Integer.MIN_VALUE ? r.cz() : m.cz, r.floorY(), false);
                 Map<String, Object> meas = new LinkedHashMap<>();
                 List<String> f = Verify.check(after.grid, plan, m.routes, m.cave, r.cx(), r.cz(), rec.floorY, m.variant, 7, meas);
                 d.put("verify_failures", f); d.put("measured", meas);
@@ -328,7 +330,7 @@ public final class St05Stage0FLive {
         } else Construction.apply(j, r.id(), c.plan, w, -1, 4);
         d.put("apply_ms", (System.nanoTime() - t2) / 1_000_000);
         d.put("action", "CONSTRUCTED");
-        Meta m = new Meta(); m.variant = c.layout.variant; m.routes.addAll(c.routes); m.cave.standing.addAll(pr.cave.standing);
+        Meta m = new Meta(); m.cx = c.cx; m.cz = c.cz; m.variant = c.layout.variant; m.routes.addAll(c.routes); m.cave.standing.addAll(pr.cave.standing);
         forceChunks(level, r, true);
         verifyWith(server, level, w, j, r, d, c.plan, m, c.floorY, null);
         forceChunks(level, r, false);
@@ -342,11 +344,12 @@ public final class St05Stage0FLive {
     }
 
     static void verifyWith(MinecraftServer server, ServerLevel level, LevelWorld w, Journal j, Res r, Map<String, Object> d, Plan plan, Meta m, int floorY, List<Runnable> afterTicks) throws Exception {
+        int vcx = m.cx == Integer.MIN_VALUE ? r.cx() : m.cx, vcz = m.cx == Integer.MIN_VALUE ? r.cz() : m.cz;
         List<String> samples = new ArrayList<>();
         int mm = Construction.mismatches(plan, w, samples);
-        Snap after = snapshot(level, r.cx(), r.cz(), r.floorY(), false);
+        Snap after = snapshot(level, vcx, vcz, r.floorY(), false);
         Map<String, Object> meas = new LinkedHashMap<>();
-        List<String> f = new ArrayList<>(Verify.check(after.grid, plan, m.routes, m.cave, r.cx(), r.cz(), floorY, m.variant, 7, meas));
+        List<String> f = new ArrayList<>(Verify.check(after.grid, plan, m.routes, m.cave, vcx, vcz, floorY, m.variant, 7, meas));
         // real block identities of the seven Vaults
         int vaults = 0; boolean ominousCenter = false;
         for (long c : plan.cells()) {
@@ -354,7 +357,7 @@ public final class St05Stage0FLive {
             if (!spec.startsWith("minecraft:vault")) continue;
             BlockState s = level.getBlockState(new BlockPos(Plan.ux(c), Plan.uy(c), Plan.uz(c)));
             if (s.is(net.minecraft.world.level.block.Blocks.VAULT)) vaults++;
-            if (Plan.ux(c) == r.cx() && Plan.uz(c) == r.cz() && s.getValue(net.minecraft.world.level.block.VaultBlock.OMINOUS)) ominousCenter = true;
+            if (Plan.ux(c) == vcx && Plan.uz(c) == vcz && s.getValue(net.minecraft.world.level.block.VaultBlock.OMINOUS)) ominousCenter = true;
         }
         if (vaults != 7) f.add("VAULT_BLOCKS " + vaults);
         if (!ominousCenter) f.add("CENTER_VAULT_NOT_OMINOUS");
@@ -365,7 +368,7 @@ public final class St05Stage0FLive {
             j.append(r.id(), "VERIFIED " + r.id() + " " + plan.hash());
             // Stage 1-A: a verified construction becomes a live arena (entry detection is derived from this centre / floor level)
             List<BlockPos> solidPositions = plan.solid.stream().map(p -> new BlockPos(Plan.ux(p), Plan.uy(p), Plan.uz(p))).toList();
-            dev.itzgamesgd.moreminecrafts.colosseum.ColosseumRuntime.registerArena(server, r.id(), r.cx(), r.cz(), floorY, solidPositions);
+            dev.itzgamesgd.moreminecrafts.colosseum.ColosseumRuntime.registerArena(server, r.id(), vcx, vcz, floorY, solidPositions);
         }
         else j.append(r.id(), "QUARANTINED VERIFY_FAILED " + String.join(";", f).replace('\n', ' '));
         // fluid re-entry stress: schedule neighbour updates on every plan cell that touches natural fluid, to be re-checked after ticks
@@ -434,9 +437,10 @@ public final class St05Stage0FLive {
                         forceChunks(level, r, true);
                         Plan plan = j.readPlan(r.id());
                         Meta m = readMeta(Files.readString(j.file(r.id(), "meta")));
-                        Snap after = snapshot(level, r.cx(), r.cz(), r.floorY(), false);
+                        int vcx = m.cx == Integer.MIN_VALUE ? r.cx() : m.cx, vcz = m.cx == Integer.MIN_VALUE ? r.cz() : m.cz;
+                        Snap after = snapshot(level, vcx, vcz, r.floorY(), false);
                         Map<String, Object> meas = new LinkedHashMap<>();
-                        List<String> f = Verify.check(after.grid, plan, m.routes, m.cave, r.cx(), r.cz(), rec.floorY, m.variant, 7, meas);
+                        List<String> f = Verify.check(after.grid, plan, m.routes, m.cave, vcx, vcz, rec.floorY, m.variant, 7, meas);
                         Map<String, Object> row = new LinkedHashMap<>();
                         row.put("id", r.id()); row.put("ticks_waited", settle); row.put("plan_mismatches", Construction.mismatches(plan, w, null)); row.put("verify_failures", f);
                         post.add(row);
