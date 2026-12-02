@@ -114,6 +114,7 @@ jobs:
           # Server-side action and AI probes (informational: failures are recorded, they do not fail the capture job).
           python3 scripts/visual_validation/elite_action_probe.py 2>&1 | tee mob-capture-results/elite_action_probe.txt || true
           python3 scripts/visual_validation/elite_ai_probe.py 2>&1 | tee mob-capture-results/elite_ai_probe.txt || true
+          python3 scripts/visual_validation/elite_loop_probe.py basalt_colossus_golem 20 2>&1 | tee mob-capture-results/elite_loop_probe.txt || true
 
       - name: Upload screenshots and diagnostics
         if: always()
