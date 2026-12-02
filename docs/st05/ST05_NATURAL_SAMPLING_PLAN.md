@@ -135,3 +135,6 @@ Same seeds and settings as run 46473072614, with the self-overlap fix (`78d25fa4
 
 ## No-fit measurement (2026-12-01)
 Seeds 7031 and 7373 (CONSTRUCTION_FAILED_NO_FIT) were re-run with a temporary diagnostic (commits d3503bd9 and a1cd8a7e, reverted). In both, the planner rejected all eight height candidates because of a few protected blocks at the edge of the arena body (7031: two chests and a spawner at 32-33 blocks from the centre; 7373: one `potent_sulfur` block-entity block at 33.97 blocks, y=-12). Re-planning with the centre shifted by 3-6 blocks passed in 10 of 24 positions (7031) and 14 of 24 (7373). Planner only, two seeds; details and limits in `ST05_NO_FIT_DECISION_BRIEF_2026-12-01.md`.
+
+## Fallback placements applied (2026-12-02)
+Owner interpretation 1 of the eight-candidate cap (see the decision brief, section 9). Validation run 46779137796 (seeds 7461-7660): 50 arenas, 49 VERIFIED, 1 CONSTRUCTION_FAILED, 0 quarantined (before the fallback: 42 VERIFIED, 6 quarantined, 2 failed). Restart check 45/45. The change is limited by construction to seeds whose eight normal placements all fail; seed 7045 (already verified) has a byte-identical plan. Per-arena plan hashes were not compared across the 200 seeds.
