@@ -57,7 +57,7 @@ final class XpQuestCatalogDataTest {
         // Section Y: the first-weapon clear quest hangs off the breeze quest, after sky feathers and the sky island route.
         assertEquals(List.of("xpq.cmb.breeze_burst"), spec("xpq.eqp.first_t2_weapon").parents());
         assertEquals(List.of("xpq.exp.floating_ruins"), spec("xpq.dim.sky_feathers_2").parents());
-        assertEquals("VERIFY", spec("xpq.dim.sky_feathers_2").status());
+        assertEquals("NOW", spec("xpq.dim.sky_feathers_2").status());
         assertTrue(CATALOG.quests().stream().filter(q -> q.chapter().equals("ch7")).allMatch(q -> q.status().equals("VERIFY")));
         assertFalse(spec("xpq.eqp.first_t2_core").parents().isEmpty());
         assertEquals("ch5", spec("xpq.eqp.first_t2_core").chapter());
@@ -118,6 +118,7 @@ final class XpQuestCatalogDataTest {
 
     /** Chapter 1/2 quests registered by the redesign; each has a case in QuestChapterOneTwoTrackerGameTests or the structure-loot GameTests. */
     static final java.util.Set<String> REDESIGN_GATED = java.util.Set.of(
+            "xpq.dim.sky_feathers_2",
             "xpq.dim.gateway",
             "xpq.dim.chorus_fruit_4",
             "xpq.dim.chorus_teleports_3",

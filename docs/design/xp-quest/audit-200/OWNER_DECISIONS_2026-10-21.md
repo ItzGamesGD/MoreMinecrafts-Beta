@@ -1074,3 +1074,11 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 **Corrections to the approved design (not new decisions):** the `xpq.grw.knowledge_50` target in the catalog is 1 and must become 50; the accessories quest ID is `xpq.eqp.accessories_3`.
 
 **Confirmation (2026-12-03):** the owner confirmed option 1 for B, C and D, so the agent assumptions above are now owner decisions: B counts ST-01 royal-chest openings, C counts vanilla pillager-outpost chests plus ST-03 Pillager Headquarters chests, and D counts distinct villager professions traded with (V2) and a trade with a Master (level 5) villager (V3).
+
+## Z11. XP Quest chapter 5 S6 (`xpq.dim.sky_feathers_2`) tracker & registration (2026-12-03)
+
+**Authority:** owner decisions finalized on 2026-12-03 for Chapter 5 S6 (`xpq.dim.sky_feathers_2`).
+
+- **Tracker:** `counter` with key `sky_feathers_from_vaults`, target `2`. Incremented in `SkyTowerVaultRewards.recordEjectedRewards` (invoked from `SkyTowerVaultRewardMixin`) only when a Sky Tower vault ejects `moreminecrafts:sky_feather`.
+- **Registration:** `xpq.dim.sky_feathers_2` updated to `status: NOW`, `registered: true`, and added to `XpQuestCatalogDataTest.REDESIGN_GATED`, gated on `QuestChapterFiveS6GameTests` and remote GitHub Actions CI.
+

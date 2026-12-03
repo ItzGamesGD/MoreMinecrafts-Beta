@@ -231,4 +231,15 @@ public final class XpQuestHooks {
             XpQuestTracking.reconcile(player);
         }
     }
+
+    /** Chapter 5 S6: counts Sky Feathers ejected from Sky Tower vaults. */
+    public static void skyFeatherFromVault(ServerPlayer player, int count) {
+        if (player == null || count <= 0) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "sky_feathers_from_vaults", count);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
 }

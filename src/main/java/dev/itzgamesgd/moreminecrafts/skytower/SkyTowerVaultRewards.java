@@ -337,6 +337,22 @@ public final class SkyTowerVaultRewards {
         }
     }
 
+    /** Records Sky Feathers ejected from a Sky Tower vault for XP Quest Chapter 5 S6. */
+    public static void recordEjectedRewards(
+            ServerPlayer player, ServerLevel level, BlockPos pos, List<ItemStack> ejected) {
+        if (player == null || level == null || pos == null || ejected == null || ejected.isEmpty()) return;
+        if (!isNormalVault(level, pos) && !isRooftopVault(level, pos)) return;
+        int skyFeathers = 0;
+        for (ItemStack stack : ejected) {
+            if (!stack.isEmpty() && stack.is(dev.itzgamesgd.moreminecrafts.registry.ModItems.SKY_FEATHER)) {
+                skyFeathers += stack.getCount();
+            }
+        }
+        if (skyFeathers > 0) {
+            dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.skyFeatherFromVault(player, skyFeathers);
+        }
+    }
+
     /** Visual/audio hook for future special rooftop presentation. */
     public static void playRooftopPresentation(ServerLevel level, BlockPos pos) {
         // Rooftop special reward uses vanilla Vault upward item ejection, sound, and particles.

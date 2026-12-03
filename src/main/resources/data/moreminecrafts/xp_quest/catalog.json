@@ -3717,13 +3717,14 @@
    "id": "xpq.dim.sky_feathers_2",
    "tab": "dimension",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 1500,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "sky_feathers_from_vaults"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
