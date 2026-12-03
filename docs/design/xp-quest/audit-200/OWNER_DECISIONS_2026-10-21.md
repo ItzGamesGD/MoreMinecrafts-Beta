@@ -1041,6 +1041,22 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
   - **Y3 (`xpq.eqp.enhance_15`) & Y4 (`xpq.eqp.accessory_first`):** Y3 records highest enhancement level reached on successful `EnhancementOperation.apply` (`highest_enhancement_level`, target 15); Y4 records first valid accessory equipped in `AccessoryEquipmentContainer.setItem` (`accessory_equipped`, target 1).
   - **Chapter 3 ADDED NOW (`xpq.cft.parachute`, `xpq.grw.discipline_breadth`):** Approved for automated testing and registration alongside the remaining Chapter 3 `NOW` quests; `xpq.exp.parachute_landing` remains `VERIFY` / unregistered.
 
-**Still open:** Chapters 4–7 implementation; `xpq.exp.parachute_landing` remains `VERIFY`.
+**Still open:** Chapters 5–7 implementation; `xpq.exp.parachute_landing` remains `VERIFY`.
 
 **Owner approval, 2026-12-03 (recorded from the owner's statement that the registrations were approved in the implementation session).** The chapter 3 quests registered in commit `8d1774b3` are approved as registered: E4 (`xpq.exp.end_city_tower_top`), T2 (`xpq.cmb.shulkers_visit_5`), T3 (`xpq.dim.enter_end_ship`), V2 (`xpq.exp.rocket_flight`), Y3 (`xpq.eqp.enhance_15`), Y4 (`xpq.eqp.accessory_first`), E7 (`xpq.eqp.elytra`), the parachute quest (`xpq.cft.parachute`) and the discipline-breadth quest (`xpq.grw.discipline_breadth`), together with E3, U1 and Y6 approved on 2026-12-02. The earlier "hold" for E4, T2, T3/E7, V2, Y3 and Y4 is superseded by this approval.
+
+## Z10. XP Quest chapter 4 tracker semantics approved (2026-12-03)
+
+**Authority:** owner decisions finalized on 2026-12-03 for Chapter 4 (Overworld grand structures). Design-decision log only; implementation and per-quest registration are gated on automated GameTests.
+
+- **A (`M4` `xpq.exp.enter_grand_structure` & `W2` `xpq.exp.enter_mansion`):** All 5 grand structure types count (`moreminecrafts:st01_pyramid`, `moreminecrafts:st03_pillager_headquarters`, `minecraft:mansion`, `minecraft:monument`, `minecraft:trial_chambers`) using piece-level structure entry into `set.structure_types_entered`. `W2` filters on `minecraft:mansion`.
+- **B (`P1` `xpq.exp.pyramid_chests_3`):** Tracked by opening ST-01 Royal Chests (`RoyalChestRuntime.tryOpen`), deduplicated per physical chest (`set.royal_chests_opened`, `instanceId:role`). Vanilla desert pyramid loot tables are not used.
+- **C (`O1` `xpq.exp.outpost_loot`):** Tracks both vanilla `minecraft:chests/pillager_outpost` loot generation and opening containers inside generated ST-03 Pillager Headquarters (`moreminecrafts:st03_pillager_headquarters`, `St03LootManager`), recorded into `set.outpost_loot`.
+- **D (`V2` `xpq.frm.professions_5` & `V3` `xpq.frm.master_trade`):** `V2` tracks distinct villager professions traded (`set.villager_professions_traded`, target 5). `V3` tracks trading with a level 5 (Master) villager (`master_villager_trades`, target 1).
+- **E (`M5` `xpq.cmb.structure_guardians`):** Tracks killing 3 distinct hostile mob types (`MobCategory.MONSTER`) inside any of Decision A's 5 grand structures (`set.grand_structure_hostiles_killed`).
+- **F (Chapter 4 clear `xpq.boss.grand_structure_conquest`, 9,350 XP):** Completed by opening an ST-01 Royal Chest **or** killing an Evoker inside `minecraft:mansion` (`grand_structure_conquest`). Stronghold commander chest condition remains disabled until the stronghold map path is implemented.
+- **`M2` · `M3` · `W1`:** `M2` (`xpq.frm.cartographer_lv4`) tracks reaching/interacting/trading with a level 4+ Cartographer (`cartographer_max_level`, target 4). `M3` (`xpq.exp.explorer_map`) and `W1` (`xpq.exp.mansion_map`) record receiving an explorer map (`explorer_map_traded`) or woodland mansion map (`mansion_map_traded`) via villager trade (outcome-recorded, no "currently holding" check).
+- **`B1` · `B2` (`xpq.cmb.bounty_first`, `xpq.cmb.bounty_3`):** Counts `ContractService.act` accept and complete transitions (`bounty_milestones`); rewards are excluded.
+- **`V7` (`xpq.boss.hero_of_village`):** Tracks vanilla advancement `minecraft:adventure/hero_of_the_village` (`M1` `xpq.frm.first_trade` tracks `minecraft:adventure/trade`).
+- **`G1` · `G2` · `G3` · `G4`:** `G1` (`xpq.eqp.enhance_20`) reuses `highest_enhancement_level` (target 20); `G2` (`xpq.grw.research_25`) keeps approved target 20 (`research_nodes`, ID mismatch noted without renaming); `G3` (`xpq.grw.knowledge_50`) corrects catalog target from `1` to `50` (`knowledge_count`); `G4` (`xpq.eqp.accessories_3`, catalog ID `xpq.eqp.accessories_3`) records peak simultaneously equipped accessories (`max_accessories_equipped`, target 3).
+

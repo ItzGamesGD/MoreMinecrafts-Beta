@@ -28,8 +28,10 @@ public final class XpQuestTracking {
     public static void initialize() {
         XpQuestHooks.initialize(); // baselines are captured before the reconciliation join listener runs
         QuestStructureEntry.initialize();
+        QuestStructureLoot.initialize();
         QuestEndCityVisit.initialize();
         QuestCombatKills.initialize();
+        QuestGrandStructureCombat.initialize();
         QuestDragonRematch.initialize();
         QuestMonumentParticipation.initialize();
         QuestWitherSkullProvenance.initialize();

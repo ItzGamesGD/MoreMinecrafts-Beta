@@ -143,7 +143,9 @@
     "QuestChorusTeleportMixin",
     "QuestFireworkFlightMixin",
     "TemplateStructurePieceAccessor",
-    "MerchantMenuPiglinSoundMixin"
+    "MerchantMenuPiglinSoundMixin",
+    "QuestVillagerTradeMixin",
+    "QuestCartographerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -169,7 +169,28 @@ final class XpQuestCatalogDataTest {
             "xpq.min.first_deepslate_ore",
             "xpq.min.first_diamond",
             "xpq.min.first_logs",
-            "xpq.min.obsidian_64");
+            "xpq.min.obsidian_64",
+            "xpq.frm.first_trade",
+            "xpq.frm.cartographer_lv4",
+            "xpq.exp.explorer_map",
+            "xpq.exp.enter_grand_structure",
+            "xpq.cmb.structure_guardians",
+            "xpq.frm.professions_5",
+            "xpq.frm.master_trade",
+            "xpq.cmb.raid_first",
+            "xpq.cmb.ravagers_3",
+            "xpq.boss.hero_of_village",
+            "xpq.cmb.bounty_first",
+            "xpq.cmb.bounty_3",
+            "xpq.exp.mansion_map",
+            "xpq.exp.enter_mansion",
+            "xpq.exp.pyramid_chests_3",
+            "xpq.exp.outpost_loot",
+            "xpq.eqp.enhance_20",
+            "xpq.grw.research_25",
+            "xpq.grw.knowledge_50",
+            "xpq.eqp.accessories_3",
+            "xpq.boss.grand_structure_conquest");
 
     @Test void onlyQuestsWithTheirOwnTestGateAreRegistered() {
         java.util.Set<String> registered = new java.util.TreeSet<>();

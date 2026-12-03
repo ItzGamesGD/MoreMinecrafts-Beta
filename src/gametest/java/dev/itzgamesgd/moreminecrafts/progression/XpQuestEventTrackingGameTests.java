@@ -702,6 +702,11 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
                     player.awardStat(Stats.ITEM_CRAFTED.get(BuiltInRegistries.ITEM.getValue(Identifier.parse(t.entries().get(i)))));
                 yield s;
             }
+            case "stat_killed" -> {
+                player.getStats().setValue(player, Stats.ENTITY_KILLED.get(
+                        BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(t.entries().get(0)))), amount);
+                yield s;
+            }
             default -> throw new IllegalStateException("No injector for " + t.kind());
         };
     }

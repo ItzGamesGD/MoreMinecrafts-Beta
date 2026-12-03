@@ -193,10 +193,39 @@ public final class XpQuestHooks {
         }
     }
 
-    /** Chapter 3 Y4: records the first valid accessory equipped in an accessory slot (never revoked). */
+    /** Chapter 3 Y4 / Chapter 4 G4: records first valid accessory equipped and peak simultaneous count. */
     public static void accessoryEquipped(ServerPlayer player) {
+        accessoryEquipped(player, 1);
+    }
+
+    public static void accessoryEquipped(ServerPlayer player, int equippedCount) {
+        if (player == null || equippedCount <= 0) return;
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = QuestRules.seedCounter(before, "accessory_equipped", 1);
+        next = QuestRules.seedCounter(next, "max_accessories_equipped", equippedCount);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 4 P1 & F: records opening an unsealed ST-01 Royal Chest and completes grand structure conquest. */
+    public static void royalChestOpened(ServerPlayer player, String instanceId, String role) {
+        if (player == null || instanceId == null || role == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.observeDistinct(before, "set.royal_chests_opened", instanceId + ":" + role);
+        next = QuestRules.seedCounter(next, QuestGrandStructureCombat.CONQUEST_COUNTER, 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 4 B1 & B2: counts accepted and completed contracts (excluding rewards and abandons). */
+    public static void bountyEvent(ServerPlayer player) {
+        if (player == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "bounty_milestones", 1);
         if (!next.equals(before)) {
             KnowledgeRuntime.updateState(player, next);
             XpQuestTracking.reconcile(player);

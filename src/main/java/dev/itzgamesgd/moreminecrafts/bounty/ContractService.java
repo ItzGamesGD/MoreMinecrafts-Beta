@@ -32,6 +32,7 @@ public final class ContractService {
             case ACCEPT -> {
                 if (data.status() != ContractData.Status.OFFERED) yield false;
                 stack.set(ModDataComponents.CONTRACT, data.accept());
+                dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.bountyEvent(player);
                 yield true;
             }
             case ABANDON -> {
@@ -41,7 +42,11 @@ public final class ContractService {
                 stack.shrink(1);
                 yield true;
             }
-            case COMPLETE -> complete(player, stack, data);
+            case COMPLETE -> {
+                boolean completed = complete(player, stack, data);
+                if (completed) dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.bountyEvent(player);
+                yield completed;
+            }
         };
     }
 

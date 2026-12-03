@@ -28,10 +28,34 @@ public final class QuestStructureEntry {
     static final String END_CITIES = "set.end_city_starts";
     static final String END_SHIP_SUBSTRUCTURE = "minecraft:end_city/ship";
     static final String ELYTRA_IN_SHIP = "elytra_obtained_in_end_ship";
+    static final Identifier ST03_HQ = Identifier.parse("moreminecrafts:st03_pillager_headquarters");
+    static final Identifier MANSION = Identifier.withDefaultNamespace("mansion");
+    static final java.util.Set<Identifier> GRAND_STRUCTURES = java.util.Set.of(
+            Identifier.parse("moreminecrafts:st01_pyramid"),
+            ST03_HQ,
+            MANSION,
+            Identifier.withDefaultNamespace("monument"),
+            Identifier.withDefaultNamespace("trial_chambers"));
     private static final Identifier END_CITY = Identifier.withDefaultNamespace("end_city");
     private static final Identifier END_SHIP_TEMPLATE = Identifier.withDefaultNamespace("end_city/ship");
     private static final int END_CITY_TARGET = 3;
     private static final int INTERVAL_TICKS = 10;
+
+    static boolean isInsideStructure(ServerLevel level, BlockPos pos, Identifier structureId) {
+        return isInsideAnyStructure(level, pos, java.util.Set.of(structureId));
+    }
+
+    static boolean isInsideAnyStructure(ServerLevel level, BlockPos pos, java.util.Set<Identifier> structureIds) {
+        var structures = level.structureManager();
+        var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+        for (var structure : structures.getAllStructuresAt(pos).keySet()) {
+            Identifier id = registry.getKey(structure);
+            if (id == null || !structureIds.contains(id)) continue;
+            StructureStart start = structures.getStructureWithPieceAt(pos.getX(), pos.getY(), pos.getZ(), structure);
+            if (start.isValid()) return true;
+        }
+        return false;
+    }
 
     private record ElytraSnapshot(int pickedUpStat, int inventoryCount) {}
     private static final Map<UUID, ElytraSnapshot> LAST_ELYTRA = new ConcurrentHashMap<>();
