@@ -9,12 +9,10 @@
           "name": "minecraft:magma_cream"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.45
-        }
-      ]
+      "condition": {
+        "chance": 0.45,
+        "type": "minecraft:random_chance"
+      }
     },
     {
       "rolls": 1,
@@ -24,12 +22,23 @@
           "name": "minecraft:gunpowder"
         }
       ],
-      "conditions": [
+      "condition": {
+        "chance": 0.35,
+        "type": "minecraft:random_chance"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.35
+          "type": "minecraft:item",
+          "name": "moreminecrafts:blazing_relic_core"
         }
-      ]
+      ],
+      "condition": {
+        "chance": 0.1,
+        "type": "minecraft:random_chance"
+      }
     }
   ],
   "random_sequence": "moreminecrafts:entities/ember_blaze_hound"

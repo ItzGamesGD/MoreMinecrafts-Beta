@@ -38,12 +38,10 @@
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.8
-        }
-      ]
+      "condition": {
+        "chance": 0.8,
+        "type": "minecraft:random_chance"
+      }
     },
     {
       "rolls": 1,
@@ -63,12 +61,10 @@
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.4
-        }
-      ]
+      "condition": {
+        "chance": 0.4,
+        "type": "minecraft:random_chance"
+      }
     },
     {
       "rolls": 1,
@@ -78,12 +74,23 @@
           "name": "moreminecrafts:enhancement_stone"
         }
       ],
-      "conditions": [
+      "condition": {
+        "chance": 0.35,
+        "type": "minecraft:random_chance"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.35
+          "type": "minecraft:item",
+          "name": "moreminecrafts:blazing_relic_core"
         }
-      ]
+      ],
+      "condition": {
+        "chance": 0.4,
+        "type": "minecraft:random_chance"
+      }
     }
   ],
   "random_sequence": "moreminecrafts:entities/basalt_colossus_golem"

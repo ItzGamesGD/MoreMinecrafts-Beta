@@ -51,6 +51,9 @@ public final class ModItems {
     public static final Item HEART_OF_THUNDER = core("heart_of_thunder");
     public static final Item BURNING_HEART = core("burning_heart");
     public static final Item HEART_OF_CURRENTS = core("heart_of_currents");
+    /** Biome relic cores (approved 2026-11-13 biome-core classification). */
+    public static final Item TIDAL_RELIC_CORE = core("tidal_relic_core");
+    public static final Item BLAZING_RELIC_CORE = core("blazing_relic_core");
     public static final Item ANCIENT_HEART = core("ancient_heart");
     private static final ResourceKey<Item> FOUNDATION_PROBE_KEY =
             ResourceKey.create(Registries.ITEM, ModIds.id("foundation_probe"));

@@ -38,12 +38,10 @@
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.75
-        }
-      ]
+      "condition": {
+        "chance": 0.75,
+        "type": "minecraft:random_chance"
+      }
     },
     {
       "rolls": 1,
@@ -53,12 +51,10 @@
           "name": "minecraft:nautilus_shell"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.25
-        }
-      ]
+      "condition": {
+        "chance": 0.25,
+        "type": "minecraft:random_chance"
+      }
     },
     {
       "rolls": 1,
@@ -68,12 +64,23 @@
           "name": "moreminecrafts:enhancement_stone"
         }
       ],
-      "conditions": [
+      "condition": {
+        "chance": 0.35,
+        "type": "minecraft:random_chance"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.35
+          "type": "minecraft:item",
+          "name": "moreminecrafts:tidal_relic_core"
         }
-      ]
+      ],
+      "condition": {
+        "chance": 0.4,
+        "type": "minecraft:random_chance"
+      }
     }
   ],
   "random_sequence": "moreminecrafts:entities/abyssal_crab_juggernaut"
