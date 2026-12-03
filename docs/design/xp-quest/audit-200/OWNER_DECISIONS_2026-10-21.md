@@ -1060,3 +1060,15 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 - **`V7` (`xpq.boss.hero_of_village`):** Tracks vanilla advancement `minecraft:adventure/hero_of_the_village` (`M1` `xpq.frm.first_trade` tracks `minecraft:adventure/trade`).
 - **`G1` · `G2` · `G3` · `G4`:** `G1` (`xpq.eqp.enhance_20`) reuses `highest_enhancement_level` (target 20); `G2` (`xpq.grw.research_25`) keeps approved target 20 (`research_nodes`, ID mismatch noted without renaming); `G3` (`xpq.grw.knowledge_50`) corrects catalog target from `1` to `50` (`knowledge_count`); `G4` (`xpq.eqp.accessories_3`, catalog ID `xpq.eqp.accessories_3`) records peak simultaneously equipped accessories (`max_accessories_equipped`, target 3).
 
+## Z10b. XP Quest chapter 4 implementation decisions (2026-12-03, from the implementation session)
+
+**Authority:** owner answers on 2026-12-03 to the chapter 4 questions. Design-decision log only; no catalog, code, registration or test change is made by this entry.
+
+- **A (M4 `xpq.exp.enter_grand_structure`):** every grand structure counts: ST-01 Colossal Pyramid, ST-03 Pillager Headquarters, the vanilla Woodland Mansion, Ocean Monument, and the copper-chest trial structure (read as Trial Chambers). Entry credit is the real generated structure, as in section T.
+- **B (P1 `xpq.exp.pyramid_chests_3`):** recommended option (owner: "권장안"). Recorded as: royal-chest reward hook of ST-01 Colossal Pyramid. *Agent assumption: the recommendation was taken to mean the structure's own royal chest rather than the vanilla desert-temple table.*
+- **C (O1 `xpq.exp.outpost_loot`):** same principle as B (owner: "마찬가지"): the ST-03 Pillager Headquarters chest counts, in addition to vanilla pillager-outpost loot.
+- **D (V2 `xpq.frm.professions_5`, V3 `xpq.frm.master_trade`):** recommended option (owner: "권장안"). V2 counts distinct villager professions traded with; V3 counts a trade with a level-5 (Master) villager. *Agent assumption, same as B.*
+- **E (M5 `xpq.cmb.structure_guardians`):** decided by the agent under owner delegation ("임의로"): the structures in A; any hostile mob type; three distinct mob types killed inside an entered structure.
+- **F (clear `xpq.boss.grand_structure_conquest`):** decided by the agent under owner delegation ("임의로"): either opening a ST-01 royal chest, or killing an Evoker inside the Woodland Mansion. The Pillager Headquarters commander chest stays inactive until its map route is implemented.
+
+**Corrections to the approved design (not new decisions):** the `xpq.grw.knowledge_50` target in the catalog is 1 and must become 50; the accessories quest ID is `xpq.eqp.accessories_3`.
