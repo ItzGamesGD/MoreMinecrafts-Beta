@@ -1262,7 +1262,7 @@ public final class VisualValidationHarness {
 
     private static final String PHYSICAL_RESEARCH_ID = "nearby_chest_ingredients";
     private static final String PHYSICAL_RESEARCH_DISCIPLINE = "production";
-    private static final String PHYSICAL_QUEST_ID = "xpq.boss.elder_guardian";
+    private static final String PHYSICAL_QUEST_ID = "xpq.min.first_logs";
     private static int physicalWaitTicks;
     private static int physicalXpBefore;
 

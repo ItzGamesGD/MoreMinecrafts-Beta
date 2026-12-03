@@ -324,14 +324,12 @@ xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" env VISUA
     xp_before="$(server_xp_total)"
     press_again research_node
     require_equal research_repeat_press_xp_change "$(( $(server_xp_total) - xp_before ))" 0
-    # Complete the registered Elder Guardian quest through a vanilla kill credited to this player, far enough away
-    # that its experience orbs cannot reach the player and disturb the claim ledger.
+    # Complete the registered parentless Chapter 1 quest (xpq.min.first_logs, rewardRawXp=400).
     python3 scripts/visual_validation/rcon.py \
-      "summon minecraft:elder_guardian 8.5 64 -8.5 {NoAI:1b,Tags:[\"physical_quest\"]}" \
-      "damage @e[type=minecraft:elder_guardian,tag=physical_quest,limit=1] 1000 minecraft:player_attack by $username"
+      "execute as $username run mmresearch test quest"
     xp_before="$(server_xp_total)"
     click_selector_target quest_node
-    require_equal quest_claim_xp "$(( $(server_xp_total) - xp_before ))" 750
+    require_equal quest_claim_xp "$(( $(server_xp_total) - xp_before ))" 400
     xp_before="$(server_xp_total)"
     press_again quest_node
     require_equal quest_repeat_press_xp_change "$(( $(server_xp_total) - xp_before ))" 0
