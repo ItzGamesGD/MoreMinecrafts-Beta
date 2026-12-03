@@ -1,6 +1,9 @@
 name: Elite Server Validation
 
 on:
+  push:
+    branches:
+      - claude/inspiring-hypatia-e0k1mb
   workflow_dispatch:
 
 jobs:
