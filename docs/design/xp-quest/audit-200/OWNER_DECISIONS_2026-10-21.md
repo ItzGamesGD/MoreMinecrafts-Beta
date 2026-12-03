@@ -1042,3 +1042,5 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
   - **Chapter 3 ADDED NOW (`xpq.cft.parachute`, `xpq.grw.discipline_breadth`):** Approved for automated testing and registration alongside the remaining Chapter 3 `NOW` quests; `xpq.exp.parachute_landing` remains `VERIFY` / unregistered.
 
 **Still open:** Chapters 4–7 implementation; `xpq.exp.parachute_landing` remains `VERIFY`.
+
+**Owner approval, 2026-12-03 (recorded from the owner's statement that the registrations were approved in the implementation session).** The chapter 3 quests registered in commit `8d1774b3` are approved as registered: E4 (`xpq.exp.end_city_tower_top`), T2 (`xpq.cmb.shulkers_visit_5`), T3 (`xpq.dim.enter_end_ship`), V2 (`xpq.exp.rocket_flight`), Y3 (`xpq.eqp.enhance_15`), Y4 (`xpq.eqp.accessory_first`), E7 (`xpq.eqp.elytra`), the parachute quest (`xpq.cft.parachute`) and the discipline-breadth quest (`xpq.grw.discipline_breadth`), together with E3, U1 and Y6 approved on 2026-12-02. The earlier "hold" for E4, T2, T3/E7, V2, Y3 and Y4 is superseded by this approval.
