@@ -486,10 +486,12 @@ public final class VisualValidationHarness {
                         || quests.validationQuestGroupCount("xpq.cmb.habitats_5") != 5) {
                     failJourney("XP Quest selector did not open the three-node tree with all registry-driven bestiary targets"); return;
                 }
-                if (quests.validationCanvas().nodes().size() != 76) {
-                    failJourney("production tree must expose exactly the 76 registered registrations"); return;
+                long expectedRegistered = dev.itzgamesgd.moreminecrafts.progression.XpQuestCatalogData.catalog().quests().stream()
+                        .filter(dev.itzgamesgd.moreminecrafts.progression.XpQuestCatalogData.Spec::registered).count();
+                if (quests.validationCanvas().nodes().size() != expectedRegistered) {
+                    failJourney("production tree must expose exactly the " + expectedRegistered + " registered registrations"); return;
                 }
-                MoreMinecrafts.LOGGER.info("BATCH_A_FULL_TREE_VERIFIED registered_nodes=76 preview=false");
+                MoreMinecrafts.LOGGER.info("BATCH_A_FULL_TREE_VERIFIED registered_nodes={} preview=false", expectedRegistered);
                 // The following donor regressions deliberately exercise the original dense ecology fixture.
                 quests = ProgressionBrowseScreen.forEcologyValidation();
                 client.gui.setScreen(quests);

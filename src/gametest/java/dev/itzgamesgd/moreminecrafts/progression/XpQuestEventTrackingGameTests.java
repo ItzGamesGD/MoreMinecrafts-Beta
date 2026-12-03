@@ -426,6 +426,8 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
                         ctx.assertTrue(t.key().equals("set.structure_types_entered")
                                 ? ctx.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
                                     .containsKey(Identifier.parse(id))
+                                : t.key().equals("set.substructures_entered")
+                                ? ctx.getLevel().getStructureTemplateManager().get(Identifier.parse(id)).isPresent()
                                 : t.key().equals("set.structure_loot_tables")
                                 ? ctx.getLevel().getServer().reloadableRegistries().getLootTable(
                                     net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,

@@ -129,6 +129,15 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                 var nodes = ResearchCatalog.allCatalogEntries().stream().filter(d -> !XpQuestResearchValue.isRoot(d)).toList();
                 for (int i = 0; i < amount; i++) s = s.with("research." + nodes.get(i).id(), 1);
             }
+            case "research_breadth" -> {
+                Set<String> seen = new HashSet<>();
+                for (var node : ResearchCatalog.allCatalogEntries()) {
+                    if (!XpQuestResearchValue.isRoot(node) && seen.add(node.discipline())) {
+                        s = s.with("research." + node.id(), 1);
+                        if (seen.size() >= amount) break;
+                    }
+                }
+            }
             case "knowledge_count" -> {
                 var entries = KnowledgeCatalog.entries();
                 for (int i = 0; i < amount; i++) s = s.with("knowledge." + entries.get(i).number(), 1);

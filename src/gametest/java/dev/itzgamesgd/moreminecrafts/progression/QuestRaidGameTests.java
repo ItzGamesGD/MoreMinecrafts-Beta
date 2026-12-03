@@ -216,9 +216,13 @@ public final class QuestRaidGameTests implements CustomTestMethodInvoker {
         third.tick(level);
         ctx.assertTrue(done(hero, RAIDS) && omenWins(hero) == 1, "a third victory completes the guardian quest only");
         int xp = RawXp.available(hero);
+        ctx.assertTrue(QuestProgressService.claim(hero, OMEN) == QuestProgressService.ClaimResult.LOCKED,
+                "ordered claiming locks omen_raid until earlier chapters and parent are claimed");
+        LegacyQuestFixtures.openChain(hero, OMEN);
+        int expectedReward = QuestCatalog.byId(OMEN).rewardRawXp();
         ctx.assertTrue(QuestProgressService.claim(hero, OMEN) == QuestProgressService.ClaimResult.CLAIMED
                 && QuestProgressService.claim(hero, OMEN) == QuestProgressService.ClaimResult.ALREADY_CLAIMED
-                && RawXp.available(hero) == xp + 3150, "the restored omen quest claims exactly once");
+                && RawXp.available(hero) == xp + expectedReward, "the restored omen quest claims exactly once");
         System.out.println("QUEST_RAID_RESTART_READ player=" + RESTART_ID);
         ctx.succeed();
     }
