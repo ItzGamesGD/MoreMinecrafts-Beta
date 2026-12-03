@@ -141,6 +141,8 @@
     "QuestWitherSkullMergeMixin",
     "QuestWitherSkullPickupMixin",
     "QuestChorusTeleportMixin",
+    "QuestFireworkFlightMixin",
+    "TemplateStructurePieceAccessor",
     "MerchantMenuPiglinSoundMixin"
   ],
   "injectors": {

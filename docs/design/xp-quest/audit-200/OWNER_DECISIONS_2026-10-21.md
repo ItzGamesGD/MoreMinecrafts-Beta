@@ -1033,5 +1033,12 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 - **U1 큰 배낭 and backpack recipes (2026-12-02 owner approval).** Approved implementing the three owner-approved shaped backpack recipes from sections O and P (`small_backpack`, `backpack`, `large_backpack`) together with `xpq.cft.backpack_large` tracking `moreminecrafts:large_backpack` via `stat_crafted_distinct`.
 - **Y6 인챈트 다섯 counting rule (2026-12-02 owner approval).** `xpq.grw.tree_nodes_5` counts the **cumulative number of successful enchantment skill-tree purchases** (`T1Operations.purchase` returning `true`, counter `enchant_tree_purchases`), rather than distinct enchantment IDs or single-item totals.
 - 2026-12-02 전체 승인으로 E3·U1·Y6 구현을 승인.
+- **2026-12-02 remaining Chapter 3 decisions approved by owner:**
+  - **E4 (`xpq.exp.end_city_tower_top`):** Entry into the End City structure itself (`set.end_city_starts`, target 1, matching section R's "엔드 시티 첫 진입") rather than a tower-top piece check.
+  - **T2 (`xpq.cmb.shulkers_visit_5`):** Shulkers killed inside an `end_city` structure or within a 2-chunk (32-block) radius during one visit (`end_city_visit_shulkers`); leaving that End City's 2-chunk zone, switching cities, changing dimensions, or dying resets the visit counter.
+  - **T3 (`xpq.dim.enter_end_ship`) & E7 (`xpq.eqp.elytra`):** T3 records standing inside a `minecraft:end_city/ship` piece (`set.substructures_entered` entry `minecraft:end_city/ship`); E7 records the first gain of `minecraft:elytra` while inside a `minecraft:end_city/ship` piece (`elytra_obtained_in_end_ship`).
+  - **V2 (`xpq.exp.rocket_flight`):** Immediate 1-use completion when `FireworkRocketItem.use` consumes an action while `ServerPlayer.isFallFlying()` (`elytra_rocket_boosts`, target 1).
+  - **Y3 (`xpq.eqp.enhance_15`) & Y4 (`xpq.eqp.accessory_first`):** Y3 records highest enhancement level reached on successful `EnhancementOperation.apply` (`highest_enhancement_level`, target 15); Y4 records first valid accessory equipped in `AccessoryEquipmentContainer.setItem` (`accessory_equipped`, target 1).
+  - **Chapter 3 ADDED NOW (`xpq.cft.parachute`, `xpq.grw.discipline_breadth`):** Approved for automated testing and registration alongside the remaining Chapter 3 `NOW` quests; `xpq.exp.parachute_landing` remains `VERIFY` / unregistered.
 
-**Still open:** the implementation order of the remaining chapter 3 trackers (E4, T2, T3/E7, V2, Y3, Y4 remain on hold pending approval).
+**Still open:** Chapters 4–7 implementation; `xpq.exp.parachute_landing` remains `VERIFY`.

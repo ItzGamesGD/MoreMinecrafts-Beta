@@ -136,7 +136,8 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeEndGatewayGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeChorusTeleportGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeBackpackGameTests",
-      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeEnchantTreeGameTests"
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeEnchantTreeGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeRemainingGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",

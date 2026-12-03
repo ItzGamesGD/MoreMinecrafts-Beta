@@ -181,4 +181,25 @@ public final class XpQuestHooks {
         next = QuestRules.addCounter(next, "fish_sale_emeralds", Math.max(0, emeralds));
         write(player, before, next);
     }
+
+    /** Chapter 3 Y3: records the highest enhancement level achieved (never revoked). */
+    public static void enhancementApplied(ServerPlayer player, int level) {
+        if (level <= 0) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.seedCounter(before, "highest_enhancement_level", level);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 3 Y4: records the first valid accessory equipped in an accessory slot (never revoked). */
+    public static void accessoryEquipped(ServerPlayer player) {
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.seedCounter(before, "accessory_equipped", 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
 }

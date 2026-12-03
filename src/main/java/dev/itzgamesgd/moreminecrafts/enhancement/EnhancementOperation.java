@@ -3,6 +3,8 @@ package dev.itzgamesgd.moreminecrafts.enhancement;
 import dev.itzgamesgd.moreminecrafts.registry.ModDataComponents;
 import dev.itzgamesgd.moreminecrafts.registry.ModItems;
 import dev.itzgamesgd.moreminecrafts.progression.RawXp;
+import dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -73,6 +75,9 @@ public final class EnhancementOperation {
             equipment.set(ModDataComponents.ENHANCEMENT_LEVEL, result.targetLevel());
             Runnable injection = failureInjectionForTests;
             if (injection != null) injection.run();
+            if (player instanceof ServerPlayer serverPlayer) {
+                XpQuestHooks.enhancementApplied(serverPlayer, result.targetLevel());
+            }
             return true;
         } catch (RuntimeException failure) {
             xpBefore.restore(player);

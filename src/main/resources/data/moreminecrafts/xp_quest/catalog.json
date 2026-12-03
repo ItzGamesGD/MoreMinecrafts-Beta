@@ -1715,9 +1715,10 @@
    "rewardRawXp": 1400,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.end_city_starts"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",
@@ -1834,9 +1835,10 @@
    "rewardRawXp": 1200,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "end_city_visit_shulkers"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "end_city",
    "layer": "BASE",
@@ -1852,9 +1854,13 @@
    "rewardRawXp": 1100,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.substructures_entered",
+    "entries": [
+     "minecraft:end_city/ship"
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "end_city",
    "layer": "BASE",
@@ -1953,9 +1959,10 @@
    "rewardRawXp": 600,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "elytra_rocket_boosts"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "flight",
    "layer": "BASE",
@@ -2014,9 +2021,10 @@
    "rewardRawXp": 950,
    "target": 15,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "highest_enhancement_level"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "BASE",
@@ -2038,9 +2046,10 @@
    "rewardRawXp": 700,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "accessory_equipped"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "BASE",
@@ -2097,9 +2106,10 @@
    "rewardRawXp": 5450,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "elytra_obtained_in_end_ship"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",
@@ -2133,7 +2143,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "crafting",
    "layer": "ADDED",
@@ -2151,7 +2161,7 @@
    "tracker": {
     "kind": "research_breadth"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "ADDED",
