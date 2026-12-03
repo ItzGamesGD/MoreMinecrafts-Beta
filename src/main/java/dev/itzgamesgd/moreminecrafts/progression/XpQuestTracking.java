@@ -31,7 +31,7 @@ public final class XpQuestTracking {
         QuestCombatKills.initialize();
         QuestDragonRematch.initialize();
         QuestMonumentParticipation.initialize();
-        for (XpQuestCatalogData.Spec spec : XpQuestCatalogData.catalog().quests())
+        for (XpQuestCatalogData.Spec spec : XpQuestCatalogData.catalog().allQuests())
             if (spec.registered()) register(spec);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> reconcile(handler.player));
         ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -99,9 +99,7 @@ public final class XpQuestTracking {
         if ("stat_killed_monsters_distinct".equals(spec.tracker().kind())) {
             entries = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.stream()
                     .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
-                    .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type)) // sea/nether roster is not part of the bestiary yet
-                    .filter(type -> spec.tracker().key().isBlank() || net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
-                            .getKey(type).getNamespace().equals(spec.tracker().key()))
+                    .filter(type -> EliteQuestKey.matches(spec.tracker().key(), type))
                     .map(type -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()).toList();
         }
         for (String id : entries) {

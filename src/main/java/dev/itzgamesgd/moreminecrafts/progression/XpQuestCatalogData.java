@@ -44,9 +44,22 @@ public final class XpQuestCatalogData {
         }
     }
 
+    /**
+     * {@code quests} is the approved 200-quest ledger and is the only list the ledger checks read. {@code events} holds
+     * owner-approved event quests outside that ledger (registered and tracked like any NOW quest).
+     */
     public record Catalog(int schemaVersion, int approvedActiveTotal, int approvedFutureTotal, int approvedTotal,
-                          List<Spec> quests) {
-        public Catalog { quests = List.copyOf(quests); }
+                          List<Spec> quests, List<Spec> events) {
+        public Catalog {
+            quests = quests == null ? List.of() : List.copyOf(quests);
+            events = events == null ? List.of() : List.copyOf(events);
+        }
+        /** Ledger quests followed by event quests. */
+        public List<Spec> allQuests() {
+            List<Spec> all = new ArrayList<>(quests);
+            all.addAll(events);
+            return List.copyOf(all);
+        }
         public int total(String status) {
             return quests.stream().filter(q -> q.status().equals(status)).mapToInt(Spec::rewardRawXp).sum();
         }
@@ -85,7 +98,7 @@ public final class XpQuestCatalogData {
         if (catalog.schemaVersion() != 1) problems.add("schemaVersion " + catalog.schemaVersion());
         if (catalog.quests().size() != 200) problems.add("quest count " + catalog.quests().size());
         Set<String> ids = new HashSet<>();
-        for (Spec q : catalog.quests()) {
+        for (Spec q : catalog.allQuests()) {
             if (q.id() == null || !q.id().matches("xpq\\.[a-z]+\\.[a-z0-9_]+")) problems.add("bad id " + q.id());
             else if (!ids.add(q.id())) problems.add("duplicate id " + q.id());
             if (!STATUSES.contains(q.status())) problems.add(q.id() + " status " + q.status());
@@ -114,6 +127,8 @@ public final class XpQuestCatalogData {
                 }
             }
         }
+        for (Spec e : catalog.events())
+            if (!"NOW".equals(e.status()) || !e.registered()) problems.add(e.id() + " event must be NOW and registered");
         int active = catalog.total("NOW") + catalog.total("VERIFY");
         int future = catalog.total("FUTURE");
         if (active != catalog.approvedActiveTotal() || active != 180_000) problems.add("active ledger " + active);

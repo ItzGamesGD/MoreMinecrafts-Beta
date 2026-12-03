@@ -177,7 +177,7 @@ final class XpQuestCatalogDataTest {
     }
 
     private static List<String> problems(List<XpQuestCatalogData.Spec> quests) {
-        return XpQuestCatalogData.validate(new XpQuestCatalogData.Catalog(1, 180_000, 29_100, 209_100, quests));
+        return XpQuestCatalogData.validate(new XpQuestCatalogData.Catalog(1, 180_000, 29_100, 209_100, quests, List.of()));
     }
     private static int indexOf(List<XpQuestCatalogData.Spec> quests, String status) {
         for (int i = 0; i < quests.size(); i++) if (quests.get(i).status().equals(status)) return i;

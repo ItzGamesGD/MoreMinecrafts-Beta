@@ -29,7 +29,7 @@ public final class QuestPresentationData {
         return new QuestTreeStructure(chapters, List.of());
     }
     public static QuestTreeStructure registeredTree() {
-        return tree(XpQuestCatalogData.catalog().quests().stream().filter(XpQuestCatalogData.Spec::registered)
+        return tree(XpQuestCatalogData.catalog().allQuests().stream().filter(XpQuestCatalogData.Spec::registered)
                 .map(XpQuestCatalogData.Spec::id).collect(java.util.stream.Collectors.toSet()));
     }
     public static String icon(String id) { return DATA.icons().getOrDefault(id, "minecraft:book"); }

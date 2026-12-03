@@ -66,16 +66,14 @@ public final class ProgressionScreenData {
     }
 
     private static List<QuestGroup> questGroups(ResearchProgressState state, String questId) {
-        XpQuestCatalogData.Spec spec = XpQuestCatalogData.catalog().quests().stream()
+        XpQuestCatalogData.Spec spec = XpQuestCatalogData.catalog().allQuests().stream()
                 .filter(entry -> entry.id().equals(questId)).findFirst().orElse(null);
         if (spec == null) return List.of();
         List<String> encodedGroups = switch (spec.tracker().kind()) {
             case "stat_killed_each" -> List.of("species|" + String.join("|", spec.tracker().entries()));
             case "stat_killed_monsters_distinct" -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.stream()
                     .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
-                    .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type)) // sea/nether roster is not part of the bestiary yet
-                    .filter(type -> spec.tracker().key().isBlank() || net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
-                            .getKey(type).getNamespace().equals(spec.tracker().key()))
+                    .filter(type -> EliteQuestKey.matches(spec.tracker().key(), type))
                     .map(type -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).toString())
                     .sorted().collect(java.util.stream.Collectors.collectingAndThen(
                             java.util.stream.Collectors.toList(), values -> List.of("species|" + String.join("|", values))));
