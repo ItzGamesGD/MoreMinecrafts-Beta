@@ -1032,5 +1032,6 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 - **E3 코러스 순간이동 (2026-12-02 owner approval).** Approved implementing `xpq.dim.chorus_teleports_3` via a mixin on `TeleportRandomlyConsumeEffect.apply(Level, ItemStack, LivingEntity)` that increments counter `chorus_teleports` only when `apply` returns `true` for a `ServerPlayer`.
 - **U1 큰 배낭 and backpack recipes (2026-12-02 owner approval).** Approved implementing the three owner-approved shaped backpack recipes from sections O and P (`small_backpack`, `backpack`, `large_backpack`) together with `xpq.cft.backpack_large` tracking `moreminecrafts:large_backpack` via `stat_crafted_distinct`.
 - **Y6 인챈트 다섯 counting rule (2026-12-02 owner approval).** `xpq.grw.tree_nodes_5` counts the **cumulative number of successful enchantment skill-tree purchases** (`T1Operations.purchase` returning `true`, counter `enchant_tree_purchases`), rather than distinct enchantment IDs or single-item totals.
+- 2026-12-02 전체 승인으로 E3·U1·Y6 구현을 승인.
 
 **Still open:** the implementation order of the remaining chapter 3 trackers (E4, T2, T3/E7, V2, Y3, Y4 remain on hold pending approval).

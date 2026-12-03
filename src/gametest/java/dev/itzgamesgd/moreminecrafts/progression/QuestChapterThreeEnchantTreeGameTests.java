@@ -19,7 +19,8 @@ public final class QuestChapterThreeEnchantTreeGameTests {
     public void successfulEnchantTreePurchasesCountCumulativelyAndCompleteY6(GameTestHelper ctx) {
         var spec = XpQuestCatalogData.catalog().quests().stream().filter(q -> q.id().equals(QUEST)).findFirst().orElseThrow();
         XpQuestTracking.register(spec);
-        ServerPlayer player = ctx.makeMockServerPlayer(GameType.SURVIVAL);
+        ServerPlayer player = ctx.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
         player.giveExperiencePoints(10_000);
         XpQuestTracking.reconcile(player);
         ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete(QUEST), "starts incomplete");
@@ -28,7 +29,8 @@ public final class QuestChapterThreeEnchantTreeGameTests {
         ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
         ctx.assertTrue(!T1Operations.purchase(player, sword, "minecraft:mending"), "prerequisite failure rejected");
         ctx.assertTrue(!T1Operations.purchase(player, sword, "minecraft:efficiency"), "wrong equipment tree rejected");
-        ServerPlayer broke = ctx.makeMockServerPlayer(GameType.SURVIVAL);
+        ServerPlayer broke = ctx.makeMockServerPlayerInLevel();
+        broke.setGameMode(GameType.SURVIVAL);
         ctx.assertTrue(!T1Operations.purchase(broke, new ItemStack(Items.DIAMOND_SWORD), "minecraft:sharpness"),
                 "insufficient XP rejected");
         ctx.assertTrue(QuestRules.counter(KnowledgeRuntime.state(player), COUNTER) == 0,

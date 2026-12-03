@@ -1699,7 +1699,7 @@
     "kind": "counter",
     "key": "chorus_teleports"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "misc",
    "layer": "BASE",
@@ -1894,7 +1894,7 @@
      "moreminecrafts:large_backpack"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "storage",
    "layer": "BASE",
@@ -2081,7 +2081,7 @@
     "kind": "counter",
     "key": "enchant_tree_purchases"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "growth",
    "layer": "BASE",
