@@ -1072,3 +1072,5 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 - **F (clear `xpq.boss.grand_structure_conquest`):** decided by the agent under owner delegation ("임의로"): either opening a ST-01 royal chest, or killing an Evoker inside the Woodland Mansion. The Pillager Headquarters commander chest stays inactive until its map route is implemented.
 
 **Corrections to the approved design (not new decisions):** the `xpq.grw.knowledge_50` target in the catalog is 1 and must become 50; the accessories quest ID is `xpq.eqp.accessories_3`.
+
+**Confirmation (2026-12-03):** the owner confirmed option 1 for B, C and D, so the agent assumptions above are now owner decisions: B counts ST-01 royal-chest openings, C counts vanilla pillager-outpost chests plus ST-03 Pillager Headquarters chests, and D counts distinct villager professions traded with (V2) and a trade with a Master (level 5) villager (V3).
