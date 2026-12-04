@@ -3666,11 +3666,8 @@
    "rewardRawXp": 1300,
    "target": 1,
    "tracker": {
-    "kind": "distinct_set",
-    "key": "set.substructures_entered",
-    "entries": [
-     "moreminecrafts:sky_islands/floating_ruins"
-    ]
+    "kind": "counter",
+    "key": "sky_floating_ruins_entered"
    },
    "registered": true,
    "chapter": "ch5",
@@ -3688,11 +3685,8 @@
    "rewardRawXp": 1000,
    "target": 1,
    "tracker": {
-    "kind": "distinct_set",
-    "key": "set.substructures_entered",
-    "entries": [
-     "moreminecrafts:sky_islands/sky_temple"
-    ]
+    "kind": "counter",
+    "key": "sky_temple_entered"
    },
    "registered": true,
    "chapter": "ch5",
@@ -3710,11 +3704,8 @@
    "rewardRawXp": 1000,
    "target": 1,
    "tracker": {
-    "kind": "distinct_set",
-    "key": "set.substructures_entered",
-    "entries": [
-     "moreminecrafts:sky_islands/sky_tower"
-    ]
+    "kind": "counter",
+    "key": "sky_tower_entered"
    },
    "registered": true,
    "chapter": "ch5",

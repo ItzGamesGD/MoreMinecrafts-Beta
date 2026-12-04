@@ -28,9 +28,9 @@ import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
  */
 public final class QuestSkyIslandTracker {
     static final String SKY_LANDING_COUNTER = "sky_island_landed";
-    static final String FLOATING_RUINS_SUBSTRUCTURE = "moreminecrafts:sky_islands/floating_ruins";
-    static final String SKY_TEMPLE_SUBSTRUCTURE = "moreminecrafts:sky_islands/sky_temple";
-    static final String SKY_TOWER_SUBSTRUCTURE = "moreminecrafts:sky_islands/sky_tower";
+    static final String FLOATING_RUINS_COUNTER = "sky_floating_ruins_entered";
+    static final String SKY_TEMPLE_COUNTER = "sky_temple_entered";
+    static final String SKY_TOWER_COUNTER = "sky_tower_entered";
     static final int LANDING_RADIUS_BLOCKS = 32; // 2 chunks
 
     private static final Pattern RUINS_PATTERN = Pattern.compile(
@@ -51,7 +51,7 @@ public final class QuestSkyIslandTracker {
 
         // S4: also check SkyIslandRegion / registered Sky Tower site bounds directly.
         if (SkyIslandRegion.inSkyTower(level, pos) || SkyTowerVaultRewards.findSite(level, pos) != null) {
-            next = QuestRules.observeDistinct(next, QuestStructureEntry.SUBSTRUCTURES, SKY_TOWER_SUBSTRUCTURE);
+            next = QuestRules.seedCounter(next, SKY_TOWER_COUNTER, 1);
         }
 
         var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
@@ -95,11 +95,11 @@ public final class QuestSkyIslandTracker {
                     }
                     if (piece.getBoundingBox().isInside(pos)) {
                         if (RUINS_PATTERN.matcher(path).matches()) {
-                            next = QuestRules.observeDistinct(next, QuestStructureEntry.SUBSTRUCTURES, FLOATING_RUINS_SUBSTRUCTURE);
+                            next = QuestRules.seedCounter(next, FLOATING_RUINS_COUNTER, 1);
                         } else if (TEMPLE_PATTERN.matcher(path).matches()) {
-                            next = QuestRules.observeDistinct(next, QuestStructureEntry.SUBSTRUCTURES, SKY_TEMPLE_SUBSTRUCTURE);
+                            next = QuestRules.seedCounter(next, SKY_TEMPLE_COUNTER, 1);
                         } else if (TOWER_PATTERN.matcher(path).matches()) {
-                            next = QuestRules.observeDistinct(next, QuestStructureEntry.SUBSTRUCTURES, SKY_TOWER_SUBSTRUCTURE);
+                            next = QuestRules.seedCounter(next, SKY_TOWER_COUNTER, 1);
                         }
                     }
                 }
