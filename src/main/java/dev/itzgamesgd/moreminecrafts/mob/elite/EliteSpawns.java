@@ -63,19 +63,24 @@ public final class EliteSpawns {
             SpawnPlacementsInvoker.moreminecrafts$register(type,
                     water ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (t, level, reason, pos, random) -> allowed(level, pos, index, count, t));
+                    (t, level, reason, pos, random) -> allowed(level, pos, index, count, t, water));
             BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biomes), MobCategory.MONSTER, type, 1, 1, 1);
         }
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static boolean allowed(LevelAccessor level, BlockPos pos, int index, int count, EntityType<?> type) {
+    private static boolean allowed(LevelAccessor level, BlockPos pos, int index, int count, EntityType<?> type,
+                                   boolean water) {
         if (!(level instanceof ServerLevelAccessor access)) return false;
         ServerLevel server = access.getLevel();
         long seed = server.getSeed();
         int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
         return EliteSpawnRoll.chunkRolled(seed, cx, cz)
                 && EliteSpawnRoll.speciesIndex(seed, cx, cz, count) == index
-                && Monster.checkMonsterSpawnRules((EntityType) type, access, EntitySpawnReason.NATURAL, pos, access.getRandom());
+                && (water
+                        // Water species are placed IN_WATER: Monster.checkMonsterSpawnRules needs a solid block below, which only
+                        // the single layer above the sea floor has, so open water would never pass. Same test as the harpooner.
+                        ? access.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
+                        : Monster.checkMonsterSpawnRules((EntityType) type, access, EntitySpawnReason.NATURAL, pos, access.getRandom()));
     }
 }
