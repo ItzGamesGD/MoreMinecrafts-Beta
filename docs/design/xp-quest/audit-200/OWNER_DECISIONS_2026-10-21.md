@@ -1093,3 +1093,20 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 5. **C4 첫 코어 (`xpq.eqp.first_t2_core`):** not implemented yet, so this is skipped and recorded as the next task.
 
 **Next task (recorded):** C4 first elemental core — define the three cores (태풍의 눈, 천둥의 심장, 고대의 심장) and their acquisition trackers, after the chapter 5 sky and trial work.
+
+### Chapter 5 Batch 1 & 2 implementation and registration (2026-12-04)
+
+- **Batch 1 (9 quests, `stat_crafted`, target 1, gated on `QuestChapterFiveBatch1GameTests`):** `xpq.cft.etherium_ingot` (`moreminecrafts:etherium_ingot`), `xpq.cft.titanium_ingot` (`moreminecrafts:titanium_ingot`), `xpq.cft.adamantium_ingot` (`moreminecrafts:adamantium_ingot`), `xpq.cft.gale_shard` (`moreminecrafts:gale_shard`), `xpq.cft.feather_charm` (`moreminecrafts:feather_charm`), `xpq.eqp.wind_bow` (`moreminecrafts:wind_archers_bow`), `xpq.eqp.wind_sword` (`moreminecrafts:wind_sword`), `xpq.eqp.earth_mace` (`moreminecrafts:earth_mace`), `xpq.eqp.lightning_sword` (`moreminecrafts:lightning_sword`).
+- **Batch 2 (12 quests, gated on `QuestChapterFiveBatch2GameTests`):**
+  - `C1` (`xpq.min.etherium_ore`): reuses `set.natural_ore_mined` (`distinct_groups`: `moreminecrafts:etherium_ore|moreminecrafts:deepslate_etherium_ore`).
+  - `C2` (`xpq.cft.etherium_shard`): `stat_crafted` (`moreminecrafts:etherium_shard`, smelting/blasting output only).
+  - `S1` (`xpq.exp.sky_landing`): `counter` `sky_island_landed` via `QuestSkyIslandTracker` (player grounded, not gliding, within 2 chunks / 32 blocks of a generated `sky_island_*` piece).
+  - `S2` (`xpq.exp.floating_ruins`), `S3` (`xpq.exp.sky_temple`), `S4` (`xpq.exp.sky_tower_enter`): `distinct_set` on `set.substructures_entered` (`moreminecrafts:sky_islands/floating_ruins`, `moreminecrafts:sky_islands/sky_temple`, `moreminecrafts:sky_islands/sky_tower`) matching Jigsaw template pieces inside `sky_island_*` structures (plus `SkyIslandRegion.inSkyTower` / registered `SkyTowerLayout.Site` for S4).
+  - `S5` (`xpq.dim.sky_tower_summit_vault`): `counter` `sky_tower_summit_vaults_opened` via `SkyTowerVaultRewards.onVaultRewarded` when `isRooftopVault(level, pos)`.
+  - `S7` (`xpq.cmb.sky_mobs_3`): `stat_killed_each` (target 3) over SKY-MOB Group C (`cloud_wraith`, `skyguard_archer`, `crystal_bug`, `cloud_slime`, `fallen_sentinel`).
+  - `K1` (`xpq.dim.trial_chamber_clear`): `counter` `trial_chamber_cleared_no_death` via `QuestTrialChamberClear` (all loaded Trial Spawners in a `minecraft:trial_chambers` structure in `COOLDOWN`, player inside/near chamber without dying in that chamber).
+  - `K2` (`xpq.cmb.breeze_burst`): `counter` `breeze_burst_60s` (target 3) via `QuestCombatKills` 60-second (1,200-tick) sliding window on credited `minecraft:breeze` kills.
+  - `A1` (`xpq.dim.ancient_city_quiet`): `counter` `ancient_city_quiet_chests` (target 3) via `QuestAncientCityQuiet` + `QuestSculkShriekerMixin` (3 distinct `ancient_city` / `ancient_city_ice_box` chests; any Sculk Shrieker activation or nearby Warden spawn resets the active streak).
+  - `A2` (`xpq.boss.tomb_guardian`): `stat_killed` (`moreminecrafts:tomb_guardian`, target 1).
+- **Skipped per Z12:** `C4` (`xpq.eqp.first_t2_core`) remains unregistered and unimplemented.
+

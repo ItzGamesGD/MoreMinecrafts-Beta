@@ -3497,7 +3497,7 @@
      "moreminecrafts:etherium_ore|moreminecrafts:deepslate_etherium_ore"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "cores",
    "layer": "BASE",
@@ -3516,7 +3516,7 @@
      "moreminecrafts:etherium_shard"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "cores",
    "layer": "BASE",
@@ -3537,7 +3537,7 @@
      "moreminecrafts:etherium_ingot"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "cores",
    "layer": "BASE",
@@ -3558,7 +3558,7 @@
      "moreminecrafts:titanium_ingot"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "minerals",
    "layer": "BASE",
@@ -3631,7 +3631,7 @@
      "moreminecrafts:adamantium_ingot"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "minerals",
    "layer": "BASE",
@@ -3650,7 +3650,7 @@
     "kind": "counter",
     "key": "sky_island_landed"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
@@ -3672,7 +3672,7 @@
      "moreminecrafts:sky_islands/floating_ruins"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
@@ -3694,7 +3694,7 @@
      "moreminecrafts:sky_islands/sky_temple"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
@@ -3716,7 +3716,7 @@
      "moreminecrafts:sky_islands/sky_tower"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
@@ -3735,7 +3735,7 @@
     "kind": "counter",
     "key": "sky_tower_summit_vaults_opened"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
@@ -3779,7 +3779,7 @@
      "moreminecrafts:fallen_sentinel"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "sky",
    "layer": "BASE",
@@ -3798,7 +3798,7 @@
     "kind": "counter",
     "key": "trial_chamber_cleared_no_death"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "trials",
    "layer": "BASE",
@@ -3817,7 +3817,7 @@
     "kind": "counter",
     "key": "breeze_burst_60s"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "trials",
    "layer": "BASE",
@@ -3855,7 +3855,7 @@
     "kind": "counter",
     "key": "ancient_city_quiet_chests"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "ancient",
    "layer": "BASE",
@@ -3876,7 +3876,7 @@
      "moreminecrafts:tomb_guardian"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "ancient",
    "layer": "BASE",
@@ -3915,7 +3915,7 @@
      "moreminecrafts:gale_shard"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "BASE",
@@ -3936,7 +3936,7 @@
      "moreminecrafts:wind_archers_bow"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "BASE",
@@ -3957,7 +3957,7 @@
      "moreminecrafts:wind_sword"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "BASE",
@@ -3978,7 +3978,7 @@
      "moreminecrafts:earth_mace"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "BASE",
@@ -3999,7 +3999,7 @@
      "moreminecrafts:lightning_sword"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "BASE",
@@ -4080,7 +4080,7 @@
      "moreminecrafts:feather_charm"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "t2_growth",
    "layer": "BASE",
