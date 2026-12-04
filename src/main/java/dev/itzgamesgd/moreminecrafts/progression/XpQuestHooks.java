@@ -242,4 +242,15 @@ public final class XpQuestHooks {
             XpQuestTracking.reconcile(player);
         }
     }
+
+    /** Chapter 5 S5: records opening a Sky Tower rooftop (summit) vault. */
+    public static void skyTowerSummitVaultOpened(ServerPlayer player) {
+        if (player == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "sky_tower_summit_vaults_opened", 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
 }

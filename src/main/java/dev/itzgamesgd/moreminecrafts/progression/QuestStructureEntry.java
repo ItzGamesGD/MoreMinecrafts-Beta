@@ -169,6 +169,7 @@ public final class QuestStructureEntry {
             next = QuestRules.seedCounter(next, ELYTRA_IN_SHIP, 1);
         }
         next = QuestEndCityVisit.updateVisit(player, next);
+        next = QuestSkyIslandTracker.observe(player, next);
         if (!next.equals(before)) {
             KnowledgeRuntime.updateState(player, next);
             XpQuestTracking.reconcile(player);

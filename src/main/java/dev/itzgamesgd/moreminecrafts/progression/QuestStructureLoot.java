@@ -80,8 +80,10 @@ public final class QuestStructureLoot {
         if (name.equals("simple_dungeon")) next = observe(next, "set.structure_loot_dungeon", container, 1);
         if (name.equals("nether_bridge")) next = observe(next, "set.structure_loot_fortress", container, 1);
         if (name.equals("pillager_outpost")) next = observe(next, OUTPOST_LOOT, container, 10);
-        if (name.equals("ancient_city") || name.equals("ancient_city_ice_box"))
+        if (name.equals("ancient_city") || name.equals("ancient_city_ice_box")) {
             next = observe(next, "set.structure_loot_ancient_city", container, 3);
+            next = QuestAncientCityQuiet.chestLooted(player, next, container);
+        }
         if (name.equals("end_city_treasure")) next = observe(next, "set.structure_loot_end_city", container, 10);
         if (name.equals("desert_pyramid") || name.equals("jungle_temple")
                 || SHIPWRECK.contains(name) || RUINS.contains(name)

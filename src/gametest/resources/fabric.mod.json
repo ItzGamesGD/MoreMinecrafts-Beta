@@ -139,7 +139,9 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeEnchantTreeGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeRemainingGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFourGameTests",
-      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveS6GameTests"
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveS6GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch1GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch2GameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",

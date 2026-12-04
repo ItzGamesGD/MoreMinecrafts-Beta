@@ -35,6 +35,8 @@ public final class XpQuestTracking {
         QuestDragonRematch.initialize();
         QuestMonumentParticipation.initialize();
         QuestWitherSkullProvenance.initialize();
+        QuestTrialChamberClear.initialize();
+        QuestAncientCityQuiet.initialize();
         for (XpQuestCatalogData.Spec spec : XpQuestCatalogData.catalog().quests())
             if (spec.registered()) register(spec);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> reconcile(handler.player));

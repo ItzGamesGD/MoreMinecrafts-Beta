@@ -145,7 +145,8 @@
     "TemplateStructurePieceAccessor",
     "MerchantMenuPiglinSoundMixin",
     "QuestVillagerTradeMixin",
-    "QuestCartographerLevelMixin"
+    "QuestCartographerLevelMixin",
+    "QuestSculkShriekerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

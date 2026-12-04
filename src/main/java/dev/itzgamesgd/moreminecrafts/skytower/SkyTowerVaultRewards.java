@@ -334,6 +334,7 @@ public final class SkyTowerVaultRewards {
                     player.getName().getString(), pos);
         } else if (isRooftopVault(level, pos)) {
             playRooftopPresentation(level, pos);
+            dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.skyTowerSummitVaultOpened(player);
         }
     }
 
