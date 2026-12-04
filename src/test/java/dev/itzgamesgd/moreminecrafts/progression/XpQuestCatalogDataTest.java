@@ -142,6 +142,7 @@ final class XpQuestCatalogDataTest {
             "xpq.boss.tomb_guardian",
             "xpq.eqp.first_t2_weapon",
             "xpq.grw.first_t3",
+            "xpq.cmb.elemental_skills",
             "xpq.dim.gateway",
             "xpq.dim.chorus_fruit_4",
             "xpq.dim.chorus_teleports_3",

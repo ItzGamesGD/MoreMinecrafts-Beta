@@ -4051,7 +4051,7 @@
     "kind": "counter",
     "key": "elemental_skill_kills"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "t2_growth",
    "layer": "BASE",

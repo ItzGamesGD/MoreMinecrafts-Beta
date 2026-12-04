@@ -1118,4 +1118,15 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 - **G2 (`xpq.grw.first_t3`, 1,500 XP):** `research_tier`, key `T3` (verified against `ResearchDefinition.tier()` in `ResearchCatalog`), target `1`. Existing catalog parent unchanged.
 - **Test gate & registration:** `QuestC3ThresholdGameTests.inject` extended with `research_tier` case; both quests gated on `QuestChapterFiveBatch3GameTests`, added to `XpQuestCatalogDataTest.REDESIGN_GATED`, and registered after CI GameTest pass.
 
+## Z14. Chapter 5 T3 (`xpq.cmb.elemental_skills`) implementation and pending decisions for T1, T2, G1 (2026-12-04)
+
+**Authority:** owner delegation on 2026-12-04 (T3 approved in section Z; T1, T2, and G1 held pending owner confirmation).
+
+- **T3 (`xpq.cmb.elemental_skills`, 1,600 XP):** `counter` `elemental_skill_kills`, target `30`, parent `xpq.eqp.first_t2_weapon`. All T2 weapon right-click active skills (`WindBladeAbility`, `FlameCleaveAbility`, `WaterDiveRuntime`, `ElementalSwordItem.LightningSlash`, `EarthMaceItem.EarthShatter`) route damage through `ElementalCombat.hurtByActiveSkill`, which credits `XpQuestHooks.elementalSkillKill` only when a `MobCategory.MONSTER` target dies from that skill hit. Gated on `QuestChapterFiveT3GameTests`, added to `XpQuestCatalogDataTest.REDESIGN_GATED`, and registered after CI GameTest pass.
+- **Held pending owner decisions (not implemented, unregistered):**
+  - **T1 (`xpq.eqp.t2_plus5`):** requires confirmation of achievement-recording semantics (proposed: Z9 Y3-style peak enhancement level reached on a T2 weapon).
+  - **T2 (`xpq.eqp.t2_enchant_nodes_3`):** requires confirmation of counting enchant skill-tree node purchases specifically targeting a T2 weapon (distinct from generic `enchant_tree_purchases`).
+  - **G1 (`xpq.grw.t2_research_5`):** parent is currently `xpq.eqp.first_t2_core` (C4, skipped per Z12); requires owner decision on replacement parent.
+
+
 
