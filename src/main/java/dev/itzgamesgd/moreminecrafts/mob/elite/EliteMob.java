@@ -159,6 +159,15 @@ public final class EliteMob extends Monster {
     }
 
     @Override
+    public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader level) {
+        // The default also rejects any liquid in the spawn box, which would reject every position for a water species
+        // (the natural spawner placed none). Water mobs such as the drowned override it the same way.
+        return dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isSea(getType())
+                ? level.isUnobstructed(this)
+                : super.checkSpawnObstruction(level);
+    }
+
+    @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (reductionTicks > 0) amount *= (1.0F - reduction);
         return super.hurtServer(level, source, amount);

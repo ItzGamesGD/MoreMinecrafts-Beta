@@ -36,6 +36,14 @@ public final class NewMobEntities {
 
     private NewMobEntities() {}
 
+    /** The sea species: placed in water by the natural spawner, so they must accept liquid in their spawn box. */
+    public static final java.util.Set<String> SEA_IDS = java.util.Set.of(
+            "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:coral_crested_harpooner");
+
+    public static boolean isSea(EntityType<?> type) {
+        return SEA_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+    }
+
     public static boolean isElite(EntityType<?> type) {
         return ELITE_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
     }
