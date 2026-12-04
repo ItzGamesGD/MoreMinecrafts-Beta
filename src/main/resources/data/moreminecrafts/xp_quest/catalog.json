@@ -4048,7 +4048,8 @@
    "rewardRawXp": 1600,
    "target": 30,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "elemental_skill_kills"
    },
    "registered": false,
    "chapter": "ch5",

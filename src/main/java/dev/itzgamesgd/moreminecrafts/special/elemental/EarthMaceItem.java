@@ -61,7 +61,7 @@ public final class EarthMaceItem extends MaceItem {
                 double dx = target.getX() - player.getX();
                 double dz = target.getZ() - player.getZ();
                 if (EarthCombatMath.inForwardCone(facing.x, facing.z, dx, dz, 8.0D, 48.0D)
-                        && target.hurtServer(level, player.damageSources().playerAttack(player), 6.0F)) {
+                        && ElementalCombat.hurtByActiveSkill(level, player, target, 6.0F)) {
                     Vec3 push = new Vec3(dx, 0.0D, dz).normalize().scale(1.25D);
                     target.push(push.x, 0.55D, push.z);
                 }

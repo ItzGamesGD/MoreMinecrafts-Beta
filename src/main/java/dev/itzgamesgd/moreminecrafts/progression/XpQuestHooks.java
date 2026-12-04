@@ -253,4 +253,15 @@ public final class XpQuestHooks {
             XpQuestTracking.reconcile(player);
         }
     }
+
+    /** Chapter 5 T3: counts hostile mob kills delivered by a T2 weapon right-click active skill. */
+    public static void elementalSkillKill(ServerPlayer player) {
+        if (player == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "elemental_skill_kills", 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
 }
