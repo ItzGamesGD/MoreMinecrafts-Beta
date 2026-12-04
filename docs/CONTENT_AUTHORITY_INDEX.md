@@ -356,3 +356,10 @@ Owner-approved structure and skill list for the 10 sea and nether elite mobs are
 - The two regular roster mobs (coral-crested harpooner, ember-spit blaze-hound) spawn naturally with weights 6 and 5 (design baseline split per species) and count in the ordinary bestiary.
 - All eight are contract targets: the two regulars as ordinary, the six elites as strong with minimum tier ADVANCED. This extends the approved strong roster (Decision A).
 - The six elites are excluded from the ordinary bestiary; they belong to a separate elite bestiary, which is not yet implemented.
+
+## Sea/Nether roster spawn weights and biome placement — owner decision 2026-12-04
+
+- Roster spawn weights are raised: the six elites 1 → 12, the coral-crested harpooner 6 → 24, the ember-spit blaze-hound 5 → 20. In the same biomes vanilla's most common monsters weigh 100, so the harpooner and hound are about 1/4–1/5 of that and each elite about 1/8.
+- Spawn placement is decided by biome only, not by a fluid or floor test: sea = deep ocean; hell = basalt deltas and crimson forest (the hound also nether wastes). Peaceful worlds spawn none. The physical placement type (in water for the sea species, on ground for the hell species) stays, because the engine needs it to place the entity.
+- The elite chunk roll (1 in 50) and the one-species-per-rolled-chunk rule are unchanged.
+- Natural spawn rate in play is not yet verified; the earlier 10-minute observations found no elites (see the spawn investigation of 2026-12-03).

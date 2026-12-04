@@ -7,11 +7,9 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -20,17 +18,24 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * Natural spawns for the six elites. Per chunk, {@link EliteSpawnRoll} rolls 1 in {@link EliteSpawnRoll#ODDS}; a rolled
- * chunk gets one species chosen by biome, and only that species passes the placement check there.
- * Regular roster mobs (harpooner, blaze hound) are not spawned naturally here.
+ * Natural spawns for the roster. Placement is decided by biome only (sea: deep ocean; hell: basalt deltas, crimson forest,
+ * plus nether wastes for the hound), never by a fluid or floor test. Per chunk, {@link EliteSpawnRoll} rolls 1 in
+ * {@link EliteSpawnRoll#ODDS}; a rolled chunk gets one elite species, and only that species passes the check there.
+ * Weights (owner decision 2026-12-04): elites {@link #ELITE_WEIGHT}, harpooner {@link #HARPOONER_WEIGHT}, hound
+ * {@link #HOUND_WEIGHT}.
  */
 public final class EliteSpawns {
+    /** Spawn-list weights; vanilla's most common monsters weigh 100 in the same biomes. */
+    public static final int ELITE_WEIGHT = 12;
+    public static final int HARPOONER_WEIGHT = 24;
+    public static final int HOUND_WEIGHT = 20;
+
     private EliteSpawns() {}
 
     public static void initialize() {
         // Regular roster mobs: ordinary weighted spawns (no chunk gate). Weights are the design baseline split per species.
-        registerRegular(NewMobEntities.CORAL_CRESTED_HARPOONER, 6, 1, 2, true, Biomes.DEEP_OCEAN);
-        registerRegular(NewMobEntities.EMBER_BLAZE_HOUND, 5, 1, 3, false, Biomes.BASALT_DELTAS, Biomes.CRIMSON_FOREST, Biomes.NETHER_WASTES);
+        registerRegular(NewMobEntities.CORAL_CRESTED_HARPOONER, HARPOONER_WEIGHT, 1, 2, true, Biomes.DEEP_OCEAN);
+        registerRegular(NewMobEntities.EMBER_BLAZE_HOUND, HOUND_WEIGHT, 1, 3, false, Biomes.BASALT_DELTAS, Biomes.CRIMSON_FOREST, Biomes.NETHER_WASTES);
         registerGroup(List.of(NewMobEntities.ABYSSAL_TRIDENT_GUARD, NewMobEntities.ABYSSAL_CRAB_JUGGERNAUT),
                 true, Biomes.DEEP_OCEAN);
         registerGroup(List.of(NewMobEntities.BASALT_COLOSSUS_GOLEM, NewMobEntities.CRIMSON_PYRE_EXECUTIONER,
@@ -46,9 +51,7 @@ public final class EliteSpawns {
         SpawnPlacementsInvoker.moreminecrafts$register(t,
                 water ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (ty, level, reason, pos, random) -> water
-                        ? level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
-                        : Monster.checkMonsterSpawnRules((EntityType) ty, level, reason, pos, random));
+                (ty, level, reason, pos, random) -> inBiomes(level, pos, biomes));
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biomes), MobCategory.MONSTER, t, weight, minGroup, maxGroup);
     }
 
@@ -63,24 +66,28 @@ public final class EliteSpawns {
             SpawnPlacementsInvoker.moreminecrafts$register(type,
                     water ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (t, level, reason, pos, random) -> allowed(level, pos, index, count, t, water));
-            BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biomes), MobCategory.MONSTER, type, 1, 1, 1);
+                    (t, level, reason, pos, random) -> allowed(level, pos, index, count, biomes));
+            BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biomes), MobCategory.MONSTER, type, ELITE_WEIGHT, 1, 1);
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static boolean allowed(LevelAccessor level, BlockPos pos, int index, int count, EntityType<?> type,
-                                   boolean water) {
+    /** The only placement condition: the position's biome is one of the species' biomes (and the world is not peaceful). */
+    private static boolean inBiomes(LevelAccessor level, BlockPos pos,
+                                    net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>[] biomes) {
+        if (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return false;
+        var biome = level.getBiome(pos);
+        for (var key : biomes) if (biome.is(key)) return true;
+        return false;
+    }
+
+    private static boolean allowed(LevelAccessor level, BlockPos pos, int index, int count,
+                                   net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>[] biomes) {
         if (!(level instanceof ServerLevelAccessor access)) return false;
         ServerLevel server = access.getLevel();
         long seed = server.getSeed();
         int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
-        return EliteSpawnRoll.chunkRolled(seed, cx, cz)
-                && EliteSpawnRoll.speciesIndex(seed, cx, cz, count) == index
-                && (water
-                        // Water species are placed IN_WATER: Monster.checkMonsterSpawnRules needs a solid block below, which only
-                        // the single layer above the sea floor has, so open water would never pass. Same test as the harpooner.
-                        ? access.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
-                        : Monster.checkMonsterSpawnRules((EntityType) type, access, EntitySpawnReason.NATURAL, pos, access.getRandom()));
+        return inBiomes(access, pos, biomes)
+                && EliteSpawnRoll.chunkRolled(seed, cx, cz)
+                && EliteSpawnRoll.speciesIndex(seed, cx, cz, count) == index;
     }
 }
