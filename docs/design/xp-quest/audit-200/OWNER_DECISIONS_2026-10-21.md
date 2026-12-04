@@ -1110,3 +1110,12 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
   - `A2` (`xpq.boss.tomb_guardian`): `stat_killed` (`moreminecrafts:tomb_guardian`, target 1).
 - **Skipped per Z12:** `C4` (`xpq.eqp.first_t2_core`) remains unregistered and unimplemented.
 
+## Z13. Chapter 5 X (`xpq.eqp.first_t2_weapon`) and G2 (`xpq.grw.first_t3`) implementation and registration (2026-12-04)
+
+**Authority:** owner delegation on 2026-12-04 for Chapter 5 clear quest X and research quest G2.
+
+- **X (`xpq.eqp.first_t2_weapon`, clear 9,350 XP):** `stat_crafted_distinct`, target `1`, entries `moreminecrafts:wind_archers_bow`, `moreminecrafts:wind_sword`, `moreminecrafts:earth_mace`, `moreminecrafts:lightning_sword` (excludes `flame_sword` and `flowing_water_sword` whose bosses are unbuilt). Parent remains `xpq.cmb.breeze_burst`.
+- **G2 (`xpq.grw.first_t3`, 1,500 XP):** `research_tier`, key `T3` (verified against `ResearchDefinition.tier()` in `ResearchCatalog`), target `1`. Existing catalog parent unchanged.
+- **Test gate & registration:** `QuestC3ThresholdGameTests.inject` extended with `research_tier` case; both quests gated on `QuestChapterFiveBatch3GameTests`, added to `XpQuestCatalogDataTest.REDESIGN_GATED`, and registered after CI GameTest pass.
+
+

@@ -4108,7 +4108,7 @@
     "kind": "research_tier",
     "key": "T3"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "research",
    "layer": "BASE",
@@ -4132,7 +4132,7 @@
      "moreminecrafts:lightning_sword"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "misc",
    "layer": "BASE",
