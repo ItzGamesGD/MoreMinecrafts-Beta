@@ -1,6 +1,7 @@
 package dev.itzgamesgd.moreminecrafts.progression;
 
 import dev.itzgamesgd.moreminecrafts.registry.ModItems;
+import dev.itzgamesgd.moreminecrafts.skytower.SkyTowerData;
 import dev.itzgamesgd.moreminecrafts.skytower.SkyTowerLayout;
 import dev.itzgamesgd.moreminecrafts.skytower.SkyTowerVaultRewards;
 import java.util.List;
@@ -11,12 +12,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 
 /**
- * Automated gate for Chapter 5 S6 (xpq.dim.sky_feathers_2, OWNER_DECISIONS section Z11).
+ * Automated gate for Chapter 5 S6 (xpq.dim.sky_feathers_2, OWNER_DECISIONS section Z11). The counter must rise only
+ * for Sky Feathers ejected from a registered Sky Tower vault, by the number of feathers ejected.
  */
 public final class QuestChapterFiveS6GameTests {
+    private static final String KEY = "sky_feathers_from_vaults";
+
     private static XpQuestCatalogData.Spec spec(String id) {
         return XpQuestCatalogData.catalog().quests().stream()
                 .filter(q -> q.id().equals(id))
@@ -24,47 +27,47 @@ public final class QuestChapterFiveS6GameTests {
                 .orElseThrow();
     }
 
+    private static int counter(ServerPlayer player) {
+        return QuestRules.counter(KnowledgeRuntime.state(player), KEY);
+    }
+
     @GameTest
-    public void skyFeatherVaultCounterTracksOnlySkyTowerVaultEjections(GameTestHelper ctx) {
+    public void skyFeatherCounterRisesOnlyForSkyTowerVaultEjections(GameTestHelper ctx) {
         XpQuestTracking.register(spec("xpq.dim.sky_feathers_2"));
         ServerLevel level = ctx.getLevel();
-        ServerPlayer player = ctx.makeMockPlayer(GameType.SURVIVAL) instanceof ServerPlayer sp ? sp : null;
-        if (player == null) {
-            // Fallback: if mock player is not a ServerPlayer in this environment, succeed without NPE.
-            ctx.succeed();
-            return;
-        }
+        ServerPlayer player = ctx.makeMockServerPlayerInLevel();
 
-        BlockPos origin = ctx.absolutePos(new BlockPos(8, 2, 8));
-        SkyTowerLayout.Site site = SkyTowerLayout.createSite(origin, 0);
-        SkyTowerVaultRewards.registerSite(level, site);
-        BlockPos normalVaultPos = site.normalVaultPositions().getFirst();
-        BlockPos nonVaultPos = origin.offset(50, 0, 50);
+        // A registered Sky Tower site far from other test towers, so its vault positions are unambiguous.
+        int x = 600_000;
+        int z = 600_000;
+        var site = new SkyTowerLayout.Site(level.dimension().identifier().toString(), x, 80, z, 0);
+        var data = level.getServer().overworld().getDataStorage().computeIfAbsent(SkyTowerData.TYPE);
+        ctx.assertTrue(data.register(site), "test Sky Tower site registered");
+        SkyTowerLayout.Point vault = site.vault(0);
+        BlockPos vaultPos = new BlockPos(vault.x(), vault.y(), vault.z());
+        BlockPos outside = new BlockPos(x + 200, 80, z + 200);
 
-        int before = KnowledgeRuntime.state(player).counters().getOrDefault("sky_feathers_from_vaults", 0);
+        int before = counter(player);
 
-        // Non-vault source of Sky Feather must not increment the counter.
-        SkyTowerVaultRewards.recordEjectedRewards(
-                player, level, nonVaultPos, List.of(new ItemStack(ModItems.SKY_FEATHER, 1)));
-        int afterNonVault = KnowledgeRuntime.state(player).counters().getOrDefault("sky_feathers_from_vaults", 0);
-        ctx.assertTrue(afterNonVault == before, "non-vault sky feather must not increment counter");
+        // A Sky Feather from somewhere that is not a Sky Tower vault must not count.
+        SkyTowerVaultRewards.recordEjectedRewards(player, level, outside,
+                List.of(new ItemStack(ModItems.SKY_FEATHER, 1)));
+        ctx.assertTrue(counter(player) == before, "feather outside a Sky Tower vault must not count");
 
-        // Sky Tower vault ejection without Sky Feather must not increment the counter.
-        SkyTowerVaultRewards.recordEjectedRewards(
-                player, level, normalVaultPos, List.of(new ItemStack(Items.DIAMOND, 1)));
-        int afterNoFeather = KnowledgeRuntime.state(player).counters().getOrDefault("sky_feathers_from_vaults", 0);
-        ctx.assertTrue(afterNoFeather == before, "vault reward without sky feather must not increment counter");
+        // A Sky Tower vault ejection without a Sky Feather must not count.
+        SkyTowerVaultRewards.recordEjectedRewards(player, level, vaultPos,
+                List.of(new ItemStack(Items.DIAMOND, 1)));
+        ctx.assertTrue(counter(player) == before, "Sky Tower vault reward without a feather must not count");
 
-        // Two Sky Tower vault ejections with 1 Sky Feather each must increment counter by 2.
-        SkyTowerVaultRewards.recordEjectedRewards(
-                player, level, normalVaultPos, List.of(new ItemStack(ModItems.SKY_FEATHER, 1)));
-        int afterOne = KnowledgeRuntime.state(player).counters().getOrDefault("sky_feathers_from_vaults", 0);
-        ctx.assertTrue(afterOne == before + 1, "first vault sky feather must increment counter by 1");
+        // One feather from one Sky Tower vault opening counts once.
+        SkyTowerVaultRewards.recordEjectedRewards(player, level, vaultPos,
+                List.of(new ItemStack(ModItems.SKY_FEATHER, 1)));
+        ctx.assertTrue(counter(player) == before + 1, "one vault feather must count once");
 
-        SkyTowerVaultRewards.recordEjectedRewards(
-                player, level, normalVaultPos, List.of(new ItemStack(ModItems.SKY_FEATHER, 1)));
-        int afterTwo = KnowledgeRuntime.state(player).counters().getOrDefault("sky_feathers_from_vaults", 0);
-        ctx.assertTrue(afterTwo == before + 2, "second vault sky feather must increment counter by 2");
+        // Two feathers ejected from one opening count twice.
+        SkyTowerVaultRewards.recordEjectedRewards(player, level, vaultPos,
+                List.of(new ItemStack(ModItems.SKY_FEATHER, 2)));
+        ctx.assertTrue(counter(player) == before + 3, "two vault feathers must count twice");
 
         ctx.succeed();
     }
