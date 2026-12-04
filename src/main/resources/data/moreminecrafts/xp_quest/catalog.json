@@ -4124,7 +4124,13 @@
    "rewardRawXp": 9350,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_crafted_distinct",
+    "entries": [
+     "moreminecrafts:wind_archers_bow",
+     "moreminecrafts:wind_sword",
+     "moreminecrafts:earth_mace",
+     "moreminecrafts:lightning_sword"
+    ]
    },
    "registered": false,
    "chapter": "ch5",

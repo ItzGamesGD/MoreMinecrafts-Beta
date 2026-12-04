@@ -138,6 +138,11 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                     }
                 }
             }
+            case "research_tier" -> {
+                var nodes = ResearchCatalog.allCatalogEntries().stream()
+                        .filter(d -> t.key().equals(d.tier())).toList();
+                for (int i = 0; i < amount; i++) s = s.with("research." + nodes.get(i).id(), 1);
+            }
             case "knowledge_count" -> {
                 var entries = KnowledgeCatalog.entries();
                 for (int i = 0; i < amount; i++) s = s.with("knowledge." + entries.get(i).number(), 1);
