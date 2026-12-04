@@ -1082,3 +1082,14 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 - **Tracker:** `counter` with key `sky_feathers_from_vaults`, target `2`. Incremented in `SkyTowerVaultRewards.recordEjectedRewards` (invoked from `SkyTowerVaultRewardMixin`) only when a Sky Tower vault ejects `moreminecrafts:sky_feather`.
 - **Registration:** `xpq.dim.sky_feathers_2` updated to `status: NOW`, `registered: true`, and added to `XpQuestCatalogDataTest.REDESIGN_GATED`, gated on `QuestChapterFiveS6GameTests` and remote GitHub Actions CI.
 
+## Z12. Chapter 5 decisions (2026-12-04)
+
+**Authority:** owner answers to the chapter 5 questions.
+
+1. **K2 (`xpq.cmb.breeze_burst`) parent:** approved as the core path `S6 → K2 → X`. The parent is `xpq.dim.sky_feathers_2`.
+2. **하늘섬 착지 (S1 `xpq.exp.sky_landing`):** the player is on the ground (fallen, not in the air) and a sky-island block lies within 2 chunks of the player.
+3. **시련의 방 완주 (K1 `xpq.dim.trial_chamber_clear`):** "방 전체 클리어" — the whole trial chamber is cleared.
+4. **워든 미소환 (A1 `xpq.dim.ancient_city_quiet`):** approved as written, with the fallback "비명 감지기 작동 0회" if detection is unreliable.
+5. **C4 첫 코어 (`xpq.eqp.first_t2_core`):** not implemented yet, so this is skipped and recorded as the next task.
+
+**Next task (recorded):** C4 first elemental core — define the three cores (태풍의 눈, 천둥의 심장, 고대의 심장) and their acquisition trackers, after the chapter 5 sky and trial work.
