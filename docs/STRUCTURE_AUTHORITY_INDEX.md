@@ -51,7 +51,7 @@ The current owner-approved two-royal-chest reward and access contract is [D13-03
 
 ## ST-01 single primary royal chest override (2026-11-12)
 
-**CURRENT OVERRIDE:** ST-01 Colossal Pyramid operates under a single `PRIMARY` royal reward chest system (a single double chest in the royal hall). The unplaced `SECONDARY` royal chest is discontinued.
+**CURRENT OVERRIDE:** ST-01 Colossal Pyramid operates under a single `PRIMARY` royal reward chest system (a single double chest in the royal hall). The unplaced `SECONDARY` royal chest is discontinued. *Source: owner confirmation recorded in the 2026-12-04 session ("단일 상자"). No separate owner-approval document was found in the repository, so this line is the only written record of the decision. Supersedes the two-chest clauses of [D13-03-I06](planning/D13_03_I06_ROYAL_CHEST_REWARDS_AUTHORITY_2026-11-07.md).*
 1. **Single Chest Architecture:** Only the `PRIMARY` double chest (54 slots) is placed and registered in ST-01. The unplaced `SECONDARY` chest is removed from runtime requirements and active reward distribution.
 2. **5% Relic Catalyst Unification:** The 5% structure-level Relic Catalyst roll (`CATALYST_CHANCE = 0.05D`) is fully unified onto the single `PRIMARY` chest (100% of successful catalyst rolls are assigned to `PRIMARY`; the superseded 50:50 split with `SECONDARY` is eliminated, preventing unallocated/missing catalysts).
 3. **20% T2 Accessory Unification:** The single `PRIMARY` chest conducts the 20% T2 accessory roll (Seed of Life / Ring of Time 50:50).
