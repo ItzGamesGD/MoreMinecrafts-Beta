@@ -1128,5 +1128,15 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
   - **T2 (`xpq.eqp.t2_enchant_nodes_3`):** requires confirmation of counting enchant skill-tree node purchases specifically targeting a T2 weapon (distinct from generic `enchant_tree_purchases`).
   - **G1 (`xpq.grw.t2_research_5`):** parent is currently `xpq.eqp.first_t2_core` (C4, skipped per Z12); requires owner decision on replacement parent.
 
+## Z15. Chapter 5 T1 and T2 implementation & registration; G1/G2 held under C4 (2026-12-05)
+
+**Authority:** owner decisions finalized on 2026-12-05 for Chapter 5 T1, T2, G1, and G2.
+
+- **G1 (`xpq.grw.t2_research_5`) & G2 (`xpq.grw.first_t3`) held under C4:** Both keep their approved parent `xpq.eqp.first_t2_core` (C4). Remaining unclaimable until C4 is implemented is the approved design; neither parent nor registration state is changed (`G1` remains unregistered, `G2` remains registered).
+- **T1 (`xpq.eqp.t2_plus5`, 1,300 XP):** Achievement-recording semantics (same pattern as Z9 Y3). `counter` `t2_enhance_reached_5`, target `1`, parent `xpq.eqp.first_t2_weapon`. `EnhancementOperation.apply` passes the enhanced equipment stack to `XpQuestHooks.enhancementApplied`, which seeds `t2_enhance_reached_5` to `1` once a T2 weapon reaches `+5` or higher (never revoked).
+- **T2 (`xpq.eqp.t2_enchant_nodes_3`, 1,300 XP):** Cumulative across different T2 weapons. `counter` `t2_enchant_tree_purchases`, target `3`, parent `xpq.eqp.first_t2_weapon` (separate from Y6's `enchant_tree_purchases`). `T1Operations.purchase` increments `t2_enchant_tree_purchases` by `1` on each successful enchant skill-tree node purchase targeting a T2 weapon (`XpQuestHooks.isT2Weapon`).
+- **Test gate & registration:** Both gated on `QuestChapterFiveT1T2GameTests`, added to `XpQuestCatalogDataTest.REDESIGN_GATED`, and registered after CI GameTest pass.
+
+
 
 

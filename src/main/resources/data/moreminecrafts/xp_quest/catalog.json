@@ -4009,7 +4009,7 @@
     "kind": "counter",
     "key": "t2_enhance_reached_5"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "t2_growth",
    "layer": "BASE",
@@ -4034,7 +4034,7 @@
     "kind": "counter",
     "key": "t2_enchant_tree_purchases"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "t2_growth",
    "layer": "BASE",

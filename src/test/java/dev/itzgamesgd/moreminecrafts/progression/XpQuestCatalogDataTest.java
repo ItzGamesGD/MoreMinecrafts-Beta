@@ -143,6 +143,8 @@ final class XpQuestCatalogDataTest {
             "xpq.eqp.first_t2_weapon",
             "xpq.grw.first_t3",
             "xpq.cmb.elemental_skills",
+            "xpq.eqp.t2_plus5",
+            "xpq.eqp.t2_enchant_nodes_3",
             "xpq.dim.gateway",
             "xpq.dim.chorus_fruit_4",
             "xpq.dim.chorus_teleports_3",
