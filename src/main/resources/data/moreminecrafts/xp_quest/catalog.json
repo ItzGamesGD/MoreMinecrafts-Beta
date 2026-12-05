@@ -4006,7 +4006,8 @@
    "rewardRawXp": 1300,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "t2_enhance_reached_5"
    },
    "registered": false,
    "chapter": "ch5",
@@ -4030,7 +4031,8 @@
    "rewardRawXp": 1300,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "t2_enchant_tree_purchases"
    },
    "registered": false,
    "chapter": "ch5",

@@ -76,7 +76,7 @@ public final class EnhancementOperation {
             Runnable injection = failureInjectionForTests;
             if (injection != null) injection.run();
             if (player instanceof ServerPlayer serverPlayer) {
-                XpQuestHooks.enhancementApplied(serverPlayer, result.targetLevel());
+                XpQuestHooks.enhancementApplied(serverPlayer, equipment, result.targetLevel());
             }
             return true;
         } catch (RuntimeException failure) {

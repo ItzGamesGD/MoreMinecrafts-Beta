@@ -40,6 +40,9 @@ public final class T1Operations {
         EnchantmentHelper.updateEnchantments(stack,e->e.set(holder.get(),quote.nextLevel()));
         if(player instanceof ServerPlayer serverPlayer){
             XpQuestTracking.addCounter(serverPlayer,"enchant_tree_purchases",1);
+            if(XpQuestHooks.isT2Weapon(stack)){
+                XpQuestTracking.addCounter(serverPlayer,"t2_enchant_tree_purchases",1);
+            }
             XpQuestTracking.reconcile(serverPlayer);
         }
         return true;
