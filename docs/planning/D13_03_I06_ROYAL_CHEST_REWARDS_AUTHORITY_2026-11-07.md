@@ -2,6 +2,10 @@
 
 Status: **OWNER-APPROVED DESIGN ONLY; IMPLEMENTATION NOT VERIFIED** (2026-11-07). This record synchronizes the approved I06 conversation decisions. It does not assert that a royal chest, structure NBT, worldgen hookup, or runtime persistence has been implemented or validated.
 
+## Supersession notice (2026-12-05)
+
+**PARTIALLY SUPERSEDED.** The owner confirmed a single `PRIMARY` royal reward chest on 2026-12-04 (see [STRUCTURE_AUTHORITY_INDEX.md](../STRUCTURE_AUTHORITY_INDEX.md), ST-01 single primary royal chest override). Clauses that require **two** royal chests, a `SECONDARY` role, or a `SECONDARY` reward table no longer apply. The remaining clauses (sealing until Tomb Guardian defeat, first direct open, withdraw-only, no automation, no destruction, depletion, persistence) stay in force for `PRIMARY`. The PRIMARY table below is unchanged. The SECONDARY table is retained as history only. The 5% catalyst and 20% T2 accessory are now rolled on `PRIMARY` alone.
+
 ## Scope and precedence
 
 Applies **only** to two royal reward chests in ST-01 Colossal Pyramid: `PRIMARY` and `SECONDARY`. The separate large treasury chest in the secret room, Tomb Guardian's own drops, and other D13 structures are excluded. Preserve the existing ST-01 exterior, chest appearance, physical placement, and D13 gameplay decisions. ST-01 P4 **B** is the owner-selected spatial candidate; do not infer an east/west orientation or runtime acceptance from that selection. The spatial model is tracked independently at `work/st01-p4-secret-area-20261107@0d486fd131638bc08de20b5be8f2846bab3c9177`; later integration must reconcile the current ST-01 P5 authority before placing blocks.
