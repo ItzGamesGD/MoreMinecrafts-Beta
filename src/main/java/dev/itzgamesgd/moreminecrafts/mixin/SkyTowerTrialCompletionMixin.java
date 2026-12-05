@@ -22,7 +22,10 @@ public abstract class SkyTowerTrialCompletionMixin {
     }
     @Inject(method="tickServer",at=@At("TAIL"))
     private void moreminecrafts$after(ServerLevel level,BlockPos pos,boolean ominous,CallbackInfo ci){
-        if(SkyTowerCompletionObserver.completionEvidence(moreminecrafts$beforeTrialTick,getState()))
+        TrialSpawnerState after=getState();
+        if(SkyTowerCompletionObserver.completionEvidence(moreminecrafts$beforeTrialTick,after))
             SkyTowerCompletionObserver.observe(level,pos);
+        if(moreminecrafts$beforeTrialTick!=TrialSpawnerState.COOLDOWN && after==TrialSpawnerState.COOLDOWN)
+            dev.itzgamesgd.moreminecrafts.progression.QuestTrialChamberClear.onSpawnerCooldown(level,pos);
     }
 }

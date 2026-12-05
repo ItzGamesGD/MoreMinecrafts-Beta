@@ -127,7 +127,22 @@
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryRestartGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyVariantMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.pyramid.PyramidMobGameTests",
-      "dev.itzgamesgd.moreminecrafts.trade.PiglinTradeGameTests"
+      "dev.itzgamesgd.moreminecrafts.trade.PiglinTradeGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestOrderedClaimGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterOneTwoTrackerGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeTrackerGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeEndGatewayGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeChorusTeleportGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeBackpackGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeEnchantTreeGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterThreeRemainingGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFourGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveS6GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch1GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch2GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch3GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT3GameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT1T2GameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",

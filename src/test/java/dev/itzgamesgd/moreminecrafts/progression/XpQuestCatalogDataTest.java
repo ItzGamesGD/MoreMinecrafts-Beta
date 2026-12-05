@@ -12,18 +12,76 @@ import org.junit.jupiter.api.Test;
 final class XpQuestCatalogDataTest {
     private static final XpQuestCatalogData.Catalog CATALOG = XpQuestCatalogData.catalog();
 
-    @Test void approvedLedgerAndClassificationMatchDesignCatalogA() {
+    /** The 2026-11-29 redesign roster (OWNER_DECISIONS sections Q to Z7): seven chapters, ordered claiming. */
+    @Test void rosterMatchesTheApprovedChapterBudgets() {
         assertTrue(XpQuestCatalogData.validate(CATALOG).isEmpty(), () -> XpQuestCatalogData.validate(CATALOG).toString());
-        assertEquals(200, CATALOG.quests().size());
-        assertEquals(200, new HashSet<>(CATALOG.quests().stream().map(XpQuestCatalogData.Spec::id).toList()).size());
-        assertEquals(159_000, CATALOG.total("NOW"));
-        assertEquals(21_000, CATALOG.total("VERIFY"));
-        assertEquals(29_100, CATALOG.total("FUTURE"));
-        assertEquals(180_000, CATALOG.total("NOW") + CATALOG.total("VERIFY"));
-        assertEquals(209_100, CATALOG.total("NOW") + CATALOG.total("VERIFY") + CATALOG.total("FUTURE"));
-        assertEquals(163, count("NOW"));
-        assertEquals(17, count("VERIFY"));
-        assertEquals(20, count("FUTURE"));
+        assertEquals(285, CATALOG.quests().size());
+        assertEquals(285, new HashSet<>(CATALOG.quests().stream().map(XpQuestCatalogData.Spec::id).toList()).size());
+        assertEquals(7, CATALOG.chapters().size());
+        int[] budgets = {26_550, 39_850, 36_200, 62_250, 62_200, 51_850, 28_950};
+        int[] reserves = {0, 0, 12_000, 0, 10_000, 0, 0};
+        int[] baseCounts = {32, 31, 23, 30, 32, 15, 10};
+        for (int i = 0; i < 7; i++) {
+            var chapter = CATALOG.chapters().get(i);
+            assertEquals("ch" + (i + 1), chapter.id());
+            assertEquals(budgets[i], chapter.budget());
+            assertEquals(reserves[i], chapter.reserveXp());
+            assertEquals(budgets[i], CATALOG.chapterXp(chapter.id(), "BASE") + chapter.reserveXp());
+            assertEquals(baseCounts[i], CATALOG.quests().stream()
+                    .filter(q -> q.chapter().equals(chapter.id()) && q.layer().equals("BASE")).count());
+        }
+        assertEquals(173, layerCount("BASE"));
+        assertEquals(112, layerCount("ADDED"));
+        // Added quests keep their provisional XP on top of the budgets (sections V5, Z4, Z5, Z7): 428,550 with reserves.
+        int base = CATALOG.quests().stream().filter(q -> q.layer().equals("BASE")).mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum();
+        int added = CATALOG.quests().stream().filter(q -> q.layer().equals("ADDED")).mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum();
+        assertEquals(285_850, base);
+        assertEquals(120_700, added);
+        assertEquals(428_550, base + added + 22_000);
+    }
+
+    @Test void everyChapterHasOneClearQuestAndTheApprovedClearRewards() {
+        int[] clearXp = {4_000, 5_950, 5_450, 9_350, 9_350, 7_800, 4_350};
+        for (int i = 0; i < 7; i++) {
+            var chapter = CATALOG.chapters().get(i);
+            var clear = spec(chapter.clearQuest());
+            assertEquals(chapter.id(), clear.chapter());
+            assertEquals(clearXp[i], clear.rewardRawXp());
+        }
+        assertEquals(List.of("xpq.min.first_diamond", "xpq.boss.ender_dragon", "xpq.eqp.elytra",
+                "xpq.boss.grand_structure_conquest", "xpq.eqp.first_t2_weapon", "xpq.boss.dragon_rematch",
+                "xpq.boss.immortal_gladiator"), CATALOG.chapters().stream().map(XpQuestCatalogData.Chapter::clearQuest).toList());
+    }
+
+    @Test void chapterFiveCorePathNeedsNoRandomDropsAndChapterSevenIsEntirelyVerify() {
+        // Section Y: the first-weapon clear quest hangs off the breeze quest, after sky feathers and the sky island route.
+        assertEquals(List.of("xpq.cmb.breeze_burst"), spec("xpq.eqp.first_t2_weapon").parents());
+        assertEquals(List.of("xpq.exp.floating_ruins"), spec("xpq.dim.sky_feathers_2").parents());
+        assertEquals("NOW", spec("xpq.dim.sky_feathers_2").status());
+        assertTrue(CATALOG.quests().stream().filter(q -> q.chapter().equals("ch7")).allMatch(q -> q.status().equals("VERIFY")));
+        assertFalse(spec("xpq.eqp.first_t2_core").parents().isEmpty());
+        assertEquals("ch5", spec("xpq.eqp.first_t2_core").chapter());
+        assertEquals("branch-not-core", spec("xpq.eqp.first_t2_core").branch().equals("core") ? "core" : "branch-not-core");
+    }
+
+    @Test void approvedItemRewardsAreAttachedAndNeverContainDiamondsAfterChapterThree() {
+        var clearOne = spec("xpq.min.first_diamond").itemRewards();
+        assertEquals(List.of(new XpQuestCatalogData.ItemReward("minecraft:diamond", 3),
+                new XpQuestCatalogData.ItemReward("minecraft:lapis_lazuli", 32),
+                new XpQuestCatalogData.ItemReward("moreminecrafts:enhancement_stone", 8)), clearOne);
+        for (var q : CATALOG.quests()) {
+            int chapter = Integer.parseInt(q.chapter().substring(2));
+            if (chapter >= 4) assertTrue(q.itemRewards().stream().noneMatch(r -> r.item().equals("minecraft:diamond")), q.id());
+        }
+        assertEquals(3, CATALOG.quests().stream().filter(q -> q.itemRewards().stream()
+                .anyMatch(r -> r.item().equals("moreminecrafts:etherium"))).count());
+    }
+
+    @Test void fishingTabQuestsStayUnregisteredExceptTheApprovedFirstSale() {
+        for (var q : CATALOG.quests())
+            if (q.id().startsWith("xpq.fsh.") && !q.id().equals("xpq.fsh.first_sale") && !q.id().equals("xpq.fsh.freshwater_4")
+                    && !q.id().equals("xpq.fsh.first_catch"))
+                assertFalse(q.registered(), q.id());
     }
 
     /** Q1-B registers exactly the quests whose live detection has its own GameTest. */
@@ -39,7 +97,7 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.archaeology_30", "xpq.cmb.shield_500", "xpq.cmb.trident_50", "xpq.alc.potions_250");
     static final java.util.Set<String> Q1B_SOURCE_BLOCKED = java.util.Set.of(
             "xpq.frm.harvest_1000", "xpq.frm.harvest_5000", "xpq.fsh.catch_500",
-            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag", "xpq.cft.parachute",
+            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
             "xpq.cft.all_daggers", "xpq.cft.all_greatswords", "xpq.cft.mm_blocks");
     static final java.util.Set<String> Q1C_LOOT_REGISTERED = java.util.Set.of(
             "xpq.exp.first_structure_loot", "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot",
@@ -58,6 +116,109 @@ final class XpQuestCatalogDataTest {
     static final java.util.Set<String> Q1C_VAULT_REGISTERED = java.util.Set.of(
             "xpq.dim.trial_vaults_5", "xpq.dim.ominous_vaults_5");
 
+    /** Chapter 1/2 quests registered by the redesign; each has a case in QuestChapterOneTwoTrackerGameTests or the structure-loot GameTests. */
+    static final java.util.Set<String> REDESIGN_GATED = java.util.Set.of(
+            "xpq.dim.sky_feathers_2",
+            "xpq.cft.etherium_ingot",
+            "xpq.cft.titanium_ingot",
+            "xpq.cft.adamantium_ingot",
+            "xpq.cft.gale_shard",
+            "xpq.cft.feather_charm",
+            "xpq.eqp.wind_bow",
+            "xpq.eqp.wind_sword",
+            "xpq.eqp.earth_mace",
+            "xpq.eqp.lightning_sword",
+            "xpq.min.etherium_ore",
+            "xpq.cft.etherium_shard",
+            "xpq.exp.sky_landing",
+            "xpq.exp.floating_ruins",
+            "xpq.exp.sky_temple",
+            "xpq.exp.sky_tower_enter",
+            "xpq.dim.sky_tower_summit_vault",
+            "xpq.cmb.sky_mobs_3",
+            "xpq.dim.trial_chamber_clear",
+            "xpq.cmb.breeze_burst",
+            "xpq.dim.ancient_city_quiet",
+            "xpq.boss.tomb_guardian",
+            "xpq.eqp.first_t2_weapon",
+            "xpq.grw.first_t3",
+            "xpq.cmb.elemental_skills",
+            "xpq.eqp.t2_plus5",
+            "xpq.eqp.t2_enchant_nodes_3",
+            "xpq.dim.gateway",
+            "xpq.dim.chorus_fruit_4",
+            "xpq.dim.chorus_teleports_3",
+            "xpq.exp.end_city_tower_top",
+            "xpq.dim.shulker_shells_2",
+            "xpq.boss.dragon_egg",
+            "xpq.cft.end_crystal",
+            "xpq.cmb.shulkers_visit_5",
+            "xpq.dim.enter_end_ship",
+            "xpq.cft.backpack_large",
+            "xpq.cft.shulker_box",
+            "xpq.exp.glide_500",
+            "xpq.exp.rocket_flight",
+            "xpq.cft.netherite_tools",
+            "xpq.grw.research_10",
+            "xpq.grw.knowledge_35",
+            "xpq.eqp.enhance_15",
+            "xpq.eqp.accessory_first",
+            "xpq.grw.tree_nodes_5",
+            "xpq.eqp.elytra",
+            "xpq.cft.parachute",
+            "xpq.grw.discipline_breadth",
+            "xpq.alc.first_brew",
+            "xpq.boss.ender_dragon",
+            "xpq.cft.first_pickaxe",
+            "xpq.cft.first_smelting",
+            "xpq.cft.iron_pickaxe",
+            "xpq.cft.netherite_ingot",
+            "xpq.cft.stone_tools",
+            "xpq.cmb.blazes_20",
+            "xpq.cmb.endermen_15",
+            "xpq.cmb.ghast",
+            "xpq.cmb.hostile_25",
+            "xpq.dim.bastion_chest",
+            "xpq.dim.blaze_rods_7",
+            "xpq.dim.end_city_chest_1",
+            "xpq.dim.end_city_chests_4",
+            "xpq.dim.enter_end",
+            "xpq.dim.enter_nether",
+            "xpq.dim.enter_stronghold",
+            "xpq.dim.eyes_12",
+            "xpq.eqp.diamond_armor",
+            "xpq.eqp.iron_armor",
+            "xpq.frm.breed_20",
+            "xpq.frm.first_harvest",
+            "xpq.fsh.first_catch",
+            "xpq.grw.first_root",
+            "xpq.min.ancient_debris",
+            "xpq.min.first_deepslate_ore",
+            "xpq.min.first_diamond",
+            "xpq.min.first_logs",
+            "xpq.min.obsidian_64",
+            "xpq.frm.first_trade",
+            "xpq.frm.cartographer_lv4",
+            "xpq.exp.explorer_map",
+            "xpq.exp.enter_grand_structure",
+            "xpq.cmb.structure_guardians",
+            "xpq.frm.professions_5",
+            "xpq.frm.master_trade",
+            "xpq.cmb.raid_first",
+            "xpq.cmb.ravagers_3",
+            "xpq.boss.hero_of_village",
+            "xpq.cmb.bounty_first",
+            "xpq.cmb.bounty_3",
+            "xpq.exp.mansion_map",
+            "xpq.exp.enter_mansion",
+            "xpq.exp.pyramid_chests_3",
+            "xpq.exp.outpost_loot",
+            "xpq.eqp.enhance_20",
+            "xpq.grw.research_25",
+            "xpq.grw.knowledge_50",
+            "xpq.eqp.accessories_3",
+            "xpq.boss.grand_structure_conquest");
+
     @Test void onlyQuestsWithTheirOwnTestGateAreRegistered() {
         java.util.Set<String> registered = new java.util.TreeSet<>();
         CATALOG.quests().stream().filter(XpQuestCatalogData.Spec::registered).forEach(q -> registered.add(q.id()));
@@ -66,9 +227,12 @@ final class XpQuestCatalogDataTest {
         approved.addAll(Q1C_VAULT_REGISTERED);
         approved.addAll(Q1C_STRUCTURE_REGISTERED);
         approved.addAll(Q1C_COMBAT_REGISTERED);
+        approved.addAll(REDESIGN_GATED);
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
-        assertEquals(approved, registered);
-        assertTrue(Q1B_SOURCE_BLOCKED.stream().allMatch(id -> !spec(id).registered()));
+        // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
+        assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()
+                .filter(id -> !approved.contains(id)).toList());
+        assertTrue(Q1B_SOURCE_BLOCKED.stream().allMatch(id -> !specOrNull(id).map(XpQuestCatalogData.Spec::registered).orElse(false)));
         assertTrue(CATALOG.quests().stream().filter(XpQuestCatalogData.Spec::registered)
                 .allMatch(q -> q.status().equals("NOW") && XpQuestCatalogData.EVALUABLE_KINDS.contains(q.tracker().kind())));
     }
@@ -77,8 +241,6 @@ final class XpQuestCatalogDataTest {
         assertEquals(3, spec("xpq.min.custom_ore_survey").target());
         assertEquals(3, spec("xpq.min.deepslate_custom").target());
         assertEquals(5, spec("xpq.frm.composite_foods").target());
-        assertEquals(7, spec("xpq.cft.all_daggers").target());
-        assertEquals(7, spec("xpq.cft.all_greatswords").target());
         assertEquals(4, spec("xpq.cft.mm_blocks").target());
         for (XpQuestCatalogData.Spec q : CATALOG.quests()) {
             if (!q.registered()) continue;
@@ -89,21 +251,11 @@ final class XpQuestCatalogDataTest {
         }
     }
 
-    @Test void representativeRewardsMatchCatalogA() {
-        assertEquals(3_150, spec("xpq.bld.place_200000").rewardRawXp());
-        assertEquals(200_000, spec("xpq.bld.place_200000").target());
-        assertEquals("VERIFY", spec("xpq.boss.monument_clear").status());
-        assertEquals("NOW", spec("xpq.alc.shock_potion").status());
-        assertEquals("counter", spec("xpq.min.ore_1000").tracker().kind(), "verified-natural ore counter (Q1-B)");
-        assertEquals("natural_ore_mined", spec("xpq.min.ore_1000").tracker().key());
-        assertEquals("crops_harvested", spec("xpq.frm.harvest_1000").tracker().seedCondition());
-    }
-
     @Test void caveDwellersHasTheOwnerConfirmedRosterAndIsRegistered() {
         XpQuestCatalogData.Spec cave = spec("xpq.cmb.cave_dwellers");
         assertEquals("NOW", cave.status());
         assertTrue(cave.registered());
-        assertEquals(500, cave.rewardRawXp());
+        assertEquals(1_800, cave.rewardRawXp(), "chapter 4 allocation (section T)");
         assertEquals(6, cave.target());
         assertEquals("stat_killed_each", cave.tracker().kind());
         assertEquals(List.of(
@@ -119,14 +271,13 @@ final class XpQuestCatalogDataTest {
         XpQuestCatalogData.Spec bestiary = spec("xpq.cmb.bestiary_25");
         assertEquals("NOW", bestiary.status());
         assertTrue(bestiary.registered());
-        assertEquals(1_350, bestiary.rewardRawXp());
+        assertEquals(2_350, bestiary.rewardRawXp());
         assertEquals(25, bestiary.target());
         assertEquals("stat_killed_monsters_distinct", bestiary.tracker().kind());
 
         XpQuestCatalogData.Spec habitats = spec("xpq.cmb.habitats_5");
-        assertEquals("NOW", habitats.status());
         assertTrue(habitats.registered());
-        assertEquals(1_100, habitats.rewardRawXp());
+        assertEquals(2_350, habitats.rewardRawXp());
         assertEquals(5, habitats.target());
         assertEquals("stat_killed_groups_each", habitats.tracker().kind());
         assertEquals(List.of("desert|moreminecrafts:desert_spider|moreminecrafts:sand_slime",
@@ -142,29 +293,28 @@ final class XpQuestCatalogDataTest {
         XpQuestCatalogData.Spec witherSkulls = spec("xpq.cmb.wither_skulls_3");
         assertEquals("NOW", witherSkulls.status());
         assertTrue(witherSkulls.registered());
-        assertEquals(1_100, witherSkulls.rewardRawXp());
+        assertEquals(1_500, witherSkulls.rewardRawXp(), "chapter 6 allocation (sections W and Z3)");
         assertEquals(3, witherSkulls.target());
         assertEquals("counter", witherSkulls.tracker().kind(), "item-pickup tracking uses genuine drop counter");
         assertEquals("wither_skull_drops", witherSkulls.tracker().key());
     }
 
-    @Test void validatorRejectsLedgerAndRegistrationViolations() {
+    @Test void validatorRejectsRosterAndRegistrationViolations() {
         List<XpQuestCatalogData.Spec> quests = new ArrayList<>(CATALOG.quests());
         XpQuestCatalogData.Spec first = quests.get(0);
-        quests.set(1, new XpQuestCatalogData.Spec(first.id(), first.tab(), first.tier(), first.status(),
-                quests.get(1).rewardRawXp(), first.target(), first.tracker(), false));
+        quests.set(1, withId(quests.get(1), first.id()));
         assertTrue(problems(quests).stream().anyMatch(p -> p.startsWith("duplicate id")));
 
         quests = new ArrayList<>(CATALOG.quests());
         XpQuestCatalogData.Spec q = quests.get(0);
-        quests.set(0, new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), q.status(), q.rewardRawXp() + 25, q.target(), q.tracker(), false));
+        quests.set(0, copy(q, q.rewardRawXp() + 25, q.registered(), q.parents(), q.chapter()));
         List<String> broken = problems(quests);
-        assertTrue(broken.stream().anyMatch(p -> p.contains("reward")) && broken.stream().anyMatch(p -> p.startsWith("active ledger")));
+        assertTrue(broken.stream().anyMatch(p -> p.contains("reward")) && broken.stream().anyMatch(p -> p.contains("budget")));
 
         quests = new ArrayList<>(CATALOG.quests());
         int verify = indexOf(quests, "VERIFY");
         q = quests.get(verify);
-        quests.set(verify, new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), q.status(), q.rewardRawXp(), q.target(), q.tracker(), true));
+        quests.set(verify, copy(q, q.rewardRawXp(), true, q.parents(), q.chapter()));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("registered while VERIFY")));
 
         quests = new ArrayList<>(CATALOG.quests());
@@ -172,19 +322,49 @@ final class XpQuestCatalogDataTest {
         for (int i = 0; i < quests.size(); i++)
             if (quests.get(i).status().equals("NOW") && !quests.get(i).tracker().evaluable()) { pending = i; break; }
         q = quests.get(pending);
-        quests.set(pending, new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), q.status(), q.rewardRawXp(), q.target(), q.tracker(), true));
+        quests.set(pending, copy(q, q.rewardRawXp(), true, q.parents(), q.chapter()));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("without an implemented tracker")));
-        assertFalse(XpQuestCatalogData.validate(CATALOG).iterator().hasNext());
+
+        quests = new ArrayList<>(CATALOG.quests());
+        q = quests.get(5);
+        quests.set(5, copy(q, q.rewardRawXp(), q.registered(), List.of("xpq.no.such_quest"), q.chapter()));
+        assertTrue(problems(quests).stream().anyMatch(p -> p.contains("unknown parent")));
+
+        quests = new ArrayList<>(CATALOG.quests());
+        q = quests.get(5);
+        quests.set(5, copy(q, q.rewardRawXp(), q.registered(), List.of(q.id()), q.chapter()));
+        assertTrue(problems(quests).stream().anyMatch(p -> p.contains("its own parent")));
+
+        quests = new ArrayList<>(CATALOG.quests());
+        int c1 = 0, c2 = -1;
+        for (int i = 0; i < quests.size(); i++) if (quests.get(i).chapter().equals("ch2") && c2 < 0) c2 = i;
+        quests.set(c1, copy(quests.get(c1), quests.get(c1).rewardRawXp(), quests.get(c1).registered(),
+                List.of(quests.get(c2).id()), quests.get(c1).chapter()));
+        assertTrue(problems(quests).stream().anyMatch(p -> p.contains("later chapter")));
+        assertTrue(XpQuestCatalogData.validate(CATALOG).isEmpty());
     }
 
+    private static XpQuestCatalogData.Spec copy(XpQuestCatalogData.Spec q, int reward, boolean registered,
+                                                List<String> parents, String chapter) {
+        return new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), q.status(), reward, q.target(), q.tracker(),
+                registered, chapter, q.branch(), q.layer(), parents, q.itemRewards());
+    }
+    private static XpQuestCatalogData.Spec withId(XpQuestCatalogData.Spec q, String id) {
+        return new XpQuestCatalogData.Spec(id, q.tab(), q.tier(), q.status(), q.rewardRawXp(), q.target(), q.tracker(),
+                q.registered(), q.chapter(), q.branch(), q.layer(), q.parents(), q.itemRewards());
+    }
     private static List<String> problems(List<XpQuestCatalogData.Spec> quests) {
-        return XpQuestCatalogData.validate(new XpQuestCatalogData.Catalog(1, 180_000, 29_100, 209_100, quests));
+        return XpQuestCatalogData.validate(new XpQuestCatalogData.Catalog(XpQuestCatalogData.SCHEMA_VERSION,
+                CATALOG.chapters(), quests));
     }
     private static int indexOf(List<XpQuestCatalogData.Spec> quests, String status) {
         for (int i = 0; i < quests.size(); i++) if (quests.get(i).status().equals(status)) return i;
         throw new AssertionError(status);
     }
-    private static long count(String status) { return CATALOG.quests().stream().filter(q -> q.status().equals(status)).count(); }
+    private static long layerCount(String layer) { return CATALOG.quests().stream().filter(q -> q.layer().equals(layer)).count(); }
+    private static java.util.Optional<XpQuestCatalogData.Spec> specOrNull(String id) {
+        return CATALOG.quests().stream().filter(q -> q.id().equals(id)).findFirst();
+    }
     private static XpQuestCatalogData.Spec spec(String id) {
         return CATALOG.quests().stream().filter(q -> q.id().equals(id)).findFirst().orElseThrow();
     }

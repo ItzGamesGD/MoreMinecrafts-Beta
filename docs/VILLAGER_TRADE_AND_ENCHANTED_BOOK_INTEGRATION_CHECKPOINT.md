@@ -336,6 +336,14 @@ Reset does not itself roll a replacement Option.
 
 This creates a meaningful late-game material sink for Mythril and Adamantium in addition to Diamond and Netherite.
 
+### 6.1 Reset cost amendment — XP-based — 2026-11-29 (owner decision)
+
+- **Supersedes the material reset cost above.** The owner discarded the Diamond / Mythril / Netherite / Adamantium reset cost. Reset now costs **raw XP only**; no material is consumed.
+- **Value: 1,000 raw XP per reset (provisional).** The owner asked the agent to set the value. 1,000 is five times the 200 raw XP application cost, so one full change (reset + new application) costs 1,200 raw XP plus a new book. This keeps reset expensive, as the economic intent above requires. It may be revisited only by a later explicit balance decision.
+- **Semantics unchanged.** Reset still clears the Book Option and does not roll a replacement; the item then becomes eligible for another application.
+- Consequence: the reset flow no longer sinks Mythril or Adamantium. No replacement material sink is decided here.
+- Design authority only; implementation and live validation are pending.
+
 ---
 
 ## 7. Economic intent

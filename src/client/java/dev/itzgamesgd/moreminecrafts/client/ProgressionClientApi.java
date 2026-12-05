@@ -123,11 +123,17 @@ public final class ProgressionClientApi {
         ClientPlayNetworking.send(new ResearchPurchaseRequestPayload(row.id(), row.level() + 1));
         return true;
     }
+    /** Ordered-claiming lock of a quest from the synchronized claimed flags; the server stays the authority. */
+    public static synchronized dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock questLock(String id) {
+        return dev.itzgamesgd.moreminecrafts.progression.QuestOrder.current()
+                .lock(id, quest -> values.getOrDefault("quest.claimed." + quest, 0) > 0);
+    }
     public static synchronized boolean claimPending(String id) { return CLAIM_GATE.pending(id, net.minecraft.util.Util.getMillis()); }
     public static synchronized void resetClaimRequests() { CLAIM_GATE.reset(); }
     public static synchronized boolean claim(String id) {
         var row = quests(null).stream().filter(q -> q.id().equals(id)).findFirst().orElse(null);
-        if (row == null || !ClientPlayNetworking.canSend(QuestClaimRequestPayload.TYPE)
+        if (row == null || questLock(id) != dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE
+                || !ClientPlayNetworking.canSend(QuestClaimRequestPayload.TYPE)
                 || !CLAIM_GATE.begin(id, row.complete(), row.claimed(), net.minecraft.util.Util.getMillis())) return false;
         try { ClientPlayNetworking.send(new QuestClaimRequestPayload(id)); }
         catch (RuntimeException failure) { CLAIM_GATE.result(id); throw failure; }

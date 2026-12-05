@@ -3,6 +3,9 @@ package dev.itzgamesgd.moreminecrafts.client;
 import dev.itzgamesgd.moreminecrafts.MoreMinecrafts;
 import dev.itzgamesgd.moreminecrafts.core.ModIds;
 import dev.itzgamesgd.moreminecrafts.progression.AutoFarmMenu;
+import dev.itzgamesgd.moreminecrafts.progression.EnchantingProgressionMenu;
+import dev.itzgamesgd.moreminecrafts.fishing.FishingRodMenu;
+import net.minecraft.world.inventory.AnvilMenu;
 import dev.itzgamesgd.moreminecrafts.progression.ProgressionCanvasGeometry;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -276,6 +279,26 @@ public final class VisualValidationHarness {
                 if (!(client.gui.screen() instanceof ProgressionBrowseScreen browse)) return;
                 browse.validationClearHover();
                 queueUiScreenshot("knowledge-screen.png");
+                uiJourneyStage = 150;
+            }
+            case 150 -> {
+                // Knowledge / Resources uses the research grammar sheet (2026-11-25 owner decision).
+                if (!takeCapture()) return;
+                if (!(client.gui.screen() instanceof ProgressionBrowseScreen browse) || !browse.validationSheetScene()) {
+                    failJourney("knowledge resources scene is not using the approved sheet"); return;
+                }
+                browse.validationClearHover();
+                browse.validationFitAll();
+                queueUiScreenshot("knowledge-resources-sheet-overview.png");
+                uiJourneyStage = 151;
+            }
+            case 151 -> {
+                if (!takeCapture()) return;
+                if (!(client.gui.screen() instanceof ProgressionBrowseScreen browse)
+                        || !browse.validationHoverNode("knowledge.1")) {
+                    failJourney("knowledge resources sheet hover target missing"); return;
+                }
+                queueUiScreenshot("knowledge-resources-sheet-hover.png");
                 uiJourneyStage = 13;
             }
             case 13 -> {
@@ -319,6 +342,17 @@ public final class VisualValidationHarness {
                 browse.validationClearHover();
                 browse.validationFitAll();
                 queueUiScreenshot("research-resources-sheet-overview.png");
+                uiJourneyStage = 144;
+            }
+            case 144 -> {
+                // Owned, purchasable and locked states on the approved sheet (validation-only presentation).
+                if (!takeCapture()) return;
+                if (!(client.gui.screen() instanceof ProgressionBrowseScreen browse)) { failJourney("research resources scene disappeared"); return; }
+                browse.validationPresentResearchStates(
+                        java.util.Map.of("resources_root", 1, "v3.research.01", 1, "v3.research.02", 1),
+                        java.util.Set.of("v3.research.03", "v3.research.04", "v3.research.05", "throwable_pickaxe"));
+                browse.validationFitAll();
+                queueUiScreenshot("research-resources-sheet-states.png");
                 uiJourneyStage = 143;
             }
             case 143 -> {
@@ -452,10 +486,12 @@ public final class VisualValidationHarness {
                         || quests.validationQuestGroupCount("xpq.cmb.habitats_5") != 5) {
                     failJourney("XP Quest selector did not open the three-node tree with all registry-driven bestiary targets"); return;
                 }
-                if (quests.validationCanvas().nodes().size() != 76) {
-                    failJourney("production tree must expose exactly the 76 registered registrations"); return;
+                long expectedRegistered = dev.itzgamesgd.moreminecrafts.progression.XpQuestCatalogData.catalog().quests().stream()
+                        .filter(dev.itzgamesgd.moreminecrafts.progression.XpQuestCatalogData.Spec::registered).count();
+                if (quests.validationCanvas().nodes().size() != expectedRegistered) {
+                    failJourney("production tree must expose exactly the " + expectedRegistered + " registered registrations"); return;
                 }
-                MoreMinecrafts.LOGGER.info("BATCH_A_FULL_TREE_VERIFIED registered_nodes=76 preview=false");
+                MoreMinecrafts.LOGGER.info("BATCH_A_FULL_TREE_VERIFIED registered_nodes={} preview=false", expectedRegistered);
                 // The following donor regressions deliberately exercise the original dense ecology fixture.
                 quests = ProgressionBrowseScreen.forEcologyValidation();
                 client.gui.setScreen(quests);
@@ -670,6 +706,161 @@ public final class VisualValidationHarness {
                 if (!takeCapture()) return;
                 MoreMinecrafts.LOGGER.info("CLIENT_INTERACTION_PATH synthetic Screen callbacks: selector -> both sector menus -> node hover -> one-click server purchase");
                 MoreMinecrafts.LOGGER.info("CLIENT_INTERACTION_PATH auto_farm=render_only_synthetic_empty_container");
+                uiJourneyStage = 170;
+            }
+            case 170 -> {
+                // Reference captures of the current enchanting and anvil screens (no server data; synthetic empty menus).
+                // Stage 7 queued no screenshot, so there is no completion to wait for here.
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    client.gui.setScreen(new EnchantingProgressionScreen(new EnchantingProgressionMenu(1, inventory), inventory,
+                            Component.literal("Enchanting")));
+                    queueUiScreenshot("enchanting-progression.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=enchanting-progression", e);
+                }
+                uiJourneyStage = 171;
+            }
+            case 171 -> {
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    client.gui.setScreen(new T1AnvilScreen(new AnvilMenu(1, inventory), inventory, Component.literal("Anvil")));
+                    queueUiScreenshot("anvil-upgrade.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=anvil-upgrade", e);
+                }
+                uiJourneyStage = 172;
+            }
+            case 172 -> {
+                // Reference captures of the remaining screens: fishing rod and contract (synthetic empty menus and ids).
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    client.gui.setScreen(new FishingRodScreen(new FishingRodMenu(1, inventory), inventory,
+                            Component.literal("Fishing Rod")));
+                    queueUiScreenshot("fishing-rod-screen.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=fishing-rod-screen", e);
+                }
+                uiJourneyStage = 173;
+            }
+            case 173 -> {
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    // A real offered contract in the inventory: the screen closes itself when no contract is found.
+                    String contractId = "6f2b1c3e-4d5a-4b7c-8e9f-0a1b2c3d4e5f";
+                    var contract = new dev.itzgamesgd.moreminecrafts.bounty.ContractData(contractId,
+                            dev.itzgamesgd.moreminecrafts.bounty.ContractData.Tier.BEGINNER,
+                            dev.itzgamesgd.moreminecrafts.bounty.ContractData.Status.OFFERED,
+                            List.of(
+                                    new dev.itzgamesgd.moreminecrafts.bounty.ContractData.Objective(
+                                            dev.itzgamesgd.moreminecrafts.bounty.ContractData.Category.DELIVERY,
+                                            "minecraft:oak_log", 128, 0, List.of()),
+                                    new dev.itzgamesgd.moreminecrafts.bounty.ContractData.Objective(
+                                            dev.itzgamesgd.moreminecrafts.bounty.ContractData.Category.DELIVERY,
+                                            "minecraft:iron_ingot", 32, 0, List.of()),
+                                    new dev.itzgamesgd.moreminecrafts.bounty.ContractData.Objective(
+                                            dev.itzgamesgd.moreminecrafts.bounty.ContractData.Category.DELIVERY,
+                                            "minecraft:leather", 20, 0, List.of())),
+                            new dev.itzgamesgd.moreminecrafts.bounty.ContractData.Reward(12, "minecraft:leather", 1));
+                    client.player.getInventory().add(dev.itzgamesgd.moreminecrafts.bounty.ContractStacks.create(contract));
+                    client.gui.setScreen(new ContractScreen(contractId));
+                    queueUiScreenshot("contract-screen.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=contract-screen", e);
+                }
+                uiJourneyStage = 180;
+            }
+            case 180 -> {
+                // Every state of the enchanting and anvil screens, with real menus and items placed client-side.
+                // Mode changes set the menus' synchronized mode slot directly (the menu buttons are server-side only).
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    var menu = new EnchantingProgressionMenu(1, inventory);
+                    menu.getSlot(0).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                    client.gui.setScreen(new EnchantingProgressionScreen(menu, inventory, Component.literal("Enchanting")));
+                    queueUiScreenshot("enchanting-equipment-tree.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=enchanting-equipment-tree", e);
+                }
+                uiJourneyStage = 181;
+            }
+            case 181 -> {
+                if (!takeCapture()) return;
+                try {
+                    if (client.gui.screen() instanceof EnchantingProgressionScreen screen) {
+                        setMenuMode(screen.getMenu(), 1);
+                        screen.tick(); // the screen refreshes its widgets for the new mode on tick
+                        queueUiScreenshot("enchanting-equipment-option-tab.png");
+                    } else MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=enchanting-equipment-option-tab missing");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=enchanting-equipment-option-tab", e);
+                }
+                uiJourneyStage = 182;
+            }
+            case 182 -> {
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    var menu = new AnvilMenu(1, inventory);
+                    menu.getSlot(0).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                    client.gui.setScreen(new T1AnvilScreen(menu, inventory, Component.literal("Anvil")));
+                    queueUiScreenshot("anvil-enhancement-with-item.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=anvil-enhancement-with-item", e);
+                }
+                uiJourneyStage = 183;
+            }
+            case 183 -> {
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    var menu = new AnvilMenu(1, inventory);
+                    setMenuMode(menu, 1);
+                    client.gui.setScreen(new T1AnvilScreen(menu, inventory, Component.literal("Anvil")));
+                    queueUiScreenshot("anvil-normal-empty.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=anvil-normal-empty", e);
+                }
+                uiJourneyStage = 184;
+            }
+            case 184 -> {
+                if (!takeCapture()) return;
+                try {
+                    if (client.gui.screen() instanceof T1AnvilScreen screen) {
+                        var menu = screen.getMenu();
+                        menu.getSlot(0).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                        menu.getSlot(1).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
+                        queueUiScreenshot("anvil-normal-with-items.png");
+                    }
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=anvil-normal-with-items", e);
+                }
+                uiJourneyStage = 185;
+            }
+            case 185 -> {
+                if (!takeCapture()) return;
+                try {
+                    client.gui.setScreen(null);
+                    var inventory = client.player.getInventory();
+                    var menu = new AnvilMenu(1, inventory);
+                    setMenuMode(menu, 2);
+                    menu.getSlot(0).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                    menu.getSlot(1).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK));
+                    client.gui.setScreen(new T1AnvilScreen(menu, inventory, Component.literal("Anvil")));
+                    queueUiScreenshot("anvil-book-combine-with-items.png");
+                } catch (RuntimeException e) {
+                    MoreMinecrafts.LOGGER.error("REFERENCE_CAPTURE_FAILED screen=anvil-book-combine-with-items", e);
+                }
                 uiJourneyStage = 8;
             }
             default -> { }
@@ -1071,7 +1262,7 @@ public final class VisualValidationHarness {
 
     private static final String PHYSICAL_RESEARCH_ID = "nearby_chest_ingredients";
     private static final String PHYSICAL_RESEARCH_DISCIPLINE = "production";
-    private static final String PHYSICAL_QUEST_ID = "xpq.boss.elder_guardian";
+    private static final String PHYSICAL_QUEST_ID = "xpq.min.first_logs";
     private static int physicalWaitTicks;
     private static int physicalXpBefore;
 
@@ -1371,5 +1562,23 @@ public final class VisualValidationHarness {
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
                 .count();
+    }
+
+    /** Menu buttons are server-side only (they return early on the client), so the capture sets the synchronized mode slot directly. */
+    private static void setMenuMode(net.minecraft.world.inventory.AbstractContainerMenu menu, int mode) {
+        for (Class<?> c = menu.getClass(); c != null; c = c.getSuperclass()) {
+            for (var field : c.getDeclaredFields()) {
+                if (field.getType() == net.minecraft.world.inventory.DataSlot.class && field.getName().toLowerCase().contains("mode")) {
+                    try {
+                        field.setAccessible(true);
+                        ((net.minecraft.world.inventory.DataSlot) field.get(menu)).set(mode);
+                        return;
+                    } catch (ReflectiveOperationException e) {
+                        throw new IllegalStateException(e);
+                    }
+                }
+            }
+        }
+        throw new IllegalStateException("no mode data slot on " + menu.getClass());
     }
 }

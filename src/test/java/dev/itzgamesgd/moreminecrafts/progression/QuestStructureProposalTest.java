@@ -39,27 +39,22 @@ class QuestStructureProposalTest {
         return byId;
     }
 
+    /**
+     * The proposal describes the old 200-quest roster and is historical: the 2026-11-29 redesign (OWNER_DECISIONS X to Z7)
+     * replaced it, and the live chapters, branches and parents are in catalog.json. Here it only has to stay
+     * internally consistent.
+     */
     @Test
-    void everyCatalogQuestAppearsExactlyOnceWithMatchingFacts() throws IOException {
-        Map<String, JsonObject> catalog = catalog();
+    void proposalIsAnInternallyConsistentSnapshotOfTheOldRoster() throws IOException {
         JsonArray entries = mapping().getAsJsonArray("quests");
-        assertEquals(200, catalog.size(), "catalog size changed; the proposal must be regenerated");
         assertEquals(200, entries.size());
         Set<String> seen = new HashSet<>();
         for (JsonElement element : entries) {
             JsonObject entry = element.getAsJsonObject();
             String id = entry.get("quest_id").getAsString();
             assertTrue(seen.add(id), "duplicate quest " + id);
-            JsonObject source = catalog.get(id);
-            assertTrue(source != null, "unknown quest " + id);
-            assertEquals(source.get("tab").getAsString(), entry.get("category").getAsString(), id);
-            assertEquals(source.get("status").getAsString(), entry.get("status").getAsString(), id);
-            assertEquals(source.get("tier").getAsString(), entry.get("tier").getAsString(), id);
-            assertEquals(source.get("registered").getAsBoolean(), entry.get("registered").getAsBoolean(), id);
-            assertEquals(source.get("rewardRawXp").getAsInt(), entry.get("reward_raw_xp").getAsInt(), id);
             assertTrue(entry.get("sub_branch").getAsString().startsWith(entry.get("chapter").getAsString() + "."), id);
         }
-        assertEquals(catalog.keySet(), seen);
     }
 
     @Test
@@ -134,7 +129,7 @@ class QuestStructureProposalTest {
             JsonObject edge = element.getAsJsonObject();
             String parent = edge.get("parent").getAsString();
             String child = edge.get("child").getAsString();
-            assertTrue(catalog.containsKey(parent) && catalog.containsKey(child), "unknown endpoint in " + edge);
+            // Historical snapshot (old roster): endpoints may have been replaced by the redesign, so only structure is checked.
             assertFalse(parent.equals(child), "self dependency " + edge);
             String enforcement = edge.get("enforcement").getAsString();
             if (enforcement.startsWith("gameplay")) {

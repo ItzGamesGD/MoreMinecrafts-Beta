@@ -37,17 +37,33 @@ public final class QuestCombatKills {
     static final String BANDIT_WARRIOR = "kills_bandit_warrior";
     static final String LONG_SHOT = "kills_long_shot";
     static final String MACE_SMASH = "kills_mace_smash";
+    static final String BREEZE_BURST = "breeze_burst_60s";
+    static final long BREEZE_BURST_WINDOW_TICKS = 60L * 20L;
     static final double LONG_SHOT_DISTANCE = 30.0D;
+    private static final Identifier BREEZE_ID = Identifier.withDefaultNamespace("breeze");
     private static final TagKey<Item> DAGGERS = TagKey.create(Registries.ITEM, Identifier.parse("moreminecrafts:daggers"));
     private static final TagKey<Item> GREATSWORDS = TagKey.create(Registries.ITEM, Identifier.parse("moreminecrafts:greatswords"));
     private static final int RECENT_LIMIT = 512;
     /** Victims already processed; guards repeated AFTER_DEATH delivery. Server thread only. */
     private static final Set<UUID> RECENT = new LinkedHashSet<>();
+    private static final java.util.Map<UUID, java.util.Deque<Long>> BREEZE_KILLS = new java.util.concurrent.ConcurrentHashMap<>();
 
     private QuestCombatKills() {}
 
     public static void initialize() {
         ServerLivingEntityEvents.AFTER_DEATH.register(QuestCombatKills::died);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register(
+                (handler, server) -> BREEZE_KILLS.remove(handler.player.getUUID()));
+    }
+
+    static ResearchProgressState recordBreezeKill(ServerPlayer player, ResearchProgressState state, long gameTime) {
+        java.util.Deque<Long> times = BREEZE_KILLS.computeIfAbsent(player.getUUID(), ignored -> new java.util.ArrayDeque<>());
+        long cutoff = gameTime - BREEZE_BURST_WINDOW_TICKS;
+        while (!times.isEmpty() && times.peekFirst() < cutoff) {
+            times.pollFirst();
+        }
+        times.addLast(gameTime);
+        return QuestRules.seedCounter(state, BREEZE_BURST, times.size());
     }
 
     static void died(LivingEntity victim, DamageSource source) {
@@ -58,6 +74,9 @@ public final class QuestCombatKills {
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = before;
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType());
+        if (BREEZE_ID.equals(type)) {
+            next = recordBreezeKill(player, next, victim.level().getGameTime());
+        }
         if (type.getNamespace().equals("moreminecrafts")) {
             switch (type.getPath()) {
                 case "bandit" -> next = QuestRules.addCounter(next, BANDIT, 1);

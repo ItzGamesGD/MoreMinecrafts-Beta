@@ -103,7 +103,7 @@ public final class WaterDiveRuntime {
         AABB area = new AABB(center.subtract(1.5D, 0.5D, 1.5D), center.add(1.5D, 3.5D, 1.5D));
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area,
                 target -> ElementalCombat.validTarget(player, target))) {
-            target.hurtServer(level, player.damageSources().playerAttack(player), PILLAR_DAMAGE);
+            ElementalCombat.hurtByActiveSkill(level, player, target, PILLAR_DAMAGE);
         }
         T2ElementalVfx.waterLanding(level, center);
         level.playSound(null, center.x, center.y, center.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED,

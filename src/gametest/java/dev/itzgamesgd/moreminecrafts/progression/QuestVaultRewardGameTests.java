@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /** C2 real vanilla key-insertion and per-player reward source coverage. */
 public final class QuestVaultRewardGameTests implements CustomTestMethodInvoker {
+    static { LegacyQuestFixtures.registerAll(); }
     private static int seen(ServerPlayer player, String key) {
         return QuestRules.distinctCount(KnowledgeRuntime.state(player), key);
     }

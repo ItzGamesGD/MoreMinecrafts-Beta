@@ -43,9 +43,13 @@ public final class AccessoryEquipmentContainer extends SimpleContainer {
         ItemStack safeStack = stack == null ? ItemStack.EMPTY : stack;
         if (!safeStack.isEmpty() && !AccessorySlotRules.accepts(slot, safeStack)) return;
         ItemStack previous = getItem(slot);
-        player.setAttached(EquipmentAttachments.ACCESSORIES, loadout().with(slot, safeStack));
-        if (player instanceof ServerPlayer serverPlayer)
+        AccessoryLoadout updated = loadout().with(slot, safeStack);
+        player.setAttached(EquipmentAttachments.ACCESSORIES, updated);
+        if (player instanceof ServerPlayer serverPlayer) {
             T1AccessoryRuntime.equipmentChanged(serverPlayer, previous, safeStack);
+            int equippedCount = (int) updated.stacks().stream().filter(s -> !s.isEmpty()).count();
+            if (equippedCount > 0) dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.accessoryEquipped(serverPlayer, equippedCount);
+        }
         if (player instanceof ServerPlayer serverPlayer && !previous.isEmpty())
             AccessoryAbilities.clearTransientState(serverPlayer, previous);
     }

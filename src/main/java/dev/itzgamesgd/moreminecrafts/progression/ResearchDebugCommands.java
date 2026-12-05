@@ -27,6 +27,13 @@ public final class ResearchDebugCommands {
                             KnowledgeRuntime.grantKnowledge(p,id);
                         p.sendSystemMessage(Component.literal("Granted 13 knowledge recipes for live validation only."));
                         return 1;
+                    }))
+                    .then(Commands.literal("quest").executes(ctx -> {
+                        ServerPlayer p = ctx.getSource().getPlayerOrException();
+                        p.getStats().setValue(p, net.minecraft.stats.Stats.BLOCK_MINED.get(net.minecraft.world.level.block.Blocks.OAK_LOG), 10);
+                        XpQuestTracking.reconcile(p);
+                        p.sendSystemMessage(Component.literal("Granted oak log mining stat for live quest validation."));
+                        return 1;
                     })))));
     }
 }

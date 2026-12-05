@@ -146,3 +146,148 @@ Historical design and handoff records on the protected #156 branch that prescrib
 **Approved layout.** Four horizontal zones from top to bottom: Discipline Foundation (학문 기초), Geology and Quarrying (지질과 채석), Forestry (임업), Field Mobility (현장 기동), each with its banner on the left. Slot centres (sheet px): `resources_root` (1256,120); `v3.research.01` (896,420); `throwable_pickaxe` (1256,316); `v3.research.04` (1256,524); `v3.research.03` (1616,316); `v3.research.02` (576,724); `v3.research.05` (896,724); `climbing` (1616,984). Connector edges: root→01, root→02, root→03, 01→04, 01→throwable_pickaxe, 02→05, 03→climbing. These positions are a presentation overlay for this scene; the node manifest coordinates used elsewhere are unchanged.
 
 **Text.** No text is baked into art. Titles, branch names, the available-XP readout and tooltips are drawn by code in the game font and follow the language setting. The header shows the screen and discipline title (for example "연구 · 자원학") and the player's available XP.
+
+### Knowledge tree visual redesign — same grammar as the Research pilot — 2026-11-25 (owner-approved)
+
+Owner decision (2026-11-25): the Knowledge tree for all seven disciplines uses the same visual grammar as the approved Research / Resources pilot above: the research kit (node frames, banners, buttons, screen frame, hover halo and selection ring), a per-discipline background sheet, horizontal branch lanes with one banner per branch, 64 GUI px nodes, and zoom / pan.
+
+Presentation rules derived from the current Knowledge data (presentation only; no gameplay change):
+- Knowledge nodes have no prerequisite edges in the catalog, so no connectors are drawn for Knowledge.
+- Knowledge nodes have only locked / unlocked state. Unlocked nodes use the owned frame; locked nodes use the locked frame. The available and maxed frames are not used for Knowledge.
+- Knowledge remains non-purchase. Unlock conditions, rewards, tooltips and progression data are unchanged.
+- Node positions come from the scene files only; the node manifest coordinates in `node_layout.json` are unchanged.
+
+The connector and state mapping above follow directly from the existing data and the owner's "same grammar" instruction. Any later change to them is a new design decision.
+
+### Discipline selector hub — unified research grammar — 2026-11-25 (owner-approved)
+
+Owner decision (2026-11-25): the seven-sector discipline selector hub used by both Research and Knowledge uses the same visual grammar as the approved research pilot. The vanilla advancement window and stone background are removed from these two hubs.
+
+- Frame: the research screen frame (nine-slice kit texture) around the hub, on the dark research sheet background.
+- Header: centred gold title (research or knowledge), with the research back button (kit) at top left.
+- Sector plates: violet fills from the research palette. The hovered or focused sector uses a lighter violet fill and a gold outline; the other sectors use a muted outline.
+- Sector icons: research kit locked frames instead of vanilla advancement sprites.
+- Navigation, sector order, geometry of the seven sectors, and sector titles are unchanged. The Quest selector is not affected.
+
+If an asset is needed beyond the approved research kit, it is created to this grammar and recorded here.
+
+### Enchanting and anvil layout and skin — keep current proportions — 2026-11-26/27 (owner decision)
+
+Owner decision (2026-11-26): the enchanting and anvil screens keep their current layout. Their screen sizes and slot coordinates do not change, including the anvil's vanilla proportions. A wide anvil layout from the reference images is not adopted.
+
+- Enchanting: the screen stays 330×360 GUI px, with the current equipment, book, and tree positions.
+- Anvil: the screen keeps the vanilla anvil proportions and the current input, output, catalyst, and inventory slot positions.
+- Visual skin follows the approved research grammar. Component art is produced to the current layout, so screen logic and slot mapping are not changed.
+- Decorative elements from the reference images (runes, gems, sparkles) are approximated per component unless the owner approves a specific element.
+
+Owner decisions (2026-11-27) for the skin assets:
+- Controls are plain (no ornament); decoration is concentrated in the two panel frames and a faint centre overlay.
+- Control states are derived from each control's normal state so silhouettes never change. Hover: brighter gold border and a faint inner glow. Pressed: one tone darker with a dark inner top shadow. Disabled: desaturated grey-purple with matte grey-gold border. Selected: bright gold border with a purple inner glow.
+- Assets are authored on the native art grid at 2 art px per GUI px. Frame thickness is 8 GUI px so it never overlaps content that starts at 8 GUI px.
+
+Changing any layout dimension or slot coordinate requires a new owner decision.
+
+#### Enchanting and anvil frame direction — owner decision 2026-11-27 (amends the skin assets above)
+
+- **Frame corners and side bands:** the enchanting table and anvil frames take an ornate corner treatment: gold filigree at each corner with a round gem set in the corner, and a rune-engraved side band along each long edge. The reference is the owner's mood image for these screens.
+- **Palette:** the gems, rune band and inner accents are **purple family**, not blue. Gold stays as the metal colour. The dark centre stays the violet-navy field already in the frame.
+- **Controls stay plain.** The reference's glowing cyan button borders and coloured button text are **not** adopted. The earlier rule (controls have no ornament; derived states only) still applies to tabs, option rows, buttons and slots.
+- **Decoration scope** is unchanged: frame corners, side bands and the centre overlay only. Corner pieces stay inside the 8 GUI px frame border so content that starts at 8 GUI px is not covered.
+- **Anvil sheet:** the anvil needs its own image sheet built on this frame direction. The Enchanting-table and anvil sharing of one corner family is the owner's reading of "인챈트 테이블 / 모루 전용 모서리"; it is recorded here as the working assumption until the owner says otherwise.
+- Implementation and live validation are pending. Layout dimensions and slot coordinates are unchanged by this amendment.
+
+#### Discipline selector hub — colour and grammar amendment — 2026-11-28 (owner direction, reference pending)
+
+- The 2026-11-25 "unified research grammar" for the seven-discipline selector is **amended for colour**: the violet-only restriction no longer applies. The owner wants a more decorative, flashier look for this hub.
+- Navigation, sector geometry, the seven discipline list and the four-card selector behaviour are unchanged.
+- The final visual direction is **not decided yet**. It waits for owner reference images. Until they are approved, no texture or colour for this screen is implemented, and the 2026-11-25 research-kit assets are not reused as the design.
+- Implementation and live validation remain pending.
+
+## XP Quest progression redesign — chapters, branches and ordered claiming — 2026-11-29 (owner decisions, design only)
+
+This amendment records owner decisions taken during the 2026-11-29 XP Quest loop audit. It is **design authority only**: no catalog, code, registration, test or live acceptance change is implied or made. It supersedes the specific earlier XP Quest rules named below and leaves every other 2026-10-17 / 2026-10-24 rule in force.
+
+### Approved
+
+- **Ordered claiming.** Progress still accumulates for every quest. A quest can be **claimed only after its required predecessor quest(s) have been claimed**. This supersedes, for XP Quest, the 2026-10-17 lines "unclaimed quests may be held as an XP store; claiming at any later time is allowed" (a completed but unclaimed quest keeps its progress and remains claimable later, but only in order) and "visual node connections are not unlock locks" (connections are now claim locks), and it supersedes the presentation-only status of the proposed edge ledger.
+- **Chapters and branches.** The quest set is organised into **stage-separated chapters**, and quests inside a chapter may form **branches**. By principle a chapter cannot be accessed until the previous chapter is cleared.
+- **Alternative chapter unlock.** Meeting a defined condition unlocks the next chapter **automatically**, without clearing the whole previous chapter. The owner's examples of condition kinds: an event quest, a designated clear quest, or reaching a clear percentage such as 80%.
+- **XP supply.** The total XP the quests supply is expected to **exceed 180,000 raw XP**. The 180,000 active / 209,100 target ledger of 2026-10-17 and the "existing rewards are not reduced" principle no longer bind the redesign. The owner also notes that XP requirements may grow exponentially, so reward scale must be set with that in mind, and that the current early-game supply (about 7,800 raw XP across EARLY and EARLY_MID) is too low.
+- **Objective direction.** Quests should be clearable as a natural by-product of normal play; difficulty is lowered and rewards raised. Pure distance, tool-wear and bulk-placement count objectives are the main redesign targets (inputs: `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md`, which stays valid as input unless the redesign explicitly replaces an entry).
+- **Roster size.** The fixed 200-quest roster (the 2026-10-21 "preserve 200 slots through replacement" policy) is **no longer a binding constraint**; the redesign may add or remove quests.
+- **No migration.** There is no official release, so existing players' claim state needs no migration or grandfathering.
+- **Rewards are prepared together with the redesign.**
+
+### Deferred (not decided; do not implement or assume)
+
+- The chapter list and order, branch layout, and the exact quest-to-chapter mapping.
+- ~~Which unlock condition applies to each chapter transition, and all thresholds.~~ Resolved by the chapter clear-quest addendum below; the content of each chapter's clear quest is still open.
+- Whether quests in a not-yet-unlocked chapter accumulate progress or are hidden.
+- The new total XP, per-chapter budgets and per-quest values.
+- Whether non-XP rewards exist (currently the claim grants raw XP only).
+
+### Unchanged
+
+Server-authoritative claim-once transaction with rollback, exact raw-XP grants, `ProgressionBrowseScreen`/`ProgressionTreeCanvas` presentation, the six owner-locked tracking policies, and the registration rule (each quest registers only after its own automated test passes). Implementation and live validation are pending.
+
+### Addendum — XP target and death loss — 2026-11-29 (owner decisions)
+
+- **XP target basis: the broad configuration.** Total quest XP is planned against the broad XP-demand estimate from the 2026-11-29 audit: about **265,520 raw XP** for one player (all research 153,670; XP Enchantment across all equipment types at one choice per exclusive family, 72,950; Enhancement +0→+20 at 1,900 per equipment type, 32,300; all twelve accessories, 6,600). Rarely used equipment (for example crossbow) and accessories are weighted **conservatively** when chapter budgets are set. T2 regrowth (about 6,450 raw XP per T2 weapon) adds to this demand. The exact quest total is still set during chapter budgeting.
+- **Ordered claiming does not risk XP on death.** Claimed XP is a persistent balance and is not lost on death; see section 3.4 of `EARLY_T1_T2_SURVIVAL_PROGRESSION_LOOP_CHECKPOINT.md`.
+
+### Addendum — chapter clear quest and clear reward — 2026-11-29 (owner decisions)
+
+- **One clear quest per chapter.** Each chapter has a single designated **clear quest**. Achieving it unlocks the next chapter automatically. This is the owner's chosen unlock mechanism; the other example kinds listed earlier (event quest, clear percentage such as 80%) are not the default.
+- **Strong chapter clear reward.** Clearing a chapter grants a reward that is deliberately **substantially larger** than an ordinary quest reward.
+- **Open:** each chapter's clear-quest objective, and the size and content of each clear reward.
+
+### Addendum — quest reward direction — 2026-11-29 (owner-approved)
+
+These rules are the default the agent follows when it assigns rewards to individual quests during the redesign. A specific owner decision on a quest overrides them.
+
+1. **XP is the main reward.** Items are a supplement: resources that help the player's **next growth step in that chapter** (for example small amounts of Enhancement Stone, Redstone or Lapis in a cave chapter).
+2. **No gating or currency items.** Quest rewards never include T2 acquisition materials such as elemental cores, Enchanted Books (their scarcity is deliberate), or any currency-like item. There is no quest shop.
+3. **Activity-matched convenience.** Where an item is given, it is a consumable that helps the player continue the quest's own activity (fishing supplies for fishing, seeds or bone meal for farming).
+4. **Chapter budgets.** The broad demand estimate (about 265,520 raw XP) is split across chapters in proportion to the XP sinks that open in each stage. Rarely used equipment and accessories are weighted conservatively.
+5. **Effort-proportional XP.** Within a chapter, quest XP is proportional to the expected effort. A one-time discovery objective still receives a guaranteed minimum reward.
+6. **Strong chapter clear reward** (see the clear-quest addendum above).
+
+### Addendum — chapter count, opening share and T2 regrowth — 2026-11-29 (owner decisions)
+
+- **Chapter count: 5 to 7 chapters** (not counting deferred T3/T4 content). Three large sections were judged too purposeless; 5–7 balances purpose and fatigue.
+- **Opening share: about 25%.** The vanilla opening up to and including the Ender Dragon (see `EARLY_T1_T2_SURVIVAL_PROGRESSION_LOOP_CHECKPOINT.md` §3.0) receives about 25% of the current-systems XP demand (265,520 raw XP); the rest goes to post-dragon chapters.
+- **T2 regrowth assumption: 7–8 items** — three T2 weapons plus future T2 armor. At the current costs this adds about 42,300 raw XP for 7 items (three weapons at 6,450 each; four armor pieces at 22,950 together) or about 48,750 for 8. Future T2 armor is a demand assumption only; this addendum does not approve any T2 armor content.
+- **Deferred:** the budget for T3/T4 content.
+
+### Addendum — chapter shape, unbuilt content and budget split — 2026-11-29 (owner decisions)
+
+- **Core path plus branches.** Each chapter has a **core path**: a short sequential line of quests that expresses the chapter's main goal and ends in its clear quest. Side activities are **branches** off the core path. Example given by the owner: chapter 1's main goal is gearing up, so its core path runs from cutting wood to obtaining diamonds, with farming and husbandry as branches. Progress accumulates and claiming is ordered along each line, as in the ordered-claiming rule above.
+- **Unbuilt content (option 1).** A chapter that depends on content which is still concept-only is held back **as a whole** (FUTURE) and published only when that content exists. Its clear quest therefore never blocks a released chapter.
+- **Budget split approved.** Opening chapters share the about-25% opening budget 40% / 60%. Post-dragon chapters share the rest, plus T2 regrowth, at 30% / 30% / 20% / 20% across the four planned post-dragon chapters (large overworld structures; sky and T2; underground trials; End expansion). Exact amounts are fixed when the catalog is built.
+- **Rare structures on the core path (owner-approved later the same day).**
+  1. A core path never depends on one specific rare structure. A clear quest that involves rare structures is a choice, such as completing **any one** of the ST-01 Pyramid, the ST-03 Pillager Headquarters or the ST-04 Spider Colony.
+  2. Obtaining a map is a core-path step where a map route exists (for example "buy an explorer map, then enter the structure"), so the quest itself guides the player. Raising a cartographer links to earlier village and trading branches.
+  3. A structure without an approved map route appears **only in branches**. ~~The ST-03 Pillager Headquarters stays branch-only until its map route is decided.~~ Superseded by item 5.
+  5. **ST-03 map routes approved (owner decision, later the same day):** the Pillager Headquarters may be reached through **both** a villager explorer-map trade and a **bounty-contract map reward**. With these routes it may be one of the core-path choices. Trade level, price and offer chance, and the bounty contract's map reward details, are still open.
+- **Everything off the core path may branch (owner correction).** Not only rare structures: **any quest that is not on a chapter's core path may be placed in a branch**. This is what lets the roster hold **about 200 quests**, which is the working target size.
+  4. The 50% offer chance of the approved ST-01 cartographer map trade is compensated on the quest side, for example with a step that has the player trade with more than one cartographer. The exact step is still open.
+- **Deferred:** T2 armor differentiation.
+
+### Addendum — End exploration is its own chapter (chapter order) — 2026-11-29 (owner decision)
+
+- **Vanilla End City exploration gets its own chapter, placed right after the opening.** The post-dragon chapter order is now: **3 End exploration** (vanilla End Cities, End ships, Elytra, Shulkers), **4 large overworld structures**, **5 sky and T2**, **6 underground trials**. This replaces the earlier plan that put End Cities in a final "End expansion" chapter.
+- Concept-only End structures (ST-07 to ST-10, and the ST-06 End City remake) are **future branches of chapter 3**: they are added when they exist and never block the released chapter.
+- **Open:** the exact share of the post-dragon budget that chapter 3 receives (the former End-expansion share is split between chapter 3 and the others), and where vanilla bosses other than the dragon (Wither, Warden, Elder Guardian, raids) belong.
+
+### Addendum — seven chapters, chapter 7 and budgets — 2026-11-29 (owner decisions)
+
+- **Seven chapters.** 1 opening: surface and caves; 2 opening: Nether and End up to the dragon; 3 End exploration; 4 large overworld structures; 5 sky and T2; 6 underground trials; **7 the peak (vanilla bosses other than the dragon)**. This stays inside the 5–7 chapter limit.
+- **Budgets are approved as provisional figures** in `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md` section R, together with the approved chapter 1–3 quest drafts (sections Q and R). The 25% opening share, the chapter 3 figure of 36,200 raw XP and its 12,000 reserve for concept-only End structures, and a chapter 7 share of about 12% of the post-dragon budget (28,950) are owner-approved; chapters 4–6 give up the corresponding amount proportionally.
+- **Deferred:** item reward assignment (chapters 1–3 carry none yet) and the quest drafts for chapters 4–7.
+
+### Addendum — chapter 6 and 7 content, Spider Colony removed — 2026-11-29 (owner decisions)
+
+- **Chapter order update:** chapter 6 is "boss trials" (vanilla bosses with effort-based challenge) and chapter 7 is "Ancient Colosseum" (ST-05; entirely VERIFY until it is implemented and validated). The earlier labels "underground trials" and "the peak" are replaced. Budgets are unchanged.
+- **ST-04 Spider Colony is excluded from quest planning** (being deleted by the owner); its chapter 4 reserve was released.
+- The quest tables and the **final-audit checklist** (quest style and pacing, vanilla boss difficulty, withheld chapter 7 XP, vanilla overlap, item rewards) are in `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md` sections T to W.
+

@@ -1,0 +1,175 @@
+[
+ {
+  "id": "xpq.boss.elder_guardian",
+  "tab": "boss",
+  "tier": "MID_LATE",
+  "status": "NOW",
+  "rewardRawXp": 750,
+  "target": 1,
+  "tracker": {
+   "kind": "stat_killed",
+   "entries": [
+    "minecraft:elder_guardian"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.boss.twin_bosses",
+  "tab": "boss",
+  "tier": "ENDGAME",
+  "status": "NOW",
+  "rewardRawXp": 3150,
+  "target": 2,
+  "tracker": {
+   "kind": "stat_killed_each",
+   "entries": [
+    "minecraft:ender_dragon",
+    "minecraft:wither"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.boss.warden_3",
+  "tab": "boss",
+  "tier": "ENDGAME",
+  "status": "NOW",
+  "rewardRawXp": 3150,
+  "target": 3,
+  "tracker": {
+   "kind": "stat_killed",
+   "entries": [
+    "minecraft:warden"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.breeze_10",
+  "tab": "combat",
+  "tier": "MID",
+  "status": "NOW",
+  "rewardRawXp": 450,
+  "target": 10,
+  "tracker": {
+   "kind": "stat_killed",
+   "entries": [
+    "minecraft:breeze"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.dagger_100",
+  "tab": "combat",
+  "tier": "MID",
+  "status": "NOW",
+  "rewardRawXp": 500,
+  "target": 100,
+  "tracker": {
+   "kind": "counter",
+   "key": "kills_dagger"
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.greatsword_100",
+  "tab": "combat",
+  "tier": "MID",
+  "status": "NOW",
+  "rewardRawXp": 500,
+  "target": 100,
+  "tracker": {
+   "kind": "counter",
+   "key": "kills_greatsword"
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.mm_arms",
+  "tab": "combat",
+  "tier": "EARLY",
+  "status": "NOW",
+  "rewardRawXp": 250,
+  "target": 2,
+  "tracker": {
+   "kind": "counter_each",
+   "entries": [
+    "kills_dagger",
+    "kills_greatsword"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.netherite_blades",
+  "tab": "combat",
+  "tier": "LATE",
+  "status": "NOW",
+  "rewardRawXp": 1100,
+  "target": 2,
+  "tracker": {
+   "kind": "counter_each",
+   "entries": [
+    "kills_netherite_dagger",
+    "kills_netherite_greatsword"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.ravagers_5",
+  "tab": "combat",
+  "tier": "LATE",
+  "status": "NOW",
+  "rewardRawXp": 1000,
+  "target": 5,
+  "tracker": {
+   "kind": "stat_killed",
+   "entries": [
+    "minecraft:ravager"
+   ]
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.dim.trial_vaults_5",
+  "tab": "dimension",
+  "tier": "MID",
+  "status": "NOW",
+  "rewardRawXp": 500,
+  "target": 5,
+  "tracker": {
+   "kind": "distinct_set",
+   "key": "set.normal_vault_rewards"
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.dim.ominous_vaults_5",
+  "tab": "dimension",
+  "tier": "LATE",
+  "status": "NOW",
+  "rewardRawXp": 1350,
+  "target": 5,
+  "tracker": {
+   "kind": "distinct_set",
+   "key": "set.ominous_vault_rewards"
+  },
+  "registered": true
+ },
+ {
+  "id": "xpq.cmb.mace_smash_10",
+  "tab": "combat",
+  "tier": "MID_LATE",
+  "status": "NOW",
+  "rewardRawXp": 750,
+  "target": 10,
+  "tracker": {
+   "kind": "counter",
+   "key": "kills_mace_smash"
+  },
+  "registered": true
+ }
+]

@@ -44,7 +44,7 @@ public final class WindBladeAbility implements ActiveEquipmentAbility {
             Vec3 offset = target.getBoundingBox().getCenter().subtract(start);
             if (WindCombatMath.isInsidePath(facing.x, facing.y, facing.z, offset.x, offset.y, offset.z,
                     effectiveRange, PATH_RADIUS + target.getBbWidth() * 0.5D)) {
-                target.hurtServer(level, player.damageSources().playerAttack(player), DAMAGE);
+                dev.itzgamesgd.moreminecrafts.special.elemental.ElementalCombat.hurtByActiveSkill(level, player, target, DAMAGE);
             }
         }
         T2ElementalVfx.windBlade(level, start, facing, effectiveRange);
