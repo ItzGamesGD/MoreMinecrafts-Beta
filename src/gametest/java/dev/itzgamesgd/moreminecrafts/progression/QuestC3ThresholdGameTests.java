@@ -34,10 +34,10 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
         return ids;
     }
 
-    private static List<EntityType<?>> monsters(String namespace) {
+    /** Same filter as production: a blank or namespace key selects ordinary monsters, key "elite" selects the six elites. */
+    private static List<EntityType<?>> monsters(String key) {
         return BuiltInRegistries.ENTITY_TYPE.stream().filter(t -> t.getCategory() == MobCategory.MONSTER)
-                .filter(t -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(t))
-                .filter(t -> namespace.isEmpty() || BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals(namespace))
+                .filter(t -> EliteQuestKey.matches(key, t))
                 .toList();
     }
 
