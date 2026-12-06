@@ -21,7 +21,8 @@
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D4TickBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D6PrepareBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D8MapTradeBench",
-      "dev.itzgamesgd.moreminecrafts.worldgenprobe.SkyTowerPhase2Probe"
+      "dev.itzgamesgd.moreminecrafts.worldgenprobe.SkyTowerPhase2Probe",
+      "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03LiveProbe"
     ],
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
@@ -142,7 +143,8 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch2GameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch3GameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT3GameTests",
-      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT1T2GameTests"
+      "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT1T2GameTests",
+      "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",
