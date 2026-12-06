@@ -61,3 +61,6 @@ e28ce2fb8491dc7b7aade3ac51b52ab0a37542d7:docs/preservation/prc-p6/territory-vers
 
 # 2026-12-02: generic-api-key false positive. The flagged value is a 29-character lowercase quest-registry identifier in xp_quest/catalog.json (introduced by feat/xp-quest-batch-1-2, not on this branch). Reported on every PR because the scan covers all refs.
 bcd89841d713a91222a519cf9ba2ac9d213e8e78:src/main/resources/data/moreminecrafts/xp_quest/catalog.json:generic-api-key:2469
+
+# 2026-12-06: same generic-api-key false positive for the identical 29-character lowercase quest-registry identifier in xp_quest/catalog.json reapplied to v2 schema in PR #342. Exact fingerprint only.
+0ee247212a74a8774cc454c3db17073b0157b5d5:src/main/resources/data/moreminecrafts/xp_quest/catalog.json:generic-api-key:5373
