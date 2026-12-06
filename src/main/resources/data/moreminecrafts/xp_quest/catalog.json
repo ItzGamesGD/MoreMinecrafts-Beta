@@ -1005,7 +1005,7 @@
    "tier": "EARLY_MID",
    "status": "NOW",
    "rewardRawXp": 1150,
-   "target": 2,
+   "target": 1,
    "tracker": {
     "kind": "pending"
    },
@@ -1530,7 +1530,7 @@
    "tier": "MID_LATE",
    "status": "NOW",
    "rewardRawXp": 750,
-   "target": 12,
+   "target": 11,
    "tracker": {
     "kind": "pending"
    },
