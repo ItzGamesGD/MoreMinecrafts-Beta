@@ -149,17 +149,57 @@ public final class St03TerrainGameTests {
         helper.succeed();
     }
 
+    private static List<ChunkPos> forceLoadFixtureChunks(net.minecraft.server.level.ServerLevel level, BlockPos origin) {
+        List<ChunkPos> forced = new ArrayList<>();
+        for (int cx = (origin.getX() - 16) >> 4; cx <= (origin.getX() + 128) >> 4; cx++) {
+            for (int cz = (origin.getZ() - 16) >> 4; cz <= (origin.getZ() + 128) >> 4; cz++) {
+                level.setChunkForced(cx, cz, true);
+                level.getChunk(cx, cz);
+                forced.add(new ChunkPos(cx, cz));
+            }
+        }
+        return forced;
+    }
+
+    private static void unforceFixtureChunks(net.minecraft.server.level.ServerLevel level, List<ChunkPos> forced) {
+        for (var cp : forced) {
+            level.setChunkForced(cp.x(), cp.z(), false);
+        }
+    }
+
+    private static void placeContainedPerimeterWaterRing(net.minecraft.server.level.ServerLevel level, BlockPos origin, int waterDy) {
+        // Solid stone floor beneath the ring and 1-block outer retaining curb so water presses inward in the flat GameTest world.
+        for (int i = -2; i <= 113; i++) {
+            level.setBlock(origin.offset(-1, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(112, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, -1), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, 112), Blocks.STONE.defaultBlockState(), 2);
+
+            level.setBlock(origin.offset(-2, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(113, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, -2), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, 113), Blocks.STONE.defaultBlockState(), 2);
+
+            level.setBlock(origin.offset(-2, waterDy, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(113, waterDy, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy, -2), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy, 113), Blocks.STONE.defaultBlockState(), 2);
+        }
+        for (int i = -1; i <= 112; i++) {
+            level.setBlock(origin.offset(-1, waterDy, i), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(112, waterDy, i), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(i, waterDy, -1), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(i, waterDy, 112), Blocks.WATER.defaultBlockState(), 3);
+        }
+    }
+
     @GameTest(maxTicks = 650)
     public void verifyNoWaterFloodsInteriorEmptySpaceOver400Ticks(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos origin = new BlockPos(420000, 62, 420000);
         int fy = origin.getY();
 
-        for (int x = (origin.getX() - 16) >> 4; x <= (origin.getX() + 128) >> 4; x++) {
-            for (int z = (origin.getZ() - 16) >> 4; z <= (origin.getZ() + 128) >> 4; z++) {
-                level.getChunk(x, z);
-            }
-        }
+        List<ChunkPos> forced = forceLoadFixtureChunks(level, origin);
 
         List<ChunkPos> chunks = new ArrayList<>();
         for (int x = origin.getX() >> 4; x <= (origin.getX() + 111) >> 4; x++) {
@@ -183,12 +223,7 @@ public final class St03TerrainGameTests {
                     level.getRandom(), totalBox, new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4), origin);
         }
 
-        for (int i = -1; i <= 112; i++) {
-            level.setBlock(origin.offset(-1, 1, i), Blocks.WATER.defaultBlockState(), 3);
-            level.setBlock(origin.offset(112, 1, i), Blocks.WATER.defaultBlockState(), 3);
-            level.setBlock(origin.offset(i, 1, -1), Blocks.WATER.defaultBlockState(), 3);
-            level.setBlock(origin.offset(i, 1, 112), Blocks.WATER.defaultBlockState(), 3);
-        }
+        placeContainedPerimeterWaterRing(level, origin, 1);
 
         List<BlockPos> interiorAirCells = new ArrayList<>();
         for (int x = 14; x <= 98; x++) {
@@ -204,18 +239,22 @@ public final class St03TerrainGameTests {
         helper.assertTrue(!interiorAirCells.isEmpty(), "Interior must contain air cells to monitor");
 
         helper.runAfterDelay(400, () -> {
-            int floodedCount = 0;
-            List<BlockPos> floodedPositions = new ArrayList<>();
-            for (BlockPos p : interiorAirCells) {
-                var state = level.getBlockState(p);
-                if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
-                    floodedCount++;
-                    if (floodedPositions.size() < 10) floodedPositions.add(p);
+            try {
+                int floodedCount = 0;
+                List<BlockPos> floodedPositions = new ArrayList<>();
+                for (BlockPos p : interiorAirCells) {
+                    var state = level.getBlockState(p);
+                    if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
+                        floodedCount++;
+                        if (floodedPositions.size() < 10) floodedPositions.add(p);
+                    }
                 }
+                helper.assertTrue(floodedCount == 0,
+                        "Expected 0 water blocks in interior empty space after 400 ticks, but found " + floodedCount + " at " + floodedPositions);
+                helper.succeed();
+            } finally {
+                unforceFixtureChunks(level, forced);
             }
-            helper.assertTrue(floodedCount == 0,
-                    "Expected 0 water blocks in interior empty space after 400 ticks, but found " + floodedCount + " at " + floodedPositions);
-            helper.succeed();
         });
     }
 
@@ -231,11 +270,7 @@ public final class St03TerrainGameTests {
         BlockPos origin = new BlockPos(440000, 62, 440000);
         int fy = origin.getY();
 
-        for (int x = (origin.getX() - 16) >> 4; x <= (origin.getX() + 128) >> 4; x++) {
-            for (int z = (origin.getZ() - 16) >> 4; z <= (origin.getZ() + 128) >> 4; z++) {
-                level.getChunk(x, z);
-            }
-        }
+        List<ChunkPos> forced = forceLoadFixtureChunks(level, origin);
 
         List<ChunkPos> chunks = new ArrayList<>();
         for (int x = origin.getX() >> 4; x <= (origin.getX() + 111) >> 4; x++) {
@@ -259,13 +294,8 @@ public final class St03TerrainGameTests {
                     level.getRandom(), totalBox, new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4), origin);
         }
 
-        // Place perimeter water ring directly adjacent to footprint
-        for (int i = -1; i <= 112; i++) {
-            level.setBlock(origin.offset(-1, 1, i), Blocks.WATER.defaultBlockState(), 3);
-            level.setBlock(origin.offset(112, 1, i), Blocks.WATER.defaultBlockState(), 3);
-            level.setBlock(origin.offset(i, 1, -1), Blocks.WATER.defaultBlockState(), 3);
-            level.setBlock(origin.offset(i, 1, 112), Blocks.WATER.defaultBlockState(), 3);
-        }
+        // Place contained perimeter water ring at foundation level (dy = 0, highest level permitted by hasBoundaryWaterCutContact)
+        placeContainedPerimeterWaterRing(level, origin, 0);
 
         // Monitor all interior empty space (including gatehouse corridor at z 100..111)
         List<BlockPos> interiorAirCells = new ArrayList<>();
@@ -293,18 +323,22 @@ public final class St03TerrainGameTests {
         helper.assertTrue(!interiorAirCells.isEmpty(), "Interior must contain air cells to monitor");
 
         helper.runAfterDelay(400, () -> {
-            int floodedCount = 0;
-            List<BlockPos> floodedPositions = new ArrayList<>();
-            for (BlockPos p : interiorAirCells) {
-                var state = level.getBlockState(p);
-                if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
-                    floodedCount++;
-                    if (floodedPositions.size() < 10) floodedPositions.add(p);
+            try {
+                int floodedCount = 0;
+                List<BlockPos> floodedPositions = new ArrayList<>();
+                for (BlockPos p : interiorAirCells) {
+                    var state = level.getBlockState(p);
+                    if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
+                        floodedCount++;
+                        if (floodedPositions.size() < 10) floodedPositions.add(p);
+                    }
                 }
+                helper.assertTrue(floodedCount == 0,
+                        "Expected 0 water blocks in interior empty space after 400 ticks, but found " + floodedCount + " at " + floodedPositions);
+                helper.succeed();
+            } finally {
+                unforceFixtureChunks(level, forced);
             }
-            helper.assertTrue(floodedCount == 0,
-                    "Expected 0 water blocks in interior empty space after 400 ticks, but found " + floodedCount + " at " + floodedPositions);
-            helper.succeed();
         });
     }
 
@@ -320,11 +354,7 @@ public final class St03TerrainGameTests {
         BlockPos origin = new BlockPos(430000, 62, 430000);
         int fy = origin.getY();
 
-        for (int x = (origin.getX() - 16) >> 4; x <= (origin.getX() + 128) >> 4; x++) {
-            for (int z = (origin.getZ() - 16) >> 4; z <= (origin.getZ() + 128) >> 4; z++) {
-                level.getChunk(x, z);
-            }
-        }
+        List<ChunkPos> forced = forceLoadFixtureChunks(level, origin);
 
         List<ChunkPos> chunks = new ArrayList<>();
         for (int x = origin.getX() >> 4; x <= (origin.getX() + 111) >> 4; x++) {
@@ -357,6 +387,22 @@ public final class St03TerrainGameTests {
             }
         }
 
+        // Solid exterior floor and containment basin around the breach water source so fluid flows north into the corridor
+        for (int x = 51; x <= 60; x++) {
+            for (int z = 112; z <= 114; z++) {
+                level.setBlock(origin.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
+            }
+            for (int dy = 0; dy <= 1; dy++) {
+                level.setBlock(origin.offset(x, dy, 114), Blocks.STONE.defaultBlockState(), 2);
+            }
+        }
+        for (int z = 112; z <= 114; z++) {
+            for (int dy = 0; dy <= 1; dy++) {
+                level.setBlock(origin.offset(51, dy, z), Blocks.STONE.defaultBlockState(), 2);
+                level.setBlock(origin.offset(60, dy, z), Blocks.STONE.defaultBlockState(), 2);
+            }
+        }
+
         // Place water source directly outside the breach
         for (int x = 52; x <= 59; x++) {
             level.setBlock(origin.offset(x, 0, 113), Blocks.WATER.defaultBlockState(), 3);
@@ -372,17 +418,21 @@ public final class St03TerrainGameTests {
         }
 
         helper.runAfterDelay(400, () -> {
-            int floodCount = 0;
-            for (BlockPos p : corridorCells) {
-                var state = level.getBlockState(p);
-                if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
-                    floodCount++;
+            try {
+                int floodCount = 0;
+                for (BlockPos p : corridorCells) {
+                    var state = level.getBlockState(p);
+                    if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
+                        floodCount++;
+                    }
                 }
+                // Positive control MUST detect water ingress!
+                helper.assertTrue(floodCount > 0,
+                        "POSITIVE CONTROL FAILED: Water did not flood into breached gatehouse corridor! Gate monitoring would be blind.");
+                helper.succeed();
+            } finally {
+                unforceFixtureChunks(level, forced);
             }
-            // Positive control MUST detect water ingress!
-            helper.assertTrue(floodCount > 0,
-                    "POSITIVE CONTROL FAILED: Water did not flood into breached gatehouse corridor! Gate monitoring would be blind.");
-            helper.succeed();
         });
     }
 }
