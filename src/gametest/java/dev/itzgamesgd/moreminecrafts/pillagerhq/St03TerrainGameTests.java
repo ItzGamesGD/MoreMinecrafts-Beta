@@ -148,4 +148,291 @@ public final class St03TerrainGameTests {
                 "ST-03 currently has no cross-context decision memo (unlike ST-01 St01DecisionMemo)");
         helper.succeed();
     }
+
+    private static List<ChunkPos> forceLoadFixtureChunks(net.minecraft.server.level.ServerLevel level, BlockPos origin) {
+        List<ChunkPos> forced = new ArrayList<>();
+        for (int cx = (origin.getX() - 16) >> 4; cx <= (origin.getX() + 128) >> 4; cx++) {
+            for (int cz = (origin.getZ() - 16) >> 4; cz <= (origin.getZ() + 128) >> 4; cz++) {
+                level.setChunkForced(cx, cz, true);
+                level.getChunk(cx, cz);
+                forced.add(new ChunkPos(cx, cz));
+            }
+        }
+        return forced;
+    }
+
+    private static void unforceFixtureChunks(net.minecraft.server.level.ServerLevel level, List<ChunkPos> forced) {
+        for (var cp : forced) {
+            level.setChunkForced(cp.x(), cp.z(), false);
+        }
+    }
+
+    private static void placeContainedPerimeterWaterRing(net.minecraft.server.level.ServerLevel level, BlockPos origin, int waterDy) {
+        // Solid stone floor beneath the ring and 1-block outer retaining curb so water presses inward in the flat GameTest world.
+        for (int i = -2; i <= 113; i++) {
+            level.setBlock(origin.offset(-1, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(112, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, -1), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, 112), Blocks.STONE.defaultBlockState(), 2);
+
+            level.setBlock(origin.offset(-2, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(113, waterDy - 1, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, -2), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy - 1, 113), Blocks.STONE.defaultBlockState(), 2);
+
+            level.setBlock(origin.offset(-2, waterDy, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(113, waterDy, i), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy, -2), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(origin.offset(i, waterDy, 113), Blocks.STONE.defaultBlockState(), 2);
+        }
+        for (int i = -1; i <= 112; i++) {
+            level.setBlock(origin.offset(-1, waterDy, i), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(112, waterDy, i), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(i, waterDy, -1), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(i, waterDy, 112), Blocks.WATER.defaultBlockState(), 3);
+        }
+    }
+
+    @GameTest(maxTicks = 650)
+    public void verifyNoWaterFloodsInteriorEmptySpaceOver400Ticks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos origin = new BlockPos(420000, 62, 420000);
+        int fy = origin.getY();
+
+        List<ChunkPos> forced = forceLoadFixtureChunks(level, origin);
+
+        List<ChunkPos> chunks = new ArrayList<>();
+        for (int x = origin.getX() >> 4; x <= (origin.getX() + 111) >> 4; x++) {
+            for (int z = origin.getZ() >> 4; z <= (origin.getZ() + 111) >> 4; z++) {
+                chunks.add(new ChunkPos(x, z));
+            }
+        }
+        for (var cp : chunks) {
+            BoundingBox box = new BoundingBox(cp.getMinBlockX(), level.getMinY(), cp.getMinBlockZ(),
+                    cp.getMaxBlockX(), level.getMaxY(), cp.getMaxBlockZ());
+            St03TerrainCorrectionPiece.correct(level, box, origin, fy - 16, fy + 10, (x, z) -> fy + 10);
+        }
+
+        var templates = level.getStructureTemplateManager();
+        var builder = new net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder();
+        St03HeadquartersStructure.addPieces(builder, templates, origin, net.minecraft.world.level.block.Rotation.NONE);
+        BoundingBox totalBox = new BoundingBox(origin.getX() - 16, level.getMinY(), origin.getZ() - 16,
+                origin.getX() + 128, level.getMaxY(), origin.getZ() + 128);
+        for (var piece : builder.build().pieces()) {
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(),
+                    level.getRandom(), totalBox, new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4), origin);
+        }
+
+        placeContainedPerimeterWaterRing(level, origin, 1);
+
+        List<BlockPos> interiorAirCells = new ArrayList<>();
+        for (int x = 14; x <= 98; x++) {
+            for (int z = 14; z <= 98; z++) {
+                for (int dy = 0; dy <= 8; dy++) {
+                    BlockPos p = origin.offset(x, dy, z);
+                    if (level.getBlockState(p).isAir()) {
+                        interiorAirCells.add(p);
+                    }
+                }
+            }
+        }
+        helper.assertTrue(!interiorAirCells.isEmpty(), "Interior must contain air cells to monitor");
+
+        helper.runAfterDelay(400, () -> {
+            try {
+                int floodedCount = 0;
+                List<BlockPos> floodedPositions = new ArrayList<>();
+                for (BlockPos p : interiorAirCells) {
+                    var state = level.getBlockState(p);
+                    if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
+                        floodedCount++;
+                        if (floodedPositions.size() < 10) floodedPositions.add(p);
+                    }
+                }
+                helper.assertTrue(floodedCount == 0,
+                        "Expected 0 water blocks in interior empty space after 400 ticks, but found " + floodedCount + " at " + floodedPositions);
+                helper.succeed();
+            } finally {
+                unforceFixtureChunks(level, forced);
+            }
+        });
+    }
+
+    /**
+     * Real-generation 400-tick water gate:
+     * Generates a complete natural headquarters structure, surrounds the perimeter with water at foundation level,
+     * monitors all interior empty space (including courtyard, rooms, and gatehouse corridor z in [100..111]),
+     * and asserts 0 water blocks penetrate interior space after 400 game ticks.
+     */
+    @GameTest(maxTicks = 650)
+    public void verifyRealGeneration400TicksWaterGate(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos origin = new BlockPos(440000, 62, 440000);
+        int fy = origin.getY();
+
+        List<ChunkPos> forced = forceLoadFixtureChunks(level, origin);
+
+        List<ChunkPos> chunks = new ArrayList<>();
+        for (int x = origin.getX() >> 4; x <= (origin.getX() + 111) >> 4; x++) {
+            for (int z = origin.getZ() >> 4; z <= (origin.getZ() + 111) >> 4; z++) {
+                chunks.add(new ChunkPos(x, z));
+            }
+        }
+        for (var cp : chunks) {
+            BoundingBox box = new BoundingBox(cp.getMinBlockX(), level.getMinY(), cp.getMinBlockZ(),
+                    cp.getMaxBlockX(), level.getMaxY(), cp.getMaxBlockZ());
+            St03TerrainCorrectionPiece.correct(level, box, origin, fy - 16, fy + 10, (x, z) -> fy + 10);
+        }
+
+        var templates = level.getStructureTemplateManager();
+        var builder = new net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder();
+        St03HeadquartersStructure.addPieces(builder, templates, origin, net.minecraft.world.level.block.Rotation.NONE);
+        BoundingBox totalBox = new BoundingBox(origin.getX() - 16, level.getMinY(), origin.getZ() - 16,
+                origin.getX() + 128, level.getMaxY(), origin.getZ() + 128);
+        for (var piece : builder.build().pieces()) {
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(),
+                    level.getRandom(), totalBox, new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4), origin);
+        }
+
+        // Place contained perimeter water ring at foundation level (dy = 0, highest level permitted by hasBoundaryWaterCutContact)
+        placeContainedPerimeterWaterRing(level, origin, 0);
+
+        // Monitor all interior empty space (including gatehouse corridor at z 100..111)
+        List<BlockPos> interiorAirCells = new ArrayList<>();
+        for (int x = 7; x <= 104; x++) {
+            for (int z = 7; z <= 104; z++) {
+                for (int dy = 0; dy <= 8; dy++) {
+                    BlockPos p = origin.offset(x, dy, z);
+                    if (level.getBlockState(p).isAir()) {
+                        interiorAirCells.add(p);
+                    }
+                }
+            }
+        }
+        // Also explicitly include gatehouse corridor passage [48..63, dy 0..4, 100..111]
+        for (int x = 48; x <= 63; x++) {
+            for (int z = 100; z <= 111; z++) {
+                for (int dy = 0; dy <= 4; dy++) {
+                    BlockPos p = origin.offset(x, dy, z);
+                    if (level.getBlockState(p).isAir() && !interiorAirCells.contains(p)) {
+                        interiorAirCells.add(p);
+                    }
+                }
+            }
+        }
+        helper.assertTrue(!interiorAirCells.isEmpty(), "Interior must contain air cells to monitor");
+
+        helper.runAfterDelay(400, () -> {
+            try {
+                int floodedCount = 0;
+                List<BlockPos> floodedPositions = new ArrayList<>();
+                for (BlockPos p : interiorAirCells) {
+                    var state = level.getBlockState(p);
+                    if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
+                        floodedCount++;
+                        if (floodedPositions.size() < 10) floodedPositions.add(p);
+                    }
+                }
+                helper.assertTrue(floodedCount == 0,
+                        "Expected 0 water blocks in interior empty space after 400 ticks, but found " + floodedCount + " at " + floodedPositions);
+                helper.succeed();
+            } finally {
+                unforceFixtureChunks(level, forced);
+            }
+        });
+    }
+
+    /**
+     * Mandatory Positive Control:
+     * Deliberately breaches the gatehouse wall/threshold and places water right outside.
+     * Asserts that the water gate MUST FAIL (flooding occurs in the interior monitored space within 400 ticks).
+     * If this control does not fail, the water gate monitoring is proven invalid.
+     */
+    @GameTest(maxTicks = 650)
+    public void verifyPositiveControlBreachedGatehouseFloodsOver400Ticks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos origin = new BlockPos(430000, 62, 430000);
+        int fy = origin.getY();
+
+        List<ChunkPos> forced = forceLoadFixtureChunks(level, origin);
+
+        List<ChunkPos> chunks = new ArrayList<>();
+        for (int x = origin.getX() >> 4; x <= (origin.getX() + 111) >> 4; x++) {
+            for (int z = origin.getZ() >> 4; z <= (origin.getZ() + 111) >> 4; z++) {
+                chunks.add(new ChunkPos(x, z));
+            }
+        }
+        for (var cp : chunks) {
+            BoundingBox box = new BoundingBox(cp.getMinBlockX(), level.getMinY(), cp.getMinBlockZ(),
+                    cp.getMaxBlockX(), level.getMaxY(), cp.getMaxBlockZ());
+            St03TerrainCorrectionPiece.correct(level, box, origin, fy - 16, fy + 10, (x, z) -> fy + 10);
+        }
+
+        var templates = level.getStructureTemplateManager();
+        var builder = new net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder();
+        St03HeadquartersStructure.addPieces(builder, templates, origin, net.minecraft.world.level.block.Rotation.NONE);
+        BoundingBox totalBox = new BoundingBox(origin.getX() - 16, level.getMinY(), origin.getZ() - 16,
+                origin.getX() + 128, level.getMaxY(), origin.getZ() + 128);
+        for (var piece : builder.build().pieces()) {
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(),
+                    level.getRandom(), totalBox, new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4), origin);
+        }
+
+        // Intentionally breach the gatehouse entry portal (clear wall and threshold to air)
+        for (int x = 52; x <= 59; x++) {
+            for (int z = 100; z <= 112; z++) {
+                for (int dy = 0; dy <= 4; dy++) {
+                    level.setBlock(origin.offset(x, dy, z), Blocks.AIR.defaultBlockState(), 3);
+                }
+            }
+        }
+
+        // Solid exterior floor and containment basin around the breach water source so fluid flows north into the corridor
+        for (int x = 51; x <= 60; x++) {
+            for (int z = 112; z <= 114; z++) {
+                level.setBlock(origin.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
+            }
+            for (int dy = 0; dy <= 1; dy++) {
+                level.setBlock(origin.offset(x, dy, 114), Blocks.STONE.defaultBlockState(), 2);
+            }
+        }
+        for (int z = 112; z <= 114; z++) {
+            for (int dy = 0; dy <= 1; dy++) {
+                level.setBlock(origin.offset(51, dy, z), Blocks.STONE.defaultBlockState(), 2);
+                level.setBlock(origin.offset(60, dy, z), Blocks.STONE.defaultBlockState(), 2);
+            }
+        }
+
+        // Place water source directly outside the breach
+        for (int x = 52; x <= 59; x++) {
+            level.setBlock(origin.offset(x, 0, 113), Blocks.WATER.defaultBlockState(), 3);
+            level.setBlock(origin.offset(x, 1, 113), Blocks.WATER.defaultBlockState(), 3);
+        }
+
+        // Target corridor position inside the gatehouse passage that must be reached by the flooding water
+        List<BlockPos> corridorCells = new ArrayList<>();
+        for (int x = 53; x <= 58; x++) {
+            for (int z = 102; z <= 108; z++) {
+                corridorCells.add(origin.offset(x, 0, z));
+            }
+        }
+
+        helper.runAfterDelay(400, () -> {
+            try {
+                int floodCount = 0;
+                for (BlockPos p : corridorCells) {
+                    var state = level.getBlockState(p);
+                    if (state.is(Blocks.WATER) || !state.getFluidState().isEmpty()) {
+                        floodCount++;
+                    }
+                }
+                // Positive control MUST detect water ingress!
+                helper.assertTrue(floodCount > 0,
+                        "POSITIVE CONTROL FAILED: Water did not flood into breached gatehouse corridor! Gate monitoring would be blind.");
+                helper.succeed();
+            } finally {
+                unforceFixtureChunks(level, forced);
+            }
+        });
+    }
 }
