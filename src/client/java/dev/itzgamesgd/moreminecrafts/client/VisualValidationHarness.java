@@ -1556,11 +1556,15 @@ public final class VisualValidationHarness {
         MoreMinecrafts.LOGGER.info("Visual-validation client connecting to local test server");
     }
 
-    /** Bestiary targets are registry-driven (every Monster-category type in the mod namespace), matching ProgressionScreenData. */
+    /**
+     * Bestiary targets are registry-driven (every ordinary Monster-category type in the mod namespace), matching
+     * ProgressionScreenData. The six elites have their own bestiary and are excluded.
+     */
     private static int expectedBestiaryTargets() {
         return (int) BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
+                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type))
                 .count();
     }
 
