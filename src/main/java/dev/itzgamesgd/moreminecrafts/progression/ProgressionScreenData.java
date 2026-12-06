@@ -73,8 +73,7 @@ public final class ProgressionScreenData {
             case "stat_killed_each" -> List.of("species|" + String.join("|", spec.tracker().entries()));
             case "stat_killed_monsters_distinct" -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.stream()
                     .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
-                    .filter(type -> spec.tracker().key().isBlank() || net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
-                            .getKey(type).getNamespace().equals(spec.tracker().key()))
+                    .filter(type -> EliteQuestKey.matches(spec.tracker().key(), type))
                     .map(type -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).toString())
                     .sorted().collect(java.util.stream.Collectors.collectingAndThen(
                             java.util.stream.Collectors.toList(), values -> List.of("species|" + String.join("|", values))));

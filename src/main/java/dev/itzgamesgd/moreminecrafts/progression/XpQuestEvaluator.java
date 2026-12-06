@@ -173,7 +173,7 @@ final class XpQuestEvaluator {
         long sum = 0;
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             if (type.getCategory() != MobCategory.MONSTER) continue;
-            if (!namespace.isEmpty() && !BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals(namespace)) continue;
+            if (!EliteQuestKey.matches(namespace, type)) continue;
             int kills = stats().getValue(Stats.ENTITY_KILLED.get(type));
             if (kills > 0) sum += distinct ? 1 : kills;
         }

@@ -34,6 +34,8 @@ public final class MoreMinecrafts implements ModInitializer {
         dev.itzgamesgd.moreminecrafts.worldgenprobe.stage0f.St05NaturalGeneration.initialize();
         dev.itzgamesgd.moreminecrafts.skytower.SkyTowerIntegration.initialize();
         ModRegistries.initialize();
+        dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.initialize();
+        dev.itzgamesgd.moreminecrafts.mob.elite.EliteSpawns.initialize();
         ModNetworking.initialize();
         BombZombieEffects.initialize();
         ResearchAxeCombatRuntime.initialize();

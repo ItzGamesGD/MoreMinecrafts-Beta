@@ -5903,6 +5903,61 @@
      "count": 1
     }
    ]
+  },
+  {
+   "id": "xpq.evt.elite_1",
+   "tab": "combat",
+   "tier": "MID",
+   "status": "NOW",
+   "rewardRawXp": 250,
+   "target": 1,
+   "tracker": {
+    "kind": "stat_killed_monsters_distinct",
+    "key": "elite"
+   },
+   "registered": true,
+   "chapter": "ch6",
+   "branch": "combat",
+   "layer": "ADDED",
+   "parents": []
+  },
+  {
+   "id": "xpq.evt.elite_4",
+   "tab": "combat",
+   "tier": "MID",
+   "status": "NOW",
+   "rewardRawXp": 500,
+   "target": 4,
+   "tracker": {
+    "kind": "stat_killed_monsters_distinct",
+    "key": "elite"
+   },
+   "registered": true,
+   "chapter": "ch6",
+   "branch": "combat",
+   "layer": "ADDED",
+   "parents": [
+    "xpq.evt.elite_1"
+   ]
+  },
+  {
+   "id": "xpq.evt.elite_6",
+   "tab": "combat",
+   "tier": "MID",
+   "status": "NOW",
+   "rewardRawXp": 750,
+   "target": 6,
+   "tracker": {
+    "kind": "stat_killed_monsters_distinct",
+    "key": "elite"
+   },
+   "registered": true,
+   "chapter": "ch6",
+   "branch": "combat",
+   "layer": "ADDED",
+   "parents": [
+    "xpq.evt.elite_4"
+   ]
   }
  ]
 }

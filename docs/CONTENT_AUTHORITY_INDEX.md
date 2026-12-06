@@ -466,3 +466,20 @@ Routing/status corrections from owner-confirmed decisions; no gameplay value is 
 * **ST-03 pillager headquarters:** [planning/ST03_OWNER_APPROVED_DESIGN_Q01_Q42_2026-11-04.md](planning/ST03_OWNER_APPROVED_DESIGN_Q01_Q42_2026-11-04.md) remains the design ledger; Q96–Q105 text does not exist and will not be recovered; new design only where needed; Draft PR #55 (structure pass-through of walls, towers, main gate and ground road) is implementation status, not authority. Whether the ledger is the current ST-03 authority is still for the owner to confirm (unchanged).
 * **Spider colony (REMOVED 2026-11-30):** the owner removed ST-04 and all its implementation. [SPIDER_COLONY_CAVE_BIOME_DESIGN_2026-10-26.md](SPIDER_COLONY_CAVE_BIOME_DESIGN_2026-10-26.md) is a preserved historical record, not current authority. The Colony Crystal, Mother Spider, juvenile spider, egg sac and hanging cocoon no longer exist.
 
+## Sea/Nether elite mob skill authority — 2026-11-30
+
+Owner-approved structure and skill list for the 10 sea and nether elite mobs are recorded in [SEA_NETHER_ELITE_SKILLS_2026-11-30.md](design/SEA_NETHER_ELITE_SKILLS_2026-11-30.md). Key points: each elite has two or more basic-attack patterns (no cooldown) and three or more skills (10–14 s cooldown). The Armored Leviathan Lamprey's blood-drain healing is removed. Defense values and spawn weights remain pending. Design only; no stats, AI, drops, or spawns are implemented.
+
+## Sea/Nether elite spawn, bestiary and contract inclusion — owner decision 2026-12-02
+
+- Defense for the sea/nether elites is 0 for now. Natural spawns for the six elites use a chunk roll of 1 in 50 (`EliteSpawnRoll`), one species per rolled chunk by biome.
+- The two regular roster mobs (coral-crested harpooner, ember-spit blaze-hound) spawn naturally with weights 6 and 5 (design baseline split per species) and count in the ordinary bestiary.
+- All eight are contract targets: the two regulars as ordinary, the six elites as strong with minimum tier ADVANCED. This extends the approved strong roster (Decision A).
+- The six elites are excluded from the ordinary bestiary; they belong to a separate elite bestiary, which is not yet implemented.
+
+## Sea/Nether roster spawn weights and biome placement — owner decision 2026-12-04
+
+- Roster spawn weights are raised: the six elites 1 → 12, the coral-crested harpooner 6 → 24, the ember-spit blaze-hound 5 → 20. In the same biomes vanilla's most common monsters weigh 100, so the harpooner and hound are about 1/4–1/5 of that and each elite about 1/8.
+- Spawn placement is decided by biome only, not by a fluid or floor test: sea = deep ocean; hell = basalt deltas and crimson forest (the hound also nether wastes). Peaceful worlds spawn none. The physical placement type (in water for the sea species, on ground for the hell species) stays, because the engine needs it to place the entity.
+- The elite chunk roll (1 in 50) and the one-species-per-rolled-chunk rule are unchanged.
+- Natural spawn rate in play is not yet verified; the earlier 10-minute observations found no elites (see the spawn investigation of 2026-12-03).

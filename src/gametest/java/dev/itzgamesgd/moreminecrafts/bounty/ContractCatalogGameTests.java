@@ -94,9 +94,9 @@ public final class ContractCatalogGameTests implements CustomTestMethodInvoker {
         BuiltInRegistries.ENTITY_TYPE.keySet().forEach(id -> {
             if (id.getNamespace().equals("moreminecrafts") && !outsideRoster.contains(id.toString())) registered.add(id.toString());
         });
-        ctx.assertTrue(registered.size() == 58, "58 registered MM entities (40 + 5 SKY-MOB P1 + 5 group B variants + 4 ST-01 pyramid variants + 4 ST-03 HQ variants), found " + registered.size());
-        ctx.assertTrue(accounted.size() == 58, "58 accounted (incl. 4 ST-03 HQ variants in MM_PENDING_VERIFICATION), found " + accounted.size());
-        ctx.assertTrue(accounted.stream().distinct().count() == 58, "no duplicates");
+        ctx.assertTrue(registered.size() == 66, "66 registered MM entities (40 + 5 SKY-MOB P1 + 5 group B variants + 4 ST-01 pyramid variants + 4 ST-03 HQ variants + 6 elites + 2 regular roster mobs), found " + registered.size());
+        ctx.assertTrue(accounted.size() == 66, "66 accounted (incl. 4 ST-03 HQ variants in MM_PENDING_VERIFICATION), found " + accounted.size());
+        ctx.assertTrue(accounted.stream().distinct().count() == 66, "no duplicates");
         ctx.assertTrue(new java.util.HashSet<>(accounted).equals(new java.util.HashSet<>(registered)),
                 "accounted set equals registry set");
         ctx.succeed();

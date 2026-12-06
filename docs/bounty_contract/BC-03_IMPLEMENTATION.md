@@ -174,3 +174,13 @@ Owner decisions D1–D4 are recorded in `../BOUNTY_CONTRACT_APPROVED_2026-10-22.
 - **D2**: `ContractGenerator.exploration` now draws the required location count from `explorationBand` (1 / 1–2 / 2–3; Special uses the Advanced band). Distinctness already existed: an objective stores the instances it has counted in `visited`, and each instance is identified by `<dimension>:<structure start chunk>`, so one structure counts once whichever of its chunks the player is in. The data model and codec are unchanged, so existing items, including legacy single-location contracts without a `visited` list, decode and complete as before.
 - **D1, D3, D4**: already compliant; covered by regression tests and the authority update only.
 - Tests: `ContractExplorationTest` (unit), `ContractExplorationGameTests` (real vanilla mineshaft instances across chunk boundaries, transfer, reconnect, legacy items), and `ContractPricingGameTests` (Hero of the Village at every level, research stacking when present, vanilla restock, wandering traders never restocking).
+
+## Amendment 2026-12-02 — sea/nether elite roster
+
+Owner decision (see `docs/BOUNTY_CONTRACT_APPROVED_2026-10-22.md` and `docs/CONTENT_AUTHORITY_INDEX.md`): the six elites are strong combat targets with a minimum tier of ADVANCED, and the coral-crested harpooner (Overworld) and ember-spit blaze-hound (Nether) are ordinary targets.
+
+- `ContractCatalog`: MM hostile targets are now 44 (29 ordinary, 15 strong); earlier text in this file that says 36 targets (27 ordinary, 9 strong) describes the state before this amendment.
+- Tier gating uses the existing per-target tier mechanism; Beginner and Intermediate pools are unchanged, so the observed strong shares for those tiers stay as measured above.
+- `ContractCombatPoolTest` now expects the 15 strong mobs and `ContractCatalogGameTests` accounts for 48 registered MM mobs once each.
+- The full check (539 GameTests and the unit tests) passed on commit `edc8045f` in a fresh worktree.
+
