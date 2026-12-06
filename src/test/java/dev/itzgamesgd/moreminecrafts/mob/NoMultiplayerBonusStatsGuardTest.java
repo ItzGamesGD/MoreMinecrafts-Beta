@@ -21,12 +21,8 @@ import org.junit.jupiter.api.Test;
  * no boss, elite, or mob may receive multiplayer player-count bonus stats
  * (HP, damage, armor, or reward multipliers).
  *
- * <p>NOTE ON PRE-EXISTING LEGACY EXCEPTION: the exhaustive 2026-12-06 audit found one pre-existing
- * ST-05 Q22/Q79 boss HP scaling helper ({@code colosseum/RoundPlan.bossMaxHp(int n)} called by
- * {@code colosseum/ArenaAttempt.java}) in {@code src/main}. Per task scope, {@code src/main} is not
- * altered in this audit PR; {@link #noNewPlayerCountStatScalingOutsideTrackedLegacyColosseumBossHp()}
- * explicitly pins that sole legacy call chain so no new player-count stat/reward scaling can enter
- * anywhere else, and can be tightened to an empty set once the owner approves removing {@code bossMaxHp}.
+ * <p>The one pre-existing legacy exception (ST-05 {@code RoundPlan.bossMaxHp}) was removed on 2026-12-06; the tracked set is
+ * now empty, so any player-count stat scaling anywhere in {@code src/main} fails this test.
  */
 class NoMultiplayerBonusStatsGuardTest {
     private static final Path MAIN_JAVA_ROOT = Path.of("src/main/java/dev/itzgamesgd/moreminecrafts");
@@ -75,10 +71,7 @@ class NoMultiplayerBonusStatsGuardTest {
             "(?i)(player_count|per_player|party_size|multiplayer|participant_count|bonus_per_player)"
     );
 
-    private static final Set<String> TRACKED_LEGACY_BOSS_HP_SCALING_FILES = Set.of(
-            "colosseum/RoundPlan.java",
-            "colosseum/ArenaAttempt.java"
-    );
+    private static final Set<String> TRACKED_LEGACY_BOSS_HP_SCALING_FILES = Set.of();
 
     @Test
     void bossEliteAndMobStatSourcesContainNoPlayerCountScaling() throws IOException {
