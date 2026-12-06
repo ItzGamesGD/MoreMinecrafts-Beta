@@ -54,7 +54,7 @@ public final class ModItems {
     public static final Item ABYSSAL_RELIC_CORE = material("abyssal_relic_core");
     public static final Item GLACIAL_RELIC_CORE = material("glacial_relic_core");
     public static final Item TIDAL_RELIC_CORE = material("tidal_relic_core");
-    public static final Item BLAZING_RELIC_CORE = material("blazing_relic_core");
+    public static final Item BLAZING_RELIC_CORE = fireResistantMaterial("blazing_relic_core");
     /** T2 accessory ingredients (2026-11-13 T2 record). Registry ids are implementation choices pending owner confirmation; textures are placeholders. */
     public static final Item SKELETON_KING_CHAIN = material("skeleton_king_chain");
     public static final Item GLADIATOR_BLOOD_CREST = material("gladiator_blood_crest");
