@@ -1,0 +1,113 @@
+name: ST-05 A02/A03 Isolated Feasibility Probe
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed_count:
+        description: "Number of deterministic seeds to run when 'seeds' is empty (3 = smoke, 30 = formal WG-Q40 initial batch)"
+        required: true
+        default: "3"
+        type: string
+      seeds:
+        description: "Optional comma-separated explicit seed list (overrides seed_count when non-empty)"
+        required: false
+        default: ""
+        type: string
+      region_radius:
+        description: "Ownership region radius around origin (1 = 3x3 regions)"
+        required: true
+        default: "1"
+        type: string
+      min_separation:
+        description: "Locked minimum arena-center XZ separation in blocks (must be >= 256; never relaxed)"
+        required: true
+        default: "256"
+        type: string
+
+jobs:
+  st05-a02-a03-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate inputs and build seed list
+        id: config
+        shell: bash
+        env:
+          INPUT_SEED_COUNT: ${{ inputs.seed_count }}
+          INPUT_SEEDS: ${{ inputs.seeds }}
+          INPUT_REGION_RADIUS: ${{ inputs.region_radius }}
+          INPUT_MIN_SEPARATION: ${{ inputs.min_separation }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$INPUT_MIN_SEPARATION" =~ ^[0-9]+$ ]] || [ "$INPUT_MIN_SEPARATION" -lt 256 ]; then
+            echo "ERROR: min_separation must be an integer >= 256 (minimum spacing must never be relaxed)." >&2
+            exit 2
+          fi
+          if ! [[ "$INPUT_REGION_RADIUS" =~ ^[0-9]+$ ]]; then
+            echo "ERROR: region_radius must be a non-negative integer." >&2
+            exit 2
+          fi
+
+          if [ -n "$INPUT_SEEDS" ]; then
+            SEEDS_CSV="$INPUT_SEEDS"
+          else
+            if ! [[ "$INPUT_SEED_COUNT" =~ ^[0-9]+$ ]] || [ "$INPUT_SEED_COUNT" -lt 1 ]; then
+              echo "ERROR: seed_count must be a positive integer." >&2
+              exit 2
+            fi
+            SEEDS_CSV="$(python3 -c 'import sys; n=int(sys.argv[1]); print(",".join(str(7001 + i) for i in range(n)))' "$INPUT_SEED_COUNT")"
+          fi
+
+          echo "seeds_csv=$SEEDS_CSV" >> "$GITHUB_OUTPUT"
+          echo "Resolved seeds: $SEEDS_CSV"
+
+      - name: Compile gametest probe classes
+        run: ./gradlew --no-daemon compileGametestJava
+
+      - name: Execute isolated ST-05 A02/A03 probe across seeds
+        shell: bash
+        env:
+          SEEDS_CSV: ${{ steps.config.outputs.seeds_csv }}
+          REGION_RADIUS: ${{ inputs.region_radius }}
+          MIN_SEPARATION: ${{ inputs.min_separation }}
+        run: |
+          set -euo pipefail
+          bash tools/st05-a02-a03-probe/run_a02_a03_probe.sh "$SEEDS_CSV" "$REGION_RADIUS" "$MIN_SEPARATION"
+
+      - name: Aggregate results and evaluate G1-G7 gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/st05-a02-a03-probe/aggregate_probe_results.py build/st05-a02-a03-probe/results
+          cat build/st05-a02-a03-probe/results/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload ST-05 A02/A03 probe evidence artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st05-a02-a03-probe-evidence
+          path: |
+            build/st05-a02-a03-probe/results/summary.json
+            build/st05-a02-a03-probe/results/report.md
+            build/st05-a02-a03-probe/results/**/*.json
+            build/st05-a02-a03-probe/logs/*.log
+          if-no-files-found: error
+          retention-days: 30

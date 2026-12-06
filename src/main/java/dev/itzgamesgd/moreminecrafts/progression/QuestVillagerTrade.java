@@ -1,6 +1,7 @@
 package dev.itzgamesgd.moreminecrafts.progression;
 
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,12 +15,14 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 
 /**
- * Chapter 4 villager and explorer-map quest tracking:
+ * Villager and explorer-map quest tracking:
  * <ul>
  *   <li>M2 ({@code xpq.frm.cartographer_lv4}): cartographer level observed via interaction, trade, or level-up.</li>
  *   <li>M3 ({@code xpq.exp.explorer_map}) and W1 ({@code xpq.exp.mansion_map}): explorer/mansion map received in trade.</li>
  *   <li>V2 ({@code xpq.frm.professions_5}): distinct non-unemployed villager professions traded.</li>
  *   <li>V3 ({@code xpq.frm.master_trade}): trade completed with a level 5 (Master) villager.</li>
+ *   <li>{@code xpq.frm.mending_book}: Mending enchanted book obtained from a Librarian trade.</li>
+ *   <li>{@code xpq.exp.explorer_maps}: Ocean Monument, Woodland Mansion, and Trial Chambers explorer maps from Cartographer trades.</li>
  * </ul>
  */
 public final class QuestVillagerTrade {
@@ -28,6 +31,10 @@ public final class QuestVillagerTrade {
     static final String MANSION_MAP = "mansion_map_traded";
     static final String MASTER_TRADES = "master_villager_trades";
     static final String PROFESSIONS_SET = "set.villager_professions_traded";
+    static final String LIBRARIAN_MENDING_TRADES = "librarian_mending_trades";
+    static final String EXPLORER_MAPS_SET = "set.explorer_maps";
+    static final Set<String> EXPLORER_MAP_DECORATIONS = Set.of(
+            "minecraft:monument", "minecraft:mansion", "minecraft:trial_chambers");
 
     private QuestVillagerTrade() {}
 
@@ -65,14 +72,32 @@ public final class QuestVillagerTrade {
         }
 
         ItemStack result = offer.getResult();
-        if (result != null && !result.isEmpty() && result.is(Items.FILLED_MAP)) {
-            MapDecorations decorations = result.get(DataComponents.MAP_DECORATIONS);
-            if (decorations != null && !decorations.decorations().isEmpty()) {
-                next = QuestRules.seedCounter(next, EXPLORER_MAP, 1);
-                boolean mansion = decorations.decorations().values().stream()
-                        .anyMatch(entry -> entry.type().is(MapDecorationTypes.WOODLAND_MANSION));
-                if (mansion) {
-                    next = QuestRules.seedCounter(next, MANSION_MAP, 1);
+        if (result != null && !result.isEmpty()) {
+            if (data.profession().is(VillagerProfession.LIBRARIAN)
+                    && result.is(Items.ENCHANTED_BOOK)
+                    && T1Operations.enchantments(result).getOrDefault("minecraft:mending", 0) > 0) {
+                next = QuestRules.addCounter(next, LIBRARIAN_MENDING_TRADES, 1);
+            }
+            if (result.is(Items.FILLED_MAP)) {
+                MapDecorations decorations = result.get(DataComponents.MAP_DECORATIONS);
+                if (decorations != null && !decorations.decorations().isEmpty()) {
+                    next = QuestRules.seedCounter(next, EXPLORER_MAP, 1);
+                    boolean mansion = decorations.decorations().values().stream()
+                            .anyMatch(entry -> entry.type().is(MapDecorationTypes.WOODLAND_MANSION));
+                    if (mansion) {
+                        next = QuestRules.seedCounter(next, MANSION_MAP, 1);
+                    }
+                    if (data.profession().is(VillagerProfession.CARTOGRAPHER)) {
+                        for (MapDecorations.Entry entry : decorations.decorations().values()) {
+                            var typeKey = entry.type().unwrapKey();
+                            if (typeKey.isPresent()) {
+                                String id = typeKey.get().identifier().toString();
+                                if (EXPLORER_MAP_DECORATIONS.contains(id)) {
+                                    next = QuestRules.observeDistinct(next, EXPLORER_MAPS_SET, id);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

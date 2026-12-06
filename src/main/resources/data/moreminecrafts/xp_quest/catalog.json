@@ -578,7 +578,8 @@
    "rewardRawXp": 950,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "highest_enhancement_level"
    },
    "registered": false,
    "chapter": "ch1",
@@ -602,7 +603,8 @@
    "rewardRawXp": 950,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "custom_enchant_owned"
    },
    "registered": false,
    "chapter": "ch1",
@@ -781,7 +783,11 @@
    "rewardRawXp": 400,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter_each",
+    "entries": [
+     "amethyst_32_done",
+     "spyglass_crafted"
+    ]
    },
    "registered": false,
    "chapter": "ch1",
@@ -1265,7 +1271,8 @@
    "rewardRawXp": 1400,
    "target": 10,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "highest_enhancement_level"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1289,7 +1296,8 @@
    "rewardRawXp": 900,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "enchantments_with_bookshelves"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1442,7 +1450,8 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "shock_potions_brewed"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1481,7 +1490,8 @@
    "rewardRawXp": 400,
    "target": 32,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "blaze_rod_drops"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1499,7 +1509,12 @@
    "rewardRawXp": 400,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.overworld_height_extremes",
+    "entries": [
+     "high",
+     "low"
+    ]
    },
    "registered": false,
    "chapter": "ch2",
@@ -1582,7 +1597,8 @@
    "rewardRawXp": 450,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "librarian_mending_trades"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1600,7 +1616,8 @@
    "rewardRawXp": 250,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fishing_module_t2"
    },
    "registered": false,
    "chapter": "ch2",
@@ -1618,7 +1635,8 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fish_grade_4_plus"
    },
    "registered": false,
    "chapter": "ch2",
@@ -2818,7 +2836,14 @@
    "rewardRawXp": 450,
    "target": 4,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.copper_ages",
+    "entries": [
+     "minecraft:copper_block",
+     "minecraft:exposed_copper",
+     "minecraft:weathered_copper",
+     "minecraft:oxidized_copper"
+    ]
    },
    "registered": false,
    "chapter": "ch4",
@@ -2836,7 +2861,8 @@
    "rewardRawXp": 400,
    "target": 50,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "storage_placed"
    },
    "registered": false,
    "chapter": "ch4",
@@ -2933,7 +2959,8 @@
    "rewardRawXp": 850,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "enhance_trio_simultaneous"
    },
    "registered": false,
    "chapter": "ch4",
@@ -3015,7 +3042,8 @@
    "rewardRawXp": 1150,
    "target": 15,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.archaeology_sherds"
    },
    "registered": false,
    "chapter": "ch4",
@@ -3033,7 +3061,12 @@
    "rewardRawXp": 750,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.ancient_harvest",
+    "entries": [
+     "minecraft:torchflower",
+     "minecraft:pitcher_crop"
+    ]
    },
    "registered": false,
    "chapter": "ch4",
@@ -3087,7 +3120,19 @@
    "rewardRawXp": 250,
    "target": 9,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.harvest_all_crops",
+    "entries": [
+     "minecraft:wheat",
+     "minecraft:carrots",
+     "minecraft:potatoes",
+     "minecraft:beetroots",
+     "minecraft:melon",
+     "minecraft:pumpkin",
+     "minecraft:nether_wart",
+     "minecraft:cocoa",
+     "minecraft:sweet_berry_bush"
+    ]
    },
    "registered": false,
    "chapter": "ch4",
@@ -3105,7 +3150,8 @@
    "rewardRawXp": 450,
    "target": 32,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "honey_bottles_harvested"
    },
    "registered": false,
    "chapter": "ch4",
@@ -3169,7 +3215,13 @@
    "rewardRawXp": 500,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.explorer_maps",
+    "entries": [
+     "minecraft:monument",
+     "minecraft:mansion",
+     "minecraft:trial_chambers"
+    ]
    },
    "registered": false,
    "chapter": "ch4",
@@ -3435,7 +3487,8 @@
    "rewardRawXp": 450,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fishing_multi_catch"
    },
    "registered": false,
    "chapter": "ch4",
@@ -3453,7 +3506,8 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fishing_tier3_rig"
    },
    "registered": false,
    "chapter": "ch4",
@@ -4161,7 +4215,8 @@
    "rewardRawXp": 750,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.potion_enhanced_pairs"
    },
    "registered": false,
    "chapter": "ch5",
@@ -4197,7 +4252,11 @@
    "rewardRawXp": 500,
    "target": 6,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter_sum",
+    "entries": [
+     "splash_types_3",
+     "lingering_types_3"
+    ]
    },
    "registered": false,
    "chapter": "ch5",
@@ -4365,7 +4424,8 @@
    "rewardRawXp": 750,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "natural_mined.moreminecrafts:adamantium_debris"
    },
    "registered": false,
    "chapter": "ch5",
@@ -4483,7 +4543,8 @@
    "rewardRawXp": 750,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fish_grade_5"
    },
    "registered": false,
    "chapter": "ch5",
@@ -4925,7 +4986,8 @@
    "rewardRawXp": 850,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "conduits_activated"
    },
    "registered": false,
    "chapter": "ch6",
@@ -5231,7 +5293,8 @@
    "rewardRawXp": 750,
    "target": 200,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.crafted_recipes"
    },
    "registered": false,
    "chapter": "ch6",
@@ -5269,7 +5332,8 @@
    "rewardRawXp": 500,
    "target": 1000,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "smelted_items"
    },
    "registered": false,
    "chapter": "ch6",
@@ -5305,7 +5369,8 @@
    "rewardRawXp": 3750,
    "target": 4,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "enhance_20_armor_simultaneous"
    },
    "registered": false,
    "chapter": "ch6",
@@ -5706,7 +5771,8 @@
    "rewardRawXp": 3150,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.fish_grade_5_species"
    },
    "registered": false,
    "chapter": "ch6",

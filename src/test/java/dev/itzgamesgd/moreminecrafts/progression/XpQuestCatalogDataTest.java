@@ -12,11 +12,11 @@ import org.junit.jupiter.api.Test;
 final class XpQuestCatalogDataTest {
     private static final XpQuestCatalogData.Catalog CATALOG = XpQuestCatalogData.catalog();
 
-    /** The 2026-11-29 redesign roster (OWNER_DECISIONS sections Q to Z7): seven chapters, ordered claiming. */
+    /** The 2026-11-29 redesign roster (OWNER_DECISIONS sections Q to Z7) plus the 3 owner-incorporated ch6 ADDED elite quests. */
     @Test void rosterMatchesTheApprovedChapterBudgets() {
         assertTrue(XpQuestCatalogData.validate(CATALOG).isEmpty(), () -> XpQuestCatalogData.validate(CATALOG).toString());
-        assertEquals(285, ledger().size());
-        assertEquals(285, new HashSet<>(ledger().stream().map(XpQuestCatalogData.Spec::id).toList()).size());
+        assertEquals(288, CATALOG.quests().size());
+        assertEquals(288, new HashSet<>(CATALOG.quests().stream().map(XpQuestCatalogData.Spec::id).toList()).size());
         assertEquals(7, CATALOG.chapters().size());
         int[] budgets = {26_550, 39_850, 36_200, 62_250, 62_200, 51_850, 28_950};
         int[] reserves = {0, 0, 12_000, 0, 10_000, 0, 0};
@@ -31,13 +31,14 @@ final class XpQuestCatalogDataTest {
                     .filter(q -> q.chapter().equals(chapter.id()) && q.layer().equals("BASE")).count());
         }
         assertEquals(173, layerCount("BASE"));
-        assertEquals(112, layerCount("ADDED"));
-        // Added quests keep their provisional XP on top of the budgets (sections V5, Z4, Z5, Z7): 428,550 with reserves.
-        int base = ledger().stream().filter(q -> q.layer().equals("BASE")).mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum();
-        int added = ledger().stream().filter(q -> q.layer().equals("ADDED")).mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum();
+        assertEquals(115, layerCount("ADDED"));
+        // Added quests keep their provisional XP on top of the BASE chapter budgets (sections V5, Z4, Z5, Z7)
+        // plus the 3 incorporated ch6 ADDED elite event quests (+1,500 XP): 430,050 with 22,000 reserves.
+        int base = CATALOG.quests().stream().filter(q -> q.layer().equals("BASE")).mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum();
+        int added = CATALOG.quests().stream().filter(q -> q.layer().equals("ADDED")).mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum();
         assertEquals(285_850, base);
-        assertEquals(120_700, added);
-        assertEquals(428_550, base + added + 22_000);
+        assertEquals(122_200, added);
+        assertEquals(430_050, base + added + 22_000);
     }
 
     @Test void everyChapterHasOneClearQuestAndTheApprovedClearRewards() {
@@ -362,14 +363,10 @@ final class XpQuestCatalogDataTest {
         for (int i = 0; i < quests.size(); i++) if (quests.get(i).status().equals(status)) return i;
         throw new AssertionError(status);
     }
-    /** Event quests sit in the chapter tree but outside the owner-approved 285-quest ledger (and its XP totals). */
+    /** Elite event quests are incorporated into the owner-approved 288-quest ledger as ch6 ADDED quests (+1,500 XP). */
     static final java.util.Set<String> EVENT_IDS = java.util.Set.of("xpq.evt.elite_1", "xpq.evt.elite_4", "xpq.evt.elite_6");
 
-    private static List<XpQuestCatalogData.Spec> ledger() {
-        return CATALOG.quests().stream().filter(q -> !q.id().startsWith("xpq.evt.")).toList();
-    }
-
-    @Test void eliteEventQuestsAreTheOnlyQuestsOutsideTheApprovedLedger() {
+    @Test void eliteEventQuestsAreIncorporatedIntoTheApprovedLedger() {
         var events = CATALOG.quests().stream().filter(q -> q.id().startsWith("xpq.evt.")).toList();
         assertEquals(EVENT_IDS, events.stream().map(XpQuestCatalogData.Spec::id).collect(java.util.stream.Collectors.toSet()));
         assertEquals(3, events.size());
@@ -383,7 +380,7 @@ final class XpQuestCatalogDataTest {
         assertEquals(1_500, events.stream().mapToInt(XpQuestCatalogData.Spec::rewardRawXp).sum());
     }
 
-    private static long layerCount(String layer) { return ledger().stream().filter(q -> q.layer().equals(layer)).count(); }
+    private static long layerCount(String layer) { return CATALOG.quests().stream().filter(q -> q.layer().equals(layer)).count(); }
     private static java.util.Optional<XpQuestCatalogData.Spec> specOrNull(String id) {
         return CATALOG.quests().stream().filter(q -> q.id().equals(id)).findFirst();
     }
