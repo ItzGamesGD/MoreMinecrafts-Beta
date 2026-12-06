@@ -140,7 +140,13 @@
     "QuestWitherSkullSpawnMixin",
     "QuestWitherSkullMergeMixin",
     "QuestWitherSkullPickupMixin",
-    "MerchantMenuPiglinSoundMixin"
+    "QuestChorusTeleportMixin",
+    "QuestFireworkFlightMixin",
+    "TemplateStructurePieceAccessor",
+    "MerchantMenuPiglinSoundMixin",
+    "QuestVillagerTradeMixin",
+    "QuestCartographerLevelMixin",
+    "QuestSculkShriekerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

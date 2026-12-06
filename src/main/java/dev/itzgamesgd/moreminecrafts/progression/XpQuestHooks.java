@@ -181,4 +181,106 @@ public final class XpQuestHooks {
         next = QuestRules.addCounter(next, "fish_sale_emeralds", Math.max(0, emeralds));
         write(player, before, next);
     }
+
+    /** Returns true for any T2 elemental weapon eligible for Chapter 5 T1/T2 quests. */
+    public static boolean isT2Weapon(net.minecraft.world.item.ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        Item item = stack.getItem();
+        return item == dev.itzgamesgd.moreminecrafts.registry.ModItems.WIND_ARCHERS_BOW
+                || item == dev.itzgamesgd.moreminecrafts.registry.ModItems.WIND_SWORD
+                || item == dev.itzgamesgd.moreminecrafts.registry.ModItems.EARTH_MACE
+                || item == dev.itzgamesgd.moreminecrafts.registry.ModItems.LIGHTNING_SWORD
+                || item == dev.itzgamesgd.moreminecrafts.registry.ModItems.FLAME_SWORD
+                || item == dev.itzgamesgd.moreminecrafts.registry.ModItems.FLOWING_WATER_SWORD;
+    }
+
+    /** Chapter 3 Y3 / Chapter 4 G1 / Chapter 5 T1: records highest enhancement level and T2 +5 reach (never revoked). */
+    public static void enhancementApplied(ServerPlayer player, int level) {
+        enhancementApplied(player, net.minecraft.world.item.ItemStack.EMPTY, level);
+    }
+
+    public static void enhancementApplied(ServerPlayer player, net.minecraft.world.item.ItemStack equipment, int level) {
+        if (player == null || level <= 0) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.seedCounter(before, "highest_enhancement_level", level);
+        if (level >= 5 && isT2Weapon(equipment)) {
+            next = QuestRules.seedCounter(next, "t2_enhance_reached_5", 1);
+        }
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 3 Y4 / Chapter 4 G4: records first valid accessory equipped and peak simultaneous count. */
+    public static void accessoryEquipped(ServerPlayer player) {
+        accessoryEquipped(player, 1);
+    }
+
+    public static void accessoryEquipped(ServerPlayer player, int equippedCount) {
+        if (player == null || equippedCount <= 0) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.seedCounter(before, "accessory_equipped", 1);
+        next = QuestRules.seedCounter(next, "max_accessories_equipped", equippedCount);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 4 P1 & F: records opening an unsealed ST-01 Royal Chest and completes grand structure conquest. */
+    public static void royalChestOpened(ServerPlayer player, String instanceId, String role) {
+        if (player == null || instanceId == null || role == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.observeDistinct(before, "set.royal_chests_opened", instanceId + ":" + role);
+        next = QuestRules.seedCounter(next, QuestGrandStructureCombat.CONQUEST_COUNTER, 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 4 B1 & B2: counts accepted and completed contracts (excluding rewards and abandons). */
+    public static void bountyEvent(ServerPlayer player) {
+        if (player == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "bounty_milestones", 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 5 S6: counts Sky Feathers ejected from Sky Tower vaults. */
+    public static void skyFeatherFromVault(ServerPlayer player, int count) {
+        if (player == null || count <= 0) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "sky_feathers_from_vaults", count);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 5 S5: records opening a Sky Tower rooftop (summit) vault. */
+    public static void skyTowerSummitVaultOpened(ServerPlayer player) {
+        if (player == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "sky_tower_summit_vaults_opened", 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    /** Chapter 5 T3: counts hostile mob kills delivered by a T2 weapon right-click active skill. */
+    public static void elementalSkillKill(ServerPlayer player) {
+        if (player == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = QuestRules.addCounter(before, "elemental_skill_kills", 1);
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
 }

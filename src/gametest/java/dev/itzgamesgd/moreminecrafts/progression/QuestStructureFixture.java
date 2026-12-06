@@ -66,6 +66,28 @@ final class QuestStructureFixture {
         return new Registered(start, pieces.stream().map(StructurePiece::getBoundingBox).toList());
     }
 
+    /** Registers an {@code minecraft:end_city} with {@code base_floor} at piece 0 and {@code ship} at piece 1. */
+    static Registered registerWithEndShip(ServerLevel level, ChunkPos chunk) {
+        level.getChunkSource().addTicketWithRadius(TicketType.FORCED, chunk, 3);
+        Structure structure = structure(level, "minecraft:end_city");
+        if (structure == null) throw new IllegalStateException("unknown structure minecraft:end_city");
+        BlockPos origin = new BlockPos(chunk.getMinBlockX() + 2, 70, chunk.getMinBlockZ() + 2);
+        List<StructurePiece> pieces = List.of(
+                new EndCityPieces.EndCityPiece(level.getStructureTemplateManager(), "base_floor", origin, Rotation.NONE, true),
+                new EndCityPieces.EndCityPiece(level.getStructureTemplateManager(), "ship", origin.offset(48, 0, 0), Rotation.NONE, true));
+        StructureStart start = new StructureStart(structure, chunk, 0, new PiecesContainer(pieces));
+        level.getChunk(chunk.x(), chunk.z()).setStartForStructure(structure, start);
+        BoundingBox box = start.getBoundingBox();
+        long key = chunk.pack();
+        for (int x = SectionPos.blockToSectionCoord(box.minX()); x <= SectionPos.blockToSectionCoord(box.maxX()); x++) {
+            for (int z = SectionPos.blockToSectionCoord(box.minZ()); z <= SectionPos.blockToSectionCoord(box.maxZ()); z++) {
+                ChunkAccess referenced = level.getChunk(x, z);
+                referenced.addReferenceForStructure(structure, key);
+            }
+        }
+        return new Registered(start, pieces.stream().map(StructurePiece::getBoundingBox).toList());
+    }
+
     /** Extra ticks {@link #whenEntitiesTicking} waits for a fixture's chunks before failing. */
     static final int ENTITY_TICKING_WAIT_TICKS = 60;
 

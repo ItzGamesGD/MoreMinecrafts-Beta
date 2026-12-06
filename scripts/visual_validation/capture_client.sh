@@ -11,6 +11,8 @@ xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" env VISUA
   server_address="$VISUAL_SERVER_ADDRESS"
   username="$VISUAL_USERNAME"
   client_log="$results_dir/client.log"
+  # Diagnostics: keep the Minecraft crash reports and latest log on every exit path.
+  trap "mkdir -p \"$results_dir\"; cp -r run/crash-reports \"$results_dir/\" 2>/dev/null || true; cp run/logs/latest.log \"$results_dir/client-latest.log\" 2>/dev/null || true" EXIT
   source scripts/visual_validation/x11_input.sh
   export LIBGL_ALWAYS_SOFTWARE=1
   export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
@@ -322,14 +324,12 @@ xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" env VISUA
     xp_before="$(server_xp_total)"
     press_again research_node
     require_equal research_repeat_press_xp_change "$(( $(server_xp_total) - xp_before ))" 0
-    # Complete the registered Elder Guardian quest through a vanilla kill credited to this player, far enough away
-    # that its experience orbs cannot reach the player and disturb the claim ledger.
+    # Complete the registered parentless Chapter 1 quest (xpq.min.first_logs, rewardRawXp=400).
     python3 scripts/visual_validation/rcon.py \
-      "summon minecraft:elder_guardian 8.5 64 -8.5 {NoAI:1b,Tags:[\"physical_quest\"]}" \
-      "damage @e[type=minecraft:elder_guardian,tag=physical_quest,limit=1] 1000 minecraft:player_attack by $username"
+      "execute as $username run mmresearch test quest"
     xp_before="$(server_xp_total)"
     click_selector_target quest_node
-    require_equal quest_claim_xp "$(( $(server_xp_total) - xp_before ))" 750
+    require_equal quest_claim_xp "$(( $(server_xp_total) - xp_before ))" 400
     xp_before="$(server_xp_total)"
     press_again quest_node
     require_equal quest_repeat_press_xp_change "$(( $(server_xp_total) - xp_before ))" 0
@@ -348,8 +348,12 @@ xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" env VISUA
   fi
 
   ui_done=0
-  for attempt in $(seq 1 120); do
-    if grep -Fq "CLIENT_INTERACTION_PATH synthetic Screen callbacks: selector -> both sector menus -> node hover -> one-click server purchase" "$client_log"; then
+  for attempt in $(seq 1 240); do
+    # The purchase-path marker is logged before the reference enchanting and anvil captures, so also wait for both writes.
+    if grep -Fq "CLIENT_INTERACTION_PATH synthetic Screen callbacks: selector -> both sector menus -> node hover -> one-click server purchase" "$client_log" \
+        && grep -Fq "CLIENT_UI_SCREENSHOT_WRITTEN name=enchanting-progression.png" "$client_log" \
+        && grep -Fq "CLIENT_UI_SCREENSHOT_WRITTEN name=anvil-upgrade.png" "$client_log" \
+        && grep -Fq "CLIENT_UI_SCREENSHOT_WRITTEN name=anvil-book-combine-with-items.png" "$client_log"; then
       ui_done=1
       break
     fi
@@ -366,13 +370,13 @@ xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" env VISUA
     exit 1
   fi
   gui_scale="$(sed -n 's/^guiScale://p' run/options.txt | tail -n 1)"
-  required_frames=(progression-selection selector-xp-hover selector-xp-focus selector-xp-quest-opened-by-keyboard selector-normal-final xp-quest-tree-compact xp-quest-tree-zoomed-out xp-quest-tooltip-cave xp-quest-bestiary-tooltip xp-quest-bestiary-scrolled xp-quest-habitats-tooltip xp-quest-keyboard-focus-tooltip xp-quest-tooltip-edge-left xp-quest-tooltip-edge-right xp-quest-tooltip-edge-top xp-quest-tooltip-edge-bottom xp-quest-selected-tooltip structure-preview-initial structure-preview-overview structure-preview-index-card-click structure-preview-medium-zoom-exploration structure-preview-mid-zoom structure-preview-dense-exploration structure-preview-dense-mining structure-preview-sparse-ecology structure-preview-zoomed-in structure-preview-pan-farming structure-preview-pan-bosses structure-preview-tooltip-long-label structure-preview-tooltip-groups structure-preview-tooltip-scroll-list structure-preview-tooltip-scrolled structure-preview-keyboard-navigation structure-preview-mouse-prepare-far-node structure-preview-mouse-click-far-node structure-preview-regression-tooltip-open structure-preview-regression-stale-tooltip structure-preview-regression-stale-click structure-preview-regression-keyboard-tooltip structure-preview-regression-obstruction-prepare structure-preview-regression-obstructed-dismiss structure-preview-regression-obstructed-click structure-preview-regression-keyboard-resized structure-preview-zoom-roundtrip structure-preview-selected-exploration-left structure-preview-selected-exploration-right structure-preview-selected-exploration-top structure-preview-selected-exploration-bottom structure-preview-selected-ecology-left structure-preview-selected-ecology-right structure-preview-selected-ecology-top structure-preview-selected-ecology-bottom structure-preview-tooltip-edge-left structure-preview-tooltip-edge-right structure-preview-tooltip-edge-top structure-preview-tooltip-edge-bottom knowledge-sector-selection knowledge-branch-menu knowledge-screen research-sector-selection research-resources-sheet research-resources-sheet-hover research-resources-sheet-overview research-screen research-branch-menu knowledge-node-tooltip research-node-tooltip research-zoomed research-purchasable-entry research-purchase-state research-unavailable-tooltip auto-farm-screen)
+  required_frames=(progression-selection selector-xp-hover selector-xp-focus selector-xp-quest-opened-by-keyboard selector-normal-final xp-quest-tree-compact xp-quest-tree-zoomed-out xp-quest-tooltip-cave xp-quest-bestiary-tooltip xp-quest-bestiary-scrolled xp-quest-habitats-tooltip xp-quest-keyboard-focus-tooltip xp-quest-tooltip-edge-left xp-quest-tooltip-edge-right xp-quest-tooltip-edge-top xp-quest-tooltip-edge-bottom xp-quest-selected-tooltip structure-preview-initial structure-preview-overview structure-preview-index-card-click structure-preview-medium-zoom-exploration structure-preview-mid-zoom structure-preview-dense-exploration structure-preview-dense-mining structure-preview-sparse-ecology structure-preview-zoomed-in structure-preview-pan-farming structure-preview-pan-bosses structure-preview-tooltip-long-label structure-preview-tooltip-groups structure-preview-tooltip-scroll-list structure-preview-tooltip-scrolled structure-preview-keyboard-navigation structure-preview-mouse-prepare-far-node structure-preview-mouse-click-far-node structure-preview-regression-tooltip-open structure-preview-regression-stale-tooltip structure-preview-regression-stale-click structure-preview-regression-keyboard-tooltip structure-preview-regression-obstruction-prepare structure-preview-regression-obstructed-dismiss structure-preview-regression-obstructed-click structure-preview-regression-keyboard-resized structure-preview-zoom-roundtrip structure-preview-selected-exploration-left structure-preview-selected-exploration-right structure-preview-selected-exploration-top structure-preview-selected-exploration-bottom structure-preview-selected-ecology-left structure-preview-selected-ecology-right structure-preview-selected-ecology-top structure-preview-selected-ecology-bottom structure-preview-tooltip-edge-left structure-preview-tooltip-edge-right structure-preview-tooltip-edge-top structure-preview-tooltip-edge-bottom knowledge-sector-selection knowledge-branch-menu knowledge-screen knowledge-resources-sheet-overview knowledge-resources-sheet-hover research-sector-selection research-resources-sheet research-resources-sheet-hover research-resources-sheet-overview research-resources-sheet-states research-screen research-branch-menu knowledge-node-tooltip research-node-tooltip research-zoomed research-purchasable-entry research-purchase-state research-unavailable-tooltip auto-farm-screen enchanting-progression anvil-upgrade fishing-rod-screen contract-screen enchanting-equipment-tree enchanting-equipment-option-tab anvil-enhancement-with-item anvil-normal-empty anvil-normal-with-items anvil-book-combine-with-items)
   for frame in "${required_frames[@]}"; do
     screenshot="run/screenshots/${frame}.png"
     if [ ! -s "$screenshot" ]; then echo "Missing native Minecraft frame: $screenshot"; exit 1; fi
     cp "$screenshot" "$results_dir/${frame}.png"
   done
-  printf "Minecraft Screenshot.grab via mainRenderTarget\nprogression-selection.png\nknowledge-sector-selection.png\nknowledge-branch-menu.png\nknowledge-screen.png\nresearch-sector-selection.png\nresearch-resources-sheet.png\nresearch-resources-sheet-hover.png\nresearch-resources-sheet-overview.png\nresearch-screen.png\nresearch-branch-menu.png\nknowledge-node-tooltip.png\nresearch-node-tooltip.png\nresearch-zoomed.png\nresearch-purchasable-entry.png\nresearch-purchase-state.png\nresearch-unavailable-tooltip.png\nauto-farm-screen.png (screen backed by real menu; empty client-side container is a synthetic render fixture)\n" > "$results_dir/ui-capture-source.txt"
+  printf "Minecraft Screenshot.grab via mainRenderTarget\nprogression-selection.png\nknowledge-sector-selection.png\nknowledge-branch-menu.png\nknowledge-screen.png\nknowledge-resources-sheet-overview.png\nknowledge-resources-sheet-hover.png\nresearch-sector-selection.png\nresearch-resources-sheet.png\nresearch-resources-sheet-hover.png\nresearch-resources-sheet-overview.png\nresearch-resources-sheet-states.png\nresearch-screen.png\nresearch-branch-menu.png\nknowledge-node-tooltip.png\nresearch-node-tooltip.png\nresearch-zoomed.png\nresearch-purchasable-entry.png\nresearch-purchase-state.png\nresearch-unavailable-tooltip.png\nauto-farm-screen.png (screen backed by real menu; empty client-side container is a synthetic render fixture)\nenchanting-progression.png\nanvil-upgrade.png\nfishing-rod-screen.png\ncontract-screen.png\nenchanting-equipment-tree.png\nenchanting-equipment-option-tab.png\nanvil-enhancement-with-item.png\nanvil-normal-empty.png\nanvil-normal-with-items.png\nanvil-book-combine-with-items.png\n" > "$results_dir/ui-capture-source.txt"
   printf "Selector and progression tree input checks use in-client Screen callback invocation. Actual X11 wheel/drag/tree clicks are not asserted by this run.\n" >> "$results_dir/ui-capture-source.txt"
   echo "CLIENT_INTERACTION_PATH synthetic Screen callbacks: selector -> both sector menus -> node hover -> one-click server purchase" | tee -a "$client_log"
 

@@ -47,6 +47,14 @@ final class XpQuestEvaluator {
                 var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(id));
                 return item.isPresent() && stats().getValue(Stats.ITEM_CRAFTED.get(item.get())) > 0;
             }).count();
+            case "stat_crafted" -> itemStatSum(tracker, true);
+            case "stat_picked_up" -> itemStatSum(tracker, false);
+            case "stat_mined_distinct" -> tracker.entries().stream().filter(id -> {
+                var block = BuiltInRegistries.BLOCK.getOptional(Identifier.parse(id));
+                return block.isPresent() && stats().getValue(Stats.BLOCK_MINED.get(block.get())) > 0;
+            }).count();
+            case "armor_worn" -> armorWorn(tracker);
+            case "advancement" -> advancementDone(tracker.key()) ? 1 : 0;
             case "stat_custom" -> customStats(tracker) / tracker.divisor();
             case "stat_block_items_used" -> memo("block_items_used", () -> blockItemsUsed(false));
             case "stat_block_items_distinct" -> memo("block_items_distinct", () -> blockItemsUsed(true));
@@ -93,6 +101,41 @@ final class XpQuestEvaluator {
             if (used > 0) sum += distinct ? 1 : used;
         }
         return sum;
+    }
+
+    /** Sum of the crafted (furnace and smithing output included) or picked-up statistics of the listed items. */
+    private long itemStatSum(XpQuestCatalogData.Tracker tracker, boolean crafted) {
+        long sum = 0;
+        for (String id : tracker.entries()) {
+            var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(id));
+            if (item.isPresent())
+                sum += stats().getValue((crafted ? Stats.ITEM_CRAFTED : Stats.ITEM_PICKED_UP).get(item.get()));
+        }
+        return sum;
+    }
+
+    /**
+     * Armor slots (head, chest, legs, feet) currently holding an item whose id starts with one of the entries, for
+     * example {@code minecraft:iron_}. Progress is monotonic, so a target of 4 completes once a full set was worn at a refresh.
+     */
+    private long armorWorn(XpQuestCatalogData.Tracker tracker) {
+        long worn = 0;
+        for (var slot : new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
+                net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS,
+                net.minecraft.world.entity.EquipmentSlot.FEET}) {
+            var stack = player.getItemBySlot(slot);
+            if (stack.isEmpty()) continue;
+            String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            if (tracker.entries().stream().anyMatch(id::startsWith)) worn++;
+        }
+        return worn;
+    }
+
+    private boolean advancementDone(String id) {
+        var server = player.level().getServer();
+        if (server == null) return false;
+        var holder = server.getAdvancements().get(Identifier.parse(id));
+        return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
     private long killed(XpQuestCatalogData.Tracker tracker) {

@@ -39,7 +39,9 @@ abstract class SkyTowerVaultRewardMixin {
             VaultConfig config, VaultServerData serverData, VaultSharedData sharedData,
             Player player, ItemStack key) {
         if (player instanceof ServerPlayer serverPlayer) {
-            return SkyTowerVaultRewards.appendSpecialRewards(serverPlayer, level, pos, itemsToEject);
+            List<ItemStack> result = SkyTowerVaultRewards.appendSpecialRewards(serverPlayer, level, pos, itemsToEject);
+            SkyTowerVaultRewards.recordEjectedRewards(serverPlayer, level, pos, result);
+            return result;
         }
         return itemsToEject;
     }

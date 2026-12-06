@@ -57,6 +57,10 @@ Its identity is:
 
 T1 does **not** require a special T1 boss or a mandatory dedicated dungeon gate.
 
+### 3.0 Where the main loop starts — owner clarification 2026-11-29
+
+Defeating the Ender Dragon with **T1 vanilla equipment, a small amount of Enhancement and, with luck, accessories** is the **start** of MoreMinecrafts' main loop, not its end. After that the player explores custom mobs and custom structures and grows into T2, then T3 and T4 equipment. Progression and quest pacing must therefore treat the vanilla path up to the dragon as the opening part of the game, with most content after it. T3/T4 identity and progression remain deferred as recorded in the authority index.
+
 ### 3.1 Two parallel equipment-growth axes
 
 T1 ordinary equipment growth has two primary axes:
@@ -67,6 +71,8 @@ T1 ordinary equipment growth has two primary axes:
 Neither replaces the other.
 
 The same three equipment-growth axes are available to applicable T2 equipment: Enhancement, XP Enchantment progression, and Book Option. T2 items use an explicitly assigned shared equipment profile (such as Sword, Bow, or Mace); registry-name resemblance does not establish a profile. Dark Energy Staff remains exempt while its gameplay and Enhancement profile are deferred.
+
+**T2 regrowth is intended (owner confirmation 2026-11-29).** A T2 item is crafted as a new item, so Enhancement, XP Enchantment and Book Option investment on the T1 item does **not** carry over; the player grows the T2 item again. This is deliberate: special enchantments such as Looting must be rebuilt on the new item. No carry-over or transfer fee is approved.
 
 ### 3.2 Enhancement Stone role
 
@@ -101,6 +107,15 @@ The preferred balance strategy is:
 Do not repeatedly trivialize node costs merely because total T1 XP demand becomes large.
 
 Vanilla XP remains valid. XP farms are not prohibited by this design.
+
+### 3.4 XP is a persistent raw-XP balance — 2026-11-29 (owner decision)
+
+- **No death loss.** A player's XP is stored permanently as data and is **not lost or dropped on death**. This replaces vanilla death XP behaviour (drop of at most 100 and loss of the rest).
+- **Levels are no longer a cost unit.** All MoreMinecrafts costs are charged in raw XP. Costs that vanilla charges in **levels** are converted to raw XP. Owner-set value: **renaming at the anvil costs 10 raw XP**.
+- **Conversion rule (owner-approved 2026-11-29):** every other vanilla cost that was charged in levels (anvil repair and combining, and any remaining vanilla enchanting-table cost) is charged at **10 raw XP per former level**.
+- **Rules written in levels** convert at the same rate. Equipment Maintenance's XP discount applies to the raw-XP cost, rounded, with a minimum cost of **10 raw XP** where the former minimum was 1 level.
+- **Display:** wherever the player previously saw a level number (the experience counter and level-cost labels), it shows the **raw XP amount** instead. Nothing else about the display is changed by this decision.
+- Design authority only; implementation and live validation are pending.
 
 ---
 

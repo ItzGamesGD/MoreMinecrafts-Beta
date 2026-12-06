@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Recovered chapter/sub-branch/icon assignments, restricted to existing registered quests. No game rules. */
+/** Quest tree presentation derived from the catalog's chapters, branches and parents, plus recovered icons. No game rules. */
 public final class QuestPresentationData {
-    private record Data(List<QuestTreeStructure.Chapter> chapters, Map<String, String> icons) {}
+    private record Data(Map<String, String> icons) {}
     private static final Data DATA = load();
     private QuestPresentationData() {}
     private static Data load() {
@@ -20,13 +20,32 @@ public final class QuestPresentationData {
             return new Gson().fromJson(reader, Data.class);
         } catch (java.io.IOException failure) { throw new IllegalStateException(failure); }
     }
+    /**
+     * The chapter/branch tree of the registered quests: one lane per chapter, one sub-branch per branch of that
+     * chapter (the main path first), and an edge for every parent link whose two ends are both registered.
+     */
     public static QuestTreeStructure tree(Set<String> registered) {
-        var chapters = DATA.chapters().stream().map(ch -> new QuestTreeStructure.Chapter(ch.id(), ch.titleKey(),
-                ch.subBranches().stream().map(sub -> new QuestTreeStructure.SubBranch(sub.id(), sub.titleKey(),
-                        sub.nodeIds().stream().filter(registered::contains).toList()))
-                        .filter(sub -> !sub.nodeIds().isEmpty()).toList()))
-                .filter(ch -> !ch.subBranches().isEmpty()).toList();
-        return new QuestTreeStructure(chapters, List.of());
+        var catalog = XpQuestCatalogData.catalog();
+        var chapters = new java.util.ArrayList<QuestTreeStructure.Chapter>();
+        for (var chapter : catalog.chapters()) {
+            var byBranch = new java.util.LinkedHashMap<String, java.util.List<String>>();
+            for (var quest : catalog.quests())
+                if (quest.chapter().equals(chapter.id()) && registered.contains(quest.id()))
+                    byBranch.computeIfAbsent(quest.branch(), key -> new java.util.ArrayList<>()).add(quest.id());
+            var subs = new java.util.ArrayList<QuestTreeStructure.SubBranch>();
+            var core = byBranch.remove("core");
+            if (core != null) subs.add(new QuestTreeStructure.SubBranch(chapter.id() + ".core",
+                    "moreminecrafts.ui.quest.sub.core", core));
+            byBranch.forEach((branch, ids) -> subs.add(new QuestTreeStructure.SubBranch(chapter.id() + "." + branch,
+                    "moreminecrafts.ui.quest.sub." + branch, ids)));
+            if (!subs.isEmpty()) chapters.add(new QuestTreeStructure.Chapter(chapter.id(), chapter.titleKey(), subs));
+        }
+        var edges = new java.util.ArrayList<QuestTreeStructure.Edge>();
+        for (var quest : catalog.quests())
+            if (registered.contains(quest.id()))
+                for (String parent : quest.parents())
+                    if (registered.contains(parent)) edges.add(new QuestTreeStructure.Edge(parent, quest.id()));
+        return new QuestTreeStructure(chapters, edges);
     }
     public static QuestTreeStructure registeredTree() {
         return tree(XpQuestCatalogData.catalog().quests().stream().filter(XpQuestCatalogData.Spec::registered)

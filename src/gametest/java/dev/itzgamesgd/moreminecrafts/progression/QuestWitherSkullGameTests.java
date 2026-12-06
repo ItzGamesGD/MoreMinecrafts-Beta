@@ -265,8 +265,8 @@ public final class QuestWitherSkullGameTests implements CustomTestMethodInvoker 
     @GameTest
     public void questIsRegisteredWithApprovedIdentity(GameTestHelper ctx) {
         QuestDefinition quest = QuestCatalog.byId(QUEST);
-        ctx.assertTrue(quest != null && quest.objectiveTarget() == 3 && quest.rewardRawXp() == 1_100,
-                "registered with target 3 and 1,100 raw XP");
+        ctx.assertTrue(quest != null && quest.objectiveTarget() == 3 && quest.rewardRawXp() == 1_500,
+                "registered with target 3 and 1,500 raw XP (chapter 6 allocation)");
         ctx.succeed();
     }
 
@@ -294,8 +294,11 @@ public final class QuestWitherSkullGameTests implements CustomTestMethodInvoker 
             ctx.assertTrue(progress(player) == i, "progress after drop " + i + " was " + progress(player));
         }
         ctx.assertTrue(KnowledgeRuntime.state(player).questComplete(QUEST), "three credited drops complete the quest");
+        ctx.assertTrue(QuestProgressService.claim(player, QUEST) == QuestProgressService.ClaimResult.LOCKED,
+                "ordered claiming: chapter 6 is closed until the earlier chapters are cleared");
+        LegacyQuestFixtures.openChain(player, QUEST);
         ctx.assertTrue(QuestProgressService.claim(player, QUEST) == QuestProgressService.ClaimResult.CLAIMED,
-                "the completed quest claims");
+                "the completed quest claims once its chapter is open");
         ctx.succeed();
     }
 

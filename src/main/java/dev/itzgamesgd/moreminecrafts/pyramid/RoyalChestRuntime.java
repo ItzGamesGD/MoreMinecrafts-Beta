@@ -151,6 +151,7 @@ public final class RoyalChestRuntime {
         player.openMenu(new SimpleMenuProvider(
                 (id, inventory, p) -> new RoyalChestMenu(id, inventory, chest.container(), level, pos),
                 Component.translatable("container.moreminecrafts.royal_chest." + role.name().toLowerCase(java.util.Locale.ROOT))));
+        dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.royalChestOpened(player, instance.id(), role.name());
         return generatedNow ? OpenResult.OPENED_AND_GENERATED : OpenResult.OPENED;
     }
 

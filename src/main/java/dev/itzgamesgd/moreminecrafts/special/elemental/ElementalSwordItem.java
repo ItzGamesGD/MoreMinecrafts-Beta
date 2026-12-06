@@ -118,7 +118,7 @@ public final class ElementalSwordItem extends Item {
                 double along = offset.dot(facing);
                 if (along >= 0.0D && along <= 4.0D
                         && offset.subtract(facing.scale(along)).lengthSqr() <= 1.44D) {
-                    target.hurtServer(level, player.damageSources().playerAttack(player), 8.0F);
+                    ElementalCombat.hurtByActiveSkill(level, player, target, 8.0F);
                 }
             }
             T2ElementalVfx.lightningSlash(level, start, end, facing);

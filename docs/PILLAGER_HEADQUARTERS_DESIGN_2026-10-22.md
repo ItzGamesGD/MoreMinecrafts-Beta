@@ -604,3 +604,7 @@ Diagram indicates **functional adjacency**, not exact dimensions or coordinates.
 **Interior and combat concepts now recorded** with owner-approved 19–22 facilities, 2-story manor, primary road + alleys, prison and ravager stable; 35–45 first-clear defenders, vanilla AI, enhanced Vindicator commander and no defeated-garrison respawn. Next refine room programs, exact facility sizes/coordinates, road packing, commander attack tuning (40 HP approved), rarity implementation metrics and loot after reviewing the proposed 20-facility and 40-unit ledgers. **Defer** wall height/thickness, corner tower geometry, gatehouse block modeling, architectural palette and other detailed exterior visuals to a later Claude-led design task. Terrain thresholds and forest tree-clearing policy still need explicit preflight decisions before generation. Do not start implementation merely from this design record.
 
 **Scope guard:** This document does not resolve unrelated desert pyramid, End city remodeling, spider cave or colosseum design and does not authorize implementing new structures on an existing active generation branch.
+
+## Amendment — explorer-map routes — 2026-11-29 (owner decision)
+
+The owner approved two independent routes to the Headquarters, made during the XP Quest redesign: a **villager explorer-map trade** and a **bounty-contract map reward**. Trade profession level, price and offer chance, and the bounty contract's map reward details, are not decided here. Worldgen rarity (D2: rare regional landmark) is unchanged. Design authority only; no implementation.

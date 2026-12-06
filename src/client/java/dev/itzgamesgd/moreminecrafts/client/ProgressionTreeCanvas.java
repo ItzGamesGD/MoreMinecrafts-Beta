@@ -503,7 +503,7 @@ public final class ProgressionTreeCanvas {
             } else for (var node : nodes) {
                 var knowledge = knowledgeRows.get(node.id());
                 var research = researchRows.get(node.id());
-                if (sheet != null) drawSheetNode(graphics, node, research, node.id().equals(selectedId),
+                if (sheet != null) drawSheetNode(graphics, node, knowledge, research, node.id().equals(selectedId),
                         node.id().equals(hoveredId));
                 else drawNode(graphics, font, node, knowledge, research, questRows.get(node.id()),
                         node.id().equals(selectedId), node.id().equals(hoveredId));
@@ -642,7 +642,9 @@ public final class ProgressionTreeCanvas {
             if (level == QuestLevelOfDetail.Level.SUB_BRANCH) {
                 String status = preview == null ? "NOW" : preview.statusOf(node.id());
                 boolean complete = quest != null && quest.complete();
-                int fill = quest != null && quest.claimed() ? 0xFF55CC88 : complete ? 0xFFD8B04C : "FUTURE".equals(status) ? 0xFF4A463E : 0xFF9C968A;
+                boolean locked = preview == null && quest != null && !quest.claimed()
+                        && ProgressionClientApi.questLock(node.id()) != dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE;
+                int fill = quest != null && quest.claimed() ? 0xFF55CC88 : complete ? (locked ? 0xFF8A7A5A : 0xFFD8B04C) : "FUTURE".equals(status) ? 0xFF4A463E : 0xFF9C968A;
                 int half = MARKER_SIZE / 2;
                 graphics.fill(sx - half, sy - half, sx + half, sy + half, fill);
                 if ("VERIFY".equals(status)) graphics.outline(sx - half - 1, sy - half - 1, MARKER_SIZE + 2, MARKER_SIZE + 2, 0xFFC8A040);
@@ -962,7 +964,7 @@ public final class ProgressionTreeCanvas {
     private ProgressionCanvasGeometry.Rect nodeFrame(ProgressionNodeLayoutCatalog.Node node) {
         int sx = screenX(node.x()), sy = screenY(node.y());
         if (sheet == null) return ProgressionCanvasGeometry.nodeFrameBounds(sx, sy, camera.zoom());
-        int size = Math.max(10, (int) Math.round(32 * camera.zoom()));
+        int size = Math.max(10, (int) Math.round(sheet.nodeGui() * camera.zoom()));
         return new ProgressionCanvasGeometry.Rect(sx - size / 2, sy - size / 2, size, size);
     }
 
@@ -1007,9 +1009,10 @@ public final class ProgressionTreeCanvas {
             if (font.width(label) > room) label = font.plainSubstrByWidth(label, Math.max(0, room - font.width("…"))) + "…";
             float z = (float) zoom;
             graphics.pose().pushMatrix();
-            graphics.pose().translate(bx + 14 * z, by + (bh - 8 * z) / 2.0F);
+            graphics.pose().translate(bx, by + (bh - 8 * z) / 2.0F);
             graphics.pose().scale(z, z);
-            graphics.text(font, label, 0, 0, 0xFFECE0C4, true);
+            // centred in the banner: local units are scaled by z, so the banner width is divided by z
+            graphics.text(font, label, (int) Math.round((bw / z - font.width(label)) / 2.0), 0, 0xFFECE0C4, true);
             graphics.pose().popMatrix();
         }
     }
@@ -1029,33 +1032,37 @@ public final class ProgressionTreeCanvas {
     }
 
     private void drawSheetNode(GuiGraphicsExtractor graphics, ProgressionNodeLayoutCatalog.Node node,
+                               ProgressionScreenData.KnowledgeRow knowledge,
                                ProgressionScreenData.ResearchRow research, boolean selected, boolean hovered) {
         var frame = nodeFrame(node);
         int cx = screenX(node.x()), cy = screenY(node.y());
         double zoom = camera.zoom();
         String state;
-        if (research == null) state = "locked";
+        // Knowledge scenes use only locked / owned frames (no prerequisite edges, no purchase).
+        if ("knowledge".equals(screen)) state = knowledge != null && knowledge.unlocked() ? "owned" : "locked";
+        else if (research == null) state = "locked";
         else if (research.level() > 0 && research.level() >= research.maximumLevel()) state = "maxed";
         else if (research.level() > 0) state = "owned";
         else if (research.prerequisitesDefined() && research.availability() == ResearchPurchaseRules.Result.PURCHASED) state = "available";
         else state = "locked";
+        int nodeGui = sheet.nodeGui();
         if (hovered) {
-            int halo = (int) Math.round(40 * zoom);
+            int halo = (int) Math.round(nodeGui * 1.25 * zoom);
             blitKit(graphics, "node_hover", cx - halo / 2, cy - halo / 2, halo, 80);
         }
-        blitKit(graphics, "node_" + state, frame.x(), frame.y(), frame.width(), 64);
-        int iconSize = Math.max(8, (int) Math.round(16 * zoom));
+        blitKit(graphics, "node_" + state + sheet.kitSuffix(), frame.x(), frame.y(), frame.width(), 2 * nodeGui);
+        int iconSize = Math.max(8, (int) Math.round(nodeGui / 2.0 * zoom));
         graphics.pose().pushMatrix();
         graphics.pose().translate(cx, cy);
         graphics.pose().scale(iconSize / 16.0F, iconSize / 16.0F);
         graphics.item(icon(node), -8, -8);
         graphics.pose().popMatrix();
         if ("locked".equals(state)) {
-            int window = (int) Math.round(20 * zoom);
+            int window = (int) Math.round(nodeGui * 0.625 * zoom);
             graphics.fill(cx - window / 2, cy - window / 2, cx - window / 2 + window, cy - window / 2 + window, 0x99140E1C);
         }
         if (selected) {
-            int ring = (int) Math.round(36 * zoom);
+            int ring = (int) Math.round((nodeGui + 4) * zoom);
             blitKit(graphics, "node_selected", cx - ring / 2, cy - ring / 2, ring, 72);
         }
     }
@@ -1098,7 +1105,9 @@ public final class ProgressionTreeCanvas {
         graphics.item(icon, -8, -8);
         graphics.pose().popMatrix();
         if (quest != null && quest.complete()) {
-            int color = quest.claimed() ? 0xFF55CC88 : 0xFFFFCC44;
+            boolean locked = !quest.claimed() && preview == null && ProgressionClientApi.questLock(node.id())
+                    != dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE;
+            int color = quest.claimed() ? 0xFF55CC88 : locked ? 0xFF8A7A5A : 0xFFFFCC44;
             graphics.outline(left, top, size, size, color);
             graphics.fill(left + size - 6, top, left + size, top + 6, color);
         }
@@ -1253,8 +1262,26 @@ public final class ProgressionTreeCanvas {
                 questTitle(quest), quest.progress(), quest.target()).withStyle(ChatFormatting.WHITE), false));
         rows.add(new TooltipRow(Component.translatable("moreminecrafts.ui.quest.reward", quest.rewardRawXp())
                 .withStyle(ChatFormatting.GOLD), false));
+        var rewardSpec = dev.itzgamesgd.moreminecrafts.progression.XpQuestCatalogData.catalog().quests().stream()
+                .filter(spec -> spec.id().equals(quest.id())).findFirst().orElse(null);
+        if (rewardSpec != null && !rewardSpec.itemRewards().isEmpty()) {
+            var names = new StringBuilder();
+            for (var reward : rewardSpec.itemRewards()) {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getOptional(net.minecraft.resources.Identifier.parse(reward.item()));
+                if (item.isEmpty()) continue;
+                if (!names.isEmpty()) names.append(", ");
+                names.append(reward.count()).append("x ").append(new ItemStack(item.get()).getHoverName().getString());
+            }
+            if (!names.isEmpty()) rows.add(new TooltipRow(Component.translatable("moreminecrafts.ui.quest.reward_items",
+                    names.toString()).withStyle(ChatFormatting.GOLD), false));
+        }
         if (preview == null) {
+            var lock = quest.claimed() ? dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.NONE
+                    : ProgressionClientApi.questLock(quest.id());
             String state = quest.claimed() ? "claimed" : ProgressionClientApi.claimPending(quest.id()) ? "pending"
+                    : lock == dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.PARENT ? "locked_parent"
+                    : lock == dev.itzgamesgd.moreminecrafts.progression.QuestOrder.Lock.CHAPTER ? "locked_chapter"
                     : quest.complete() ? "claim" : "incomplete";
             rows.add(new TooltipRow(Component.translatable("moreminecrafts.ui.quest." + state)
                     .withStyle(quest.claimed() ? ChatFormatting.GREEN : ChatFormatting.YELLOW), false));

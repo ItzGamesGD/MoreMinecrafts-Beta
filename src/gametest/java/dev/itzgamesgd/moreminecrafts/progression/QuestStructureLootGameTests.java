@@ -181,39 +181,38 @@ public final class QuestStructureLootGameTests implements CustomTestMethodInvoke
         open(ctx, player, 3, "ancient_city");
         ctx.assertTrue(seen(player, "set.structure_loot_ancient_city") == 3,
                 "third distinct container counts");
-        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete("xpq.dim.ancient_city_loot"),
-                "third container completes ancient city loot quest");
+        // The old three-container quest was replaced by the stealth quest (OWNER_DECISIONS Z); only the evidence is checked.
         ctx.succeed();
     }
 
     @GameTest
-    public void bastionNeedsAllFourTableTypes(GameTestHelper ctx) {
+    public void bastionChestQuestNeedsOneChestAndAllFourTableTypesAreStillRecorded(GameTestHelper ctx) {
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
+        ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete("xpq.dim.bastion_chest"), "no chest opened yet");
         open(ctx, player, 1, "bastion_bridge");
+        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete("xpq.dim.bastion_chest"),
+                "one bastion chest completes the bastion quest (chapter 2 P2)");
         open(ctx, player, 2, "bastion_hoglin_stable");
         open(ctx, player, 3, "bastion_other");
         open(ctx, player, 4, "bastion_other");
-        ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete("xpq.dim.bastion_all"),
-                "four chests with only three bastion tables are insufficient");
+        ctx.assertTrue(seen(player, "set.structure_loot_tables") == 3, "three bastion table types so far");
         open(ctx, player, 5, "bastion_treasure");
-        ctx.assertTrue(seen(player, "set.structure_loot_tables") == 4,
-                "all four bastion table types are recorded");
-        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete("xpq.dim.bastion_all"),
-                "all four table types complete bastion quest");
+        ctx.assertTrue(seen(player, "set.structure_loot_tables") == 4, "all four bastion table types are recorded");
         ctx.succeed();
     }
 
     @GameTest
-    public void endCityNeedsTenDifferentContainers(GameTestHelper ctx) {
+    public void endCityChestQuestsCountDifferentContainers(GameTestHelper ctx) {
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
-        for (int x = 1; x <= 9; x++) open(ctx, player, x, "end_city_treasure");
-        ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete("xpq.dim.end_city_loot_10"),
-                "nine containers are insufficient");
-        open(ctx, player, 10, "end_city_treasure");
-        ctx.assertTrue(seen(player, "set.structure_loot_end_city") == 10,
-                "ten different containers are counted");
-        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete("xpq.dim.end_city_loot_10"),
-                "tenth container completes end city loot quest");
+        for (int x = 1; x <= 3; x++) open(ctx, player, x, "end_city_treasure");
+        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete("xpq.dim.end_city_chest_1")
+                && !KnowledgeRuntime.state(player).questComplete("xpq.dim.end_city_chests_4"),
+                "three containers complete the first-chest quest but not the four-chest quest");
+        open(ctx, player, 4, "end_city_treasure");
+        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete("xpq.dim.end_city_chests_4"),
+                "the fourth different container completes the four-chest quest");
+        for (int x = 5; x <= 10; x++) open(ctx, player, x, "end_city_treasure");
+        ctx.assertTrue(seen(player, "set.structure_loot_end_city") == 10, "ten different containers are counted");
         ctx.succeed();
     }
 

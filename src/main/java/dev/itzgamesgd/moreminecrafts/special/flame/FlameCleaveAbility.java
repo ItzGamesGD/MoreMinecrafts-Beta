@@ -48,7 +48,7 @@ public final class FlameCleaveAbility implements ActiveEquipmentAbility {
                     RANGE, HALF_ANGLE_DEGREES)) {
                 continue;
             }
-            if (target.hurtServer(level, player.damageSources().playerAttack(player), DAMAGE)) {
+            if (dev.itzgamesgd.moreminecrafts.special.elemental.ElementalCombat.hurtByActiveSkill(level, player, target, DAMAGE)) {
                 target.igniteForSeconds(IGNITE_SECONDS);
             }
         }
