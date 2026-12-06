@@ -75,6 +75,9 @@
   "xpq.boss.wither": "minecraft:nether_star",
   "xpq.boss.dragon_rematch": "minecraft:dragon_breath",
   "xpq.boss.twin_bosses": "minecraft:end_crystal",
-  "xpq.boss.omen_raid": "minecraft:ominous_bottle"
+  "xpq.boss.omen_raid": "minecraft:ominous_bottle",
+  "xpq.evt.elite_1": "minecraft:nether_star",
+  "xpq.evt.elite_4": "minecraft:nether_star",
+  "xpq.evt.elite_6": "minecraft:nether_star"
  }
 }

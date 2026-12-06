@@ -1,0 +1,68 @@
+name: Elite Server Validation
+
+on:
+  push:
+    branches:
+      - claude/inspiring-hypatia-e0k1mb
+  workflow_dispatch:
+
+jobs:
+  validate-elites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run ContractCombatPoolTest
+        run: ./gradlew test --tests "*ContractCombatPoolTest*"
+
+      - name: Run GameTests (ContractCatalogGameTests & QuestCombatGameTests)
+        run: ./gradlew runGameTest
+
+      - name: Prepare server run directory
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          cat <<'EOF' > run/server.properties
+          pause-when-empty-seconds=-1
+          enable-rcon=true
+          rcon.port=25575
+          rcon.password=ci_rcon_pass
+          online-mode=false
+          EOF
+
+      - name: Start server and run RCON elite validation
+        env:
+          MOREMINECRAFTS_VISUAL_VALIDATION: "0"
+          RCON_PASSWORD: "ci_rcon_pass"
+        run: |
+          ./gradlew runServer --args="--safeMode" > server-validation.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 90); do
+            if grep -q "Done (" server-validation.log 2>/dev/null; then
+              echo "Server started after ${i}s"
+              break
+            fi
+            sleep 2
+          done
+          python3 scripts/visual_validation/elite_server_validation.py
+          kill $SERVER_PID || true
+          wait $SERVER_PID || true
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: elite-server-validation-log
+          path: server-validation.log

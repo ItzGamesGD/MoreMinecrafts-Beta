@@ -56,6 +56,7 @@ public final class MoreMinecraftsClient implements ClientModInitializer {
         dev.itzgamesgd.moreminecrafts.client.colosseum.GladiatorRenderer.register();
         dev.itzgamesgd.moreminecrafts.client.boss.PiglinForgemasterRenderer.register();
         dev.itzgamesgd.moreminecrafts.client.model.BoneMobRenderer.registerAll();
+        dev.itzgamesgd.moreminecrafts.client.mob.NewMobRenderers.register();
         MenuScreens.register(ModMenuTypes.FISHING_ROD, FishingRodScreen::new);
         MenuScreens.register(ModMenuTypes.AUTO_FARM, AutoFarmScreen::new);
         MenuScreens.register(ModMenuTypes.ENCHANTING_PROGRESSION, EnchantingProgressionScreen::new);

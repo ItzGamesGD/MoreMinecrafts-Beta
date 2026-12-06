@@ -59,11 +59,15 @@ class ContractCombatPoolTest {
         }
     }
 
-    @Test void nineApprovedStrongMmMobsPreserved() {
+    /** Nine approved strong MM mobs (Decision A) plus the six elites, added by owner decision 2026-12-02 (minimum tier ADVANCED). */
+    @Test void nineApprovedStrongMmMobsPreservedAndElitesAdded() {
         assertEquals(Set.of("moreminecrafts:large_zombie", "moreminecrafts:armored_skeleton",
                         "moreminecrafts:lesser_wither_skeleton", "moreminecrafts:large_spider", "moreminecrafts:swamp_spider",
                         "moreminecrafts:lesser_magma_cube", "moreminecrafts:deep_sea_drowned", "moreminecrafts:bandit_warrior",
-                        "moreminecrafts:cave_creeper"),
+                        "moreminecrafts:cave_creeper",
+                        "moreminecrafts:abyssal_trident_guard", "moreminecrafts:abyssal_crab_juggernaut",
+                        "moreminecrafts:basalt_colossus_golem", "moreminecrafts:crimson_pyre_executioner",
+                        "moreminecrafts:magma_wyrm_guard", "moreminecrafts:magma_core_siege_golem"),
                 new HashSet<>(ContractCatalog.MM_STRONG_MOBS.stream().map(ContractCatalog.Mob::id).toList()));
     }
 
