@@ -44,6 +44,6 @@ public final class RoundPlan {
     /** Interval after clearing {@code round} before the next starts (35 s after R3/R5, otherwise 10 s). */
     public static int intermissionAfter(int round) { return hasSupplies(round) ? SUPPLY_INTERMISSION_TICKS : ORDINARY_INTERMISSION_TICKS; }
 
-    /** Immortal Gladiator maximum HP: 300 plus 35% per additional participant locked at round 7 start (300/405/510/615). */
-    public static int bossMaxHp(int n) { return 300 + (int) Math.round(300 * 0.35 * (n - 1)); }
+    /** Immortal Gladiator maximum HP: fixed at 300 regardless of participant count (owner decision 2026-12-06: no multiplayer bonus stats). */
+    public static final int BOSS_MAX_HP = 300;
 }

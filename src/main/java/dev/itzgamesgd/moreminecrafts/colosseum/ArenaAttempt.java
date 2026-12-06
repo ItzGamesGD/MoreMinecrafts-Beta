@@ -264,7 +264,7 @@ public final class ArenaAttempt {
     }
 
     private void bossTick(List<Action> out) {
-        if (!bossRequested) { bossRequested = true; out.add(new BossStart(snap.n(), RoundPlan.bossMaxHp(snap.n()))); }
+        if (!bossRequested) { bossRequested = true; out.add(new BossStart(snap.n(), RoundPlan.BOSS_MAX_HP)); }
         if (bossDefeated) {
             award(round, true, out);
             end(Outcome.SUCCESS, true, out);

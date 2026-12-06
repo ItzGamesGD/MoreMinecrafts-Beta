@@ -23,7 +23,7 @@ class ArenaAttemptTest {
         for (int i = 0; i < 3; i++) for (int n = 1; n <= 4; n++) assertEquals(exp[i][n - 1], RoundPlan.scaledBudget(rounds[i], n));
         assertEquals(1000, RoundPlan.multiplierMilli(1));
         assertEquals(2200, RoundPlan.multiplierMilli(3));
-        assertArrayEquals(new int[] {300, 405, 510, 615}, new int[] {RoundPlan.bossMaxHp(1), RoundPlan.bossMaxHp(2), RoundPlan.bossMaxHp(3), RoundPlan.bossMaxHp(4)});
+        assertEquals(300, RoundPlan.BOSS_MAX_HP, "boss HP is fixed; no multiplayer bonus");
     }
 
     @Test void firstEntryStartsAttemptAndSameTickEntrantsAllJoinRound1() {
