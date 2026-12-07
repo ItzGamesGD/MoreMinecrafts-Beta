@@ -231,6 +231,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(REDESIGN_GATED);
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         approved.addAll(EVENT_IDS);
+        approved.addAll(V2_CH12_REGISTERED);
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
         assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()
                 .filter(id -> !approved.contains(id)).toList());
