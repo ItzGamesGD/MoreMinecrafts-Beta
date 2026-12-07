@@ -231,6 +231,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(REDESIGN_GATED);
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         approved.addAll(EVENT_IDS);
+        approved.addAll(V2_CONNECTED_REGISTERED);
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
         assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()
                 .filter(id -> !approved.contains(id)).toList());
@@ -364,6 +365,32 @@ final class XpQuestCatalogDataTest {
         throw new AssertionError(status);
     }
     /** Elite event quests are incorporated into the owner-approved 288-quest ledger as ch6 ADDED quests (+1,500 XP). */
+    /** 2026-12-07 owner-approved registration of the 23 non-fishing trackers connected by PR #342; each has a case in XpQuestTrackingGameTests. */
+    static final java.util.Set<String> V2_CONNECTED_REGISTERED = java.util.Set.of(
+            "xpq.eqp.enhance_5",
+            "xpq.eqp.custom_enchant",
+            "xpq.min.amethyst_spyglass",
+            "xpq.eqp.enhance_10",
+            "xpq.cft.enchant_table_15",
+            "xpq.alc.shock_potion",
+            "xpq.dim.blaze_rods_32",
+            "xpq.exp.height_extremes",
+            "xpq.frm.mending_book",
+            "xpq.bld.copper_ages",
+            "xpq.bld.storage_50",
+            "xpq.eqp.enhance_trio",
+            "xpq.exp.sherds_15",
+            "xpq.frm.ancient_harvest",
+            "xpq.frm.harvest_all_crops",
+            "xpq.frm.honey_32",
+            "xpq.exp.explorer_maps",
+            "xpq.alc.enhanced_3",
+            "xpq.alc.splash_lingering",
+            "xpq.cft.conduit",
+            "xpq.cft.recipes_200",
+            "xpq.cft.smelt_1000",
+            "xpq.eqp.enhance_20_armor");
+
     static final java.util.Set<String> EVENT_IDS = java.util.Set.of("xpq.evt.elite_1", "xpq.evt.elite_4", "xpq.evt.elite_6");
 
     @Test void eliteEventQuestsAreIncorporatedIntoTheApprovedLedger() {
