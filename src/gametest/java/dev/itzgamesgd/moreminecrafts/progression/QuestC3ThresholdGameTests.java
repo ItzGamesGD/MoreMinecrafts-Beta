@@ -52,6 +52,11 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
         ResearchProgressState s = KnowledgeRuntime.state(player);
         switch (t.kind()) {
             case "counter" -> s = s.with("quest.counter." + t.key(), amount);
+            case "knowledge_seen" -> {
+                for (int i = 0; i < amount; i++)
+                    s = s.with(KnowledgeConditionSemantics.distinctObservationKey(t.key(),
+                            t.entries().isEmpty() ? "test_" + i : t.entries().get(i)), 1);
+            }
             case "counter_each" -> { for (int i = 0; i < amount; i++) s = s.with("quest.counter." + t.entries().get(i), 1); }
             case "counter_gated" -> {
                 for (int i = 1; i < t.entries().size(); i++) s = s.with("quest.counter." + t.entries().get(i), 1);

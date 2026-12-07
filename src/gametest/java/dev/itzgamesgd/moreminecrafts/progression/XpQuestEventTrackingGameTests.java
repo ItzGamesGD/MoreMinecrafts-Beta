@@ -423,7 +423,7 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
             if (t.kind().equals("distinct_set") || t.kind().equals("distinct_groups"))
                 for (String group : t.entries())
                     for (String id : group.split("\\|"))
-                        ctx.assertTrue(t.key().equals("set.structure_types_entered")
+                        ctx.assertTrue(t.key().equals("set.structure_types_entered") || t.key().equals("set.explorer_maps")
                                 ? ctx.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
                                     .containsKey(Identifier.parse(id))
                                 : t.key().equals("set.substructures_entered")

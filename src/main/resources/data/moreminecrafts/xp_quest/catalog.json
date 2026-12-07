@@ -2845,7 +2845,7 @@
      "minecraft:oxidized_copper"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "building",
    "layer": "ADDED",
@@ -2864,7 +2864,7 @@
     "kind": "counter",
     "key": "storage_placed"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "building",
    "layer": "ADDED",
@@ -2962,7 +2962,7 @@
     "kind": "counter",
     "key": "enhance_trio_simultaneous"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "equipment",
    "layer": "ADDED",
@@ -3002,7 +3002,7 @@
     "key": "biomes_visited",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -3045,7 +3045,7 @@
     "kind": "distinct_set",
     "key": "set.archaeology_sherds"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -3068,7 +3068,7 @@
      "minecraft:pitcher_crop"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3134,7 +3134,7 @@
      "minecraft:sweet_berry_bush"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3153,7 +3153,7 @@
     "kind": "counter",
     "key": "honey_bottles_harvested"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3223,7 +3223,7 @@
      "minecraft:trial_chambers"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -3249,7 +3249,7 @@
      "minecraft:cherry_grove"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -3271,7 +3271,7 @@
     ],
     "divisor": 100
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
