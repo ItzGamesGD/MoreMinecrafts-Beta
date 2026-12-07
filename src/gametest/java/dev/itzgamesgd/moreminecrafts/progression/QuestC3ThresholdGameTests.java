@@ -180,17 +180,24 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
             checked++;
             ServerPlayer player = ctx.makeMockServerPlayerInLevel();
             List<XpQuestCatalogData.Spec> one = List.of(spec);
-            inject(player, spec, spec.target() - 1);
+            // Observation quests (biomes_visited) already credit a fresh player's spawn biome, so the injected
+            // evidence supplies target minus that baseline; the baseline is measured on a player with no injection.
+            int base = 0;
+            if (spec.tracker().kind().equals("knowledge_seen")) {
+                ServerPlayer fresh = ctx.makeMockServerPlayerInLevel();
+                base = XpQuestTracking.reconcile(fresh, KnowledgeRuntime.state(fresh), one).questProgress(spec.id());
+            }
+            inject(player, spec, spec.target() - 1 - base);
             ResearchProgressState partial = XpQuestTracking.reconcile(player, KnowledgeRuntime.state(player), one);
             if (partial.questComplete(spec.id()) || partial.questProgress(spec.id()) != spec.target() - 1)
                 failures.add(spec.id() + " at target-1: progress " + partial.questProgress(spec.id()));
-            inject(player, spec, spec.target());
+            inject(player, spec, spec.target() - base);
             ResearchProgressState full = XpQuestTracking.reconcile(player, KnowledgeRuntime.state(player), one);
             if (!full.questComplete(spec.id())) failures.add(spec.id() + " not complete at target");
             ServerPlayer other = ctx.makeMockServerPlayerInLevel();
             ResearchProgressState nothing = XpQuestTracking.reconcile(other, KnowledgeRuntime.state(other), one);
-            if (nothing.questComplete(spec.id()) || nothing.questProgress(spec.id()) != 0)
-                failures.add(spec.id() + " gives another player progress " + nothing.questProgress(spec.id()));
+            if (nothing.questComplete(spec.id()) || nothing.questProgress(spec.id()) != base)
+                failures.add(spec.id() + " gives another player progress " + nothing.questProgress(spec.id()) + " (baseline " + base + ")");
         }
         System.out.println("QUEST_C3_THRESHOLDS checked=" + checked);
         ctx.assertTrue(checked > 0, "the table covered the registered quests without a Q1-B threshold test: " + checked);
