@@ -111,6 +111,14 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                     s = s.with(KnowledgeConditionSemantics.distinctObservationKey(t.key(),
                             t.entries().isEmpty() ? "test_" + i : t.entries().get(i)), 1);
             }
+            case "research_discipline_complete" -> {
+                if (amount >= 1) {
+                    var all = ResearchCatalog.allCatalogEntries();
+                    String discipline = all.get(0).discipline();
+                    for (var def : all)
+                        if (def.discipline().equals(discipline)) s = s.with("research." + def.id(), def.maximumLevel());
+                }
+            }
             case "counter_each" -> { for (int i = 0; i < amount; i++) s = s.with("quest.counter." + t.entries().get(i), 1); }
             case "counter_gated" -> {
                 for (int i = 1; i < t.entries().size(); i++) s = s.with("quest.counter." + t.entries().get(i), 1);
@@ -209,7 +217,9 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                 for (int i = 0; i < amount; i++) s = s.with("research." + nodes.get(i).id(), 1);
             }
             case "knowledge_count" -> {
-                var entries = KnowledgeCatalog.entries();
+                // The "resolved" tracker counts only resolved entries, so the injector must too.
+                var entries = KnowledgeCatalog.entries().stream()
+                        .filter(e -> !"resolved".equals(t.key()) || !e.unresolved()).toList();
                 for (int i = 0; i < amount; i++) s = s.with("knowledge." + entries.get(i).number(), 1);
             }
             default -> throw new IllegalStateException("No injector for " + t.kind());

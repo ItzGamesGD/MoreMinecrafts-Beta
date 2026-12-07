@@ -4837,7 +4837,7 @@
     "kind": "research_tier",
     "key": "T3"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "growth",
    "layer": "BASE",
@@ -4989,7 +4989,7 @@
     "kind": "counter",
     "key": "conduits_activated"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "crafting",
    "layer": "ADDED",
@@ -5045,7 +5045,7 @@
     "key": "biomes_visited",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",
@@ -5153,7 +5153,7 @@
     ],
     "divisor": 100
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",
@@ -5296,7 +5296,7 @@
     "kind": "distinct_set",
     "key": "set.crafted_recipes"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_crafting",
    "layer": "ADDED",
@@ -5335,7 +5335,7 @@
     "kind": "counter",
     "key": "smelted_items"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_crafting",
    "layer": "ADDED",
@@ -5372,7 +5372,7 @@
     "kind": "counter",
     "key": "enhance_20_armor_simultaneous"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_equipment",
    "layer": "ADDED",
@@ -5394,7 +5394,7 @@
     ],
     "divisor": 1
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_farming",
    "layer": "ADDED",
@@ -5456,7 +5456,7 @@
     ],
     "divisor": 1
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_farming",
    "layer": "ADDED",
@@ -5474,7 +5474,7 @@
    "tracker": {
     "kind": "research_discipline_complete"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_growth",
    "layer": "ADDED",
@@ -5493,7 +5493,7 @@
     "kind": "knowledge_count",
     "key": "resolved"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_growth",
    "layer": "ADDED",
@@ -5512,7 +5512,7 @@
     "kind": "research_nodes",
     "key": "all"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_growth",
    "layer": "ADDED",
@@ -5530,7 +5530,7 @@
    "tracker": {
     "kind": "research_value"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_growth",
    "layer": "ADDED",
@@ -5644,7 +5644,7 @@
      "minecraft:tuff"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_mining",
    "layer": "ADDED",
