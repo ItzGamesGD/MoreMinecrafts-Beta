@@ -296,9 +296,16 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
             FishingHook hook = player.fishing;
             if (hook == null) problem.set(label + ": no hook was cast");
-            else if (!hook.isInWater()) problem.set(label + ": the hook is not in water at " + hook.blockPosition());
+            else if (!overWater(player, hook)) problem.set(label + ": the hook is not over water at " + hook.blockPosition());
         });
         if (!problem.get().isEmpty()) throw new AssertionError(problem.get());
+    }
+
+    /** A floating hook sits on the surface, so its own flag is unreliable; check the fluid at and below its block. */
+    private static boolean overWater(ServerPlayer player, FishingHook hook) {
+        var level = player.level();
+        return level.getFluidState(hook.blockPosition()).is(net.minecraft.tags.FluidTags.WATER)
+                || level.getFluidState(hook.blockPosition().below()).is(net.minecraft.tags.FluidTags.WATER);
     }
 
     private static void assertFishCount(TestDedicatedServerContext server, int expected, String label) {
