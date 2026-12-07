@@ -43,7 +43,13 @@ public final class St05A02A03ProbeCore {
     public static final int PLAN_SCHEMA_VERSION = 1;
 
     public static final int DEFAULT_MAX_FLOOD_VOXELS_PER_COMPONENT = 250_000;
-    public static final int DEFAULT_MAX_TOTAL_OPS = 2_000_000;
+    /**
+     * Total deterministic flood/scan ops. 2026-12-07: raised from 2_000_000 because the 30-seed run (47748076858) measured
+     * ~4.7M open voxels per 3x3-region mask, so the old cap was reached during the first components and every cavern was
+     * marked BUDGET_EXHAUSTED (0 fit checks, 0 rolls, 0 placements). 40M is ~8x the observed open voxel count and stays a
+     * fixed deterministic cap (no elapsed-time input).
+     */
+    public static final int DEFAULT_MAX_TOTAL_OPS = 40_000_000;
     public static final int DEFAULT_MAX_PROPAGATION_STEPS = 4_096;
 
     private static final long SALT_PRIORITY = 0x5DEECE66DL;
