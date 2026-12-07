@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Obsidian Sky Palace (흑요석 천궁 — 엔드 시티): read-only analysis and DRAFT template conversion.
 
-INPUT ONLY. This tool does not decide which ST the build belongs to, where it is placed, or what loot/bosses/spawners it
-has. It never writes under src/. It reads the two owner-supplied exports in inputs/end_structure_obsidian_sky_palace/,
-cross-checks them, reports what an integration needs to know, and can export draft vanilla structure-template pieces
-(.nbt) into a directory of your choice (default: build/end-sky-palace/, which is git-ignored output, not a game asset).
+Reads the two owner-supplied exports in inputs/end_structure_obsidian_sky_palace/, cross-checks them, reports what an
+integration needs to know, and exports vanilla structure-template pieces (.nbt). `export`/`verify` write drafts to any
+directory outside src/ (default build/end-sky-palace/). `install` writes the ST-06 game assets (owner decisions
+2026-12-07: ST-06, original build kept unchanged, method B) as 16 32x134x32 tiles to ASSET_DIR plus a manifest;
+`install --check` fails if the committed assets differ from a fresh export. Tile index = xi*4 + zi over the authored
+x/z grid; the Java layout (St06SkyPalaceLayout) must use the same grid.
 
 Python stdlib only. Coordinates are the exports' "authored" frame: x -62..62, y -46..87, z -57..56.
 
     python3 -I tools/end-sky-palace/sky_palace_tool.py analyze [--json OUT.json]
     python3 -I tools/end-sky-palace/sky_palace_tool.py export  [--out DIR] [--tile 64] [--data-version 5023]
     python3 -I tools/end-sky-palace/sky_palace_tool.py verify  [--out DIR]
+    python3 -I tools/end-sky-palace/sky_palace_tool.py install [--check]
 
 Template format follows the repository's existing 26.3 templates (DataVersion 5023, palette entries {id, properties},
 blocks {pos, state[, nbt]}, entities []). Whether the game loads the output is NOT validated here (no JDK 25 locally).
@@ -23,6 +26,9 @@ INPUT = ROOT / 'inputs/end_structure_obsidian_sky_palace'
 SCHEM = INPUT / 'obsidian_sky_palace_end_city.schem'
 JSON = INPUT / 'obsidian_sky_palace_end_city.structure.json.gz'
 DEFAULT_OUT = ROOT / 'build/end-sky-palace'
+ASSET_DIR = ROOT / 'src/main/resources/data/moreminecrafts/structure/st06/sky_palace'
+ASSET_MANIFEST = ROOT / 'tools/end-sky-palace/generated/st06-sky-palace-manifest.json'
+ASSET_TILE = 32
 AIR = 'minecraft:air'
 DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0)}
 
@@ -302,35 +308,45 @@ def export_cells(scells, jcells, sent):
     ents = {p: e['id'] for p, e in sent.items()}
     return cells, ents
 
-def export(out, tile, data_version):
+def export(out, tile, data_version, keep_empty=False, manifest_path=None, prefix='piece_', check=False):
     _, scells, jcells, sent = analyze()
     cells, ents = export_cells(scells, jcells, sent)
-    out.mkdir(parents=True, exist_ok=True)
-    manifest = {'status': 'DRAFT - not a game asset; no owner placement/ST decision', 'data_version': data_version,
+    if not check: out.mkdir(parents=True, exist_ok=True)
+    manifest = {'status': 'ST-06 game asset (owner decisions 2026-12-07)' if keep_empty else 'DRAFT - not a game asset',
+                'data_version': data_version,
                 'tile': tile, 'source_schem_sha256': sha(SCHEM), 'source_json_sha256': sha(JSON), 'pieces': []}
     for i, (origin, size) in enumerate(plan_pieces(tile)):
         local = {}
         for (x, y, z), s in cells.items():
             if all(origin[k] <= (x, y, z)[k] < origin[k] + size[k] for k in range(3)):
                 local[(x - origin[0], y - origin[1], z - origin[2])] = s
-        if not local: continue
+        if not local and not keep_empty: continue
         lents = {(p[0] - origin[0], p[1] - origin[1], p[2] - origin[2]): e for p, e in ents.items()
                  if (p[0] - origin[0], p[1] - origin[1], p[2] - origin[2]) in local}
-        name = 'piece_%02d.nbt' % i
+        name = '%s%02d.nbt' % (prefix, i)
         data = template_bytes(size, local, lents, data_version)
-        (out / name).write_bytes(data)
+        if check:
+            if not (out / name).is_file() or (out / name).read_bytes() != data: raise SystemExit('asset differs: ' + name)
+        else: (out / name).write_bytes(data)
         manifest['pieces'].append({'file': name, 'authored_min_corner': list(origin), 'size': list(size),
                                    'cells': len(local), 'air_cells': sum(1 for s in local.values() if s == AIR),
                                    'block_entities': len(lents), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
-    (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+    text = json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'
+    mpath = manifest_path or out / 'manifest.json'
+    if check:
+        if not mpath.is_file() or mpath.read_text() != text: raise SystemExit('manifest differs: ' + str(mpath))
+        extra = sorted(p.name for p in out.glob('*.nbt') if p.name not in {x['file'] for x in manifest['pieces']})
+        if extra: raise SystemExit('unexpected assets: %s' % extra)
+        print('PASS: committed ST-06 assets match a fresh export'); return manifest
+    mpath.parent.mkdir(parents=True, exist_ok=True); mpath.write_text(text)
     print(json.dumps({k: v for k, v in manifest.items() if k != 'pieces'}, ensure_ascii=False))
     for p in manifest['pieces']: print(p['file'], p['authored_min_corner'], p['size'], p['cells'], p['bytes'])
     return manifest
 
-def verify(out):
+def verify(out, manifest_path=None):
     _, scells, jcells, sent = analyze()
     want, ents = export_cells(scells, jcells, sent)
-    manifest = json.loads((out / 'manifest.json').read_text())
+    manifest = json.loads((manifest_path or out / 'manifest.json').read_text())
     got, got_ents, errors = {}, {}, []
     for p in manifest['pieces']:
         raw = (out / p['file']).read_bytes()
@@ -362,6 +378,7 @@ def main():
     e = sub.add_parser('export'); e.add_argument('--out', type=Path, default=DEFAULT_OUT)
     e.add_argument('--tile', type=int, default=64); e.add_argument('--data-version', type=int, default=5023)
     v = sub.add_parser('verify'); v.add_argument('--out', type=Path, default=DEFAULT_OUT)
+    i = sub.add_parser('install'); i.add_argument('--check', action='store_true')
     args = ap.parse_args()
     for p in (getattr(args, 'out', None), getattr(args, 'json', None)):
         if p is not None and (ROOT / 'src') in Path(p).resolve().parents:
@@ -372,6 +389,9 @@ def main():
         if args.json: args.json.parent.mkdir(parents=True, exist_ok=True); args.json.write_text(text + '\n')
         else: print(text)
     elif args.cmd == 'export': export(args.out, args.tile, args.data_version)
+    elif args.cmd == 'install':
+        export(ASSET_DIR, ASSET_TILE, 5023, keep_empty=True, manifest_path=ASSET_MANIFEST, prefix='tile_', check=args.check)
+        if not verify(ASSET_DIR, ASSET_MANIFEST): sys.exit(1)
     else: sys.exit(0 if verify(args.out) else 1)
 
 

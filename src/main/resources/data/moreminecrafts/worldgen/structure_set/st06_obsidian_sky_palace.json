@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "moreminecrafts:st06_obsidian_sky_palace",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 13,
+    "separation": 7,
+    "spread_type": "triangular",
+    "salt": 60613
+  }
+}

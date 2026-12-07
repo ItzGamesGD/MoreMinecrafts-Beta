@@ -23,7 +23,8 @@
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D6PrepareBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D8MapTradeBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.SkyTowerPhase2Probe",
-      "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03LiveProbe"
+      "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03LiveProbe",
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06NaturalProbe"
     ],
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
@@ -145,7 +146,8 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveBatch3GameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT3GameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT1T2GameTests",
-      "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests"
+      "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests",
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",
@@ -168,7 +170,8 @@
       "dev.itzgamesgd.moreminecrafts.mob.pyramid.PyramidMobClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterClientCapture",
-      "dev.itzgamesgd.moreminecrafts.boss.BoneMobClientCapture"
+      "dev.itzgamesgd.moreminecrafts.boss.BoneMobClientCapture",
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceClientCapture"
     ]
   },
   "mixins": [

@@ -71,6 +71,14 @@ loom {
             runDir = "build/st01-p8a-probe/run"
             ideConfigGenerated false
         }
+        // ST-06 Obsidian Sky Palace natural placement probe (tools/end-sky-palace/run_probe.sh); inert unless -Dmm.st06.probe.out is set; not part of check/build/CI.
+        st06PalaceProbe {
+            server()
+            name = "ST-06 Sky Palace Placement Probe"
+            source sourceSets.gametest
+            runDir = "build/st06-sky-palace/run"
+            ideConfigGenerated false
+        }
         st03NaturalProbe {
             server()
             name = "ST-03 V2 Natural Placement Probe"
