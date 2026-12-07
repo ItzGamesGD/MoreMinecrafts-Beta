@@ -4386,7 +4386,7 @@
    "tracker": {
     "kind": "research_value"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "growth",
    "layer": "ADDED",
