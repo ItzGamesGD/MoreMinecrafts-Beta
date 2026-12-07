@@ -3002,7 +3002,7 @@
     "key": "biomes_visited",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",

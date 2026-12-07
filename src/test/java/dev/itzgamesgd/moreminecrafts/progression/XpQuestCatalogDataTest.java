@@ -367,7 +367,7 @@ final class XpQuestCatalogDataTest {
     /** Elite event quests are incorporated into the owner-approved 288-quest ledger as ch6 ADDED quests (+1,500 XP). */
     /** Chapter 4 connected v2 quests registered with injector coverage in QuestC3ThresholdGameTests (fishing excluded). */
     static final java.util.Set<String> V2_CH4_REGISTERED = java.util.Set.of(
-            "xpq.bld.copper_ages", "xpq.bld.storage_50", "xpq.eqp.enhance_trio", "xpq.exp.explorer_maps",
+            "xpq.bld.copper_ages", "xpq.bld.storage_50", "xpq.eqp.enhance_trio", "xpq.exp.biomes_25", "xpq.exp.explorer_maps",
             "xpq.exp.rare_biomes", "xpq.exp.ride_10k", "xpq.exp.sherds_15", "xpq.frm.ancient_harvest", "xpq.frm.harvest_all_crops",
             "xpq.frm.honey_32");
 
