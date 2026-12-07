@@ -114,6 +114,9 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
 
             // 7. The equipment screen reopens with the same modules after the loop.
             context.waitTicks(20);
+            // Look back at the sky, the same crosshair the first opening used (the casting pitch points at the water).
+            context.runOnClient(client -> client.player.setXRot(-90f));
+            context.waitTicks(2);
             openEquipmentScreen(context);
             assertAllThreeSlotsShow(context);
             context.takeScreenshot("fishing-play-loop-equipment-reopened");
@@ -218,7 +221,14 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
                 throw new AssertionError("The crosshair is not on empty sky: " + client.hitResult);
         });
         context.getInput().pressMouse(SDL_MOUSE_BUTTON_LEFT);
-        context.waitForScreen(FishingRodScreen.class);
+        try {
+            context.waitForScreen(FishingRodScreen.class);
+        } catch (AssertionError timeout) {
+            String state = context.computeOnClient(client -> "screen=" + client.gui.screen() + " hit=" + client.hitResult
+                    + " pitch=" + client.player.getXRot() + " mainHand=" + client.player.getMainHandItem().getItem()
+                    + " challenge=" + MoreMinecraftsClient.fishingChallengeActive());
+            throw new AssertionError("The left-click did not open the fishing screen: " + state, timeout);
+        }
         context.waitTicks(2);
     }
 
