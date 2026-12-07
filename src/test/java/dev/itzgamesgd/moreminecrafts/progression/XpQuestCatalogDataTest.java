@@ -78,10 +78,15 @@ final class XpQuestCatalogDataTest {
                 .anyMatch(r -> r.item().equals("moreminecrafts:etherium"))).count());
     }
 
-    @Test void fishingTabQuestsStayUnregisteredExceptTheApprovedFirstSale() {
+    /** Fishing quests the owner approved for registration after the fishing play-loop client gate passed (2026-12-07). */
+    static final java.util.Set<String> FISHING_REGISTRATION_APPROVED = java.util.Set.of(
+            "xpq.fsh.first_sale", "xpq.fsh.first_catch", "xpq.fsh.freshwater_4", "xpq.fsh.first_module", "xpq.fsh.grade_four",
+            "xpq.fsh.sale_64", "xpq.fsh.multi_catch", "xpq.fsh.tier3_rig", "xpq.fsh.water_biomes_8", "xpq.fsh.grade_five",
+            "xpq.fsh.ocean_trio", "xpq.fsh.catch_500", "xpq.fsh.emerald_500", "xpq.fsh.full_catalogue", "xpq.fsh.grade_five_5");
+
+    @Test void fishingTabQuestsStayUnregisteredExceptTheOwnerApprovedSet() {
         for (var q : CATALOG.quests())
-            if (q.id().startsWith("xpq.fsh.") && !q.id().equals("xpq.fsh.first_sale") && !q.id().equals("xpq.fsh.freshwater_4")
-                    && !q.id().equals("xpq.fsh.first_catch"))
+            if (q.id().startsWith("xpq.fsh.") && !FISHING_REGISTRATION_APPROVED.contains(q.id()))
                 assertFalse(q.registered(), q.id());
     }
 
@@ -97,7 +102,7 @@ final class XpQuestCatalogDataTest {
             "xpq.cft.anvil_50", "xpq.cft.redstone_100",
             "xpq.exp.archaeology_30", "xpq.cmb.shield_500", "xpq.cmb.trident_50", "xpq.alc.potions_250");
     static final java.util.Set<String> Q1B_SOURCE_BLOCKED = java.util.Set.of(
-            "xpq.frm.harvest_1000", "xpq.frm.harvest_5000", "xpq.fsh.catch_500",
+            "xpq.frm.harvest_1000", "xpq.frm.harvest_5000",
             "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
             "xpq.cft.all_daggers", "xpq.cft.all_greatswords", "xpq.cft.mm_blocks");
     static final java.util.Set<String> Q1C_LOOT_REGISTERED = java.util.Set.of(
@@ -231,6 +236,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(REDESIGN_GATED);
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         approved.addAll(EVENT_IDS);
+        approved.addAll(FISHING_REGISTRATION_APPROVED);
         approved.addAll(V2_CH6_REGISTERED);
         approved.addAll(V2_CH4_REGISTERED);
         approved.addAll(V2_CH5_REGISTERED);

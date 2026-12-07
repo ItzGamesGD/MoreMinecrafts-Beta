@@ -368,7 +368,7 @@
      "largemouth_bass"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "fishing",
    "layer": "BASE",
@@ -1619,7 +1619,7 @@
     "kind": "counter",
     "key": "fishing_module_t2"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "fishing",
    "layer": "ADDED",
@@ -1638,7 +1638,7 @@
     "kind": "counter",
     "key": "fish_grade_4_plus"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "fishing",
    "layer": "ADDED",
@@ -1660,7 +1660,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "fishing",
    "layer": "ADDED",
@@ -3490,7 +3490,7 @@
     "kind": "counter",
     "key": "fishing_multi_catch"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "fishing",
    "layer": "ADDED",
@@ -3509,7 +3509,7 @@
     "kind": "counter",
     "key": "fishing_tier3_rig"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "fishing",
    "layer": "ADDED",
@@ -3529,7 +3529,7 @@
     "key": "water_biomes_fished",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "fishing",
    "layer": "ADDED",
@@ -4546,7 +4546,7 @@
     "kind": "counter",
     "key": "fish_grade_5"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "fishing",
    "layer": "ADDED",
@@ -4570,7 +4570,7 @@
      "blue_marlin"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "fishing",
    "layer": "ADDED",
@@ -5700,7 +5700,7 @@
     "key": "fishing_successes",
     "seedCondition": "fishing_successes"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_fishing",
    "layer": "ADDED",
@@ -5722,7 +5722,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_fishing",
    "layer": "ADDED",
@@ -5755,7 +5755,7 @@
      "beluga_sturgeon"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_fishing",
    "layer": "ADDED",
@@ -5774,7 +5774,7 @@
     "kind": "distinct_set",
     "key": "set.fish_grade_5_species"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_fishing",
    "layer": "ADDED",
