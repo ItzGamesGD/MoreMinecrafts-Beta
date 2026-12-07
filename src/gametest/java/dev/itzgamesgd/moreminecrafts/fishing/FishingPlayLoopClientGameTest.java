@@ -205,9 +205,11 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
         for (int x = -1; x <= 0; x++)
             for (int z = -1; z <= 1; z++)
                 level.setBlock(new BlockPos(base.getX() + x, surfaceY, base.getZ() + z), stone, 3);
-        for (int y = surfaceY + 1; y <= surfaceY + 4; y++)
-            for (int x = -1; x <= 0; x++)
-                for (int z = -1; z <= 1; z++)
+        // Clear everything overhead so a level look at the sky, and any upward look, meets only air for many blocks.
+        int top = Math.min(level.getMaxY(), surfaceY + 60);
+        for (int y = surfaceY + 1; y <= top; y++)
+            for (int x = -24; x <= 3; x++)
+                for (int z = -12; z <= 12; z++)
                     level.setBlock(new BlockPos(base.getX() + x, y, base.getZ() + z), air, 3);
         return new BlockPos(base.getX(), surfaceY + 1, base.getZ());
     }
