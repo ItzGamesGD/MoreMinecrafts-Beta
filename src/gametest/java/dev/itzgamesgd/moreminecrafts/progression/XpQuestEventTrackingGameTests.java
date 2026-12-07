@@ -420,7 +420,10 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
             if (t.kind().equals("stat_crafted_distinct"))
                 for (String id : t.entries())
                     ctx.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.parse(id)), spec.id() + " crafts a real item " + id);
-            if (t.kind().equals("distinct_set") || t.kind().equals("distinct_groups"))
+            // The height-extremes set stores two fixed observation labels written by XpQuestHooks, not registry ids.
+            if (t.kind().equals("distinct_set") && t.key().equals(XpQuestHooks.HEIGHT_EXTREMES_SET))
+                ctx.assertTrue(t.entries().equals(List.of("high", "low")), spec.id() + " lists exactly the high and low labels the hook writes");
+            else if (t.kind().equals("distinct_set") || t.kind().equals("distinct_groups"))
                 for (String group : t.entries())
                     for (String id : group.split("\\|"))
                         ctx.assertTrue(t.key().equals("set.structure_types_entered")
