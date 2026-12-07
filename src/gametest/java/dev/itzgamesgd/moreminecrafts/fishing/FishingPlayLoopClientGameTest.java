@@ -72,7 +72,7 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             context.waitTicks(2);
 
             // 1. Left-click the sky while holding the rod opens the fishing equipment screen.
-            openEquipmentScreen(context);
+            openEquipmentScreen(context, server);
             context.takeScreenshot("fishing-play-loop-equipment-screen-open");
 
             // 2. Wrong-family placement is refused; the carried item stays on the cursor until its own slot.
@@ -121,7 +121,7 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             context.waitFor(client -> client.player.getY() == platformFeet.getY());
             context.runOnClient(client -> client.player.setXRot(-90f));
             context.waitTicks(2);
-            openEquipmentScreen(context);
+            openEquipmentScreen(context, server);
             assertAllThreeSlotsShow(context);
             context.takeScreenshot("fishing-play-loop-equipment-reopened");
             closeScreen(context);
@@ -221,21 +221,34 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
 
     // ------------------------------------------------------------------ equipment screen
 
-    private static void openEquipmentScreen(ClientGameTestContext context) {
+    private static void openEquipmentScreen(ClientGameTestContext context, TestDedicatedServerContext server) {
         context.runOnClient(client -> {
             if (client.gui.screen() != null) throw new AssertionError("A screen was open before the left-click: " + client.gui.screen());
             if (client.hitResult == null || client.hitResult.getType() != net.minecraft.world.phys.HitResult.Type.MISS)
                 throw new AssertionError("The crosshair is not on empty sky: " + client.hitResult);
         });
         context.getInput().pressMouse(SDL_MOUSE_BUTTON_LEFT);
+        // Record client and server state for the eight ticks after the click, so a failure shows what changed.
+        StringBuilder trace = new StringBuilder();
+        for (int tick = 0; tick < 8; tick++) {
+            context.waitTick();
+            String client = context.computeOnClient(c -> "screen=" + (c.gui.screen() == null ? "null" : c.gui.screen().getClass().getSimpleName())
+                    + " hit=" + (c.hitResult == null ? "null" : c.hitResult.getType()) + " y=" + c.player.getY()
+                    + " pitch=" + c.player.getXRot() + " hand=" + c.player.getMainHandItem().getItem());
+            AtomicReference<String> serverState = new AtomicReference<>("");
+            server.runOnServer(minecraftServer -> {
+                ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+                serverState.set("menu=" + player.containerMenu.getClass().getSimpleName() + " y=" + player.getY()
+                        + " hand=" + player.getMainHandItem().getItem());
+            });
+            trace.append("tick ").append(tick).append(" client[").append(client).append("] server[")
+                    .append(serverState.get()).append("]\n");
+        }
+        System.out.println("FISHING_OPEN_TRACE\n" + trace);
         try {
             context.waitForScreen(FishingRodScreen.class);
         } catch (AssertionError timeout) {
-            String state = context.computeOnClient(client -> "screen=" + client.gui.screen() + " hit=" + client.hitResult
-                    + " y=" + client.player.getY() + " platformY=" + platformFeet.getY()
-                    + " pitch=" + client.player.getXRot() + " mainHand=" + client.player.getMainHandItem().getItem()
-                    + " challenge=" + MoreMinecraftsClient.fishingChallengeActive());
-            throw new AssertionError("The left-click did not open the fishing screen: " + state, timeout);
+            throw new AssertionError("The left-click did not open the fishing screen:\n" + trace, timeout);
         }
         context.waitTicks(2);
     }
