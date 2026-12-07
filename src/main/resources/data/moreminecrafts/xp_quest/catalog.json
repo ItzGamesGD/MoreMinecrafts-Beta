@@ -581,7 +581,7 @@
     "kind": "counter",
     "key": "highest_enhancement_level"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -606,7 +606,7 @@
     "kind": "counter",
     "key": "custom_enchant_owned"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -789,7 +789,7 @@
      "spyglass_crafted"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "mining",
    "layer": "ADDED",
@@ -1274,7 +1274,7 @@
     "kind": "counter",
     "key": "highest_enhancement_level"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1299,7 +1299,7 @@
     "kind": "counter",
     "key": "enchantments_with_bookshelves"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1453,7 +1453,7 @@
     "kind": "counter",
     "key": "shock_potions_brewed"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -1493,7 +1493,7 @@
     "kind": "counter",
     "key": "blaze_rod_drops"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "dimension",
    "layer": "ADDED",
@@ -1516,7 +1516,7 @@
      "low"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "exploration",
    "layer": "ADDED",
@@ -1600,7 +1600,7 @@
     "kind": "counter",
     "key": "librarian_mending_trades"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "farming",
    "layer": "ADDED",
@@ -2845,7 +2845,7 @@
      "minecraft:oxidized_copper"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "building",
    "layer": "ADDED",
@@ -2864,7 +2864,7 @@
     "kind": "counter",
     "key": "storage_placed"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "building",
    "layer": "ADDED",
@@ -2962,7 +2962,7 @@
     "kind": "counter",
     "key": "enhance_trio_simultaneous"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "equipment",
    "layer": "ADDED",
@@ -3045,7 +3045,7 @@
     "kind": "distinct_set",
     "key": "set.archaeology_sherds"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -3068,7 +3068,7 @@
      "minecraft:pitcher_crop"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3134,7 +3134,7 @@
      "minecraft:sweet_berry_bush"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3153,7 +3153,7 @@
     "kind": "counter",
     "key": "honey_bottles_harvested"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3223,7 +3223,7 @@
      "minecraft:trial_chambers"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -4218,7 +4218,7 @@
     "kind": "distinct_set",
     "key": "set.potion_enhanced_pairs"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4258,7 +4258,7 @@
      "lingering_types_3"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4989,7 +4989,7 @@
     "kind": "counter",
     "key": "conduits_activated"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "crafting",
    "layer": "ADDED",
@@ -5296,7 +5296,7 @@
     "kind": "distinct_set",
     "key": "set.crafted_recipes"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_crafting",
    "layer": "ADDED",
@@ -5335,7 +5335,7 @@
     "kind": "counter",
     "key": "smelted_items"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_crafting",
    "layer": "ADDED",
@@ -5372,7 +5372,7 @@
     "kind": "counter",
     "key": "enhance_20_armor_simultaneous"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_equipment",
    "layer": "ADDED",
