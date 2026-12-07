@@ -42,7 +42,9 @@ public final class St05A02A03ProbeCore {
     public static final double ROLL_PROBABILITY = 0.75D;
     public static final int PLAN_SCHEMA_VERSION = 1;
 
-    public static final int DEFAULT_MAX_FLOOD_VOXELS_PER_COMPONENT = 250_000;
+    /** 2026-12-07: raised from 250_000. The 3-seed smoke (47763989605) had 9 of 10 eligible caverns hit the per-component cap;
+     * 8M exceeds the ~4.7M open voxels of a whole 3x3-region mask, so every component can be labelled completely. */
+    public static final int DEFAULT_MAX_FLOOD_VOXELS_PER_COMPONENT = 8_000_000;
     /**
      * Total deterministic flood/scan ops. 2026-12-07: raised from 2_000_000 because the 30-seed run (47748076858) measured
      * ~4.7M open voxels per 3x3-region mask, so the old cap was reached during the first components and every cavern was
@@ -227,7 +229,8 @@ public final class St05A02A03ProbeCore {
             WilsonInterval wilsonRollRate,
             WilsonInterval wilsonFinalPlacementRate,
             WilsonInterval wilsonFitRate,
-            List<CavernDecision> decisions
+            List<CavernDecision> decisions,
+            Map<String, Object> telemetry
     ) {
         public Map<String, Object> toMap() {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -271,6 +274,7 @@ public final class St05A02A03ProbeCore {
                 decList.add(row);
             }
             m.put("decisions", decList);
+            m.put("telemetry", telemetry);
             return m;
         }
     }
@@ -700,7 +704,8 @@ public final class St05A02A03ProbeCore {
                 wilson95(winningRolls, rollsDrawn),
                 wilson95(finalPlannedPlacements, eligibleCaverns),
                 wilson95(fitEligibleCaverns, eligibleCaverns),
-                List.copyOf(finalDecisions)
+                List.copyOf(finalDecisions),
+                componentTelemetry(components, mask, ownedBounds, budget, finalDecisions)
         );
     }
 
@@ -714,6 +719,50 @@ public final class St05A02A03ProbeCore {
             boolean initiallyUnresolved,
             String unresolvedReason
     ) {
+    }
+
+    /**
+     * Measurement-only telemetry (2026-12-07). Not part of any decision or hash: size distribution of owned components,
+     * how many touch the XZ observation frontier, how many are clipped by the fixed Y window, and decision reason counts.
+     */
+    private static Map<String, Object> componentTelemetry(
+            List<CavernComponent> components, VoxelMask mask, int[] ownedBounds, DeterministicBudget budget,
+            List<CavernDecision> decisions) {
+        long[] edges = {1_000L, 10_000L, 100_000L, 250_000L, 1_000_000L, Long.MAX_VALUE};
+        String[] names = {"lt_1k", "1k_10k", "10k_100k", "100k_250k", "250k_1m", "ge_1m"};
+        Map<String, Object> hist = new LinkedHashMap<>();
+        for (String n : names) hist.put(n, 0);
+        int owned = 0, frontier = 0, yClipped = 0, exhausted = 0, largeFrontier = 0;
+        long maxVoxels = 0, ownedVoxels = 0;
+        int yTop = mask.yMin() + mask.heightY() - 1;
+        for (CavernComponent c : components) {
+            if (!isOwned(c.anchorX(), c.anchorZ(), ownedBounds)) continue;
+            owned++;
+            ownedVoxels += c.voxelCount();
+            maxVoxels = Math.max(maxVoxels, c.voxelCount());
+            for (int i = 0; i < edges.length; i++) {
+                if (c.voxelCount() < edges[i]) { hist.put(names[i], (Integer) hist.get(names[i]) + 1); break; }
+            }
+            if (c.touchesFrontier()) frontier++;
+            if (c.minY() <= mask.yMin() || c.maxY() >= yTop) yClipped++;
+            if (c.budgetExhausted()) exhausted++;
+            if (c.touchesFrontier() && c.voxelCount() >= 250_000) largeFrontier++;
+        }
+        Map<String, Object> reasons = new java.util.TreeMap<>();
+        for (CavernDecision d : decisions) reasons.merge(d.status() + "/" + d.reason(), 1, (a, b) -> (Integer) a + (Integer) b);
+        Map<String, Object> t = new LinkedHashMap<>();
+        t.put("owned_components", owned);
+        t.put("owned_component_voxels", ownedVoxels);
+        t.put("max_component_voxels", maxVoxels);
+        t.put("component_size_histogram", hist);
+        t.put("frontier_touching_components", frontier);
+        t.put("large_frontier_components_ge_250k", largeFrontier);
+        t.put("y_window_clipped_components", yClipped);
+        t.put("component_budget_exhausted", exhausted);
+        t.put("max_flood_voxels_per_component", budget.maxFloodVoxelsPerComponent());
+        t.put("max_total_ops", budget.maxTotalOps());
+        t.put("decision_reason_counts", reasons);
+        return t;
     }
 
     private static boolean isOwned(int wx, int wz, int[] ownedBounds) {
