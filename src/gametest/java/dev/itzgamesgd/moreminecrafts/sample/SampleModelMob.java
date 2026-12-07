@@ -4,7 +4,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 
-/** Inert model-preview entity: vanilla default attributes, no AI, never saved. Validation only. */
+/** Inert model-preview entity: vanilla default attributes, no AI, persistent so far chunks keep it. Validation only. */
 public final class SampleModelMob extends Mob {
     public SampleModelMob(EntityType<? extends Mob> type, Level level) {
         super(type, level);

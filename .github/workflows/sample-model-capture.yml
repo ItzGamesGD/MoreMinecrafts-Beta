@@ -69,8 +69,17 @@ jobs:
             ./gradlew runClientGameTest --args="--width 1920 --height 1080" --no-daemon --max-workers=2 2>&1 | tee build/sample-model-capture/client.log
           '
           grep -q SAMPLE_MODEL_CAPTURE_COMPLETE build/sample-model-capture/client.log
-          find . -path '*/screenshots/*sample-*.png' -exec cp {} build/sample-model-capture/ \;
-          test "$(find build/sample-model-capture -name 'sample-*.png' | wc -l)" -eq 24
+      - name: Collect screenshots
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/sample-model-capture
+          find build -path '*/screenshots/*sample-*.png' -exec cp {} build/sample-model-capture/ \;
+          echo "screenshots: $(find build/sample-model-capture -name '*sample-*.png' | wc -l)"
+      - name: Require all 24 screenshots
+        shell: bash
+        run: test "$(find build/sample-model-capture -name '*sample-*.png' | wc -l)" -eq 24
       - name: Upload captures and diagnostics
         if: always()
         uses: actions/upload-artifact@v4

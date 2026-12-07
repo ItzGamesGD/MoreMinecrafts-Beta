@@ -27,7 +27,7 @@ public final class SampleModelRegistry implements ModInitializer {
             ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, ModIds.id(entry.key()));
             EntityType<SampleModelMob> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
                     EntityType.Builder.<SampleModelMob>of(SampleModelMob::new, MobCategory.MISC)
-                            .sized(entry.width(), entry.height()).noSave().clientTrackingRange(16).build(key));
+                            .sized(entry.width(), entry.height()).clientTrackingRange(16).build(key));
             FabricDefaultAttributeRegistry.register(type, Mob.createMobAttributes());
             TYPES.add(type);
         }
