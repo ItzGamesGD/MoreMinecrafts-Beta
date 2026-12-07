@@ -66,12 +66,14 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
         Properties properties = new Properties();
         properties.setProperty("online-mode", "false");
         properties.setProperty("level-seed", Long.toString(seed));
+        properties.setProperty("level-type", "minecraft:normal");
         properties.setProperty("generate-structures", "true");
         properties.setProperty("spawn-protection", "0");
         properties.setProperty("spawn-monsters", "false");
         properties.setProperty("view-distance", "12");
         properties.setProperty("simulation-distance", "6");
-        try (TestDedicatedServerContext server = context.worldBuilder().createServer(properties);
+        try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
+                .adjustSettings(settings -> settings.setSeed(Long.toString(seed))).createServer(properties);
              TestDedicatedServerConnection connection = server.connect()) {
             context.waitFor(c -> c.player != null && c.level != null);
             context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(12); });
