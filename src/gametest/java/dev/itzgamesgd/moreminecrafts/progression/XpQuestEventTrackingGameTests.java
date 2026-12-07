@@ -684,6 +684,12 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
             case "counter" -> s.with("quest.counter." + t.key(), amount * t.divisor())
                     .with(XpQuestHooks.baselineKey(t.seedCondition() == null ? "unused" : t.seedCondition()), 0);
             case "counter_sum" -> s.with("quest.counter." + t.entries().get(0), amount);
+            case "knowledge_seen" -> {
+                for (int i = 0; i < amount; i++)
+                    s = s.with(KnowledgeConditionSemantics.distinctObservationKey(t.key(),
+                            t.entries().isEmpty() ? "test_" + i : t.entries().get(i)), 1);
+                yield s;
+            }
             case "placement" -> s.with("quest.counter." + XpQuestHooks.BLOCKS_PLACED, amount)
                     .with(XpQuestHooks.baselineKey(XpQuestHooks.BLOCK_ITEMS_USED_BASELINE), 0);
             case "distinct_set" -> {
