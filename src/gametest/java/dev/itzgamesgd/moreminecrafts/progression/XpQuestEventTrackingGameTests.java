@@ -420,7 +420,10 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
             if (t.kind().equals("stat_crafted_distinct"))
                 for (String id : t.entries())
                     ctx.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.parse(id)), spec.id() + " crafts a real item " + id);
-            if (t.kind().equals("distinct_set") || t.kind().equals("distinct_groups"))
+            // The height-extremes set stores two fixed observation labels written by XpQuestHooks, not registry ids.
+            if (t.kind().equals("distinct_set") && t.key().equals(XpQuestHooks.HEIGHT_EXTREMES_SET))
+                ctx.assertTrue(t.entries().equals(List.of("high", "low")), spec.id() + " lists exactly the high and low labels the hook writes");
+            else if (t.kind().equals("distinct_set") || t.kind().equals("distinct_groups"))
                 for (String group : t.entries())
                     for (String id : group.split("\\|"))
                         ctx.assertTrue(t.key().equals("set.structure_types_entered") || t.key().equals("set.explorer_maps")
@@ -684,6 +687,12 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
             case "counter" -> s.with("quest.counter." + t.key(), amount * t.divisor())
                     .with(XpQuestHooks.baselineKey(t.seedCondition() == null ? "unused" : t.seedCondition()), 0);
             case "counter_sum" -> s.with("quest.counter." + t.entries().get(0), amount);
+            case "knowledge_seen" -> {
+                for (int i = 0; i < amount; i++)
+                    s = s.with(KnowledgeConditionSemantics.distinctObservationKey(t.key(),
+                            t.entries().isEmpty() ? "test_" + i : t.entries().get(i)), 1);
+                yield s;
+            }
             case "placement" -> s.with("quest.counter." + XpQuestHooks.BLOCKS_PLACED, amount)
                     .with(XpQuestHooks.baselineKey(XpQuestHooks.BLOCK_ITEMS_USED_BASELINE), 0);
             case "distinct_set" -> {

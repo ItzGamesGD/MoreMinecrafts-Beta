@@ -232,6 +232,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         approved.addAll(EVENT_IDS);
         approved.addAll(V2_CH4_REGISTERED);
+        approved.addAll(V2_CH12_REGISTERED);
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
         assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()
                 .filter(id -> !approved.contains(id)).toList());
@@ -370,6 +371,12 @@ final class XpQuestCatalogDataTest {
             "xpq.bld.copper_ages", "xpq.bld.storage_50", "xpq.eqp.enhance_trio", "xpq.exp.biomes_25", "xpq.exp.explorer_maps",
             "xpq.exp.rare_biomes", "xpq.exp.ride_10k", "xpq.exp.sherds_15", "xpq.frm.ancient_harvest", "xpq.frm.harvest_all_crops",
             "xpq.frm.honey_32");
+    /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
+    static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
+            "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",
+            "xpq.alc.effects_8", "xpq.alc.ingredients_5", "xpq.alc.shock_potion", "xpq.cft.enchant_table_15", "xpq.dim.blaze_rods_32",
+            "xpq.eqp.enhance_10", "xpq.exp.height_extremes", "xpq.frm.barter_20", "xpq.frm.mending_book", "xpq.grw.first_t2",
+            "xpq.grw.knowledge_20", "xpq.grw.seven_roots");
 
     static final java.util.Set<String> EVENT_IDS = java.util.Set.of("xpq.evt.elite_1", "xpq.evt.elite_4", "xpq.evt.elite_6");
 
