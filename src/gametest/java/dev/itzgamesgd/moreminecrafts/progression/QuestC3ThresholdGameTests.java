@@ -158,7 +158,9 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                 for (int i = 0; i < amount; i++) s = s.with("research." + nodes.get(i).id(), 1);
             }
             case "knowledge_count" -> {
-                var entries = KnowledgeCatalog.entries();
+                // The "resolved" tracker counts only resolved entries, so the injector must too.
+                var entries = KnowledgeCatalog.entries().stream()
+                        .filter(e -> !"resolved".equals(t.key()) || !e.unresolved()).toList();
                 for (int i = 0; i < amount; i++) s = s.with("knowledge." + entries.get(i).number(), 1);
             }
             default -> throw new IllegalStateException("No injector for " + t.kind());

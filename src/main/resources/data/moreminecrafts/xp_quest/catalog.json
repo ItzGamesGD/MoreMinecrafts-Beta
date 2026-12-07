@@ -5045,7 +5045,7 @@
     "key": "biomes_visited",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",
@@ -5493,7 +5493,7 @@
     "kind": "knowledge_count",
     "key": "resolved"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_growth",
    "layer": "ADDED",
