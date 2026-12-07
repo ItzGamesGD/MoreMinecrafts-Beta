@@ -68,10 +68,10 @@ jobs:
   probe:
     needs: config
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 15
       matrix:
         seed: ${{ fromJSON(needs.config.outputs.seeds_json) }}
     steps:
@@ -97,6 +97,7 @@ jobs:
         env:
           SEED: ${{ matrix.seed }}
           REGION_RADIUS: ${{ inputs.region_radius }}
+          PROBE_TIMEOUT: "3600"
           MIN_SEPARATION: ${{ inputs.min_separation }}
         run: |
           set -euo pipefail
