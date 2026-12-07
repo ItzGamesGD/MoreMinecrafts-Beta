@@ -21,6 +21,11 @@ on:
         required: true
         default: "1"
         type: string
+      profiles:
+        description: "Q09 measurement profiles to run, comma separated (A = current design values, B/C = relaxation candidates; measurement only)"
+        required: true
+        default: "A"
+        type: string
       min_separation:
         description: "Locked minimum arena-center XZ separation in blocks (must be >= 256; never relaxed)"
         required: true
@@ -32,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      seeds_json: ${{ steps.config.outputs.seeds_json }}
+      matrix_json: ${{ steps.config.outputs.matrix_json }}
     steps:
       - name: Validate inputs and build seed list
         id: config
@@ -42,6 +47,7 @@ jobs:
           INPUT_SEEDS: ${{ inputs.seeds }}
           INPUT_REGION_RADIUS: ${{ inputs.region_radius }}
           INPUT_MIN_SEPARATION: ${{ inputs.min_separation }}
+          INPUT_PROFILES: ${{ inputs.profiles }}
         run: |
           set -euo pipefail
           if ! [[ "$INPUT_MIN_SEPARATION" =~ ^[0-9]+$ ]] || [ "$INPUT_MIN_SEPARATION" -lt 256 ]; then
@@ -61,9 +67,9 @@ jobs:
             fi
             SEEDS_CSV="$(python3 -c 'import sys; n=int(sys.argv[1]); print(",".join(str(7001 + i) for i in range(n)))' "$INPUT_SEED_COUNT")"
           fi
-          SEEDS_JSON="$(python3 -c 'import json,sys; print(json.dumps([x.strip() for x in sys.argv[1].split(",") if x.strip()]))' "$SEEDS_CSV")"
-          echo "seeds_json=$SEEDS_JSON" >> "$GITHUB_OUTPUT"
-          echo "Resolved seeds: $SEEDS_JSON"
+          MATRIX_JSON="$(python3 -c 'import json,sys; seeds=[x.strip() for x in sys.argv[1].split(",") if x.strip()]; profiles=[x.strip().upper() for x in sys.argv[2].split(",") if x.strip()]; bad=[p for p in profiles if p not in ("A","B","C")]; (not bad and profiles and seeds and len(seeds)*len(profiles)<=120) or sys.exit("ERROR: profiles must be a non-empty subset of A,B,C; seeds non-empty; at most 120 jobs (bad=%s)" % bad); print(json.dumps([{"profile": p, "seed": s} for p in profiles for s in seeds]))' "$SEEDS_CSV" "$INPUT_PROFILES")"
+          echo "matrix_json=$MATRIX_JSON" >> "$GITHUB_OUTPUT"
+          echo "Resolved matrix: $MATRIX_JSON"
 
   probe:
     needs: config
@@ -73,7 +79,7 @@ jobs:
       fail-fast: false
       max-parallel: 15
       matrix:
-        seed: ${{ fromJSON(needs.config.outputs.seeds_json) }}
+        include: ${{ fromJSON(needs.config.outputs.matrix_json) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -96,6 +102,7 @@ jobs:
         shell: bash
         env:
           SEED: ${{ matrix.seed }}
+          PROFILE: ${{ matrix.profile }}
           REGION_RADIUS: ${{ inputs.region_radius }}
           PROBE_TIMEOUT: "3600"
           MIN_SEPARATION: ${{ inputs.min_separation }}
@@ -107,10 +114,10 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: st05-a02-a03-probe-seed-${{ matrix.seed }}
+          name: st05-a02-a03-probe-seed-${{ matrix.profile }}-${{ matrix.seed }}
           path: |
-            build/st05-a02-a03-probe/results/${{ matrix.seed }}/**
-            build/st05-a02-a03-probe/logs/${{ matrix.seed }}-*.log
+            build/st05-a02-a03-probe/results/${{ matrix.profile }}/${{ matrix.seed }}/**
+            build/st05-a02-a03-probe/logs/${{ matrix.profile }}/${{ matrix.seed }}-*.log
           if-no-files-found: warn
           retention-days: 30
 
@@ -136,8 +143,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/st05-a02-a03-probe/aggregate_probe_results.py build/st05-a02-a03-probe/results
-          cat build/st05-a02-a03-probe/results/report.md >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          for pdir in build/st05-a02-a03-probe/results/*/; do
+            profile="$(basename "$pdir")"
+            echo "## Q09 profile $profile" >> "$GITHUB_STEP_SUMMARY"
+            python3 tools/st05-a02-a03-probe/aggregate_probe_results.py "$pdir" || status=1
+            cat "$pdir/report.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+          python3 tools/st05-a02-a03-probe/compare_profiles.py build/st05-a02-a03-probe/results | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
       - name: Upload ST-05 A02/A03 probe evidence artifacts
         uses: actions/upload-artifact@v4
@@ -145,9 +159,10 @@ jobs:
         with:
           name: st05-a02-a03-probe-evidence
           path: |
-            build/st05-a02-a03-probe/results/summary.json
-            build/st05-a02-a03-probe/results/report.md
+            build/st05-a02-a03-probe/results/profile_comparison.md
+            build/st05-a02-a03-probe/results/*/summary.json
+            build/st05-a02-a03-probe/results/*/report.md
             build/st05-a02-a03-probe/results/**/*.json
-            build/st05-a02-a03-probe/logs/*.log
+            build/st05-a02-a03-probe/logs/**/*.log
           if-no-files-found: error
           retention-days: 30

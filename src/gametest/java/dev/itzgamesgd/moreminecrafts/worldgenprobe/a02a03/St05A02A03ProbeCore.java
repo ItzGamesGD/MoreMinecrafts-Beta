@@ -59,6 +59,29 @@ public final class St05A02A03ProbeCore {
     private static final double WILSON_Z_95 = 1.959963984540054D;
     private static final Gson CANONICAL_GSON = new GsonBuilder().disableHtmlEscaping().create();
 
+    /**
+     * Q09 qualification + observed Y window profile. MEASUREMENT ONLY (2026-12-07): profile A is the current design
+     * value set; B and C are relaxation candidates measured side by side. Choosing any of them as a rule is an owner decision.
+     */
+    public record Q09Profile(String name, int chamberMinWidth, int chamberMinHeight, int minConnectedSpan, int yMin, int yMax) {
+        public static final Q09Profile A = new Q09Profile("A", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX);
+        public static final Q09Profile B = new Q09Profile("B", 24, 14, 48, Y_MIN, Y_MAX);
+        public static final Q09Profile C = new Q09Profile("C", 24, 14, 48, -56, 16);
+
+        public int yHeight() {
+            return yMax - yMin;
+        }
+
+        public static Q09Profile byName(String name) {
+            return switch (name == null ? "A" : name.trim().toUpperCase(java.util.Locale.ROOT)) {
+                case "A" -> A;
+                case "B" -> B;
+                case "C" -> C;
+                default -> throw new IllegalArgumentException("Unknown Q09 profile: " + name + " (expected A, B or C)");
+            };
+        }
+    }
+
     public record DeterministicBudget(
             int maxFloodVoxelsPerComponent,
             int maxTotalOps,
@@ -393,6 +416,18 @@ public final class St05A02A03ProbeCore {
             int minSeparationBlocks,
             DeterministicBudget budget
     ) {
+        return evaluateA02(mask, seed, dimension, ownedBounds, minSeparationBlocks, budget, Q09Profile.A);
+    }
+
+    public static A02EvaluationResult evaluateA02(
+            VoxelMask mask,
+            long seed,
+            String dimension,
+            int[] ownedBounds,
+            int minSeparationBlocks,
+            DeterministicBudget budget,
+            Q09Profile profile
+    ) {
         if (minSeparationBlocks < MIN_SEPARATION_FLOOR) {
             throw new IllegalArgumentException(
                     "Minimum separation must never be relaxed below " + MIN_SEPARATION_FLOOR
@@ -522,7 +557,7 @@ public final class St05A02A03ProbeCore {
                 ));
                 continue;
             }
-            if (!qualifiesQ09(mask, labels, label, comp)) {
+            if (!qualifiesQ09(mask, labels, label, comp, profile)) {
                 continue;
             }
             eligibleCaverns++;
@@ -705,7 +740,7 @@ public final class St05A02A03ProbeCore {
                 wilson95(finalPlannedPlacements, eligibleCaverns),
                 wilson95(fitEligibleCaverns, eligibleCaverns),
                 List.copyOf(finalDecisions),
-                componentTelemetry(components, mask, ownedBounds, budget, finalDecisions)
+                componentTelemetry(components, mask, ownedBounds, budget, finalDecisions, profile)
         );
     }
 
@@ -727,7 +762,7 @@ public final class St05A02A03ProbeCore {
      */
     private static Map<String, Object> componentTelemetry(
             List<CavernComponent> components, VoxelMask mask, int[] ownedBounds, DeterministicBudget budget,
-            List<CavernDecision> decisions) {
+            List<CavernDecision> decisions, Q09Profile profile) {
         long[] edges = {1_000L, 10_000L, 100_000L, 250_000L, 1_000_000L, Long.MAX_VALUE};
         String[] names = {"lt_1k", "1k_10k", "10k_100k", "100k_250k", "250k_1m", "ge_1m"};
         Map<String, Object> hist = new LinkedHashMap<>();
@@ -751,6 +786,11 @@ public final class St05A02A03ProbeCore {
         Map<String, Object> reasons = new java.util.TreeMap<>();
         for (CavernDecision d : decisions) reasons.merge(d.status() + "/" + d.reason(), 1, (a, b) -> (Integer) a + (Integer) b);
         Map<String, Object> t = new LinkedHashMap<>();
+        t.put("q09_profile", profile.name());
+        t.put("q09_chamber_min_width", profile.chamberMinWidth());
+        t.put("q09_chamber_min_height", profile.chamberMinHeight());
+        t.put("q09_min_connected_span", profile.minConnectedSpan());
+        t.put("y_window", List.of(profile.yMin(), profile.yMax()));
         t.put("owned_components", owned);
         t.put("owned_component_voxels", ownedVoxels);
         t.put("max_component_voxels", maxVoxels);
@@ -800,10 +840,12 @@ public final class St05A02A03ProbeCore {
      * Q09 qualification proxy: representative open chamber width >= 32, height >= 18,
      * and connected horizontal span >= 64. Pure function of the deterministic mask.
      */
-    private static boolean qualifiesQ09(VoxelMask mask, int[] labels, int label, CavernComponent comp) {
-        if (comp.spanX() < CHAMBER_MIN_WIDTH || comp.spanZ() < CHAMBER_MIN_WIDTH) return false;
-        if (comp.spanY() < CHAMBER_MIN_HEIGHT) return false;
-        if (comp.maxHorizontalSpan() < MIN_CONNECTED_SPAN) return false;
+    private static boolean qualifiesQ09(VoxelMask mask, int[] labels, int label, CavernComponent comp, Q09Profile profile) {
+        final int minW = profile.chamberMinWidth();
+        final int minH = profile.chamberMinHeight();
+        if (comp.spanX() < minW || comp.spanZ() < minW) return false;
+        if (comp.spanY() < minH) return false;
+        if (comp.maxHorizontalSpan() < profile.minConnectedSpan()) return false;
         // Verify at least one 32x32 XZ footprint of columns with vertical run >= 18 open voxels in this component
         int lx0 = comp.minX() - mask.originX();
         int lx1 = comp.maxX() - mask.originX() + 1;
@@ -818,7 +860,7 @@ public final class St05A02A03ProbeCore {
                 boolean tallEnough = false;
                 for (int y = 0; y < mask.heightY(); y++) {
                     if (labels[mask.index(lx0 + x, lz0 + z, y)] == label) {
-                        if (++run >= CHAMBER_MIN_HEIGHT) {
+                        if (++run >= minH) {
                             tallEnough = true;
                             break;
                         }
@@ -832,13 +874,13 @@ public final class St05A02A03ProbeCore {
                         - sat[x * (wz + 1) + z];
             }
         }
-        for (int x = 0; x + CHAMBER_MIN_WIDTH <= wx; x++) {
-            for (int z = 0; z + CHAMBER_MIN_WIDTH <= wz; z++) {
-                int sum = sat[(x + CHAMBER_MIN_WIDTH) * (wz + 1) + (z + CHAMBER_MIN_WIDTH)]
-                        - sat[x * (wz + 1) + (z + CHAMBER_MIN_WIDTH)]
-                        - sat[(x + CHAMBER_MIN_WIDTH) * (wz + 1) + z]
+        for (int x = 0; x + minW <= wx; x++) {
+            for (int z = 0; z + minW <= wz; z++) {
+                int sum = sat[(x + minW) * (wz + 1) + (z + minW)]
+                        - sat[x * (wz + 1) + (z + minW)]
+                        - sat[(x + minW) * (wz + 1) + z]
                         + sat[x * (wz + 1) + z];
-                if (sum == CHAMBER_MIN_WIDTH * CHAMBER_MIN_WIDTH) {
+                if (sum == minW * minW) {
                     return true;
                 }
             }
