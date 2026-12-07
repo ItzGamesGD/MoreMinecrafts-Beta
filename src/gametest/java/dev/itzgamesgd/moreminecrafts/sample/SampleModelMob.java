@@ -9,7 +9,6 @@ public final class SampleModelMob extends Mob {
     public SampleModelMob(EntityType<? extends Mob> type, Level level) {
         super(type, level);
         setNoAi(true);
-        setInvulnerable(true);
         setPersistenceRequired();
     }
 }

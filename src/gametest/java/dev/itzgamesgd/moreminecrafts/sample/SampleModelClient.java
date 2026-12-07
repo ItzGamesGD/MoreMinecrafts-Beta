@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 /** Static (unanimated) renderer for the preview entities, using the production bone-model loader. Validation only. */
 public final class SampleModelClient implements ClientModInitializer {
     @Override
-    public void onInitialize() {
+    public void onInitializeClient() {
         for (int i = 0; i < SampleModelRegistry.TYPES.size(); i++) {
             String key = SampleModelRegistry.ENTRIES.get(i).key();
             EntityRendererRegistry.register(SampleModelRegistry.TYPES.get(i), ctx -> new Renderer(ctx, key));
