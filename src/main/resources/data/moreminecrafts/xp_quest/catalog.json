@@ -5045,7 +5045,7 @@
     "key": "biomes_visited",
     "entries": []
    },
-   "registered": true,
+   "registered": false,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",
@@ -5115,7 +5115,7 @@
     ],
     "divisor": 100
    },
-   "registered": true,
+   "registered": false,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",

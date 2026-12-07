@@ -367,8 +367,8 @@ final class XpQuestCatalogDataTest {
     /** Elite event quests are incorporated into the owner-approved 288-quest ledger as ch6 ADDED quests (+1,500 XP). */
     /** Chapter 6 connected v2 quests registered with injector coverage (fishing, VERIFY, source-blocked, research-value and knowledge_complete excluded). */
     static final java.util.Set<String> V2_CH6_REGISTERED = java.util.Set.of(
-            "xpq.cft.conduit", "xpq.cft.recipes_200", "xpq.cft.smelt_1000", "xpq.eqp.enhance_20_armor", "xpq.exp.biomes_40",
-            "xpq.exp.sail_20k", "xpq.exp.travel_250k", "xpq.frm.breed_200", "xpq.frm.trades_200", "xpq.grw.discipline_complete",
+            "xpq.cft.conduit", "xpq.cft.recipes_200", "xpq.cft.smelt_1000", "xpq.eqp.enhance_20_armor",
+            "xpq.exp.travel_250k", "xpq.frm.breed_200", "xpq.frm.trades_200", "xpq.grw.discipline_complete",
             "xpq.grw.research_50", "xpq.grw.t3_5", "xpq.min.stone_10000");
 
     static final java.util.Set<String> EVENT_IDS = java.util.Set.of("xpq.evt.elite_1", "xpq.evt.elite_4", "xpq.evt.elite_6");
