@@ -250,8 +250,8 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
             int below = spec.tracker().kind().equals("research_value") ? largestReachableBelow(spec.target()) : spec.target() - 1 - base;
             inject(player, spec, below);
             ResearchProgressState partial = XpQuestTracking.reconcile(player, KnowledgeRuntime.state(player), one);
-            if (partial.questComplete(spec.id()) || partial.questProgress(spec.id()) != below)
-                failures.add(spec.id() + " below target: progress " + partial.questProgress(spec.id()) + " expected " + below);
+            if (partial.questComplete(spec.id()) || partial.questProgress(spec.id()) != below + base)
+                failures.add(spec.id() + " below target: progress " + partial.questProgress(spec.id()) + " expected " + (below + base));
             inject(player, spec, spec.target() - base);
             ResearchProgressState full = XpQuestTracking.reconcile(player, KnowledgeRuntime.state(player), one);
             if (!full.questComplete(spec.id())) failures.add(spec.id() + " not complete at target");
