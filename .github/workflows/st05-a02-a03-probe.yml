@@ -28,25 +28,12 @@ on:
         type: string
 
 jobs:
-  st05-a02-a03-probe:
+  config:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-
+    timeout-minutes: 5
+    outputs:
+      seeds_json: ${{ steps.config.outputs.seeds_json }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Set up Java 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "25"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Validate inputs and build seed list
         id: config
         shell: bash
@@ -65,7 +52,6 @@ jobs:
             echo "ERROR: region_radius must be a non-negative integer." >&2
             exit 2
           fi
-
           if [ -n "$INPUT_SEEDS" ]; then
             SEEDS_CSV="$INPUT_SEEDS"
           else
@@ -75,22 +61,76 @@ jobs:
             fi
             SEEDS_CSV="$(python3 -c 'import sys; n=int(sys.argv[1]); print(",".join(str(7001 + i) for i in range(n)))' "$INPUT_SEED_COUNT")"
           fi
+          SEEDS_JSON="$(python3 -c 'import json,sys; print(json.dumps([x.strip() for x in sys.argv[1].split(",") if x.strip()]))' "$SEEDS_CSV")"
+          echo "seeds_json=$SEEDS_JSON" >> "$GITHUB_OUTPUT"
+          echo "Resolved seeds: $SEEDS_JSON"
 
-          echo "seeds_csv=$SEEDS_CSV" >> "$GITHUB_OUTPUT"
-          echo "Resolved seeds: $SEEDS_CSV"
+  probe:
+    needs: config
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        seed: ${{ fromJSON(needs.config.outputs.seeds_json) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Compile gametest probe classes
         run: ./gradlew --no-daemon compileGametestJava
 
-      - name: Execute isolated ST-05 A02/A03 probe across seeds
+      - name: Execute isolated ST-05 A02/A03 probe for one seed
         shell: bash
         env:
-          SEEDS_CSV: ${{ steps.config.outputs.seeds_csv }}
+          SEED: ${{ matrix.seed }}
           REGION_RADIUS: ${{ inputs.region_radius }}
+          PROBE_TIMEOUT: "3600"
           MIN_SEPARATION: ${{ inputs.min_separation }}
         run: |
           set -euo pipefail
-          bash tools/st05-a02-a03-probe/run_a02_a03_probe.sh "$SEEDS_CSV" "$REGION_RADIUS" "$MIN_SEPARATION"
+          bash tools/st05-a02-a03-probe/run_a02_a03_probe.sh "$SEED" "$REGION_RADIUS" "$MIN_SEPARATION"
+
+      - name: Upload per-seed evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st05-a02-a03-probe-seed-${{ matrix.seed }}
+          path: |
+            build/st05-a02-a03-probe/results/${{ matrix.seed }}/**
+            build/st05-a02-a03-probe/logs/${{ matrix.seed }}-*.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  aggregate:
+    needs: probe
+    if: always() && needs.config.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download per-seed evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: st05-a02-a03-probe-seed-*
+          merge-multiple: true
+          path: build/st05-a02-a03-probe
 
       - name: Aggregate results and evaluate G1-G7 gates
         shell: bash
