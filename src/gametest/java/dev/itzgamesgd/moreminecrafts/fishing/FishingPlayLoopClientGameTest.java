@@ -50,6 +50,8 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
     private static final int REEL_INVENTORY_SLOT = 9;
     private static final int CRANKBAIT_INVENTORY_SLOT = 10;
     private static final int MINNOW_INVENTORY_SLOT = 11;
+    /** Standing position on the pool platform, set by the fixture and reused after the loop. */
+    private static volatile BlockPos platformFeet;
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -114,7 +116,9 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
 
             // 7. The equipment screen reopens with the same modules after the loop.
             context.waitTicks(20);
-            // Look back at the sky, the same crosshair the first opening used (the casting pitch points at the water).
+            // Stand the player back on the platform and look at the sky, the same state the first opening used.
+            returnToPlatform(server);
+            context.waitFor(client -> client.player.getY() == platformFeet.getY());
             context.runOnClient(client -> client.player.setXRot(-90f));
             context.waitTicks(2);
             openEquipmentScreen(context);
@@ -172,6 +176,7 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             player.getInventory().setItem(CRANKBAIT_INVENTORY_SLOT, new ItemStack(ModItems.equipmentItem(FishingEquipmentFamily.CRANKBAIT, 3)));
             player.getInventory().setItem(MINNOW_INVENTORY_SLOT, new ItemStack(ModItems.equipmentItem(FishingEquipmentFamily.MINNOW, 3)));
             BlockPos platform = buildPool(player.level(), player.blockPosition());
+            platformFeet = platform;
             player.teleportTo(player.level(), platform.getX() + 0.5D, platform.getY(), platform.getZ() + 0.5D,
                     java.util.Set.<Relative>of(), player.getYRot(), player.getXRot(), true);
             player.inventoryMenu.broadcastChanges();
@@ -227,11 +232,21 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             context.waitForScreen(FishingRodScreen.class);
         } catch (AssertionError timeout) {
             String state = context.computeOnClient(client -> "screen=" + client.gui.screen() + " hit=" + client.hitResult
+                    + " y=" + client.player.getY() + " platformY=" + platformFeet.getY()
                     + " pitch=" + client.player.getXRot() + " mainHand=" + client.player.getMainHandItem().getItem()
                     + " challenge=" + MoreMinecraftsClient.fishingChallengeActive());
             throw new AssertionError("The left-click did not open the fishing screen: " + state, timeout);
         }
         context.waitTicks(2);
+    }
+
+    private static void returnToPlatform(TestDedicatedServerContext server) {
+        server.runOnServer(minecraftServer -> {
+            ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+            BlockPos feet = platformFeet;
+            player.teleportTo(player.level(), feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D,
+                    java.util.Set.<Relative>of(), player.getYRot(), -90f, true);
+        });
     }
 
     private static void closeScreen(ClientGameTestContext context) {
