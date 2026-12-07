@@ -263,7 +263,11 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
     }
 
     private static void closeScreen(ClientGameTestContext context) {
-        context.runOnClient(client -> client.gui.setScreen(null));
+        // onClose() sends the container-close packet, so the server's open menu is released; setScreen(null) alone leaves it open.
+        context.runOnClient(client -> {
+            if (client.gui.screen() != null) client.gui.screen().onClose();
+            else client.gui.setScreen(null);
+        });
         context.waitForScreen(null);
         context.waitTicks(2);
     }
