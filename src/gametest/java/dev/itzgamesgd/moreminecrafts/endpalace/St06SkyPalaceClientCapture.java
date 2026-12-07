@@ -38,12 +38,12 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
     private record View(String name, double x, double y, double z, double tx, double ty, double tz) {}
 
     private static final List<View> VIEWS = List.of(
-            new View("exterior-south-oblique", 60, 45, 140, 0, 30, 0),
-            new View("exterior-north-oblique", -60, 45, -140, 0, 30, 0),
-            new View("exterior-east", 160, 35, -20, 0, 25, 0),
-            new View("exterior-west", -160, 35, 20, 0, 25, 0),
-            new View("aerial", -90, 160, -90, 0, 20, 0),
-            new View("island-underside-and-terrain", 100, -40, 100, 0, -10, 0),
+            new View("exterior-south-oblique", 40, 40, 95, 0, 30, 0),
+            new View("exterior-north-oblique", -40, 40, -95, 0, 30, 0),
+            new View("exterior-east", 100, 35, -10, 0, 25, 0),
+            new View("exterior-west", -100, 35, 10, 0, 25, 0),
+            new View("aerial", -60, 150, -60, 0, 20, 0),
+            new View("island-underside-and-terrain", 70, -40, 70, 0, -10, 0),
             new View("keep-interior", 0, 7, 0, 0, 9, -10),
             new View("west-tower-interior", -46, 10, -14, -46, 12, -4),
             new View("northeast-bridge", 44, 29, -38, 50, 30, -10));
@@ -70,14 +70,14 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
         properties.setProperty("generate-structures", "true");
         properties.setProperty("spawn-protection", "0");
         properties.setProperty("spawn-monsters", "false");
-        properties.setProperty("view-distance", "12");
+        properties.setProperty("view-distance", "16");
         properties.setProperty("simulation-distance", "6");
         properties.setProperty("max-tick-time", "-1");
         try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
                 .adjustSettings(settings -> settings.setSeed(Long.toString(seed))).createServer(properties);
              TestDedicatedServerConnection connection = server.connect()) {
             context.waitFor(c -> c.player != null && c.level != null);
-            context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(12); });
+            context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(16); });
             List<St06PlacementCheck.Found> found = new ArrayList<>();
             server.runOnServer(s -> {
                 ServerLevel end = s.getLevel(Level.END);
@@ -132,12 +132,23 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
         } catch (RuntimeException e) {
             reached = false;
         }
+        // Exterior views look at chunks up to ~10 chunks away: wait until the client has them, then let them render.
+        String target = "";
+        int waits = 0;
+        for (; waits < 12; waits++) {
+            connection.waitForChunksDownload();
+            connection.waitForClientboundPackets();
+            target = context.computeOnClient(c -> String.valueOf(BuiltInRegistries.BLOCK.getKey(c.level.getBlockState(look).getBlock())));
+            if (!target.equals("minecraft:void_air")) break;
+            context.waitTicks(40);
+        }
         context.waitTicks(longWait ? 160 : 40);
         connection.waitForClientboundPackets();
         context.waitTicks(10);
         cap.put("position_reached", reached);
-        cap.put("client_look_target_block", context.computeOnClient(c -> String.valueOf(
-                BuiltInRegistries.BLOCK.getKey(c.level.getBlockState(look).getBlock()))));
+        cap.put("chunk_waits", waits);
+        cap.put("client_look_target_block", target);
+        cap.put("client_look_target_loaded", context.computeOnClient(c -> c.level.getChunkSource().hasChunk(look.getX() >> 4, look.getZ() >> 4)));
         Path shot = context.takeScreenshot(name);
         try {
             Files.createDirectories(out);

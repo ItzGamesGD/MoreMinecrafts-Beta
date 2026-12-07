@@ -38,5 +38,6 @@ for c in m['captures']:
     with Image.open(out / c['file']) as im:
         assert im.size == (1280, 720), (c['file'], im.size)
     assert c['position_reached'], c
+    assert c['client_look_target_loaded'] and c['client_look_target_block'] != 'minecraft:void_air', ('client chunk not loaded', c)
 print('PASS: %d screenshots of %d natural ST-06 palaces' % (len(m['captures']), len(m['targets'])))
 PY
