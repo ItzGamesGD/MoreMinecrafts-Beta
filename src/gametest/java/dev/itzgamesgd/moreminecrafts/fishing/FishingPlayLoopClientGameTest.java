@@ -323,6 +323,7 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
     private static void startMinigameAtZone(ClientGameTestContext context, TestDedicatedServerContext server,
                                             FishingTiming.Zone zone) {
         AtomicReference<String> problem = new AtomicReference<>("");
+        AtomicReference<String> beforeRetrieve = new AtomicReference<>("");
         server.runOnServer(minecraftServer -> {
             ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
             FishingHook hook = player.fishing;
@@ -337,13 +338,16 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             } catch (ReflectiveOperationException exception) {
                 problem.set("could not set the bite: " + exception);
             }
+            beforeRetrieve.set("eligibleBeforeRetrieve=" + WaterBodyValidator.isEligible(player.level(), hook.blockPosition())
+                    + " hook=" + hook.blockPosition());
         });
         if (!problem.get().isEmpty()) throw new AssertionError(problem.get());
         context.getInput().pressMouse(SDL_MOUSE_BUTTON_RIGHT);
         try {
             context.waitFor(client -> MoreMinecraftsClient.fishingChallengeActive());
         } catch (AssertionError timeout) {
-            throw new AssertionError("The bite did not start the minigame: " + diagnose(server), timeout);
+            throw new AssertionError("The bite did not start the minigame: " + beforeRetrieve.get()
+                    + " after: " + diagnose(server), timeout);
         }
         context.waitFor(client -> zoneOf(client) == zone);
         context.getInput().pressMouse(SDL_MOUSE_BUTTON_RIGHT);
