@@ -232,6 +232,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         approved.addAll(EVENT_IDS);
         approved.addAll(V2_CH6_REGISTERED);
+        approved.addAll(V2_CH4_REGISTERED);
         approved.addAll(V2_CH5_REGISTERED);
         approved.addAll(V2_CH12_REGISTERED);
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
@@ -372,6 +373,11 @@ final class XpQuestCatalogDataTest {
             "xpq.cft.conduit", "xpq.cft.recipes_200", "xpq.cft.smelt_1000", "xpq.eqp.enhance_20_armor",
             "xpq.exp.biomes_40", "xpq.exp.travel_250k", "xpq.frm.breed_200", "xpq.frm.trades_200", "xpq.grw.discipline_complete",
             "xpq.grw.knowledge_complete", "xpq.grw.research_50", "xpq.grw.spent_50k", "xpq.grw.t3_5", "xpq.min.stone_10000");
+    /** Chapter 4 connected v2 quests registered with injector coverage in QuestC3ThresholdGameTests (fishing excluded). */
+    static final java.util.Set<String> V2_CH4_REGISTERED = java.util.Set.of(
+            "xpq.bld.copper_ages", "xpq.bld.storage_50", "xpq.eqp.enhance_trio", "xpq.exp.biomes_25", "xpq.exp.explorer_maps",
+            "xpq.exp.rare_biomes", "xpq.exp.ride_10k", "xpq.exp.sherds_15", "xpq.frm.ancient_harvest", "xpq.frm.harvest_all_crops",
+            "xpq.frm.honey_32");
     /** Chapter 5 connected v2 quests registered with injector coverage (fishing, research-value and adamantium-debris quests excluded). */
     static final java.util.Set<String> V2_CH5_REGISTERED = java.util.Set.of(
             "xpq.alc.enhanced_3", "xpq.alc.splash_lingering", "xpq.alc.types_12", "xpq.dim.ominous_vaults_3",
