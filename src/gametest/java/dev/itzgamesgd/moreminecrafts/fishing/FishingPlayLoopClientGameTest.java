@@ -22,6 +22,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -167,33 +168,45 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
             player.getInventory().setItem(REEL_INVENTORY_SLOT, new ItemStack(ModItems.equipmentItem(FishingEquipmentFamily.REEL, 3)));
             player.getInventory().setItem(CRANKBAIT_INVENTORY_SLOT, new ItemStack(ModItems.equipmentItem(FishingEquipmentFamily.CRANKBAIT, 3)));
             player.getInventory().setItem(MINNOW_INVENTORY_SLOT, new ItemStack(ModItems.equipmentItem(FishingEquipmentFamily.MINNOW, 3)));
-            buildPool(player.level(), player.blockPosition());
+            BlockPos platform = buildPool(player.level(), player.blockPosition());
+            player.teleportTo(player.level(), platform.getX() + 0.5D, platform.getY(), platform.getZ() + 0.5D,
+                    java.util.Set.<Relative>of(), player.getYRot(), player.getXRot(), true);
             player.inventoryMenu.broadcastChanges();
         });
     }
 
     /**
-     * A 21x21 walled pool west of the player. Eligibility needs 384 connected surface cells and 64 columns at least
-     * 8 deep (WaterBodyValidator), so the pool is 9 deep with stone walls to stop spreading.
+     * A 21x21 walled pool west of the player, built above the world floor. Eligibility needs 384 connected surface
+     * cells and 64 columns at least 8 deep (WaterBodyValidator), and the world floor is at minY, so the floor sits at
+     * minY, the surface at minY + 8, and the player stands on a stone platform level with the surface.
+     * Returns the player's standing position.
      */
-    private static void buildPool(Level level, BlockPos base) {
+    private static BlockPos buildPool(Level level, BlockPos base) {
         BlockState stone = Blocks.STONE.defaultBlockState();
         BlockState water = Blocks.WATER.defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
-        int floorY = base.getY() - 10;
-        int surfaceY = base.getY() - 1;
+        int floorY = level.getMinY();
+        int surfaceY = floorY + 8;
         for (int x = -23; x <= -2; x++) {
             for (int z = -11; z <= 11; z++) {
                 boolean wall = x == -23 || z == -11 || z == 11;
                 for (int y = floorY; y <= surfaceY; y++) {
-                    BlockPos pos = base.offset(x, y - base.getY(), z);
+                    BlockPos pos = new BlockPos(base.getX() + x, y, base.getZ() + z);
                     if (wall || y == floorY) level.setBlock(pos, stone, 3);
-                    else if (y <= surfaceY && z >= -10 && z <= 10 && x >= -22) level.setBlock(pos, water, 3);
-                    else level.setBlock(pos, air, 3);
+                    else level.setBlock(pos, water, 3);
                 }
-                for (int y = surfaceY + 1; y <= base.getY() + 3; y++) level.setBlock(base.offset(x, y - base.getY(), z), air, 3);
+                for (int y = surfaceY + 1; y <= surfaceY + 4; y++)
+                    level.setBlock(new BlockPos(base.getX() + x, y, base.getZ() + z), air, 3);
             }
         }
+        for (int x = -1; x <= 0; x++)
+            for (int z = -1; z <= 1; z++)
+                level.setBlock(new BlockPos(base.getX() + x, surfaceY, base.getZ() + z), stone, 3);
+        for (int y = surfaceY + 1; y <= surfaceY + 4; y++)
+            for (int x = -1; x <= 0; x++)
+                for (int z = -1; z <= 1; z++)
+                    level.setBlock(new BlockPos(base.getX() + x, y, base.getZ() + z), air, 3);
+        return new BlockPos(base.getX(), surfaceY + 1, base.getZ());
     }
 
     // ------------------------------------------------------------------ equipment screen
