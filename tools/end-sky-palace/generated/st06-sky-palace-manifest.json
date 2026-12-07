@@ -1,0 +1,297 @@
+{
+  "status": "ST-06 game asset (owner decisions 2026-12-07)",
+  "data_version": 5023,
+  "tile": 32,
+  "source_schem_sha256": "2e9e2f2193553ae8a713aa25f1b56874bc59dd0caccfecc8b669380594acf368",
+  "source_json_sha256": "baef864188d62a0eb592a7013c460d0aa43c508d434a56bf6e0507bfbe052e82",
+  "pieces": [
+    {
+      "file": "tile_00.nbt",
+      "authored_min_corner": [
+        -62,
+        -46,
+        -57
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 483,
+      "air_cells": 0,
+      "block_entities": 0,
+      "bytes": 1489,
+      "sha256": "9fcae307f4c481be901e44974715c8a7b7d6ad93f3c55383afc34b52142586ec"
+    },
+    {
+      "file": "tile_01.nbt",
+      "authored_min_corner": [
+        -62,
+        -46,
+        -25
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 26758,
+      "air_cells": 5522,
+      "block_entities": 42,
+      "bytes": 72711,
+      "sha256": "e7fdafdfb088f805c1bedb66bb7e7605e3691f3dc7151cbbe5b027d3381b2a69"
+    },
+    {
+      "file": "tile_02.nbt",
+      "authored_min_corner": [
+        -62,
+        -46,
+        7
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 3492,
+      "air_cells": 675,
+      "block_entities": 0,
+      "bytes": 10639,
+      "sha256": "8e5abb954edfc298396ae3c6aa68e0a5467df1856b8a7e2bd65823be80bbd8f4"
+    },
+    {
+      "file": "tile_03.nbt",
+      "authored_min_corner": [
+        -62,
+        -46,
+        39
+      ],
+      "size": [
+        32,
+        134,
+        18
+      ],
+      "cells": 695,
+      "air_cells": 0,
+      "block_entities": 0,
+      "bytes": 2377,
+      "sha256": "a0470e49efc78d2a8834d4403680850e55b762fb96ba7c6bb35456900c64046d"
+    },
+    {
+      "file": "tile_04.nbt",
+      "authored_min_corner": [
+        -30,
+        -46,
+        -57
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 114,
+      "air_cells": 36,
+      "block_entities": 0,
+      "bytes": 649,
+      "sha256": "a32dbd84d11387b3186e8b7fcd5c421e2afe003aa1236c4a81f39953b7be5643"
+    },
+    {
+      "file": "tile_05.nbt",
+      "authored_min_corner": [
+        -30,
+        -46,
+        -25
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 32297,
+      "air_cells": 8549,
+      "block_entities": 14,
+      "bytes": 86619,
+      "sha256": "018d4d24513b777a4e97b7e03d5b6b716fb9fa9c532c24d1b505fa363afded8c"
+    },
+    {
+      "file": "tile_06.nbt",
+      "authored_min_corner": [
+        -30,
+        -46,
+        7
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 24812,
+      "air_cells": 2156,
+      "block_entities": 29,
+      "bytes": 69106,
+      "sha256": "cfd33b25ae8bc0eb367416b2d7b10f6b4cebdc89e9a1abe8d6cb095c158fe617"
+    },
+    {
+      "file": "tile_07.nbt",
+      "authored_min_corner": [
+        -30,
+        -46,
+        39
+      ],
+      "size": [
+        32,
+        134,
+        18
+      ],
+      "cells": 9885,
+      "air_cells": 2757,
+      "block_entities": 12,
+      "bytes": 27324,
+      "sha256": "37e5fb1b8431daaca0535cf6346f8947ab7f488a60ea45cb7cdf243050a98380"
+    },
+    {
+      "file": "tile_08.nbt",
+      "authored_min_corner": [
+        2,
+        -46,
+        -57
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 17327,
+      "air_cells": 2381,
+      "block_entities": 24,
+      "bytes": 47362,
+      "sha256": "be1d979a044d28ee5796646adb873bb142785508b3e58c6cfb280b02f9387cc6"
+    },
+    {
+      "file": "tile_09.nbt",
+      "authored_min_corner": [
+        2,
+        -46,
+        -25
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 30885,
+      "air_cells": 5591,
+      "block_entities": 14,
+      "bytes": 83700,
+      "sha256": "a39ccc63dbe3a720678c6138f999ff9743acc15dfda1712d87f55294b7ba8d6a"
+    },
+    {
+      "file": "tile_10.nbt",
+      "authored_min_corner": [
+        2,
+        -46,
+        7
+      ],
+      "size": [
+        32,
+        134,
+        32
+      ],
+      "cells": 20134,
+      "air_cells": 1269,
+      "block_entities": 15,
+      "bytes": 55809,
+      "sha256": "56ca0c15e2a71ac755b0a66932e7e3de3d1ed24b52023814e672bd876419711d"
+    },
+    {
+      "file": "tile_11.nbt",
+      "authored_min_corner": [
+        2,
+        -46,
+        39
+      ],
+      "size": [
+        32,
+        134,
+        18
+      ],
+      "cells": 368,
+      "air_cells": 144,
+      "block_entities": 0,
+      "bytes": 1500,
+      "sha256": "b9362531cd5804df8deb6b39ca7b0682d990404af6244cd8d939f5a18024c390"
+    },
+    {
+      "file": "tile_12.nbt",
+      "authored_min_corner": [
+        34,
+        -46,
+        -57
+      ],
+      "size": [
+        29,
+        134,
+        32
+      ],
+      "cells": 2039,
+      "air_cells": 291,
+      "block_entities": 2,
+      "bytes": 6705,
+      "sha256": "ecdfc004f916e78988e108f530e1f8457be170b1e3d6832b75a5682ff921b6df"
+    },
+    {
+      "file": "tile_13.nbt",
+      "authored_min_corner": [
+        34,
+        -46,
+        -25
+      ],
+      "size": [
+        29,
+        134,
+        32
+      ],
+      "cells": 4499,
+      "air_cells": 333,
+      "block_entities": 0,
+      "bytes": 13737,
+      "sha256": "1432345ff3f25945ccc93d2566ee52f313c0d6f7c1ca9df1d46a65fcf9a9a517"
+    },
+    {
+      "file": "tile_14.nbt",
+      "authored_min_corner": [
+        34,
+        -46,
+        7
+      ],
+      "size": [
+        29,
+        134,
+        32
+      ],
+      "cells": 23583,
+      "air_cells": 5470,
+      "block_entities": 42,
+      "bytes": 63804,
+      "sha256": "70dda0761161040474f4eea5de10b0985963c6671be4d141ddd2ffac6c0ccf01"
+    },
+    {
+      "file": "tile_15.nbt",
+      "authored_min_corner": [
+        34,
+        -46,
+        39
+      ],
+      "size": [
+        29,
+        134,
+        18
+      ],
+      "cells": 0,
+      "air_cells": 0,
+      "block_entities": 0,
+      "bytes": 96,
+      "sha256": "72a178881bc38e7a95b34554448314c6aad510e982e7cc9473714c6ec3877ff5"
+    }
+  ]
+}

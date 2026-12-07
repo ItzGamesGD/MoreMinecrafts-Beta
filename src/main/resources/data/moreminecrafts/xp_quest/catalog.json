@@ -3881,7 +3881,7 @@
     "kind": "distinct_set",
     "key": "set.ominous_vault_rewards"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "trials",
    "layer": "BASE",
@@ -4218,7 +4218,7 @@
     "kind": "distinct_set",
     "key": "set.potion_enhanced_pairs"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4258,7 +4258,7 @@
      "lingering_types_3"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4278,7 +4278,7 @@
     "key": "potion_types_brewed",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4386,7 +4386,7 @@
    "tracker": {
     "kind": "research_value"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "growth",
    "layer": "ADDED",
@@ -4449,7 +4449,7 @@
     ],
     "divisor": 100
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "exploration",
    "layer": "ADDED",
@@ -4473,7 +4473,7 @@
     ],
     "divisor": 100
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "exploration",
    "layer": "ADDED",
