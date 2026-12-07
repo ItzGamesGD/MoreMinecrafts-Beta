@@ -72,6 +72,7 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
         properties.setProperty("spawn-monsters", "false");
         properties.setProperty("view-distance", "12");
         properties.setProperty("simulation-distance", "6");
+        properties.setProperty("max-tick-time", "-1");
         try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
                 .adjustSettings(settings -> settings.setSeed(Long.toString(seed))).createServer(properties);
              TestDedicatedServerConnection connection = server.connect()) {
