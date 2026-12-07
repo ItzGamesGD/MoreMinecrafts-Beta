@@ -231,6 +231,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(REDESIGN_GATED);
         approved.addAll(java.util.Set.of("xpq.cmb.cave_dwellers", "xpq.cmb.bestiary_25", "xpq.cmb.habitats_5", "xpq.cmb.wither_skulls_3"));
         approved.addAll(EVENT_IDS);
+        approved.addAll(V2_CH5_REGISTERED);
         approved.addAll(V2_CH12_REGISTERED);
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
         assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()
@@ -365,6 +366,10 @@ final class XpQuestCatalogDataTest {
         throw new AssertionError(status);
     }
     /** Elite event quests are incorporated into the owner-approved 288-quest ledger as ch6 ADDED quests (+1,500 XP). */
+    /** Chapter 5 connected v2 quests registered with injector coverage (fishing, research-value and adamantium-debris quests excluded). */
+    static final java.util.Set<String> V2_CH5_REGISTERED = java.util.Set.of(
+            "xpq.alc.enhanced_3", "xpq.alc.splash_lingering", "xpq.alc.types_12", "xpq.dim.ominous_vaults_3",
+            "xpq.exp.elytra_25k", "xpq.exp.walk_50k", "xpq.grw.spent_10k");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",
