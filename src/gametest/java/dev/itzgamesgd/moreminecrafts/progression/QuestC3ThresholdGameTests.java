@@ -2,8 +2,11 @@ package dev.itzgamesgd.moreminecrafts.progression;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -23,6 +26,56 @@ import net.minecraft.world.entity.MobCategory;
  * subsystem test classes; this proves the tracker, target and registration agree for each quest.
  */
 public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker {
+    /** Sums of owned research prices reachable up to {@code limit}; stage i uses the first i catalog nodes. */
+    private static List<BitSet> researchStages(int limit) {
+        List<BitSet> stages = new ArrayList<>();
+        BitSet reach = new BitSet();
+        reach.set(0);
+        stages.add(reach);
+        for (var def : ResearchCatalog.allCatalogEntries()) {
+            BitSet next = new BitSet();
+            int sum = 0;
+            for (int level = 0; level <= def.maximumLevel(); level++) {
+                if (level > 0) sum += def.cost(level).rawXp();
+                if (sum > limit) break;
+                for (int v = reach.nextSetBit(0); v >= 0 && v + sum <= limit; v = reach.nextSetBit(v + 1)) next.set(v + sum);
+            }
+            stages.add(next);
+            reach = next;
+        }
+        return stages;
+    }
+
+    /** Owned levels whose prices sum exactly to {@code value}; throws when no exact combination exists. */
+    private static Map<String, Integer> researchWitness(int value) {
+        List<BitSet> stages = researchStages(value);
+        if (!stages.get(stages.size() - 1).get(value)) throw new IllegalStateException("No owned research total equals " + value);
+        Map<String, Integer> levels = new HashMap<>();
+        List<ResearchDefinition> defs = ResearchCatalog.allCatalogEntries();
+        int remaining = value;
+        for (int i = defs.size() - 1; i >= 0; i--) {
+            ResearchDefinition def = defs.get(i);
+            int sum = 0;
+            boolean placed = false;
+            for (int level = 0; level <= def.maximumLevel() && !placed; level++) {
+                if (level > 0) sum += def.cost(level).rawXp();
+                if (sum > remaining) break;
+                if (stages.get(i).get(remaining - sum)) {
+                    if (level > 0) levels.put(def.id(), level);
+                    remaining -= sum;
+                    placed = true;
+                }
+            }
+            if (!placed) throw new IllegalStateException("Witness broke at " + def.id());
+        }
+        return levels;
+    }
+
+    /** Largest owned research total below {@code target} that the real price table can reach exactly. */
+    private static int largestReachableBelow(int target) {
+        return researchStages(target).get(ResearchCatalog.allCatalogEntries().size()).previousSetBit(target - 1);
+    }
+
     private static Set<String> alreadyCovered() {
         Set<String> ids = new HashSet<>();
         for (Method m : XpQuestEventTrackingGameTests.class.getDeclaredMethods())
@@ -144,6 +197,11 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                 var nodes = ResearchCatalog.allCatalogEntries().stream().filter(d -> !XpQuestResearchValue.isRoot(d)).toList();
                 for (int i = 0; i < amount; i++) s = s.with("research." + nodes.get(i).id(), 1);
             }
+            case "research_value" -> {
+                // Owned value is a sum of prefix costs, so only reachable totals can be written exactly.
+                for (var def : ResearchCatalog.allCatalogEntries()) s = s.with("research." + def.id(), 0);
+                for (var entry : researchWitness(amount).entrySet()) s = s.with("research." + entry.getKey(), entry.getValue());
+            }
             case "research_breadth" -> {
                 Set<String> seen = new HashSet<>();
                 for (var node : ResearchCatalog.allCatalogEntries()) {
@@ -188,10 +246,12 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
                 ServerPlayer fresh = ctx.makeMockServerPlayerInLevel();
                 base = XpQuestTracking.reconcile(fresh, KnowledgeRuntime.state(fresh), one).questProgress(spec.id());
             }
-            inject(player, spec, spec.target() - 1 - base);
+            // research_value cannot reach target-1 exactly (9,999 is not a reachable price sum), so its gate is the largest reachable total below target.
+            int below = spec.tracker().kind().equals("research_value") ? largestReachableBelow(spec.target()) : spec.target() - 1 - base;
+            inject(player, spec, below);
             ResearchProgressState partial = XpQuestTracking.reconcile(player, KnowledgeRuntime.state(player), one);
-            if (partial.questComplete(spec.id()) || partial.questProgress(spec.id()) != spec.target() - 1)
-                failures.add(spec.id() + " at target-1: progress " + partial.questProgress(spec.id()));
+            if (partial.questComplete(spec.id()) || partial.questProgress(spec.id()) != below)
+                failures.add(spec.id() + " below target: progress " + partial.questProgress(spec.id()) + " expected " + below);
             inject(player, spec, spec.target() - base);
             ResearchProgressState full = XpQuestTracking.reconcile(player, KnowledgeRuntime.state(player), one);
             if (!full.questComplete(spec.id())) failures.add(spec.id() + " not complete at target");

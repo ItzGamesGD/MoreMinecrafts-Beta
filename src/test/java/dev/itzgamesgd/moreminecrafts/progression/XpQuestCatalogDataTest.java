@@ -370,7 +370,7 @@ final class XpQuestCatalogDataTest {
     static final java.util.Set<String> V2_CH6_REGISTERED = java.util.Set.of(
             "xpq.cft.conduit", "xpq.cft.recipes_200", "xpq.cft.smelt_1000", "xpq.eqp.enhance_20_armor",
             "xpq.exp.biomes_40", "xpq.exp.travel_250k", "xpq.frm.breed_200", "xpq.frm.trades_200", "xpq.grw.discipline_complete",
-            "xpq.grw.knowledge_complete", "xpq.grw.research_50", "xpq.grw.t3_5", "xpq.min.stone_10000");
+            "xpq.grw.knowledge_complete", "xpq.grw.research_50", "xpq.grw.spent_50k", "xpq.grw.t3_5", "xpq.min.stone_10000");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

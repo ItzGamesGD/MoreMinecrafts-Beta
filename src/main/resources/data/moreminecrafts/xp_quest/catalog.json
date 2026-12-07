@@ -5530,7 +5530,7 @@
    "tracker": {
     "kind": "research_value"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_growth",
    "layer": "ADDED",
