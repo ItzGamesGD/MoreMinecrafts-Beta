@@ -14,10 +14,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BannerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,9 +36,19 @@ public final class St06PlacementCheck {
     private St06PlacementCheck() {}
 
     /** Every block type in the owner export (plus explicit interior air). Anything else would make the totals fail. */
-    public static final List<Block> BLOCKS = List.of(Blocks.AIR, Blocks.END_STONE, Blocks.END_STONE_BRICKS, Blocks.PURPUR_BLOCK,
-            Blocks.PURPUR_PILLAR, Blocks.PURPUR_STAIRS, Blocks.PURPUR_SLAB, Blocks.OBSIDIAN, Blocks.PURPLE_STAINED_GLASS,
-            Blocks.IRON_CHAIN, Blocks.LANTERN, Blocks.END_ROD, Blocks.PURPLE_WALL_BANNER, Blocks.BLACK_WALL_BANNER);
+    public static final List<String> BLOCK_IDS = List.of("air", "end_stone", "end_stone_bricks", "purpur_block", "purpur_pillar",
+            "purpur_stairs", "purpur_slab", "obsidian", "purple_stained_glass", "iron_chain", "lantern", "end_rod",
+            "purple_wall_banner", "black_wall_banner");
+
+    /** Looked up by id (26.3 keeps dyed blocks out of named {@code Blocks} fields); a missing id fails loudly. */
+    public static List<Block> blocks() {
+        List<Block> out = new ArrayList<>();
+        for (String id : BLOCK_IDS) {
+            out.add(BuiltInRegistries.BLOCK.getOptional(Identifier.withDefaultNamespace(id))
+                    .orElseThrow(() -> new IllegalStateException("26.3 has no block minecraft:" + id)));
+        }
+        return out;
+    }
 
     public record Cell(BlockPos authored, BlockState state, boolean bannerEntity) {}
 
@@ -50,7 +60,7 @@ public final class St06PlacementCheck {
             if (!template.getSize().equals(tile.size())) {
                 throw new IllegalStateException(tile.template() + " size " + template.getSize() + " != " + tile.size());
             }
-            for (Block block : BLOCKS) {
+            for (Block block : blocks()) {
                 for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), block)) {
                     boolean banner = info.nbt() != null && "minecraft:banner".equals(info.nbt().getStringOr("id", ""));
                     cells.add(new Cell(info.pos().offset(tile.authoredMin()), info.state(), banner));
@@ -78,7 +88,7 @@ public final class St06PlacementCheck {
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                 int cx = (found.getX() >> 4) + dx, cz = (found.getZ() >> 4) + dz;
                 StructureStart start = level.getChunk(cx, cz, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(palace.value());
-                if (start == null || !start.isValid() || !seen.add(ChunkPos.asLong(cx, cz))) continue;
+                if (start == null || !start.isValid() || !seen.add(((long) cx << 32) ^ (cz & 0xFFFFFFFFL))) continue;
                 St06SkyPalacePiece first = (St06SkyPalacePiece) start.getPieces().getFirst();
                 out.add(new Found(new ChunkPos(cx, cz), first.ground(), first.getRotation(), start.getPieces().size(),
                         start.getBoundingBox(), origin));
