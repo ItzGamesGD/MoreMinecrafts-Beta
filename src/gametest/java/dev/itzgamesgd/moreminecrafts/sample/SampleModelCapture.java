@@ -48,7 +48,7 @@ public final class SampleModelCapture implements FabricClientGameTest {
             List<Shot> shots = new ArrayList<>();
             for (int i = 0; i < entries.size(); i++) {
                 var e = entries.get(i);
-                double dist = Math.max(6.0, 1.7 * e.height() + 1.5 + e.width() * 0.5);
+                double dist = Math.max(3.5, 0.95 * e.height() + 0.6 * e.width() + 1.0);
                 double camY = Y + e.height() * 0.5 - 1.62;
                 for (int a = 0; a < ANGLES.length; a++) {
                     shots.add(new Shot(e.key().substring("sample_".length()) + "-" + ANGLE_NAMES[a], i,
