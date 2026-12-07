@@ -340,9 +340,38 @@ public final class FishingPlayLoopClientGameTest implements FabricClientGameTest
         });
         if (!problem.get().isEmpty()) throw new AssertionError(problem.get());
         context.getInput().pressMouse(SDL_MOUSE_BUTTON_RIGHT);
-        context.waitFor(client -> MoreMinecraftsClient.fishingChallengeActive());
+        try {
+            context.waitFor(client -> MoreMinecraftsClient.fishingChallengeActive());
+        } catch (AssertionError timeout) {
+            throw new AssertionError("The bite did not start the minigame: " + diagnose(server), timeout);
+        }
         context.waitFor(client -> zoneOf(client) == zone);
         context.getInput().pressMouse(SDL_MOUSE_BUTTON_RIGHT);
+    }
+
+    /** Server-side state that decides whether a retrieve starts the minigame. */
+    private static String diagnose(TestDedicatedServerContext server) {
+        AtomicReference<String> report = new AtomicReference<>("");
+        server.runOnServer(minecraftServer -> {
+            ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+            FishingHook hook = player.fishing;
+            if (hook == null) {
+                report.set("no hook on the server");
+                return;
+            }
+            boolean biting = false;
+            try {
+                Field field = FishingHook.class.getDeclaredField("biting");
+                field.setAccessible(true);
+                biting = field.getBoolean(hook);
+            } catch (ReflectiveOperationException ignored) {
+                // Reported as false; the field is part of the vanilla hook.
+            }
+            boolean eligible = WaterBodyValidator.isEligible(player.level(), hook.blockPosition());
+            report.set("hook=" + hook.blockPosition() + " inWater=" + hook.isInWater() + " biting=" + biting
+                    + " waterEligible=" + eligible + " mainHand=" + player.getMainHandItem().getItem());
+        });
+        return report.get();
     }
 
     private static FishingTiming.Zone zoneOf(Minecraft client) {
