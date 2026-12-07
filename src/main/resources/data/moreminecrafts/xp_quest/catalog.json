@@ -525,7 +525,7 @@
    "tracker": {
     "kind": "knowledge_count"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -562,7 +562,7 @@
     "kind": "research_nodes",
     "key": "non_root"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -581,7 +581,7 @@
     "kind": "counter",
     "key": "highest_enhancement_level"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -606,7 +606,7 @@
     "kind": "counter",
     "key": "custom_enchant_owned"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "growth",
    "layer": "BASE",
@@ -789,7 +789,7 @@
      "spyglass_crafted"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "mining",
    "layer": "ADDED",
@@ -955,7 +955,7 @@
      "minecraft:rabbit_foot"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "BASE",
@@ -1029,7 +1029,7 @@
     "key": "effect_types_experienced",
     "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "BASE",
@@ -1049,7 +1049,7 @@
     "key": "piglin_barters",
     "seedCondition": "piglin_barters"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "nether",
    "layer": "BASE",
@@ -1218,7 +1218,7 @@
    "tracker": {
     "kind": "knowledge_count"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1236,7 +1236,7 @@
    "tracker": {
     "kind": "research_roots"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1255,7 +1255,7 @@
     "kind": "research_tier",
     "key": "T2"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1274,7 +1274,7 @@
     "kind": "counter",
     "key": "highest_enhancement_level"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1299,7 +1299,7 @@
     "kind": "counter",
     "key": "enchantments_with_bookshelves"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1453,7 +1453,7 @@
     "kind": "counter",
     "key": "shock_potions_brewed"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -1493,7 +1493,7 @@
     "kind": "counter",
     "key": "blaze_rod_drops"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "dimension",
    "layer": "ADDED",
@@ -1516,7 +1516,7 @@
      "low"
     ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "exploration",
    "layer": "ADDED",
@@ -1600,7 +1600,7 @@
     "kind": "counter",
     "key": "librarian_mending_trades"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "farming",
    "layer": "ADDED",

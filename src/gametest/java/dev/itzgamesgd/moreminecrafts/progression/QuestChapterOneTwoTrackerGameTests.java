@@ -48,6 +48,34 @@ public final class QuestChapterOneTwoTrackerGameTests {
         p.setItemSlot(EquipmentSlot.FEET, new ItemStack(boots));
     }
 
+    private static void counter(ServerPlayer p, String key, int n) {
+        KnowledgeRuntime.updateState(p, KnowledgeRuntime.state(p).with("quest.counter." + key, n));
+    }
+    private static void observeEach(ServerPlayer p, String condition, int n) {
+        ResearchProgressState s = KnowledgeRuntime.state(p);
+        for (int i = 0; i < n; i++) s = s.with(KnowledgeConditionSemantics.distinctObservationKey(condition, "test_" + i), 1);
+        KnowledgeRuntime.updateState(p, s);
+    }
+    private static void observeEntries(ServerPlayer p, String condition, List<String> entries, int n) {
+        ResearchProgressState s = KnowledgeRuntime.state(p);
+        for (int i = 0; i < n; i++) s = s.with(KnowledgeConditionSemantics.distinctObservationKey(condition, entries.get(i)), 1);
+        KnowledgeRuntime.updateState(p, s);
+    }
+    private static void knowledge(ServerPlayer p, int n) {
+        ResearchProgressState s = KnowledgeRuntime.state(p);
+        var entries = KnowledgeCatalog.entries();
+        for (int i = 0; i < n; i++) s = s.with("knowledge." + entries.get(i).number(), 1);
+        KnowledgeRuntime.updateState(p, s);
+    }
+    private static void research(ServerPlayer p, java.util.List<ResearchDefinition> nodes, int n) {
+        ResearchProgressState s = KnowledgeRuntime.state(p);
+        for (int i = 0; i < n; i++) s = s.with("research." + nodes.get(i).id(), 1);
+        KnowledgeRuntime.updateState(p, s);
+    }
+    private static java.util.List<String> trackerEntries(String id) {
+        return XpQuestCatalogData.catalog().quests().stream().filter(q -> q.id().equals(id)).findFirst().orElseThrow().tracker().entries();
+    }
+
     static List<Case> cases() {
         List<Case> cases = new ArrayList<>();
         cases.add(new Case("xpq.min.first_logs", p -> mined(p, Blocks.OAK_LOG, 9), p -> mined(p, Blocks.BIRCH_LOG, 1)));
@@ -85,6 +113,31 @@ public final class QuestChapterOneTwoTrackerGameTests {
                 p -> wear(p, false, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS),
                 p -> wear(p, true, Items.DIAMOND_HELMET, Items.NETHERITE_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)));
         cases.add(new Case("xpq.min.obsidian_64", p -> mined(p, Blocks.OBSIDIAN, 63), p -> mined(p, Blocks.OBSIDIAN, 1)));
+        // 2026-12-07 v2 connected quests: each drives the persisted evidence its tracker reads, one below target and one at target.
+        cases.add(new Case("xpq.eqp.custom_enchant", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "custom_enchant_owned", 1)));
+        cases.add(new Case("xpq.eqp.enhance_5", p -> counter(p, "highest_enhancement_level", 4), p -> counter(p, "highest_enhancement_level", 5)));
+        cases.add(new Case("xpq.eqp.enhance_10", p -> counter(p, "highest_enhancement_level", 9), p -> counter(p, "highest_enhancement_level", 10)));
+        cases.add(new Case("xpq.min.amethyst_spyglass", p -> counter(p, "amethyst_32_done", 1), p -> counter(p, "spyglass_crafted", 1)));
+        cases.add(new Case("xpq.grw.first_research", QuestChapterOneTwoTrackerGameTests::nothing, p -> research(p,
+                ResearchCatalog.allCatalogEntries().stream().filter(d -> !XpQuestResearchValue.isRoot(d)).toList(), 1)));
+        cases.add(new Case("xpq.grw.knowledge_10", p -> knowledge(p, 9), p -> knowledge(p, 10)));
+        cases.add(new Case("xpq.grw.knowledge_20", p -> knowledge(p, 19), p -> knowledge(p, 20)));
+        cases.add(new Case("xpq.grw.seven_roots", p -> research(p, ResearchCatalog.allCatalogEntries().stream()
+                .filter(XpQuestResearchValue::isRoot).toList(), 6), p -> research(p, ResearchCatalog.allCatalogEntries().stream()
+                .filter(XpQuestResearchValue::isRoot).toList(), 7)));
+        cases.add(new Case("xpq.grw.first_t2", QuestChapterOneTwoTrackerGameTests::nothing, p -> research(p,
+                ResearchCatalog.allCatalogEntries().stream().filter(d -> "T2".equals(d.tier())).toList(), 1)));
+        cases.add(new Case("xpq.alc.effects_8", p -> observeEach(p, "effect_types_experienced", 7), p -> observeEach(p, "effect_types_experienced", 8)));
+        cases.add(new Case("xpq.alc.ingredients_5", p -> observeEntries(p, "brewing_ingredients_acquired", trackerEntries("xpq.alc.ingredients_5"), 4),
+                p -> observeEntries(p, "brewing_ingredients_acquired", trackerEntries("xpq.alc.ingredients_5"), 5)));
+        cases.add(new Case("xpq.alc.shock_potion", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "shock_potions_brewed", 1)));
+        cases.add(new Case("xpq.cft.enchant_table_15", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "enchantments_with_bookshelves", 1)));
+        cases.add(new Case("xpq.dim.blaze_rods_32", p -> counter(p, "blaze_rod_drops", 31), p -> counter(p, "blaze_rod_drops", 32)));
+        cases.add(new Case("xpq.exp.height_extremes", p -> KnowledgeRuntime.updateState(p,
+                QuestRules.observeDistinct(KnowledgeRuntime.state(p), "set.overworld_height_extremes", "high")),
+                p -> KnowledgeRuntime.updateState(p, QuestRules.observeDistinct(KnowledgeRuntime.state(p), "set.overworld_height_extremes", "low"))));
+        cases.add(new Case("xpq.frm.barter_20", p -> counter(p, "piglin_barters", 19), p -> counter(p, "piglin_barters", 20)));
+        cases.add(new Case("xpq.frm.mending_book", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "librarian_mending_trades", 1)));
         // de-duplicate repeated ids (keep the first)
         List<Case> unique = new ArrayList<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
