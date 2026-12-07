@@ -70,14 +70,14 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
         properties.setProperty("generate-structures", "true");
         properties.setProperty("spawn-protection", "0");
         properties.setProperty("spawn-monsters", "false");
-        properties.setProperty("view-distance", "16");
+        properties.setProperty("view-distance", "12");
         properties.setProperty("simulation-distance", "6");
         properties.setProperty("max-tick-time", "-1");
         try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
                 .adjustSettings(settings -> settings.setSeed(Long.toString(seed))).createServer(properties);
              TestDedicatedServerConnection connection = server.connect()) {
             context.waitFor(c -> c.player != null && c.level != null);
-            context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(16); });
+            context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(12); });
             List<St06PlacementCheck.Found> found = new ArrayList<>();
             server.runOnServer(s -> {
                 ServerLevel end = s.getLevel(Level.END);
@@ -132,21 +132,26 @@ public final class St06SkyPalaceClientCapture implements FabricClientGameTest {
         } catch (RuntimeException e) {
             reached = false;
         }
-        // Exterior views look at chunks up to ~10 chunks away: wait until the client has them, then let them render.
-        String target = "";
-        int waits = 0;
-        for (; waits < 12; waits++) {
-            connection.waitForChunksDownload();
-            connection.waitForClientboundPackets();
-            target = context.computeOnClient(c -> String.valueOf(BuiltInRegistries.BLOCK.getKey(c.level.getBlockState(look).getBlock())));
-            if (!target.equals("minecraft:void_air")) break;
-            context.waitTicks(40);
+        // Wait until the client holds every chunk of this palace (not the whole view area), then let them render.
+        var box = St06SkyPalaceLayout.completionBox(ground, rotation);
+        boolean palaceLoaded = true;
+        try {
+            context.waitFor(c -> {
+                for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++)
+                    for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++)
+                        if (!c.level.getChunkSource().hasChunk(cx, cz)) return false;
+                return true;
+            }, 2400);
+        } catch (AssertionError | RuntimeException e) {
+            palaceLoaded = false;
         }
+        connection.waitForClientboundPackets();
+        String target = context.computeOnClient(c -> String.valueOf(BuiltInRegistries.BLOCK.getKey(c.level.getBlockState(look).getBlock())));
         context.waitTicks(longWait ? 160 : 40);
         connection.waitForClientboundPackets();
         context.waitTicks(10);
         cap.put("position_reached", reached);
-        cap.put("chunk_waits", waits);
+        cap.put("palace_chunks_loaded_on_client", palaceLoaded);
         cap.put("client_look_target_block", target);
         cap.put("client_look_target_loaded", context.computeOnClient(c -> c.level.getChunkSource().hasChunk(look.getX() >> 4, look.getZ() >> 4)));
         Path shot = context.takeScreenshot(name);
