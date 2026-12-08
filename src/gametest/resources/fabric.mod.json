@@ -165,6 +165,7 @@
       "dev.itzgamesgd.moreminecrafts.progression.EnchantingGuiScaleDiagnosticClientGameTest",
       "dev.itzgamesgd.moreminecrafts.equipment.InventoryRegressionClientGameTest",
       "dev.itzgamesgd.moreminecrafts.fishing.FishingRodCloseClientGameTest",
+      "dev.itzgamesgd.moreminecrafts.fishing.FishingPlayLoopClientGameTest",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.stage0f.St05ArenaVisualClientGameTest",
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryClientGameTest",
       "dev.itzgamesgd.moreminecrafts.mob.pyramid.PyramidMobClientCapture",
