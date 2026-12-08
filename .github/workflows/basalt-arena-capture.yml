@@ -1,0 +1,75 @@
+name: Basalt Rift Arena & Phase 1-2 Client Capture
+
+on:
+  push:
+    branches:
+      - feat/mob-phase1-2-basalt-arena
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: basalt-arena-capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software renderer and display tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Wire client gametest entrypoint for this capture run
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('src/gametest/resources/fabric.mod.json')
+          d = json.loads(p.read_text())
+          d.setdefault('entrypoints', {})['fabric-client-gametest'] = [
+              'dev.itzgamesgd.moreminecrafts.mob.BasaltArenaClientCapture'
+          ]
+          p.write_text(json.dumps(d, indent=2) + '\n')
+          PY
+      - name: Capture Basalt Rift Arena and Phase 1-2 mobs in Minecraft
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/basalt-arena-capture
+          export LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+          export JAVA_TOOL_OPTIONS='-Dmoreminecrafts.basalt_arena.capture=true -Dmm.st05.natural=false'
+          icd=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          if [[ -n "$icd" ]]; then export VK_ICD_FILENAMES="$icd"; fi
+          xvfb-run -a -s '-screen 0 1920x1080x24 +extension GLX +render -noreset' bash -euo pipefail -c '
+            openbox --sm-disable > build/basalt-arena-capture/openbox.log 2>&1 &
+            trap "kill $! 2>/dev/null || true" EXIT
+            ./gradlew runClientGameTest --args="--width 1920 --height 1080" --no-daemon --max-workers=2 2>&1 | tee build/basalt-arena-capture/client.log
+          '
+          grep -q BASALT_ARENA_CAPTURE_COMPLETE build/basalt-arena-capture/client.log
+      - name: Collect screenshots
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/basalt-arena-capture
+          find build -path '*/screenshots/*basalt-arena-*.png' -exec cp {} build/basalt-arena-capture/ \;
+          ls -la build/basalt-arena-capture/
+      - name: Require all 4 screenshots
+        shell: bash
+        run: test "$(find build/basalt-arena-capture -name '*basalt-arena-*.png' | wc -l)" -eq 4
+      - name: Upload arena & mob captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basalt-arena-captures
+          path: build/basalt-arena-capture/
+          if-no-files-found: error
+          retention-days: 30

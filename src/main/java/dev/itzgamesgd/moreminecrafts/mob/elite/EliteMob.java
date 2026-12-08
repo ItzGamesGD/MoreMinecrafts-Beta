@@ -142,6 +142,9 @@ public final class EliteMob extends Monster {
     public void tick() {
         super.tick();
         if (level().isClientSide()) return;
+        if ("ember_blaze_hound".equals(def.id()) && tickCount % 4 == 0 && getDeltaMovement().horizontalDistanceSqr() > 0.004) {
+            EliteKit.burst(this, net.minecraft.core.particles.ParticleTypes.FLAME, position().add(0, 0.25, 0), 2, 0.25);
+        }
         for (int i = 0; i < cooldowns.length; i++) if (cooldowns[i] > 0) cooldowns[i]--;
         if (reductionTicks > 0 && --reductionTicks == 0) reduction = 0;
         int id = actionId();
@@ -169,6 +172,34 @@ public final class EliteMob extends Monster {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        String id = def.id();
+        if ("ember_blaze_hound".equals(id)) {
+            if (source.is(net.minecraft.world.damagesource.DamageTypes.FREEZE)
+                    || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball) {
+                amount = Math.max(amount * 1.5F, 3.0F);
+                EliteKit.burst(this, net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, position().add(0, 0.8, 0), 8, 0.4);
+            }
+        } else if ("crimson_nether_golem".equals(id)) {
+            boolean waterHit = source.is(net.minecraft.world.damagesource.DamageTypes.DROWN)
+                    || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.ThrownTrident
+                    || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion
+                    || isInWater();
+            if (waterHit) {
+                amount *= 1.5F;
+                if (reductionTicks > 0) {
+                    reductionTicks = 0;
+                    reduction = 0;
+                }
+                EliteKit.burst(this, net.minecraft.core.particles.ParticleTypes.SPLASH, position().add(0, 1.2, 0), 10, 0.5);
+            }
+        } else if ("abyssal_diving_bell_automaton".equals(id)) {
+            boolean lightningHit = source.is(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT)
+                    || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.ThrownTrident;
+            if (lightningHit) {
+                amount *= 1.5F;
+                EliteKit.burst(this, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, position().add(0, 1.3, 0), 12, 0.5);
+            }
+        }
         if (reductionTicks > 0) amount *= (1.0F - reduction);
         return super.hurtServer(level, source, amount);
     }

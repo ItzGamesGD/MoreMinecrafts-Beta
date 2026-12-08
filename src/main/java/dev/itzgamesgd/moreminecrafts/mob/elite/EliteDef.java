@@ -12,7 +12,7 @@ record EliteDef(String id, double health, double speed, double knockbackResistan
 
     /** One scripted action. {@code script} runs once per tick for {@code duration} ticks. */
     record Action(int id, String name, int cooldown, double minRange, double maxRange, int duration, Script script) {
-        boolean isSkill() { return id >= 3; }
+        boolean isSkill() { return cooldown > 0; }
     }
 
     @FunctionalInterface

@@ -1268,7 +1268,7 @@
   "entity.moreminecrafts.magma_core_siege_golem": "용광로 공성 골렘",
   "entity.moreminecrafts.coral_crested_harpooner": "산호 볏 작살 사수",
   "entity.moreminecrafts.ember_blaze_hound": "불씨 블레이즈 사냥개",
-    "moreminecrafts.ui.quest.sub.monster_hunt.elite": "엘리트 사냥",
+  "moreminecrafts.ui.quest.sub.monster_hunt.elite": "엘리트 사냥",
   "moreminecrafts.xpq.evt.elite_1.title": "엘리트 조우",
   "moreminecrafts.xpq.evt.elite_1.description": "엘리트 몹 1종 처치",
   "moreminecrafts.xpq.evt.elite_1.objective": "엘리트 몹 1종 처치",
@@ -1286,12 +1286,14 @@
   "item.moreminecrafts.t1_sustained_recovery": "지속 회복 (T1 임시)",
   "item.moreminecrafts.t1_sprint_acceleration": "질주 가속 (T1 임시)",
   "item.moreminecrafts.t1_double_jump": "더블 점프 (T1 임시)",
-  "container.moreminecrafts.royal_chest.primary": "왕실 상자 (주)",
-  "container.moreminecrafts.royal_chest.secondary": "왕실 상자 (보조)",
   "item.moreminecrafts.st01_pyramid_map": "거대 피라미드 지도",
   "item.moreminecrafts.st01_pyramid_map.charting": "거대 피라미드 지도 제작 중...",
   "entity.moreminecrafts.buried_mummy": "매장된 미라",
   "entity.moreminecrafts.crypt_archer": "묘실 궁수",
   "entity.moreminecrafts.funeral_servant": "장례 시종",
-  "entity.moreminecrafts.gilded_mummy": "금장 미라"
+  "entity.moreminecrafts.gilded_mummy": "금장 미라",
+  "entity.moreminecrafts.piglin_bastion_executioner": "피글린 보루 집행관",
+  "entity.moreminecrafts.crimson_nether_golem": "진홍 윗등 네더 골렘",
+  "entity.moreminecrafts.abyssal_diving_bell_automaton": "심해 잠수벨 자동인형",
+  "entity.moreminecrafts.basalt_rift_marauder": "현무암 균열 약탈자"
 }
