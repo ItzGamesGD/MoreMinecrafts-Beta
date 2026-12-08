@@ -36,6 +36,8 @@ public final class BasaltArenaClientCapture implements FabricClientGameTest {
         Properties properties = new Properties();
         properties.setProperty("online-mode", "false");
         properties.setProperty("difficulty", "normal");
+        properties.setProperty("level-type", "minecraft:flat");
+        properties.setProperty("generate-structures", "false");
 
         try (TestDedicatedServerContext server = context.worldBuilder().createServer(properties);
              TestDedicatedServerConnection connection = server.connect()) {
@@ -77,8 +79,6 @@ public final class BasaltArenaClientCapture implements FabricClientGameTest {
 
     private static void setupScene(ServerLevel level, net.minecraft.server.level.ServerPlayer player) {
         player.setGameMode(GameType.SPECTATOR);
-        level.setDayTime(1000L);
-        level.setWeatherParameters(60000, 0, false, false);
 
         // Surround with a dark volcanic basalt/blackstone ground bed so the arena sits in context
         for (int x = -14; x <= 50; x++) {
@@ -92,7 +92,7 @@ public final class BasaltArenaClientCapture implements FabricClientGameTest {
         }
 
         // Load and place the actual Basalt Rift Arena NBT template
-        StructureTemplate template = level.getStructureManager()
+        StructureTemplate template = level.getStructureTemplateManager()
                 .get(ModIds.id("basalt_rift_arena/arena"))
                 .orElseThrow(() -> new AssertionError("Missing structure template moreminecrafts:basalt_rift_arena/arena"));
         template.placeInWorld(level, new BlockPos(ORIGIN_X, ORIGIN_Y, ORIGIN_Z),
@@ -121,7 +121,6 @@ public final class BasaltArenaClientCapture implements FabricClientGameTest {
         mob.setYBodyRot(yaw);
         mob.setYHeadRot(yaw);
         mob.setNoAi(true);
-        mob.setInvulnerable(true);
         level.addFreshEntity(mob);
     }
 }
