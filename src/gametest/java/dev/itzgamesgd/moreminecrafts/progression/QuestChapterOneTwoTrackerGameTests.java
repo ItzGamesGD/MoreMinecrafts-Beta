@@ -138,6 +138,12 @@ public final class QuestChapterOneTwoTrackerGameTests {
                 p -> KnowledgeRuntime.updateState(p, QuestRules.observeDistinct(KnowledgeRuntime.state(p), "set.overworld_height_extremes", "low"))));
         cases.add(new Case("xpq.frm.barter_20", p -> counter(p, "piglin_barters", 19), p -> counter(p, "piglin_barters", 20)));
         cases.add(new Case("xpq.frm.mending_book", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "librarian_mending_trades", 1)));
+        // Fishing quests approved for registration: each drives the evidence its tracker reads, below target and at target.
+        cases.add(new Case("xpq.fsh.freshwater_4", p -> observeEntries(p, "fish_species_caught", trackerEntries("xpq.fsh.freshwater_4"), 3),
+                p -> observeEntries(p, "fish_species_caught", trackerEntries("xpq.fsh.freshwater_4"), 4)));
+        cases.add(new Case("xpq.fsh.first_module", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "fishing_module_t2", 1)));
+        cases.add(new Case("xpq.fsh.grade_four", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "fish_grade_4_plus", 1)));
+        cases.add(new Case("xpq.fsh.sale_64", p -> counter(p, "fish_sold", 63), p -> counter(p, "fish_sold", 64)));
         // de-duplicate repeated ids (keep the first)
         List<Case> unique = new ArrayList<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
