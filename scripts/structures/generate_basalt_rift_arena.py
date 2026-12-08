@@ -61,10 +61,10 @@ def write_structure_nbt(path: Path, blocks: Dict[Tuple[int, int, int], Tuple[str
 
     palette_tags: List[bytes] = []
     for name, props_tuple in palette_list:
-        fields = [nbt_string("Name", name)]
+        fields = [nbt_string("id", name)]
         if props_tuple:
             prop_fields = [nbt_string(k, v) for k, v in props_tuple]
-            fields.append(nbt_compound("Properties", prop_fields))
+            fields.append(nbt_compound("properties", prop_fields))
         palette_tags.append(b"".join(fields) + b"\x00")
 
     size_list = nbt_list("size", 3, [struct.pack(">i", SIZE_X), struct.pack(">i", SIZE_Y), struct.pack(">i", SIZE_Z)])

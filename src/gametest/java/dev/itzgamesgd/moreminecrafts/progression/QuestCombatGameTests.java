@@ -434,7 +434,7 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
                 .filter(k -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.ELITE_IDS.contains(k.toString())).sorted().toList();
         System.out.println("QUEST_BESTIARY_AUDIT monster-category MoreMinecrafts types=" + custom.size() + " " + custom);
         // 37 audited roster types plus Tomb Guardian and Immortal Gladiator, plus the 5 SKY-MOB P1 types, the 5 group B sky-island variants, the 4 ST-01 pyramid variants and the 4 ST-03 HQ variants (existing registry-driven bestiary rule).
-        ctx.assertTrue(custom.size() == 62, "the actual registry contains all 62 ordinary Monster-category MoreMinecrafts types (elites have their own bestiary): " + custom.size());
+        ctx.assertTrue(custom.size() == 63, "the actual registry contains all 63 ordinary Monster-category MoreMinecrafts types (elites have their own bestiary): " + custom.size());
         for (String missing : List.of("small_cave_spider", "swamp_cave_spider"))
             ctx.assertTrue(!BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("moreminecrafts:" + missing)),
                     "cave_dwellers lists an id that is not registered: " + missing);
@@ -539,7 +539,7 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
                 .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type))
                 .sorted(java.util.Comparator.comparing(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()))
                 .toList();
-        ctx.assertTrue(monsters.size() == 62, "the live registry supplies all 62 eligible bestiary types");
+        ctx.assertTrue(monsters.size() == 63, "the live registry supplies all 63 eligible bestiary types");
         for (EntityType<?> type : monsters.subList(0, 25)) setKills(hunter, type, 3);
         setKills(hunter, monsters.getFirst(), 99);
         setKills(hunter, mm("cave_bat"), 5);
@@ -551,12 +551,12 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
         ctx.assertTrue(state.get(XpQuestTracking.targetStatusKey("xpq.cmb.bestiary_25",
                         BuiltInRegistries.ENTITY_TYPE.getKey(monsters.getFirst()).toString())) == 1
                         && state.get(XpQuestTracking.targetStatusKey("xpq.cmb.bestiary_25", "moreminecrafts:cave_bat")) == 0,
-                "all 62 monster statuses are player-specific and cave_bat remains outside bestiary");
+                "all 63 monster statuses are player-specific and cave_bat remains outside bestiary");
         var bestiaryRow = ProgressionScreenData.quests(state, "combat").stream()
                 .filter(row -> row.id().equals("xpq.cmb.bestiary_25")).findFirst().orElseThrow();
-        ctx.assertTrue(bestiaryRow.groups().size() == 1 && bestiaryRow.groups().getFirst().targets().size() == 62
+        ctx.assertTrue(bestiaryRow.groups().size() == 1 && bestiaryRow.groups().getFirst().targets().size() == 63
                         && bestiaryRow.groups().getFirst().targets().stream().filter(ProgressionScreenData.QuestTarget::complete).count() == 25,
-                "the server-produced UI row exposes all 62 species and the player's 25 completed targets");
+                "the server-produced UI row exposes all 63 species and the player's 25 completed targets");
         var habitatRow = ProgressionScreenData.quests(state, "combat").stream()
                 .filter(row -> row.id().equals("xpq.cmb.habitats_5")).findFirst().orElseThrow();
         ctx.assertTrue(habitatRow.groups().size() == 5 && habitatRow.groups().stream()
