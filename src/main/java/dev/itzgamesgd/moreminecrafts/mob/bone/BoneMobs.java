@@ -24,7 +24,8 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Registration of the .bbmodel-animated mobs added on 2026-11-26 (Deep Sea Poseidon, Sky Wyvern, Floating Jellyfish)
+ * Registration of the .bbmodel-animated mobs added on 2026-11-26 (Deep Sea Poseidon, Sky Wyvern, Floating Jellyfish),
+ * the Phase 3/4 bosses added on 2026-12-09 (Rift-Weaver with its arms, Ferryman with its skulls, sea dragon)
  * and the operator-only {@code /mmmob} command used to film them. None has a natural spawn yet.
  */
 public final class BoneMobs {
@@ -40,6 +41,23 @@ public final class BoneMobs {
             EntityType.Builder.<FloatingJellyfish>of(FloatingJellyfish::new, MobCategory.CREATURE)
                     .sized(0.9F, 1.5F).eyeHeight(1.0F).clientTrackingRange(8));
 
+    // Phase 3/4 bosses (owner approvals 2026-12-09). No natural spawn or summon item yet: rituals/arenas are deferred.
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.CryingObsidianRiftWeaver> CRYING_OBSIDIAN_RIFT_WEAVER = register("crying_obsidian_rift_weaver",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.CryingObsidianRiftWeaver>of(dev.itzgamesgd.moreminecrafts.boss.CryingObsidianRiftWeaver::new, MobCategory.MONSTER)
+                    .sized(2.4F, 8.6F).eyeHeight(7.1F).clientTrackingRange(16).notInPeaceful());
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.RiftWeaverArm> RIFT_WEAVER_ARM = register("rift_weaver_arm",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.RiftWeaverArm>of(dev.itzgamesgd.moreminecrafts.boss.RiftWeaverArm::new, MobCategory.MISC)
+                    .sized(1.4F, 4.6F).clientTrackingRange(16).updateInterval(1).noSave().noSummon().noLootTable());
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman> SOUL_LANTERN_FERRYMAN = register("soul_lantern_ferryman",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman>of(dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman::new, MobCategory.MONSTER)
+                    .sized(1.4F, 2.3F).eyeHeight(1.9F).clientTrackingRange(12).notInPeaceful());
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.FerrymanSkull> FERRYMAN_SKULL = register("ferryman_skull",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.FerrymanSkull>of(dev.itzgamesgd.moreminecrafts.boss.FerrymanSkull::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).noSave().noSummon().noLootTable());
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon> HYDROTHERMAL_PRISMARINE_SEA_DRAGON = register("hydrothermal_prismarine_sea_dragon",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon>of(dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon::new, MobCategory.MONSTER)
+                    .sized(2.0F, 3.8F).eyeHeight(3.0F).clientTrackingRange(16).notInPeaceful());
+
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident> POSEIDON_TRIDENT = register("poseidon_trident",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident>of(dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).noSave().noSummon().noLootTable());
@@ -53,6 +71,11 @@ public final class BoneMobs {
         FabricDefaultAttributeRegistry.register(DEEP_SEA_POSEIDON, DeepSeaPoseidon.createAttributes());
         FabricDefaultAttributeRegistry.register(SKY_WYVERN, SkyWyvern.createAttributes());
         FabricDefaultAttributeRegistry.register(FLOATING_JELLYFISH, FloatingJellyfish.createAttributes());
+        FabricDefaultAttributeRegistry.register(CRYING_OBSIDIAN_RIFT_WEAVER, dev.itzgamesgd.moreminecrafts.boss.CryingObsidianRiftWeaver.createAttributes());
+        FabricDefaultAttributeRegistry.register(RIFT_WEAVER_ARM, dev.itzgamesgd.moreminecrafts.boss.RiftWeaverArm.createAttributes());
+        FabricDefaultAttributeRegistry.register(SOUL_LANTERN_FERRYMAN, dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman.createAttributes());
+        FabricDefaultAttributeRegistry.register(FERRYMAN_SKULL, dev.itzgamesgd.moreminecrafts.boss.FerrymanSkull.createAttributes());
+        FabricDefaultAttributeRegistry.register(HYDROTHERMAL_PRISMARINE_SEA_DRAGON, dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> dispatcher.register(
                 Commands.literal("mmmob")
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -65,6 +88,8 @@ public final class BoneMobs {
                                             names.addAll(DeepSeaPoseidon.SKILLS);
                                             names.addAll(SkyWyvern.SKILLS);
                                             names.addAll(FloatingJellyfish.SKILLS);
+                                            names.addAll(dev.itzgamesgd.moreminecrafts.boss.CryingObsidianRiftWeaver.SKILLS);
+                                            names.addAll(dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman.SKILLS);
                                             names.forEach(b::suggest);
                                             return b.buildFuture();
                                         })
