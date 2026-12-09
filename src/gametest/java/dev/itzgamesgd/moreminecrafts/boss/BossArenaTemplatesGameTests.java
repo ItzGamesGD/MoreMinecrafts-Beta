@@ -68,8 +68,12 @@ public final class BossArenaTemplatesGameTests implements CustomTestMethodInvoke
                     "Cardinal trident spire tip must be sea_lantern at " + off[0] + "," + off[1]);
         }
         for (int[] off : new int[][]{{0, -8}, {0, 8}, {-8, 0}, {8, 0}}) {
-            context.assertTrue(level.getBlockState(origin.offset(16 + off[0], 2, 16 + off[1])).is(Blocks.CYAN_STAINED_GLASS),
-                    "Cardinal floor conduit must be cyan_stained_glass at " + off[0] + "," + off[1]);
+            context.assertTrue(level.getBlockState(origin.offset(16 + off[0], 1, 16 + off[1])).is(Blocks.SEA_LANTERN),
+                    "Cardinal floor conduit light must be sea_lantern at " + off[0] + "," + off[1]);
+            var coverKey = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+                    level.getBlockState(origin.offset(16 + off[0], 2, 16 + off[1])).getBlock());
+            context.assertTrue(coverKey.equals(Identifier.parse("minecraft:cyan_stained_glass")),
+                    "Cardinal floor conduit cover must be cyan_stained_glass, got " + coverKey);
         }
         context.succeed();
     }
