@@ -1532,9 +1532,22 @@
    "rewardRawXp": 750,
    "target": 11,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_mined_distinct",
+    "entries": [
+     "minecraft:oak_log",
+     "minecraft:spruce_log",
+     "minecraft:birch_log",
+     "minecraft:jungle_log",
+     "minecraft:acacia_log",
+     "minecraft:dark_oak_log",
+     "minecraft:mangrove_log",
+     "minecraft:cherry_log",
+     "minecraft:pale_oak_log",
+     "minecraft:crimson_stem",
+     "minecraft:warped_stem"
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "mining",
    "layer": "ADDED",
@@ -3937,9 +3950,10 @@
    "rewardRawXp": 1700,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.t2_cores_obtained"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "cores",
    "layer": "BASE",
@@ -4348,9 +4362,10 @@
    "rewardRawXp": 1250,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.t2_cores_obtained"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "equipment",
    "layer": "ADDED",
