@@ -1,0 +1,78 @@
+name: U-01 Boss Arena Client Capture
+
+on:
+  push:
+    branches:
+      - feat/u01-boss-arena-structures
+    paths:
+      - 'scripts/structures/boss_arenas/**'
+      - 'src/main/resources/data/moreminecrafts/structure/boss_arenas/**'
+      - 'src/gametest/java/dev/itzgamesgd/moreminecrafts/boss/BossArena*.java'
+      - '.github/workflows/boss-arena-capture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate reproducible boss arena NBT templates
+        run: |
+          python3 -m venv /tmp/boss-arena-py
+          /tmp/boss-arena-py/bin/pip install -r scripts/structures/requirements.txt
+          /tmp/boss-arena-py/bin/python scripts/structures/boss_arenas/generate_boss_arenas.py --check
+          /tmp/boss-arena-py/bin/python scripts/structures/boss_arenas/validate_boss_arenas.py
+
+      - name: Install software renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1
+
+      - name: Isolate BossArenaClientCapture entrypoint
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('src/gametest/resources/fabric.mod.json')
+          d = json.loads(p.read_text())
+          d['entrypoints']['fabric-client-gametest'] = ['dev.itzgamesgd.moreminecrafts.boss.BossArenaClientCapture']
+          p.write_text(json.dumps(d, indent=2) + '\n')
+          PY
+
+      - name: Capture both 33x33 boss arena templates in Minecraft 26.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/boss-arena-capture
+          export LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+          export JAVA_TOOL_OPTIONS="-Xmx4G -Dmoreminecrafts.boss.arena.capture=true -Dmoreminecrafts.boss.arena.out=$PWD/build/boss-arena-capture -Dmm.st05.natural=false"
+          icd=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          if [[ -n "$icd" ]]; then export VK_ICD_FILENAMES="$icd"; fi
+          xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' bash -euo pipefail -c '
+            openbox --sm-disable > build/boss-arena-capture/openbox.log 2>&1 &
+            trap "kill $! 2>/dev/null || true" EXIT
+            timeout 1500 ./gradlew runClientGameTest --args="--width 1280 --height 720" --no-daemon --max-workers=2 2>&1 | tee build/boss-arena-capture/client.log
+          '
+          grep -Fq 'BOSS_ARENA_CAPTURE_COMPLETE 6' build/boss-arena-capture/client.log
+          test "$(find build/boss-arena-capture -maxdepth 1 -name '*.png' | wc -l)" -eq 6
+
+      - name: Upload captured PNGs and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u01-boss-arena-captures
+          path: build/boss-arena-capture/
+          if-no-files-found: error
+          retention-days: 30

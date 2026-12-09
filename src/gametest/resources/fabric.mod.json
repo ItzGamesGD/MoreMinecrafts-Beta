@@ -49,6 +49,7 @@
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyNormalMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyMobSpawnGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianGameTests",
+      "dev.itzgamesgd.moreminecrafts.boss.BossArenaTemplatesGameTests",
       "dev.itzgamesgd.moreminecrafts.pyramid.RoyalChestGameTests",
       "dev.itzgamesgd.moreminecrafts.pyramid.St01RoyalChestGameTests",
       "dev.itzgamesgd.moreminecrafts.pyramid.St01PyramidAssemblyGameTests",
@@ -172,6 +173,7 @@
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.BoneMobClientCapture",
+      "dev.itzgamesgd.moreminecrafts.boss.BossArenaClientCapture",
       "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceClientCapture"
     ]
   },
