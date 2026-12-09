@@ -46,8 +46,8 @@ import net.minecraft.world.phys.Vec3;
  *       compressed soul core falls from the sky;</li>
  *   <li>soul scythe: close staff slash with a short weakening.</li>
  * </ol>
- * Weak to fire. Visual effects are test-only placeholder particle shapes (owner 2026-12-09). Boss stats are deferred:
- * every PROVISIONAL value is a test value, not design authority.
+ * Weak to fire. Visual effects are test-only placeholder particle shapes (owner 2026-12-09). Boss stats inherit Deep
+ * Sea Poseidon's (owner 2026-12-09); PROVISIONAL values have no counterpart and are test values.
  */
 public final class SoulLanternFerryman extends BoneBoss {
     public static final List<String> SKILLS = List.of("attack_soul_scythe", "skill_skull_volley", "skill_minion_summon",
@@ -59,9 +59,11 @@ public final class SoulLanternFerryman extends BoneBoss {
         // --- AUTHORITY (owner approvals 2026-12-09)
         public static final int RING_INTERVAL = 9;            // 0.45 s, inside the approved 0.4-0.5 s
         public static final int LASER_WARNING = 3;            // 0.15 s, inside the approved 0.1-0.2 s
-        // --- PROVISIONAL (boss stats deferred by the owner; test values only)
-        public static final double MAX_HEALTH = 250.0;
-        public static final float SCYTHE_DAMAGE = 8.0F;
+        // --- INHERITED from Deep Sea Poseidon until the equipment system is settled (owner 2026-12-09)
+        public static final double MAX_HEALTH = INHERITED_HEALTH;
+        public static final float SCYTHE_DAMAGE = INHERITED_BASIC_DAMAGE;
+        public static final float CORE_DAMAGE = INHERITED_HEAVY_SKILL;
+        // --- PROVISIONAL (no Poseidon counterpart; test values only)
         public static final int SCYTHE_WEAKNESS_TICKS = 60;
         public static final int SKULL_COUNT = 6;
         public static final int MINIONS_PER_CAST = 3, MAX_MINIONS = 6;
@@ -71,7 +73,6 @@ public final class SoulLanternFerryman extends BoneBoss {
         public static final double CORE_RADIUS = 2.5;
         public static final int CORE_OMEN_TICKS = 40;
         public static final int CORE_LOCK_TICKS = 20;
-        public static final float CORE_DAMAGE = 12.0F;
         public static final float FIRE_MULTIPLIER = 1.5F;
         public static final double KEEP_DISTANCE = 7.0;
         public static final double HOVER = 0.6;
@@ -99,7 +100,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, Tuning.MAX_HEALTH)
                 .add(Attributes.ATTACK_DAMAGE, Tuning.SCYTHE_DAMAGE)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, INHERITED_KNOCKBACK_RESISTANCE)
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.FOLLOW_RANGE, 40.0);
     }

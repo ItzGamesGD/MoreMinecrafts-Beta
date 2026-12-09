@@ -55,6 +55,23 @@ public abstract class BoneBoss extends BoneSkillMonster {
         super.remove(reason);
     }
 
+    /**
+     * Boss stats inherit the Deep Sea Poseidon values until the equipment system is settled (owner 2026-12-09):
+     * 140 health, 8 basic damage, 15% less damage taken, 0.75 knockback resistance.
+     */
+    public static final double INHERITED_HEALTH = DeepSeaPoseidon.Tuning.MAX_HEALTH;
+    public static final float INHERITED_BASIC_DAMAGE = DeepSeaPoseidon.Tuning.BASIC_DAMAGE;
+    public static final float INHERITED_DAMAGE_TAKEN = DeepSeaPoseidon.Tuning.DAMAGE_TAKEN;
+    public static final double INHERITED_KNOCKBACK_RESISTANCE = DeepSeaPoseidon.Tuning.KNOCKBACK_RESISTANCE;
+    /** Poseidon's skill tiers: heavy single hit (charge) and single ranged hit (throw). */
+    public static final float INHERITED_HEAVY_SKILL = DeepSeaPoseidon.Tuning.CHARGE_DAMAGE;
+    public static final float INHERITED_RANGED_SKILL = DeepSeaPoseidon.Tuning.THROW_DAMAGE;
+
+    @Override
+    public boolean hurtServer(ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return super.hurtServer(level, source, amount * INHERITED_DAMAGE_TAKEN);
+    }
+
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;

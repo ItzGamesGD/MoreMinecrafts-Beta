@@ -34,7 +34,7 @@ public final class PrismarineSeaDragon extends BoneBoss {
     public static final class Tuning {
         private Tuning() {}
         // --- PROVISIONAL (stats and skills deferred by the owner; test values only)
-        public static final double MAX_HEALTH = 140.0;
+        public static final double MAX_HEALTH = INHERITED_HEALTH; // inherited from Deep Sea Poseidon (owner 2026-12-09)
         public static final double SWIM_SPEED = 0.2;      // blocks per tick
         public static final double TURN_RATE = Math.toRadians(5.0); // max heading change per tick
         public static final double WEAVE = 0.35;          // sideways share of the winding path
@@ -57,7 +57,7 @@ public final class PrismarineSeaDragon extends BoneBoss {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, Tuning.MAX_HEALTH)
                 .add(Attributes.ATTACK_DAMAGE, 0.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
+                .add(Attributes.KNOCKBACK_RESISTANCE, INHERITED_KNOCKBACK_RESISTANCE)
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.FOLLOW_RANGE, 32.0);
     }

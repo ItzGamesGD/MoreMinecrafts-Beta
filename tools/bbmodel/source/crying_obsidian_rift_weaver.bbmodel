@@ -6543,6 +6543,11 @@
     "d0d99b6a-5811-47e1-8335-1ee73ae3f44e",
     "bf02eef7-720a-4d31-8433-bb2fa395851d",
     "e65f0f3f-3634-40c3-898a-14b4e9290b63",
+    "cce25534-03c5-499e-8b36-2fb9fe635f40",
+    "d40d3e44-3fd9-4604-8f14-1ce2eefb4249",
+    "ecfd240e-4401-49c6-8d53-cbbcf59ddf6e",
+    "6259e3a4-251c-4487-8df7-60bc5a45ec2c",
+    "5406d679-f270-47b9-8ff5-a815126a7816",
     "b8700221-ebaf-42ac-815a-d082b4385047",
     "8da577e8-0e4c-48b1-8940-4664e6ff5c48",
     "6ff3e169-79de-457e-8414-6ba31856f790",
@@ -6558,6 +6563,12 @@
     "95c7683a-7b22-43b4-8e04-2e7d0995e7c2",
     "8386e154-0884-4ef1-83de-8f7cf93395c6",
     "18617ca5-ddd6-4c3a-8bc1-45357dbaff90",
+    "22d6d01a-766e-4d6a-8eb4-d40e2b7f2d44",
+    "02bb5b2f-790f-4b6a-8216-a3d9d4afbdd5",
+    "ea29c895-9b14-4f92-8952-64ed379b03e5",
+    "7d1a5b0f-01d0-4a06-8ecc-49b12729113b",
+    "a2546cce-30f0-4201-8493-b1193134d9f7",
+    "40eecc14-e6e8-44d5-844c-360ad82e81bb",
     "90771ec0-1406-4f8f-8039-8846f7cb80ca",
     "9bb9bf41-49cb-4f8b-8122-048b9357d3c5",
     "038ec9ed-d03f-477c-8fbb-9dac0d624dbc",
@@ -6573,9 +6584,9 @@
     {
      "name": "arm_gauntlet",
      "origin": [
-      14.8,
-      48.0,
-      -3.5
+      19.2,
+      36.7,
+      -5.6
      ],
      "rotation": [
       0,
@@ -6590,13 +6601,10 @@
      "visibility": true,
      "autouv": 0,
      "children": [
-      "84e2a2a4-f798-4abe-8619-2dcd97ab7d6f",
       "be57266e-f206-4913-83e4-8c60d9a5c658",
-      "c0bc0109-2b8e-4c01-883c-15e4a8851aec",
       "5bd56fdc-4380-4451-8253-a62ba7de10a3",
       "739c4fbc-fd3b-4d18-866f-46845663a926",
       "2aaef334-b698-458a-8f33-6b700ffd0e06",
-      "2ffe340c-c6de-40f3-89f7-3a0a0979bc6a",
       "b7020e08-c3c1-4a60-878d-03061d9e53f4",
       "8515a7f0-336a-4460-830d-374c86ad8a98",
       "559bc546-fd3f-459a-8827-5cb95f8fdc49",
@@ -6608,11 +6616,11 @@
      ]
     },
     {
-     "name": "arm_slender",
+     "name": "arm_upper",
      "origin": [
-      -11.1,
-      48.5,
-      0.0
+      15.0,
+      49.2,
+      -3.5
      ],
      "rotation": [
       0,
@@ -6620,24 +6628,16 @@
       0
      ],
      "color": 0,
-     "uuid": "35bdd183-e333-58b8-b6d2-b6c34906c631",
+     "uuid": "cc18ae24-52ff-5d9d-a89b-44f430e4df8d",
      "export": true,
      "isOpen": false,
      "locked": false,
      "visibility": true,
      "autouv": 0,
      "children": [
-      "cce25534-03c5-499e-8b36-2fb9fe635f40",
-      "d40d3e44-3fd9-4604-8f14-1ce2eefb4249",
-      "ecfd240e-4401-49c6-8d53-cbbcf59ddf6e",
-      "6259e3a4-251c-4487-8df7-60bc5a45ec2c",
-      "5406d679-f270-47b9-8ff5-a815126a7816",
-      "22d6d01a-766e-4d6a-8eb4-d40e2b7f2d44",
-      "02bb5b2f-790f-4b6a-8216-a3d9d4afbdd5",
-      "ea29c895-9b14-4f92-8952-64ed379b03e5",
-      "7d1a5b0f-01d0-4a06-8ecc-49b12729113b",
-      "a2546cce-30f0-4201-8493-b1193134d9f7",
-      "40eecc14-e6e8-44d5-844c-360ad82e81bb"
+      "84e2a2a4-f798-4abe-8619-2dcd97ab7d6f",
+      "c0bc0109-2b8e-4c01-883c-15e4a8851aec",
+      "2ffe340c-c6de-40f3-89f7-3a0a0979bc6a"
      ]
     }
    ]

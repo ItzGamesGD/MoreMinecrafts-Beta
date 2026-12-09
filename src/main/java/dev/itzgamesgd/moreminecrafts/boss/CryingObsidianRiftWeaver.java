@@ -30,14 +30,15 @@ import net.minecraft.world.phys.Vec3;
  * Crying Obsidian Rift-Weaver (Phase 3 boss). Design authority: docs/design/MOB_EXPANSION_PHASE1_2_2026-12-08.md
  * (owner approvals 2026-12-09) and MOB_EXPANSION_HANDOFF_2026-12-08.md section 3.
  * <ul>
- *   <li>Two detached arms ({@link RiftWeaverArm}) share one damage gauge with three stages; each stage cuts this boss's
+ *   <li>The floating arm's two pieces ({@link RiftWeaverArm}: gauntlet and upper arm) break off to attack and share one
+ *       damage gauge with three stages; each stage cuts this boss's
  *       melee damage to 85% / 70% / 55%, and the gauge drops twice as fast while a laser attack runs.</li>
  *   <li>Skills: arm strike (basic), detached-arm lasers x2 with the body standing still, eye laser, 20-teleport barrage
  *       around the target for 5 s then a small blast 4 s after returning, enderman-style blink, dimensional gravity
  *       warp (lift, up to 5 targets within 10 blocks for 5 s, 1.5 damage per second, endermen excluded).</li>
  *   <li>Weak to water.</li>
  * </ul>
- * Boss stats are deferred by the owner: every value under PROVISIONAL is a test value, not design authority.
+ * Boss stats inherit Deep Sea Poseidon's (owner 2026-12-09); values under PROVISIONAL have no counterpart and are test values.
  */
 public final class CryingObsidianRiftWeaver extends BoneBoss {
     public static final List<String> SKILLS = List.of("attack_arm_strike", "skill_arm_lasers", "skill_eye_laser",
@@ -59,12 +60,13 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         public static final float GRAVITY_DAMAGE_PER_SECOND = 1.5F;
         /** Model scale; the owner approved 1.7-2.5x of the 4.3-block model. 2.0 is a PROVISIONAL pick inside that range. */
         public static final float SCALE = 2.0F;
-        // --- PROVISIONAL (boss stats deferred by the owner; test values only)
-        public static final double MAX_HEALTH = 300.0;
-        public static final float STRIKE_DAMAGE = 10.0F;
-        public static final float ARM_LASER_DAMAGE = 6.0F;
-        public static final float EYE_LASER_DAMAGE = 9.0F;
-        public static final float BARRAGE_BLAST_DAMAGE = 8.0F;
+        // --- INHERITED from Deep Sea Poseidon until the equipment system is settled (owner 2026-12-09)
+        public static final double MAX_HEALTH = INHERITED_HEALTH;
+        public static final float STRIKE_DAMAGE = INHERITED_BASIC_DAMAGE;
+        public static final float ARM_LASER_DAMAGE = INHERITED_RANGED_SKILL;
+        public static final float EYE_LASER_DAMAGE = INHERITED_HEAVY_SKILL;
+        public static final float BARRAGE_BLAST_DAMAGE = INHERITED_HEAVY_SKILL;
+        // --- PROVISIONAL (no Poseidon counterpart; test values only)
         public static final double BARRAGE_BLAST_RADIUS = 3.0;
         public static final float GAUGE_PER_STAGE = 20.0F;
         public static final float WATER_MULTIPLIER = 1.5F;
@@ -99,7 +101,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, Tuning.MAX_HEALTH)
                 .add(Attributes.ATTACK_DAMAGE, Tuning.STRIKE_DAMAGE)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, INHERITED_KNOCKBACK_RESISTANCE)
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5);
@@ -142,7 +144,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
     private Vec3 armHome(int side) {
         float s = Tuning.SCALE / 16.0F;
         double bob = Math.sin((tickCount + side * 17) * 0.08) * 0.15;
-        Vec3 shoulder = side == RiftWeaverArm.GAUNTLET ? local(14.8 * s, 48.0 * s, 3.5 * s) : local(-11.1 * s, 48.5 * s, 0.0);
+        Vec3 shoulder = side == RiftWeaverArm.GAUNTLET ? local(19.2 * s, 36.7 * s, 5.6 * s) : local(15.0 * s, 49.2 * s, 3.5 * s);
         return shoulder.add(0, bob - RiftWeaverArm.HANG[side], 0);
     }
 
@@ -287,7 +289,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         Vec3 reach = home.add(facing.scale(3.2)).add(0, -0.8, 0);
         double t = tick < 14 ? Math.max(0, (tick - 4) / 10.0) : Math.max(0, 1.0 - (tick - 14) / 12.0);
         arms[RiftWeaverArm.GAUNTLET].place(home.lerp(reach, t), getYRot());
-        arms[RiftWeaverArm.SLENDER].place(armHome(RiftWeaverArm.SLENDER), getYRot());
+        arms[RiftWeaverArm.UPPER].place(armHome(RiftWeaverArm.UPPER), getYRot());
         if (tick == 14) {
             Vec3 f = fist(RiftWeaverArm.GAUNTLET);
             playSound(SoundEvents.IRON_GOLEM_ATTACK, 2.0F, 0.6F);
@@ -316,7 +318,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             }
             arms[side].place(at, yaw);
         }
-        // Two laser volleys from both detached arms; each has a 10-tick aim line before it fires.
+        // Two laser volleys from both detached arm pieces; each has a 10-tick aim line before it fires.
         for (int volley = 0; volley < 2; volley++) {
             int fire = 35 + volley * 25;
             if (tick < fire - 10 || tick > fire + 3 || target == null) continue;

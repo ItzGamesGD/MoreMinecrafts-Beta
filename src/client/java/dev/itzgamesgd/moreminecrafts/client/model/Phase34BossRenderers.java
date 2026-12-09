@@ -35,7 +35,7 @@ import org.joml.Vector3f;
  * tools/bbmodel/rig_phase34_bosses.py only regroups cubes (Rift-Weaver arms, the sea dragon's 44-link spine) and all
  * motion here is procedural:
  * <ul>
- *   <li>Rift-Weaver body hides its two arm bones; each arm is drawn by its own {@link RiftWeaverArm} entity.</li>
+ *   <li>Rift-Weaver body hides the two floating-arm pieces; each is drawn by its own {@link RiftWeaverArm} entity.</li>
  *   <li>Ferryman: hover bob plus simple pose cues per skill.</li>
  *   <li>Sea dragon: a travelling wave along the spine chain, faster and wider while swimming.</li>
  *   <li>Ferryman skulls: a placeholder cube (owner: test-only shapes are enough for now).</li>
@@ -49,7 +49,7 @@ public final class Phase34BossRenderers {
     public static void registerAll() {
         EntityRendererRegistry.register(BoneMobs.CRYING_OBSIDIAN_RIFT_WEAVER, ctx -> new Procedural<>(ctx,
                 "crying_obsidian_rift_weaver", CryingObsidianRiftWeaver.Tuning.SCALE, 1.6F,
-                Set.of("arm_gauntlet", "arm_slender"), Phase34BossRenderers::animateRiftWeaver));
+                Set.of("arm_gauntlet", "arm_upper"), Phase34BossRenderers::animateRiftWeaver));
         EntityRendererRegistry.register(BoneMobs.RIFT_WEAVER_ARM, ArmRenderer::new);
         EntityRendererRegistry.register(BoneMobs.SOUL_LANTERN_FERRYMAN, ctx -> new Procedural<>(ctx,
                 "soul_lantern_ferryman", 1.0F, 0.7F, Set.of(), Phase34BossRenderers::animateFerryman));
@@ -107,7 +107,7 @@ public final class Phase34BossRenderers {
         private float[] len;
         private float chain;
         private final Map<net.minecraft.world.entity.Mob, Track> tracks = new WeakHashMap<>();
-        private static final float WRIGGLE = 0.32F;        // radians, swim wave amplitude (PROVISIONAL)
+        private static final float WRIGGLE = 0.5F;         // radians, swim wave amplitude (PROVISIONAL)
         private static final float WRIGGLE_SPEED = 0.32F;  // radians per tick
         private static final float WRIGGLE_STEP = 0.38F;   // phase lag per link (~16-link wavelength)
 
@@ -359,7 +359,7 @@ public final class Phase34BossRenderers {
         ArmRenderer(EntityRendererProvider.Context ctx) {
             super(ctx);
             models = new EntityModel[2];
-            String[] bones = {"arm_gauntlet", "arm_slender"};
+            String[] bones = {"arm_gauntlet", "arm_upper"};
             for (int i = 0; i < 2; i++) {
                 BoneModelLoader.Loaded loaded = BoneModelLoader.load(ctx.getResourceManager(), ModIds.id("entity_models/crying_obsidian_rift_weaver.json"));
                 ModelPart arm = loaded.require(bones[i]);

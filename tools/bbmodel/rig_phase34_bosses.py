@@ -5,8 +5,8 @@ The originals in inputs/elite-models-20261207/ stay untouched. This script only 
 resized or re-textured) and writes the rigged copies to tools/bbmodel/source/, then converts them with
 convert_bbmodel.py into entity_models/<id>.json and textures/entity/<id>.png.
 
-* crying_obsidian_rift_weaver: the two detached arms become their own bones ("arm_gauntlet", "arm_slender") so the
-  arms can be rendered by separate arm entities; everything else stays on "root".
+* crying_obsidian_rift_weaver: the floating arm's two pieces become their own bones ("arm_gauntlet", "arm_upper") so
+  they can be rendered by separate arm-piece entities; everything else, including the slender arm, stays on "root".
 * soul_lantern_ferryman: unchanged hierarchy (one "root" bone).
 * hydrothermal_prismarine_sea_dragon: a 44-link nested chain "seg_0" (head) .. "seg_43" (tail). Each link's pivot is the
   centre of one "Connected central hide" spine cube, ordered head to tail by nearest neighbour; head cubes go to seg_0,
@@ -54,16 +54,26 @@ def all_cube_uuids(node):
     return out
 
 
+UPPER_ARM = {"Floating runic upper-arm monolith", "Glowing upper split surface", "Thin upper split shard"}
+
+
 def rig_rift_weaver(bb):
+    """The floating arm (Blockbench +x) splits into two detachable pieces: the upper-arm monolith and the gauntlet.
+    The slender arm on the other side stays on the body (owner correction 2026-12-09)."""
     els = {e["uuid"]: e for e in bb["elements"]}
-    body, gauntlet, slender = [], [], []
+    body, upper, gauntlet = [], [], []
     for u in all_cube_uuids({"children": bb["outliner"]}):
-        x = centre(els[u])[0]
-        (gauntlet if x >= 10 else slender if x <= -10 else body).append(u)
-    assert len(gauntlet) == 15 and len(slender) == 11, (len(gauntlet), len(slender))
+        e = els[u]
+        if centre(e)[0] < 10:
+            body.append(u)
+        elif e["name"] in UPPER_ARM:
+            upper.append(u)
+        else:
+            gauntlet.append(u)
+    assert len(upper) == 3 and len(gauntlet) == 12, (len(upper), len(gauntlet))
     bb["outliner"] = [group("root", [0, 0, 0], body + [
-        group("arm_gauntlet", [14.8, 48.0, -3.5], gauntlet),
-        group("arm_slender", [-11.1, 48.5, 0.0], slender),
+        group("arm_gauntlet", [19.2, 36.7, -5.6], gauntlet),
+        group("arm_upper", [15.0, 49.2, -3.5], upper),
     ])]
     return bb
 

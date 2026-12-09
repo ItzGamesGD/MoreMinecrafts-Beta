@@ -14,15 +14,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * One of the Crying Obsidian Rift-Weaver's two detached arms (owner-approved design: hitting either arm lowers the
- * shared arm damage gauge; arms can be hit while next to the body too). The arm has no health of its own: every hit is
+ * One of the two pieces of the Crying Obsidian Rift-Weaver's floating arm (owner 2026-12-09: the arm that hangs apart
+ * from the body is split into an upper piece and a gauntlet, and those two pieces break off to attack; the slender arm
+ * on the other side stays on the body). Hitting either piece lowers the shared damage gauge, also while it is in place. The arm has no health of its own: every hit is
  * forwarded to its owner's gauge. The owner moves the arm every tick; an arm without a live owner removes itself.
  * Not saved: the owner recreates its arms after a reload.
  */
 public final class RiftWeaverArm extends Mob {
-    public static final int GAUNTLET = 0, SLENDER = 1;
-    /** Blocks from the arm's lowest point (entity position) up to its shoulder pivot, at the boss scale. */
-    public static final float[] HANG = {4.5F, 3.06F};
+    /** The two pieces of the floating arm: the lower gauntlet and the upper-arm monolith. */
+    public static final int GAUNTLET = 0, UPPER = 1;
+    /** Blocks from the piece's lowest point (entity position) up to its top pivot, at the boss scale. */
+    public static final float[] HANG = {3.24F, 1.4F};
 
     private static final EntityDataAccessor<Integer> OWNER =
             SynchedEntityData.defineId(RiftWeaverArm.class, EntityDataSerializers.INT);

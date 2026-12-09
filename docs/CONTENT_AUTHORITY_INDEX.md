@@ -10,9 +10,28 @@ This file is the compact authority map for the recovered cumulative line.
 
 It does not replace the detailed design documents. When an older document conflicts with a newer reconciliation document listed here, the newer reconciliation is authoritative for implementation.
 
+## Temporary and deferred mob/boss items — REPORT WHEN TOUCHED (owner 2026-12-09)
+
+Any agent whose task touches one of these items must say so in its report immediately, state the item's temporary or deferred status, and not treat it as final. Details: [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md).
+
+| Item | Status |
+|---|---|
+| `rift_core`, `void_rift_gauntlet` (Rift-Weaver rewards) | Temporary registration. No recipe, drop or use; placeholder vanilla textures. |
+| `우는 흑요석 파편`, `차원 직조의 부적` | Fully excluded. Do not add. |
+| Rift-Weaver, Ferryman, sea dragon stats | Inherited from Deep Sea Poseidon until the equipment system is settled. Values without a Poseidon counterpart are test values. |
+| Ferryman visual effects | Test-only placeholder shapes; final VFX to be made with a modelling AI tool. |
+| Rift-Weaver arena and ritual | Pre-placed dormant boss, Ender Dragon style; new grand arena delegated to another session. |
+| Ferryman arena, entrance scene, summon | Under re-brainstorm (final-boss tier). |
+| Sea dragon skills, summon, drops | Under brainstorm. Natural spawn (16-chunk cap) and per-segment hitboxes are follow-up work, not implemented. |
+| Deep Sea Poseidon | Locked; do not remove. `포세이돈의 창` deferred. |
+| Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Under brainstorm. |
+| Korean names of Rift-Weaver and Ferryman | Missing (English text in ko_kr). |
+| Bestiary split (ordinary / elite / boss) | Owner decision pending; bosses are currently in the ordinary bestiary. |
+| `타나토스의 철퇴` (T3) | Preparation started in another session; the rule "do not hard-lock T3/T4 recipes around boss drops" still applies. |
+
 ## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
 
-Phase 1–2 mob decisions and deferrals are recorded in [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md). The 2026-12-09 owner decisions are: the Frozen-Mermaid Sea Dragon (프리즈머린 해룡) is a boss that replaces `심해의 해신`; the Abyssal Diving-Bell Automaton's third skill is deferred and will be proposed again before a decision. Phase 3–4 mechanics not yet recorded here (including Rift-Weaver stages, Ferryman skill set, and Sea Dragon mechanics) remain pending, and no implementation is implied.
+Phase 1–2 mob decisions and deferrals are recorded in [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md). The 2026-12-09 owner decisions are: the Frozen-Mermaid Sea Dragon (프리즈머린 해룡) is a boss that replaces `심해의 해신`; the Abyssal Diving-Bell Automaton's third skill is deferred and will be proposed again before a decision. Later 2026-12-09 decisions (Phase 3/4 boss implementation, sea dragon swimming, remaining-item decisions) are recorded in the same document; temporary and deferred items are listed in the section above.
 
 ## Latest T2 material, recipe, and acquisition authority — 2026-10-27 (OWNER APPROVED, DESIGN ONLY)
 
