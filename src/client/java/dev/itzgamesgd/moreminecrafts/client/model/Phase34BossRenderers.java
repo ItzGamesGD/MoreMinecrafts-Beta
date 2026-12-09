@@ -107,6 +107,9 @@ public final class Phase34BossRenderers {
         private float[] len;
         private float chain;
         private final Map<net.minecraft.world.entity.Mob, Track> tracks = new WeakHashMap<>();
+        private static final float WRIGGLE = 0.32F;        // radians, swim wave amplitude (PROVISIONAL)
+        private static final float WRIGGLE_SPEED = 0.32F;  // radians per tick
+        private static final float WRIGGLE_STEP = 0.38F;   // phase lag per link (~16-link wavelength)
 
         private static final class Track {
             final java.util.ArrayDeque<net.minecraft.world.phys.Vec3> points = new java.util.ArrayDeque<>();
@@ -214,6 +217,10 @@ public final class Phase34BossRenderers {
                     net.minecraft.world.phys.Vec3 next = pointAt(path, walked + len[i], backward);
                     net.minecraft.world.phys.Vec3 dir = next.subtract(q);
                     Vector3f along = worldDirToModel(dir.lengthSqr() < 1.0E-8 ? backward : dir.normalize(), a);
+                    // Side-to-side wriggle travelling from head to tail while swimming (about the vertical axis;
+                    // model Y is flipped, which only mirrors the phase).
+                    float wriggle = WRIGGLE * (float) Math.sin(s.ageInTicks * WRIGGLE_SPEED - i * WRIGGLE_STEP);
+                    along = new org.joml.Quaternionf().rotationY(wriggle).transform(along);
                     wanted = new Vector3f(rest[i]).lerp(along, s.swim);
                     if (wanted.lengthSquared() < 1.0E-6F) wanted = along;
                     wanted.normalize();

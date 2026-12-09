@@ -111,7 +111,7 @@ dragon_at 0.5 67 0.5 0
 cam -7.5 70 0.5 0.5 69 0.5; sleep 1; record dragon-idle-float 6
 # 2. Forward: facing +x, swims straight ahead; seen from the side.
 dragon_at -13.5 67 4.5 -90
-cam 0.5 70 -9.5 0.5 69 4.5; sleep 0.5
+cam 0.5 71 -13.5 0.5 68 4.5; sleep 0.5
 swimto 14.5 67 4.5; record dragon-swim-forward-side-view 9
 # 3. Sideways goal: facing +z, goal to its side (+x); it sweeps round and swims off, then curls up.
 dragon_at -6.5 67 -6.5 0
@@ -121,11 +121,11 @@ swimto 10.5 67 -6.5; record dragon-turn-to-side-goal 9
 dragon_at 4.5 67 -8.5 0
 cam 14.5 75 -14.5 0.5 67 0.5; sleep 0.5
 swimto -9.5 70 -12.5; record dragon-turn-to-diagonal-goal 9
-# 5. Top view: a run of goals (forward, side, diagonal, back) in one take.
+# 5. High corner view (straight down is lost in water fog): a run of goals (forward, side, diagonal, back) in one take.
 dragon_at -10.5 67 -10.5 0
-cam 0.5 76.5 0.6 0.5 64 0.5; sleep 0.5
+cam -18.5 75.5 -18.5 0.5 66 0.5; sleep 0.5
 ( swimto 10.5 67 -10.5; sleep 3.2; swimto 10.5 68 10.5; sleep 3.2; swimto -10.5 67 -2.5; sleep 3.2; swimto -10.5 67 -10.5 ) & act=$!
-record dragon-route-top-view 14; wait "$act"
+record dragon-route-high-corner-view 14; wait "$act"
 clear_scene
 rcon 'fill -21 63 -21 21 77 21 minecraft:air'
 mark SEQUENCES_DONE
