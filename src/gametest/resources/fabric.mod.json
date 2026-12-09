@@ -147,6 +147,7 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT3GameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestChapterFiveT1T2GameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestPendingTechGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestEquipmentMilestoneGameTests",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests",
       "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests"
     ],

@@ -422,6 +422,8 @@ public final class XpQuestHooks {
         write(player, before, QuestRules.addCounter(before, "conduits_activated", 1));
     }
 
+    private static final int[] T2_ENHANCE_MILESTONES = {5, 15, 20};
+
     /** Returns true for any T2 elemental weapon eligible for Chapter 5 T1/T2 quests. */
     public static boolean isT2Weapon(net.minecraft.world.item.ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
@@ -443,8 +445,11 @@ public final class XpQuestHooks {
         if (player == null || level <= 0) return;
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = QuestRules.seedCounter(before, "highest_enhancement_level", level);
-        if (level >= 5 && isT2Weapon(equipment)) {
-            next = QuestRules.seedCounter(next, "t2_enhance_reached_5", 1);
+        if (isT2Weapon(equipment)) {
+            // Milestones are recorded once and never revoked (T1 +5, chapter 6 +15 and +20).
+            for (int milestone : T2_ENHANCE_MILESTONES) {
+                if (level >= milestone) next = QuestRules.seedCounter(next, "t2_enhance_reached_" + milestone, 1);
+            }
         }
         if (!next.equals(before)) {
             KnowledgeRuntime.updateState(player, next);
