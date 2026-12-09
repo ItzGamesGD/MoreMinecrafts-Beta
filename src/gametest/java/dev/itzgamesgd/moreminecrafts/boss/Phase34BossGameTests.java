@@ -17,7 +17,9 @@ import net.minecraft.world.phys.AABB;
 /** Server-side checks of the owner-approved Phase 3/4 boss rules (2026-12-09). Stats are provisional and not asserted. */
 public final class Phase34BossGameTests {
     private static List<RiftWeaverArm> arms(GameTestHelper ctx, CryingObsidianRiftWeaver boss) {
-        return ctx.getLevel().getEntitiesOfClass(RiftWeaverArm.class, boss.getBoundingBox().inflate(12.0));
+        // Only this boss's arms: tests run side by side, so another test's arms can be within range.
+        return ctx.getLevel().getEntitiesOfClass(RiftWeaverArm.class, boss.getBoundingBox().inflate(12.0),
+                arm -> arm.ownerEntity() == boss);
     }
 
     @GameTest(maxTicks = 40)
