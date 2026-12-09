@@ -241,6 +241,7 @@ final class XpQuestCatalogDataTest {
         approved.addAll(V2_CH4_REGISTERED);
         approved.addAll(V2_CH5_REGISTERED);
         approved.addAll(V2_CH12_REGISTERED);
+        approved.addAll(PENDING_TECH_REGISTERED);
         // Registration only shrinks while the roster is rebuilt: a quest whose objective changed must pass its test again.
         assertTrue(approved.containsAll(registered), () -> "registered without an approved test gate: " + registered.stream()
                 .filter(id -> !approved.contains(id)).toList());
@@ -388,6 +389,9 @@ final class XpQuestCatalogDataTest {
     static final java.util.Set<String> V2_CH5_REGISTERED = java.util.Set.of(
             "xpq.alc.enhanced_3", "xpq.alc.splash_lingering", "xpq.alc.types_12", "xpq.dim.ominous_vaults_3",
             "xpq.exp.elytra_25k", "xpq.exp.walk_50k", "xpq.grw.spent_10k");
+    /** Former pending-tracker quests registered once QuestPendingTechGameTests covers their evidence source. */
+    static final java.util.Set<String> PENDING_TECH_REGISTERED = java.util.Set.of(
+            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

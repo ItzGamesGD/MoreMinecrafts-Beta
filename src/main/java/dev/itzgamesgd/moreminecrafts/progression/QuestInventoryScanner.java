@@ -5,11 +5,15 @@ import dev.itzgamesgd.moreminecrafts.enhancement.EnhancementProfile;
 import dev.itzgamesgd.moreminecrafts.fishing.FishingEquipmentFamily;
 import dev.itzgamesgd.moreminecrafts.fishing.RodEquipment;
 import dev.itzgamesgd.moreminecrafts.registry.ModDataComponents;
+import dev.itzgamesgd.moreminecrafts.registry.ModItems;
 import java.util.EnumSet;
+import java.util.Set;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.Equippable;
 
@@ -21,9 +25,16 @@ import net.minecraft.world.item.equipment.Equippable;
  * <p>Nested containers (shulker boxes, bundles, backpacks), ender chests, and transient menus are
  * intentionally excluded. Single-item enhancement milestones use outcome-recording in
  * {@link XpQuestHooks#enhancementApplied} per OWNER_DECISIONS section Z9, and T2 core acquisition
- * remains held per section Z12.</p>
+ * is recorded here as distinct first-held observations (Z12 follow-up).</p>
  */
 final class QuestInventoryScanner {
+    /** Distinct-set key recording each T2 elemental core a player has ever held (never revoked). */
+    static final String T2_CORES_SET = "set.t2_cores_obtained";
+
+    /** The five T2 elemental cores; only those with a live acquisition source can be observed in practice. */
+    private static final Set<Item> T2_CORES = Set.of(ModItems.EYE_OF_TYPHOON, ModItems.HEART_OF_THUNDER,
+            ModItems.BURNING_HEART, ModItems.HEART_OF_CURRENTS, ModItems.ANCIENT_HEART);
+
     private QuestInventoryScanner() {}
 
     static ResearchProgressState scan(ServerPlayer player, ResearchProgressState state) {
@@ -40,6 +51,12 @@ final class QuestInventoryScanner {
         for (int i = 0; i < size; i++) {
             ItemStack stack = inventory.getItem(i);
             if (stack.isEmpty()) continue;
+
+            if (T2_CORES.contains(stack.getItem())) {
+                // Achievement recording (OWNER_DECISIONS Z9 style): the first time a core is held counts for good.
+                state = QuestRules.observeDistinct(state, T2_CORES_SET,
+                        BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+            }
 
             int enhanceLevel = stack.getOrDefault(ModDataComponents.ENHANCEMENT_LEVEL, 0);
             if (enhanceLevel >= 10) {
