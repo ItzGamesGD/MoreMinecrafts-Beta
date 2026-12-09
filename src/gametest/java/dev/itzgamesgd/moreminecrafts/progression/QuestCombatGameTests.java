@@ -255,7 +255,10 @@ public final class QuestCombatGameTests implements CustomTestMethodInvoker {
         ctx.assertTrue(complete(species, "xpq.cmb.vanilla_species_20"), "the 20th species completes");
         List<EntityType<?>> custom = BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(t -> t.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
-                .filter(t -> BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals("moreminecrafts")).toList();
+                .filter(t -> BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals("moreminecrafts"))
+                // The ordinary bestiary excludes elites and (since 2026-12-09) bosses, so only ordinary types count here.
+                .filter(t -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(t))
+                .filter(t -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isBoss(t)).toList();
         ServerPlayer collector = ctx.makeMockServerPlayerInLevel();
         for (int i = 0; i < 4; i++) setKills(collector, custom.get(i), 7);
         ctx.assertTrue(progress(collector, "xpq.cmb.bestiary_5") == 4 && !complete(collector, "xpq.cmb.bestiary_5"),
