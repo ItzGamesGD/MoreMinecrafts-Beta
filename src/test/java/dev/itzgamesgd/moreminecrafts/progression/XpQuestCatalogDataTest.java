@@ -103,8 +103,7 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.archaeology_30", "xpq.cmb.shield_500", "xpq.cmb.trident_50", "xpq.alc.potions_250");
     static final java.util.Set<String> Q1B_SOURCE_BLOCKED = java.util.Set.of(
             "xpq.frm.harvest_1000", "xpq.frm.harvest_5000",
-            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
-            "xpq.cft.all_daggers", "xpq.cft.all_greatswords", "xpq.cft.mm_blocks");
+            "xpq.cft.all_daggers", "xpq.cft.all_greatswords");
     static final java.util.Set<String> Q1C_LOOT_REGISTERED = java.util.Set.of(
             "xpq.exp.first_structure_loot", "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot",
             "xpq.exp.temples", "xpq.exp.ocean_relics", "xpq.dim.fortress_loot",
