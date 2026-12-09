@@ -387,7 +387,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         if (lockPos != null && coreTarget != null && coreTarget.isAlive() && fall < Tuning.CORE_LOCK_TICKS) {
             if (coreTarget.position().distanceToSqr(lockPos) > 0.01) coreTarget.teleportTo(lockPos.x, lockPos.y, lockPos.z);
             coreTarget.setDeltaMovement(Vec3.ZERO);
-            coreTarget.hurtMarked = true;
+            coreTarget.needsSync = true;
         }
         if (fall < Tuning.CORE_LOCK_TICKS) {
             double y = coreCentre.y + 12.0 * (1.0 - fall / (double) Tuning.CORE_LOCK_TICKS);

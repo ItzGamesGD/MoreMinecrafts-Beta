@@ -453,7 +453,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             double vy = Math.max(-0.3, Math.min(0.35, (want - e.getY()) * 0.25));
             e.setDeltaMovement(e.getDeltaMovement().x * 0.6, vy, e.getDeltaMovement().z * 0.6);
             e.fallDistance = 0;
-            e.hurtMarked = true;
+            e.needsSync = true;
             if (t % 3 == 0) level.sendParticles(RIFT_SMALL, e.getX(), e.getY() + 0.2, e.getZ(), 4, 0.3, 0.1, 0.3, 0.0);
             if (t % 20 == 0) e.hurtServer(level, damageSources().mobAttack(this), Tuning.GRAVITY_DAMAGE_PER_SECOND);
         }
