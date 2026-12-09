@@ -55,13 +55,19 @@ public final class Phase34BossRenderers {
                 "soul_lantern_ferryman", 1.0F, 0.7F, Set.of(), Phase34BossRenderers::animateFerryman));
         EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, SkullRenderer::new);
         EntityRendererRegistry.register(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, ctx -> new Procedural<>(ctx,
-                "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, Set.of(), new DragonWave()));
+                "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, Set.of(), new DragonBody()));
     }
 
     // ------------------------------------------------------------------ procedural animators
 
     interface Animator {
         void animate(BoneModelLoader.Loaded model, State s);
+
+        /** Called once with the loaded model (rest pose). */
+        default void bind(BoneModelLoader.Loaded model) {}
+
+        /** Per-frame data from the entity into the render state. */
+        default void extract(net.minecraft.world.entity.Mob mob, State s, float partialTick) {}
     }
 
     private static void animateRiftWeaver(BoneModelLoader.Loaded m, State s) {
@@ -89,51 +95,166 @@ public final class Phase34BossRenderers {
     }
 
     /**
-     * Bends every spine link a little about the axis across its own length, with a phase lag down the chain, so the
-     * bends add up into a wave running from head to tail. Small angles: the rotation vector maps straight to Euler.
+     * Sea dragon body (owner 2026-12-09, option A). While swimming, every spine link is laid along the path the head has
+     * just swum (head trail sampled each tick, links spaced by their rest lengths), so the body stretches out and its
+     * turns travel down to the tail; when it stops it eases back into the model's S-coil. On top: a slow float (up and
+     * down) and a faint body sway. Rotations are computed per link as the shortest arc from its rest direction to the
+     * wanted direction in its parent's frame, so the nested chain stays connected.
      */
-    private static final class DragonWave implements Animator {
-        private Vector3f[] bend, sway;
+    private static final class DragonBody implements Animator {
+        private int n;
+        private Vector3f[] pivot, rest, bend, sway;
+        private float[] len;
+        private float chain;
+        private final Map<net.minecraft.world.entity.Mob, Track> tracks = new WeakHashMap<>();
 
-        private void init(BoneModelLoader.Loaded m) {
-            int n = 0;
+        private static final class Track {
+            final java.util.ArrayDeque<net.minecraft.world.phys.Vec3> points = new java.util.ArrayDeque<>();
+            int lastTick = -1;
+            float swim;
+        }
+
+        @Override
+        public void bind(BoneModelLoader.Loaded m) {
+            n = 0;
             while (m.bones().containsKey("seg_" + n)) n++;
-            Vector3f[] pivot = new Vector3f[n];
+            pivot = new Vector3f[n];
             Vector3f acc = new Vector3f();
             for (int i = 0; i < n; i++) {
-                ModelPart p = m.require("seg_" + i);
-                PartPose pose = p.getInitialPose();
+                PartPose pose = m.require("seg_" + i).getInitialPose();
                 acc = new Vector3f(acc).add(pose.x(), pose.y(), pose.z());
                 pivot[i] = acc;
             }
+            rest = new Vector3f[n];
             bend = new Vector3f[n];
             sway = new Vector3f[n];
+            len = new float[n];
+            chain = 0;
             for (int i = 0; i < n; i++) {
-                Vector3f t = i + 1 < n ? new Vector3f(pivot[i + 1]).sub(pivot[i]) : new Vector3f(pivot[i]).sub(pivot[Math.max(0, i - 1)]);
+                Vector3f t = i + 1 < n ? new Vector3f(pivot[i + 1]).sub(pivot[i]) : new Vector3f(rest[Math.max(0, i - 1)]);
+                len[i] = i + 1 < n ? t.length() / 16.0F : 0.0F;
+                chain += len[i];
                 if (t.lengthSquared() < 1.0E-6F) t.set(0, 1, 0);
                 t.normalize();
+                rest[i] = t;
                 Vector3f a = new Vector3f(t).cross(0, 1, 0);
                 if (a.lengthSquared() < 1.0E-3F) a.set(1, 0, 0);
-                a.normalize();
-                bend[i] = a;
-                sway[i] = new Vector3f(t).cross(a).normalize();
+                bend[i] = a.normalize();
+                sway[i] = new Vector3f(t).cross(bend[i]).normalize();
+            }
+        }
+
+        private static net.minecraft.world.phys.Vec3 rotY(net.minecraft.world.phys.Vec3 v, double a) {
+            double c = Math.cos(a), sn = Math.sin(a);
+            return new net.minecraft.world.phys.Vec3(v.x * c + v.z * sn, v.y, -v.x * sn + v.z * c);
+        }
+
+        /** Model pixels -> offset from the entity position (mirrors LivingEntityRenderer: flip, -1.501, yaw). */
+        private static net.minecraft.world.phys.Vec3 modelToWorld(Vector3f m, double a) {
+            return rotY(new net.minecraft.world.phys.Vec3(-m.x / 16.0, -(m.y / 16.0 - 1.501), m.z / 16.0), a);
+        }
+
+        private static Vector3f worldDirToModel(net.minecraft.world.phys.Vec3 w, double a) {
+            net.minecraft.world.phys.Vec3 l = rotY(w, -a);
+            return new Vector3f((float) -l.x, (float) -l.y, (float) l.z).normalize();
+        }
+
+        private static net.minecraft.world.phys.Vec3 pointAt(List<net.minecraft.world.phys.Vec3> path, double s, net.minecraft.world.phys.Vec3 fallback) {
+            double walked = 0;
+            for (int i = 0; i + 1 < path.size(); i++) {
+                net.minecraft.world.phys.Vec3 a = path.get(i), b = path.get(i + 1);
+                double d = a.distanceTo(b);
+                if (walked + d >= s && d > 1.0E-6) return a.add(b.subtract(a).scale((s - walked) / d));
+                walked += d;
+            }
+            net.minecraft.world.phys.Vec3 last = path.get(path.size() - 1);
+            net.minecraft.world.phys.Vec3 dir = path.size() >= 2 ? last.subtract(path.get(path.size() - 2)) : fallback;
+            dir = dir.lengthSqr() < 1.0E-8 ? fallback : dir.normalize();
+            return last.add(dir.scale(s - walked));
+        }
+
+        @Override
+        public void extract(net.minecraft.world.entity.Mob mob, State s, float partialTick) {
+            if (n < 2) return;
+            Track tr = tracks.computeIfAbsent(mob, k -> new Track());
+            double a = Math.toRadians(180.0F - s.bodyRot);
+            net.minecraft.world.phys.Vec3 head = mob.getPosition(partialTick).add(modelToWorld(pivot[0], a));
+            if (mob.tickCount != tr.lastTick) {
+                net.minecraft.world.phys.Vec3 prev = tr.points.peekFirst();
+                if (prev != null && prev.distanceTo(head) > 3.0) tr.points.clear(); // teleported
+                if (prev == null || prev.distanceTo(head) > 0.02) tr.points.addFirst(head);
+                double kept = 0;
+                net.minecraft.world.phys.Vec3 before = null;
+                java.util.Iterator<net.minecraft.world.phys.Vec3> it = tr.points.iterator();
+                while (it.hasNext()) {
+                    net.minecraft.world.phys.Vec3 p = it.next();
+                    if (before != null) kept += before.distanceTo(p);
+                    if (kept > chain + 2.0) it.remove();
+                    before = p;
+                }
+                double speed = mob.position().subtract(mob.xo, mob.yo, mob.zo).length();
+                float target = (float) Math.max(0.0, Math.min(1.0, (speed - 0.03) / 0.08));
+                tr.swim += (target - tr.swim) * (target > tr.swim ? 0.15F : 0.035F); // stretch fast, curl back slowly
+                tr.lastTick = mob.tickCount;
+            }
+            s.swim = tr.swim;
+            if (s.seg.length != n * 3) s.seg = new float[n * 3];
+            List<net.minecraft.world.phys.Vec3> path = new java.util.ArrayList<>();
+            path.add(head);
+            for (net.minecraft.world.phys.Vec3 p : tr.points) if (p.distanceTo(head) > 0.05 || path.size() > 1) path.add(p);
+            double yaw = Math.toRadians(s.bodyRot);
+            net.minecraft.world.phys.Vec3 backward = new net.minecraft.world.phys.Vec3(Math.sin(yaw), 0, -Math.cos(yaw));
+            org.joml.Quaternionf parent = new org.joml.Quaternionf();
+            double walked = 0;
+            net.minecraft.world.phys.Vec3 q = pointAt(path, 0, backward);
+            Vector3f lastWanted = rest[0];
+            for (int i = 0; i < n; i++) {
+                Vector3f wanted;
+                if (i + 1 < n) {
+                    net.minecraft.world.phys.Vec3 next = pointAt(path, walked + len[i], backward);
+                    net.minecraft.world.phys.Vec3 dir = next.subtract(q);
+                    Vector3f along = worldDirToModel(dir.lengthSqr() < 1.0E-8 ? backward : dir.normalize(), a);
+                    wanted = new Vector3f(rest[i]).lerp(along, s.swim);
+                    if (wanted.lengthSquared() < 1.0E-6F) wanted = along;
+                    wanted.normalize();
+                    q = next;
+                    walked += len[i];
+                    lastWanted = wanted;
+                } else {
+                    wanted = lastWanted;
+                }
+                Vector3f local = new org.joml.Quaternionf(parent).conjugate().transform(new Vector3f(wanted));
+                org.joml.Quaternionf turn = new org.joml.Quaternionf().rotationTo(rest[i], local);
+                parent.mul(turn);
+                Vector3f e = turn.getEulerAnglesZYX(new Vector3f());
+                s.seg[i * 3] = e.x;
+                s.seg[i * 3 + 1] = e.y;
+                s.seg[i * 3 + 2] = e.z;
             }
         }
 
         @Override
         public void animate(BoneModelLoader.Loaded m, State s) {
-            if (bend == null) init(m);
-            float swim = Math.min(1.0F, s.speed * 6.0F);
-            float phase = s.ageInTicks * (0.10F + 0.25F * swim);
-            float amp = 0.035F + 0.045F * swim;
-            for (int i = 0; i < bend.length; i++) {
+            if (n < 2) return;
+            boolean laid = s.seg.length == n * 3;
+            float sway = 0.022F * (1.0F - 0.6F * s.swim);
+            float phase = s.ageInTicks * 0.07F;
+            for (int i = 0; i < n; i++) {
                 ModelPart p = m.require("seg_" + i);
-                float w1 = amp * (float) Math.sin(phase - i * 0.45F);
-                float w2 = amp * 0.5F * (float) Math.sin(phase * 0.7F - i * 0.35F + 1.3F);
-                p.xRot += bend[i].x * w1 + sway[i].x * w2;
-                p.yRot += bend[i].y * w1 + sway[i].y * w2;
-                p.zRot += bend[i].z * w1 + sway[i].z * w2;
+                if (laid) {
+                    p.xRot += s.seg[i * 3];
+                    p.yRot += s.seg[i * 3 + 1];
+                    p.zRot += s.seg[i * 3 + 2];
+                }
+                float w1 = sway * (float) Math.sin(phase - i * 0.35F);
+                float w2 = sway * 0.6F * (float) Math.sin(phase * 0.7F - i * 0.28F + 1.3F);
+                p.xRot += bend[i].x * w1 + this.sway[i].x * w2;
+                p.yRot += bend[i].y * w1 + this.sway[i].y * w2;
+                p.zRot += bend[i].z * w1 + this.sway[i].z * w2;
             }
+            ModelPart headSeg = m.require("seg_0");
+            headSeg.y += (float) Math.sin(s.ageInTicks * 0.05F) * 2.0F;   // float: about 1/8 block up and down
+            headSeg.zRot += (float) Math.sin(s.ageInTicks * 0.031F) * 0.025F;
         }
     }
 
@@ -143,18 +264,22 @@ public final class Phase34BossRenderers {
         int pose;
         float poseTicks;
         float speed;
+        float swim;
+        float[] seg = new float[0];
     }
 
     static final class Procedural<T extends BoneSkillMonster> extends MobRenderer<T, State, ProceduralModel> {
         private final Identifier texture;
         private final float scale;
         private final Map<T, int[]> poseStart = new WeakHashMap<>();
+        private final Animator animator;
 
         Procedural(EntityRendererProvider.Context ctx, String id, float scale, float shadow, Set<String> hidden, Animator animator) {
             super(ctx, new ProceduralModel(BoneModelLoader.load(ctx.getResourceManager(), ModIds.id("entity_models/" + id + ".json")),
                     hidden, animator), shadow * scale);
             this.texture = ModIds.id("textures/entity/" + id + ".png");
             this.scale = scale;
+            this.animator = animator;
         }
 
         @Override
@@ -175,6 +300,7 @@ public final class Phase34BossRenderers {
             state.poseTicks = mob.tickCount - start[1] + partialTick;
             double dx = mob.getX() - mob.xo, dy = mob.getY() - mob.yo, dz = mob.getZ() - mob.zo;
             state.speed = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+            animator.extract(mob, state, partialTick);
         }
 
         @Override
@@ -199,6 +325,7 @@ public final class Phase34BossRenderers {
             this.loaded = loaded;
             this.hidden = hidden;
             this.animator = animator;
+            animator.bind(loaded);
         }
 
         @Override

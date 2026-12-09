@@ -94,17 +94,40 @@ record ferryman-death 3.5; wait "$act"
 clear_scene
 
 # ---------------------------------------------------------------- Sea dragon (skeleton only: swimming, no skills)
-rcon 'fill -13 63 -13 13 79 13 minecraft:glass hollow' 'fill -12 64 -12 12 78 12 minecraft:water'
+# Owner 2026-12-09 option A: it stretches out and wriggles along its path while swimming, curls back into the S-coil
+# and floats when it stops. Goals are given with /mmmob swimto (forward, sideways, diagonal); the dragon is scripted so
+# nothing else steers it. Cameras sit inside the pool (glass and water fog hide it from outside).
+rcon 'fill -21 63 -21 21 77 21 minecraft:glass hollow' 'fill -20 64 -20 20 76 20 minecraft:water'
 sleep 2
-golem 0.5 0.5
-rcon 'summon moreminecrafts:hydrothermal_prismarine_sea_dragon 6.5 68 0.5 {PersistenceRequired:1b,Tags:["boss_seq"]}'
-sleep 1; provoke
-cam -11.0 71 0.5 0.5 70 0.5; sleep 3; record dragon-swim-side 10
-cam 0.5 77.5 0.6 0.5 66 0.5; sleep 1; record dragon-swim-top 8
-rcon "execute as $B at @s run mmmob scripted true" "tp $B 0.5 68 6.5"
-cam -7.0 71 6.5 0.5 70 6.5; sleep 2; record dragon-idle-wave-closeup 6
+D='@e[tag=boss_seq,limit=1]'
+dragon_at() { # dragon_at x y z yaw
+  rcon "tp $D $1 $2 $3 $4 0"; sleep 2.5
+}
+swimto() { mark "SWIMTO $*"; rcon "execute positioned 0 68 0 run mmmob swimto $1 $2 $3"; }
+rcon 'summon moreminecrafts:hydrothermal_prismarine_sea_dragon 0.5 67 0.5 {PersistenceRequired:1b,Rotation:[0f,0f],Tags:["boss_seq"]}'
+sleep 1; rcon "execute positioned 0.5 67 0.5 run mmmob scripted true"
+# 1. Idle: S-coil, floating up and down with a faint body sway.
+dragon_at 0.5 67 0.5 0
+cam -7.5 70 0.5 0.5 69 0.5; sleep 1; record dragon-idle-float 6
+# 2. Forward: facing +x, swims straight ahead; seen from the side.
+dragon_at -13.5 67 4.5 -90
+cam 0.5 70 -9.5 0.5 69 4.5; sleep 0.5
+swimto 14.5 67 4.5; record dragon-swim-forward-side-view 9
+# 3. Sideways goal: facing +z, goal to its side (+x); it sweeps round and swims off, then curls up.
+dragon_at -6.5 67 -6.5 0
+cam -12.5 75 -14.5 0.5 67 0.5; sleep 0.5
+swimto 10.5 67 -6.5; record dragon-turn-to-side-goal 9
+# 4. Diagonal goal: facing +z, goal diagonally behind-left; a wide U-turn.
+dragon_at 4.5 67 -8.5 0
+cam 14.5 75 -14.5 0.5 67 0.5; sleep 0.5
+swimto -9.5 70 -12.5; record dragon-turn-to-diagonal-goal 9
+# 5. Top view: a run of goals (forward, side, diagonal, back) in one take.
+dragon_at -10.5 67 -10.5 0
+cam 0.5 76.5 0.6 0.5 64 0.5; sleep 0.5
+( swimto 10.5 67 -10.5; sleep 3.2; swimto 10.5 68 10.5; sleep 3.2; swimto -10.5 67 -2.5; sleep 3.2; swimto -10.5 67 -10.5 ) & act=$!
+record dragon-route-top-view 14; wait "$act"
 clear_scene
-rcon 'fill -13 63 -13 13 79 13 minecraft:air'
+rcon 'fill -21 63 -21 21 77 21 minecraft:air'
 mark SEQUENCES_DONE
 
 # One reel per boss (all of its clips back to back) for quick review.

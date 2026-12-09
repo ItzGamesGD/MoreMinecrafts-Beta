@@ -21,10 +21,12 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Hydrothermal Prismarine Sea Dragon (Phase 4 deep-sea boss, replaces Deep Sea Poseidon per owner 2026-12-09; the
- * Poseidon stays registered but locked). This pass is the skeleton only: the owner deferred every skill, the summon
- * method and the natural spawn, and asked to check whether the model can move like a dragon. So the boss swims along a
- * winding (sinusoidal) path, circles a nearby player without attacking, and the client bends its 44-link spine chain
- * into a travelling wave (see the renderer). Boss stats are deferred: PROVISIONAL values are test values.
+ * Poseidon stays registered but locked). Skeleton pass only: skills, the summon method and the natural spawn are deferred.
+ * <p>Movement (owner 2026-12-09, option A): the head steers toward its goal with a limited turn rate along a gently
+ * winding path, and the client lays the body along the path the head has swum (see the renderer), so the dragon
+ * stretches out and wriggles while it travels and curls back into the model's S-coil, floating, when it stops. A goal
+ * can be set directly ({@link #swimTo}, {@code /mmmob swimto}) to check forward, sideways and diagonal starts.
+ * Boss stats are deferred: PROVISIONAL values are test values.
  */
 public final class PrismarineSeaDragon extends BoneBoss {
     public static final List<String> SKILLS = List.of();
@@ -33,12 +35,17 @@ public final class PrismarineSeaDragon extends BoneBoss {
         private Tuning() {}
         // --- PROVISIONAL (stats and skills deferred by the owner; test values only)
         public static final double MAX_HEALTH = 140.0;
-        public static final double SWIM_SPEED = 0.2;
-        public static final double WEAVE = 0.55;          // sideways share of the winding path
+        public static final double SWIM_SPEED = 0.2;      // blocks per tick
+        public static final double TURN_RATE = Math.toRadians(5.0); // max heading change per tick
+        public static final double WEAVE = 0.35;          // sideways share of the winding path
+        public static final double WEAVE_FREQUENCY = 0.18; // radians per tick
+        public static final double ARRIVE_DISTANCE = 1.5;
         public static final double ORBIT_RADIUS = 8.0;
         public static final double WANDER_RADIUS = 12.0;
     }
 
+    private Vec3 heading;
+    private Vec3 swimGoal;
     private Vec3 wanderGoal;
     private int wanderTicks;
 
@@ -74,6 +81,21 @@ public final class PrismarineSeaDragon extends BoneBoss {
     @Override
     protected void skillTick(ServerLevel level, int id, int tick) {}
 
+    /** Debug/capture: swim to {@code goal} (also while scripted), then stop and curl up. */
+    public void swimTo(Vec3 goal) {
+        swimGoal = goal;
+        heading = bodyHeading(); // start from where the body faces now (e.g. after a /tp with a rotation)
+    }
+
+    private Vec3 bodyHeading() {
+        double yaw = Math.toRadians(getYRot());
+        return new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+    }
+
+    public Vec3 swimGoal() {
+        return swimGoal;
+    }
+
     public boolean submerged() {
         return level().getFluidState(BlockPos.containing(getX(), getY() + getBbHeight() * 0.5, getZ())).is(FluidTags.WATER);
     }
@@ -98,17 +120,22 @@ public final class PrismarineSeaDragon extends BoneBoss {
         return false;
     }
 
+    /** While scripted: follow a commanded goal, otherwise drift to a stop. */
     @Override
     protected void holdStill(ServerLevel level) {
         getNavigation().stop();
-        setDeltaMovement(getDeltaMovement().scale(0.8));
-        faceMotion();
+        if (swimGoal != null && submerged()) steer(swimGoal, true);
+        else setDeltaMovement(getDeltaMovement().scale(0.85));
     }
 
     @Override
     protected void think(ServerLevel level) {
         if (!submerged()) {
             setDeltaMovement(getDeltaMovement().multiply(0.8, 1.0, 0.8));
+            return;
+        }
+        if (swimGoal != null) {
+            steer(swimGoal, true);
             return;
         }
         LivingEntity target = getTarget();
@@ -129,32 +156,47 @@ public final class PrismarineSeaDragon extends BoneBoss {
             }
             goal = wanderGoal != null ? wanderGoal : position();
         }
-        Vec3 d = goal.subtract(position());
-        if (d.lengthSqr() < 0.25) {
-            setDeltaMovement(getDeltaMovement().scale(0.9));
-        } else {
-            Vec3 dir = d.normalize();
-            Vec3 side = new Vec3(-dir.z, 0, dir.x);
-            if (side.lengthSqr() > 1.0E-4) side = side.normalize();
-            double weave = Math.sin(tickCount * 0.12) * Tuning.WEAVE; // winding path
-            Vec3 want = dir.add(side.scale(weave)).normalize().scale(Tuning.SWIM_SPEED);
-            Vec3 ahead = position().add(want.scale(10)).add(0, getBbHeight() * 0.5, 0);
-            if (!water(ahead)) want = want.multiply(0.3, want.y > 0 ? -0.5 : 1.0, 0.3); // stay under the surface
-            setDeltaMovement(getDeltaMovement().lerp(want, 0.08));
-        }
-        faceMotion();
+        steer(goal, false);
     }
 
-    private void faceMotion() {
-        Vec3 v = getDeltaMovement();
-        if (v.horizontalDistanceSqr() > 1.0E-4) {
-            float yaw = (float) Math.toDegrees(Math.atan2(-v.x, v.z));
-            float turned = net.minecraft.util.Mth.approachDegrees(getYRot(), yaw, 4.0F);
-            setYRot(turned);
-            yBodyRot = turned;
-            yHeadRot = turned;
-            facing = new Vec3(-Math.sin(Math.toRadians(turned)), 0, Math.cos(Math.toRadians(turned)));
+    /**
+     * Turns the heading toward {@code goal} by at most {@link Tuning#TURN_RATE} per tick (so a sideways or backward
+     * goal makes the head sweep round in an arc), adds a gentle side-to-side weave and swims along it.
+     */
+    private void steer(Vec3 goal, boolean commanded) {
+        Vec3 d = goal.subtract(position());
+        if (d.length() < Tuning.ARRIVE_DISTANCE) {
+            setDeltaMovement(getDeltaMovement().scale(0.85));
+            if (commanded) swimGoal = null;
+            return;
         }
+        if (heading == null) heading = bodyHeading();
+        Vec3 want = d.normalize();
+        Vec3 side = new Vec3(-want.z, 0, want.x);
+        if (side.lengthSqr() > 1.0E-4) want = want.add(side.normalize().scale(Math.sin(tickCount * Tuning.WEAVE_FREQUENCY) * Tuning.WEAVE)).normalize();
+        heading = turnToward(heading, want, Tuning.TURN_RATE);
+        Vec3 v = heading.scale(Tuning.SWIM_SPEED);
+        Vec3 ahead = position().add(v.scale(8)).add(0, getBbHeight() * 0.5, 0);
+        if (!water(ahead)) v = v.multiply(0.4, v.y > 0 ? -0.5 : 1.0, 0.4); // stay under the surface
+        setDeltaMovement(getDeltaMovement().lerp(v, 0.25));
+        float yaw = (float) Math.toDegrees(Math.atan2(-heading.x, heading.z));
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+        facing = new Vec3(-Math.sin(Math.toRadians(yaw)), 0, Math.cos(Math.toRadians(yaw)));
+    }
+
+    /** Rotates unit vector {@code from} toward unit vector {@code to} by at most {@code maxAngle} radians. */
+    static Vec3 turnToward(Vec3 from, Vec3 to, double maxAngle) {
+        double cos = Math.max(-1.0, Math.min(1.0, from.dot(to)));
+        double angle = Math.acos(cos);
+        if (angle <= maxAngle) return to;
+        Vec3 axis = from.cross(to);
+        if (axis.lengthSqr() < 1.0E-8) axis = new Vec3(0, 1, 0); // opposite: turn in the horizontal plane
+        axis = axis.normalize();
+        // Rodrigues' rotation of `from` about `axis` by maxAngle.
+        double c = Math.cos(maxAngle), s = Math.sin(maxAngle);
+        return from.scale(c).add(axis.cross(from).scale(s)).add(axis.scale(axis.dot(from) * (1 - c))).normalize();
     }
 
     @Override

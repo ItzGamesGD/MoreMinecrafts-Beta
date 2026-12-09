@@ -81,6 +81,11 @@ public final class BoneMobs {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("scripted")
                                 .then(Commands.argument("value", BoolArgumentType.bool()).executes(BoneMobs::scripted)))
+                        .then(Commands.literal("swimto")
+                                .then(Commands.argument("x", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg())
+                                        .then(Commands.argument("y", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg())
+                                                .then(Commands.argument("z", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg())
+                                                        .executes(BoneMobs::swimTo)))))
                         .then(Commands.literal("skill")
                                 .then(Commands.argument("name", StringArgumentType.word())
                                         .suggests((c, b) -> {
@@ -110,6 +115,24 @@ public final class BoneMobs {
         boolean value = BoolArgumentType.getBool(c, "value");
         mob.setScripted(value);
         c.getSource().sendSuccess(() -> Component.literal(mob.getName().getString() + " scripted=" + value), true);
+        return 1;
+    }
+
+    /** Sends the nearest sea dragon to a point (capture/debug of forward, sideways and diagonal swimming). */
+    private static int swimTo(CommandContext<CommandSourceStack> c) {
+        dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon dragon = c.getSource().getLevel()
+                .getEntitiesOfClass(dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon.class, AABB.ofSize(c.getSource().getPosition(), 128, 128, 128))
+                .stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(c.getSource().getPosition()))).orElse(null);
+        if (dragon == null) {
+            c.getSource().sendFailure(Component.literal("No sea dragon within 64 blocks"));
+            return 0;
+        }
+        net.minecraft.world.phys.Vec3 goal = new net.minecraft.world.phys.Vec3(
+                com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "x"),
+                com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "y"),
+                com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "z"));
+        dragon.swimTo(goal);
+        c.getSource().sendSuccess(() -> Component.literal("sea dragon swimto " + goal), true);
         return 1;
     }
 
