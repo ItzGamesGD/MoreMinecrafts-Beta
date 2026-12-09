@@ -283,7 +283,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "farming",
    "layer": "BASE",
@@ -321,9 +321,14 @@
    "rewardRawXp": 600,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.tamed",
+    "entries": [
+     "minecraft:wolf",
+     "minecraft:cat"
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "farming",
    "layer": "BASE",
@@ -406,9 +411,14 @@
    "rewardRawXp": 950,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "knowledge_seen",
+    "key": "cave_biomes_visited",
+    "entries": [
+     "minecraft:lush_caves",
+     "minecraft:dripstone_caves"
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "caves",
    "layer": "BASE",
@@ -687,7 +697,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "crafting",
    "layer": "BASE",
@@ -971,9 +981,13 @@
    "rewardRawXp": 1150,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "knowledge_seen",
+    "key": "potion_types_brewed",
+    "entries": [
+
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "BASE",
@@ -989,9 +1003,10 @@
    "rewardRawXp": 900,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "splash_types_3"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "BASE",
@@ -1007,9 +1022,10 @@
    "rewardRawXp": 1150,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.potion_enhanced_pairs"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "alchemy",
    "layer": "BASE",
@@ -1361,9 +1377,10 @@
    "rewardRawXp": 900,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "t2_enchant_tree_purchases"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -1379,9 +1396,13 @@
    "rewardRawXp": 900,
    "target": 30,
    "tracker": {
-    "kind": "pending"
+    "kind": "stat_custom",
+    "entries": [
+     "minecraft:traded_with_villager"
+    ],
+    "divisor": 1
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "villagers",
    "layer": "BASE",
@@ -1397,9 +1418,10 @@
    "rewardRawXp": 900,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.structure_types_entered"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "exploration",
    "layer": "BASE",
@@ -5295,7 +5317,7 @@
     "divisor": 1,
     "seedCondition": null
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_equipment",
    "layer": "ADDED",
