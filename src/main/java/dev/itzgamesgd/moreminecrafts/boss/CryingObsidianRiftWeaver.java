@@ -79,6 +79,15 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
     private static final ParticleOptions RIFT_SMALL = new DustParticleOptions(0xD080FF, 0.8F);
     private static final ParticleOptions EYE = new DustParticleOptions(0xFF60FF, 2.0F);
 
+    /**
+     * Bit {@code 1 << side} set while that arm piece is broken off (arm strike: gauntlet; arm lasers: both). Only then is
+     * the piece drawn by its own entity; otherwise the body model draws it, so it stays on the body through blinks,
+     * teleports and the death fall. The piece entities keep their hitboxes either way (hittable while attached).
+     */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> DETACHED =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(CryingObsidianRiftWeaver.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
+
     private final RiftWeaverArm[] arms = new RiftWeaverArm[2];
     private final Vec3[] armFrom = new Vec3[2], armTo = new Vec3[2];
     private float gauge;
@@ -95,6 +104,17 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
     public CryingObsidianRiftWeaver(EntityType<? extends CryingObsidianRiftWeaver> type, Level level) {
         super(type, level, BossEvent.BossBarColor.PURPLE);
         for (int i = 1; i < cooldown.length; i++) cooldown[i] = 60 + i * 20;
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DETACHED, 0);
+    }
+
+    /** Arm pieces currently broken off (bit per {@link RiftWeaverArm} side). */
+    public int detachedMask() {
+        return isDeadOrDying() ? 0 : entityData.get(DETACHED);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -143,9 +163,8 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
     /** Lowest point of an arm hanging at its shoulder (Blockbench pivots scaled by {@link Tuning#SCALE}). */
     private Vec3 armHome(int side) {
         float s = Tuning.SCALE / 16.0F;
-        double bob = Math.sin((tickCount + side * 17) * 0.08) * 0.15;
         Vec3 shoulder = side == RiftWeaverArm.GAUNTLET ? local(19.2 * s, 36.7 * s, 5.6 * s) : local(15.0 * s, 49.2 * s, 3.5 * s);
-        return shoulder.add(0, bob - RiftWeaverArm.HANG[side], 0);
+        return shoulder.add(0, -RiftWeaverArm.HANG[side], 0); // matches the body bone, so breaking off does not pop
     }
 
     public Vec3 eyePosition() {
@@ -177,6 +196,10 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
 
     @Override
     protected void customServerAiStep(ServerLevel level) {
+        if (isDeadOrDying()) {
+            super.customServerAiStep(level);
+            return;
+        }
         ensureArms(level);
         for (int i = 1; i < cooldown.length; i++) if (cooldown[i] > 0) cooldown[i]--;
         super.customServerAiStep(level);
@@ -244,6 +267,8 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             barrageCentre = toward;
             barrageHome = position();
         }
+        if (id == STRIKE) entityData.set(DETACHED, 1 << RiftWeaverArm.GAUNTLET);
+        if (id == ARM_LASERS) entityData.set(DETACHED, (1 << RiftWeaverArm.GAUNTLET) | (1 << RiftWeaverArm.UPPER));
         if (id == ARM_LASERS && level() instanceof ServerLevel level) {
             ensureArms(level);
             for (int side = 0; side < 2; side++) {
@@ -257,6 +282,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
 
     @Override
     protected void onSkillEnd(int id) {
+        entityData.set(DETACHED, 0);
         cooldown[id] = id == STRIKE ? 0 : Tuning.COOLDOWN_MIN + random.nextInt(Tuning.COOLDOWN_SPREAD + 1);
         if (id == BARRAGE) {
             teleportTo(barrageHome.x, barrageHome.y, barrageHome.z);
@@ -502,6 +528,14 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
     public void remove(RemovalReason reason) {
         for (RiftWeaverArm arm : arms) if (arm != null && !arm.isRemoved()) arm.discard();
         super.remove(reason);
+    }
+
+    /** The arm pieces fall with the body: their hitboxes go at once and the body model draws them. */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        entityData.set(DETACHED, 0);
+        for (RiftWeaverArm arm : arms) if (arm != null && !arm.isRemoved()) arm.discard();
     }
 
     @Override

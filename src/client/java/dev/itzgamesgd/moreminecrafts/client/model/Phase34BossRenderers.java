@@ -11,7 +11,6 @@ import dev.itzgamesgd.moreminecrafts.mob.bone.BoneSkillMonster;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.EntityModel;
@@ -45,17 +44,19 @@ public final class Phase34BossRenderers {
     private Phase34BossRenderers() {}
 
     private static final int FULL_BRIGHT = 0xF000F0;
+    /** Rift-Weaver arm-piece bones, indexed by {@link RiftWeaverArm} side. */
+    private static final String[] RIFT_BONES = {"arm_gauntlet", "arm_upper"};
 
     public static void registerAll() {
         EntityRendererRegistry.register(BoneMobs.CRYING_OBSIDIAN_RIFT_WEAVER, ctx -> new Procedural<>(ctx,
                 "crying_obsidian_rift_weaver", CryingObsidianRiftWeaver.Tuning.SCALE, 1.6F,
-                Set.of("arm_gauntlet", "arm_upper"), Phase34BossRenderers::animateRiftWeaver));
+                List.of(RIFT_BONES[0], RIFT_BONES[1]), Phase34BossRenderers::animateRiftWeaver));
         EntityRendererRegistry.register(BoneMobs.RIFT_WEAVER_ARM, ArmRenderer::new);
         EntityRendererRegistry.register(BoneMobs.SOUL_LANTERN_FERRYMAN, ctx -> new Procedural<>(ctx,
-                "soul_lantern_ferryman", 1.0F, 0.7F, Set.of(), Phase34BossRenderers::animateFerryman));
+                "soul_lantern_ferryman", 1.0F, 0.7F, List.of(), Phase34BossRenderers::animateFerryman));
         EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, SkullRenderer::new);
         EntityRendererRegistry.register(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, ctx -> new Procedural<>(ctx,
-                "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, Set.of(), new DragonBody()));
+                "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, List.of(), new DragonBody()));
     }
 
     // ------------------------------------------------------------------ procedural animators
@@ -273,6 +274,8 @@ public final class Phase34BossRenderers {
         float speed;
         float swim;
         float[] seg = new float[0];
+        /** Bit i set: hidden bone i (in the renderer's hidden list order) is not drawn by the body. */
+        int hiddenMask = ~0;
     }
 
     static final class Procedural<T extends BoneSkillMonster> extends MobRenderer<T, State, ProceduralModel> {
@@ -281,7 +284,7 @@ public final class Phase34BossRenderers {
         private final Map<T, int[]> poseStart = new WeakHashMap<>();
         private final Animator animator;
 
-        Procedural(EntityRendererProvider.Context ctx, String id, float scale, float shadow, Set<String> hidden, Animator animator) {
+        Procedural(EntityRendererProvider.Context ctx, String id, float scale, float shadow, List<String> hidden, Animator animator) {
             super(ctx, new ProceduralModel(BoneModelLoader.load(ctx.getResourceManager(), ModIds.id("entity_models/" + id + ".json")),
                     hidden, animator), shadow * scale);
             this.texture = ModIds.id("textures/entity/" + id + ".png");
@@ -308,6 +311,7 @@ public final class Phase34BossRenderers {
             double dx = mob.getX() - mob.xo, dy = mob.getY() - mob.yo, dz = mob.getZ() - mob.zo;
             state.speed = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
             animator.extract(mob, state, partialTick);
+            state.hiddenMask = mob instanceof CryingObsidianRiftWeaver weaver ? weaver.detachedMask() : ~0;
         }
 
         @Override
@@ -324,10 +328,10 @@ public final class Phase34BossRenderers {
 
     static final class ProceduralModel extends EntityModel<State> {
         private final BoneModelLoader.Loaded loaded;
-        private final Set<String> hidden;
+        private final List<String> hidden;
         private final Animator animator;
 
-        ProceduralModel(BoneModelLoader.Loaded loaded, Set<String> hidden, Animator animator) {
+        ProceduralModel(BoneModelLoader.Loaded loaded, List<String> hidden, Animator animator) {
             super(loaded.root());
             this.loaded = loaded;
             this.hidden = hidden;
@@ -338,7 +342,7 @@ public final class Phase34BossRenderers {
         @Override
         public void setupAnim(State s) {
             super.setupAnim(s);
-            for (String h : hidden) loaded.require(h).visible = false;
+            for (int i = 0; i < hidden.size(); i++) loaded.require(hidden.get(i)).visible = (s.hiddenMask & (1 << i)) == 0;
             if (!s.isInvisible) animator.animate(loaded, s);
         }
     }
@@ -349,6 +353,7 @@ public final class Phase34BossRenderers {
         int side;
         float yaw;
         boolean hurt;
+        boolean detached;
     }
 
     static final class ArmRenderer extends EntityRenderer<RiftWeaverArm, ArmState> {
@@ -359,7 +364,7 @@ public final class Phase34BossRenderers {
         ArmRenderer(EntityRendererProvider.Context ctx) {
             super(ctx);
             models = new EntityModel[2];
-            String[] bones = {"arm_gauntlet", "arm_upper"};
+            String[] bones = RIFT_BONES;
             for (int i = 0; i < 2; i++) {
                 BoneModelLoader.Loaded loaded = BoneModelLoader.load(ctx.getResourceManager(), ModIds.id("entity_models/crying_obsidian_rift_weaver.json"));
                 ModelPart arm = loaded.require(bones[i]);
@@ -380,10 +385,16 @@ public final class Phase34BossRenderers {
             state.side = Math.max(0, Math.min(1, arm.side()));
             state.yaw = arm.getYRot(partialTick);
             state.hurt = arm.hurtTime > 0;
+            state.detached = arm.ownerEntity() instanceof CryingObsidianRiftWeaver weaver
+                    && (weaver.detachedMask() & (1 << state.side)) != 0;
         }
 
         @Override
         public void submit(ArmState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+            if (!state.detached) { // attached: the body model draws this piece
+                super.submit(state, pose, collector, camera);
+                return;
+            }
             float s = CryingObsidianRiftWeaver.Tuning.SCALE;
             pose.pushPose();
             pose.translate(0.0F, RiftWeaverArm.HANG[state.side], 0.0F);
