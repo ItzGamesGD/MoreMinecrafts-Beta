@@ -39,6 +39,18 @@ public final class NewMobEntities {
             "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem",
             "moreminecrafts:crimson_nether_golem", "moreminecrafts:abyssal_diving_bell_automaton", "moreminecrafts:basalt_rift_marauder");
 
+    /**
+     * Boss classification (owner 2026-12-09): a third bestiary category next to ordinary mobs and elites. Bosses leave the
+     * ordinary bestiary and are tracked under quest key {@code boss}. Sky Wyvern stays ordinary (owner decision); the Warden
+     * is not listed. Vanilla bosses are included so a boss tracker can count them; they were never in the mod-namespace
+     * ordinary bestiary.
+     */
+    public static final java.util.Set<String> BOSS_IDS = java.util.Set.of(
+            "moreminecrafts:deep_sea_poseidon", "moreminecrafts:piglin_forgemaster", "moreminecrafts:tomb_guardian",
+            "moreminecrafts:immortal_gladiator", "moreminecrafts:crying_obsidian_rift_weaver",
+            "moreminecrafts:soul_lantern_ferryman", "moreminecrafts:hydrothermal_prismarine_sea_dragon",
+            "minecraft:wither", "minecraft:ender_dragon", "minecraft:elder_guardian");
+
     private NewMobEntities() {}
 
     /** The sea species: placed in water by the natural spawner, so they must accept liquid in their spawn box. */
@@ -52,6 +64,10 @@ public final class NewMobEntities {
 
     public static boolean isElite(EntityType<?> type) {
         return ELITE_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+    }
+
+    public static boolean isBoss(EntityType<?> type) {
+        return BOSS_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
     }
 
     private static EntityType<EliteMob> type(String id, float width, float height, float eye, boolean fireImmune) {

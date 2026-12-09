@@ -85,7 +85,8 @@ public final class VisualValidationHarness {
                     || "1".equals(System.getenv("MOREMINECRAFTS_ARCHER_CAPTURE"))
                     || "1".equals(System.getenv("MOREMINECRAFTS_CRYSTAL_BUG_CAPTURE"))
                     || "1".equals(System.getenv("MOREMINECRAFTS_CLOUD_SLIME_CAPTURE"))
-                    || "1".equals(System.getenv("MOREMINECRAFTS_FALLEN_SENTINEL_CAPTURE"))) return;
+                    || "1".equals(System.getenv("MOREMINECRAFTS_FALLEN_SENTINEL_CAPTURE"))
+                    || "1".equals(System.getenv("MOREMINECRAFTS_BOSS_CAPTURE"))) return;
             runUiJourney(client);
             return;
         }
@@ -1558,13 +1559,14 @@ public final class VisualValidationHarness {
 
     /**
      * Bestiary targets are registry-driven (every ordinary Monster-category type in the mod namespace), matching
-     * ProgressionScreenData. The six elites have their own bestiary and are excluded.
+     * ProgressionScreenData. Elites and bosses have their own bestiaries and are excluded.
      */
     private static int expectedBestiaryTargets() {
         return (int) BuiltInRegistries.ENTITY_TYPE.stream()
                 .filter(type -> type.getCategory() == net.minecraft.world.entity.MobCategory.MONSTER)
                 .filter(type -> BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals("moreminecrafts"))
                 .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isElite(type))
+                .filter(type -> !dev.itzgamesgd.moreminecrafts.mob.NewMobEntities.isBoss(type))
                 .count();
     }
 

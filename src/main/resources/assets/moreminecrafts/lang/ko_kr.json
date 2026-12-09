@@ -1295,5 +1295,12 @@
   "entity.moreminecrafts.piglin_bastion_executioner": "피글린 보루 집행관",
   "entity.moreminecrafts.crimson_nether_golem": "진홍 윗등 네더 골렘",
   "entity.moreminecrafts.abyssal_diving_bell_automaton": "심해 잠수벨 자동인형",
-  "entity.moreminecrafts.basalt_rift_marauder": "현무암 균열 약탈자"
+  "entity.moreminecrafts.basalt_rift_marauder": "현무암 균열 약탈자",
+  "item.moreminecrafts.rift_core": "균열의 핵",
+  "item.moreminecrafts.void_rift_gauntlet": "공허 균열의 건틀릿",
+  "entity.moreminecrafts.crying_obsidian_rift_weaver": "Crying Obsidian Rift-Weaver",
+  "entity.moreminecrafts.rift_weaver_arm": "Rift-Weaver Arm",
+  "entity.moreminecrafts.soul_lantern_ferryman": "Soul-Lantern Ferryman",
+  "entity.moreminecrafts.ferryman_skull": "Soul Skull",
+  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "프리즈머린 해룡"
 }
