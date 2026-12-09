@@ -99,8 +99,8 @@ sleep 2
 golem 0.5 0.5
 rcon 'summon moreminecrafts:hydrothermal_prismarine_sea_dragon 6.5 68 0.5 {PersistenceRequired:1b,Tags:["boss_seq"]}'
 sleep 1; provoke
-cam -19.0 71 0.5 0.5 70 0.5; sleep 3; record dragon-swim-side 10
-cam 0.5 95 0.6 0.5 70 0.5; sleep 1; record dragon-swim-top 8
+cam -11.0 71 0.5 0.5 70 0.5; sleep 3; record dragon-swim-side 10
+cam 0.5 77.5 0.6 0.5 66 0.5; sleep 1; record dragon-swim-top 8
 rcon "execute as $B at @s run mmmob scripted true" "tp $B 0.5 68 6.5"
 cam -7.0 71 6.5 0.5 70 6.5; sleep 2; record dragon-idle-wave-closeup 6
 clear_scene
