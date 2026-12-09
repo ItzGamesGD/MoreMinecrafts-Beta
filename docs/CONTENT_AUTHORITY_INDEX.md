@@ -10,6 +10,10 @@ This file is the compact authority map for the recovered cumulative line.
 
 It does not replace the detailed design documents. When an older document conflicts with a newer reconciliation document listed here, the newer reconciliation is authoritative for implementation.
 
+## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
+
+Phase 1–2 mob decisions and deferrals are recorded in [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md). The 2026-12-09 owner decisions are: the Frozen-Mermaid Sea Dragon (프리즈머린 해룡) is a boss that replaces `심해의 해신`; the Abyssal Diving-Bell Automaton's third skill is deferred and will be proposed again before a decision. Phase 3–4 mechanics not yet recorded here (including Rift-Weaver stages, Ferryman skill set, and Sea Dragon mechanics) remain pending, and no implementation is implied.
+
 ## Latest T2 material, recipe, and acquisition authority — 2026-10-27 (OWNER APPROVED, DESIGN ONLY)
 
 > **CURRENT OVERRIDE for T2 crafting and elemental core acquisition.** Read [Sky Islands / T2 Context — §18 Q1–Q21 reconciliation](design/SKY_ISLANDS_T2_CONTEXT_2026-10-27.md#18-2026-10-27-t2-q1q21-최종-설계-통합-체크포인트--current-owner-authority) first. This section is **design authority**, not implementation, CI, or live-test acceptance.
