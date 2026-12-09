@@ -26,7 +26,7 @@ Any agent whose task touches one of these items must say so in its report immedi
 | Deep Sea Poseidon | Locked; do not remove. `포세이돈의 창` deferred. |
 | Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Under brainstorm. |
 | Korean names of Rift-Weaver and Ferryman | Missing (English text in ko_kr). |
-| Bestiary split (ordinary / elite / boss) | Owner decision pending; bosses are currently in the ordinary bestiary. |
+| Boss bestiary | Created (owner 2026-12-09): 10 bosses leave the ordinary bestiary (66 -> 59 types). Boss quests and XP rewards are not defined yet; only the `boss` tracker key exists. Sky Wyvern stays ordinary; Warden is not listed. |
 | `타나토스의 철퇴` (T3) | Preparation started in another session; the rule "do not hard-lock T3/T4 recipes around boss drops" still applies. |
 
 ## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
