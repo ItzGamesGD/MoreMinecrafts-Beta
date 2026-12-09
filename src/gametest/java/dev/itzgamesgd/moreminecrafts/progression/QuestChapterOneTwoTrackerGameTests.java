@@ -90,6 +90,10 @@ public final class QuestChapterOneTwoTrackerGameTests {
         cases.add(new Case("xpq.min.first_diamond", p -> mined(p, Blocks.IRON_ORE, 3), p -> mined(p, Blocks.DEEPSLATE_DIAMOND_ORE, 1)));
         cases.add(new Case("xpq.frm.first_harvest", p -> { mined(p, Blocks.WHEAT, 20); mined(p, Blocks.CARROTS, 5); mined(p, Blocks.POTATOES, 5); },
                 p -> mined(p, Blocks.BEETROOTS, 1)));
+        cases.add(new Case("xpq.min.all_wood",
+                p -> { for (Block b : List.of(Blocks.OAK_LOG, Blocks.SPRUCE_LOG, Blocks.BIRCH_LOG, Blocks.JUNGLE_LOG, Blocks.ACACIA_LOG,
+                        Blocks.DARK_OAK_LOG, Blocks.MANGROVE_LOG, Blocks.CHERRY_LOG, Blocks.PALE_OAK_LOG, Blocks.CRIMSON_STEM)) mined(p, b, 3); },
+                p -> mined(p, Blocks.WARPED_STEM, 1)));
         cases.add(new Case("xpq.frm.breed_20", p -> p.awardStat(Stats.ANIMALS_BRED, 19), p -> p.awardStat(Stats.ANIMALS_BRED, 1)));
         cases.add(new Case("xpq.grw.first_root", QuestChapterOneTwoTrackerGameTests::nothing, p -> {
             var root = ResearchCatalog.allCatalogEntries().stream().filter(XpQuestResearchValue::isRoot).findFirst().orElseThrow();
