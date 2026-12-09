@@ -58,7 +58,7 @@ public final class QuestRealCraftGameTests {
         XpQuestTracking.reconcile(player);
         ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete(id), id + " starts incomplete");
 
-        expect(ctx, craft(ctx, player, "WW.PP....", Items.WHITE_WOOL, Items.WHITE_WOOL, Items.OAK_PLANKS, Items.OAK_PLANKS),
+        expect(ctx, craft(ctx, player, "WW.PP....", Items.WOOL.white(), Items.WOOL.white(), Items.OAK_PLANKS, Items.OAK_PLANKS),
                 item("moreminecrafts:exploration_sleeping_bag"), "exploration sleeping bag");
         XpQuestTracking.reconcile(player);
         XpQuestTracking.reconcile(other);
