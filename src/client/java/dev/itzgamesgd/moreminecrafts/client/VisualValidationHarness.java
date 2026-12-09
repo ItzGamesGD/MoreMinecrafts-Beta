@@ -85,7 +85,8 @@ public final class VisualValidationHarness {
                     || "1".equals(System.getenv("MOREMINECRAFTS_ARCHER_CAPTURE"))
                     || "1".equals(System.getenv("MOREMINECRAFTS_CRYSTAL_BUG_CAPTURE"))
                     || "1".equals(System.getenv("MOREMINECRAFTS_CLOUD_SLIME_CAPTURE"))
-                    || "1".equals(System.getenv("MOREMINECRAFTS_FALLEN_SENTINEL_CAPTURE"))) return;
+                    || "1".equals(System.getenv("MOREMINECRAFTS_FALLEN_SENTINEL_CAPTURE"))
+                    || "1".equals(System.getenv("MOREMINECRAFTS_BOSS_CAPTURE"))) return;
             runUiJourney(client);
             return;
         }
