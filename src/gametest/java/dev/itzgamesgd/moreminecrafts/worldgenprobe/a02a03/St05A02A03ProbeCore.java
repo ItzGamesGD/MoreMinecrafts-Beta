@@ -566,7 +566,7 @@ public final class St05A02A03ProbeCore {
             eligibleCaverns++;
 
             // FIX-01 A: deterministic bounded candidate fit check (<= 8 candidates) BEFORE any roll
-            List<CandidateCheck> checks = evaluatePreRollCandidates(mask, labels, label, comp, budget.maxCandidatesPerCavern());
+            List<CandidateCheck> checks = evaluatePreRollCandidates(mask, labels, label, comp, budget.maxCandidatesPerCavern(), profile);
             candidatesEvaluated += checks.size();
             opCount += checks.size();
 
@@ -901,7 +901,8 @@ public final class St05A02A03ProbeCore {
             int[] labels,
             int label,
             CavernComponent comp,
-            int maxCandidates
+            int maxCandidates,
+            Q09Profile profile
     ) {
         int midX = (comp.minX() + comp.maxX()) / 2;
         int midZ = (comp.minZ() + comp.maxZ()) / 2;
