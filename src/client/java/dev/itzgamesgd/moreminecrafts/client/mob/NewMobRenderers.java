@@ -216,5 +216,60 @@ public final class NewMobRenderers {
                 default -> { }
             }
         });
+
+        // ---------------------------------------------------------------- Phase 1 & 2 converted bbmodel mobs
+        BoneEliteRenderer.register(NewMobEntities.PIGLIN_BASTION_EXECUTIONER, "piglin_bastion_executioner", 0.75F, (m, s) -> {
+            ModelPart root = m.bone("root");
+            if (root == null) return;
+            float sway = (float) Math.sin(s.walkAnimationPos * 0.6F) * 0.06F * Math.min(1.0F, s.walkAnimationSpeed * 2.0F);
+            root.zRot = sway;
+            if (s.action == 1) {
+                root.xRot = chop(s.progress, -0.32F, 0.28F, 0.62F);
+            }
+        });
+
+        BoneEliteRenderer.register(NewMobEntities.CRIMSON_NETHER_GOLEM, "crimson_nether_golem", 1.15F, (m, s) -> {
+            ModelPart root = m.bone("root");
+            if (root == null) return;
+            root.zRot = (float) Math.sin(s.walkAnimationPos * 0.45F) * 0.05F * Math.min(1.0F, s.walkAnimationSpeed * 2.0F);
+            if (s.action == 1 || s.action == 3) {
+                root.xRot = chop(s.progress, -0.25F, 0.22F, 0.55F);
+            } else if (s.action == 2) {
+                root.yRot = (float) Math.sin(s.progress * PI * 2.0F) * 0.35F;
+            }
+        });
+
+        BoneEliteRenderer.register(NewMobEntities.ABYSSAL_DIVING_BELL_AUTOMATON, "abyssal_diving_bell_automaton", 1.0F, (m, s) -> {
+            ModelPart armR = m.bone("Right Shoulder"), armL = m.bone("Left Shoulder");
+            ModelPart legR = m.bone("Right Hip"), legL = m.bone("Left Hip");
+            float stride = (float) Math.cos(s.walkAnimationPos * 0.5F) * 0.45F * Math.min(1.0F, s.walkAnimationSpeed * 2.0F);
+            if (legR != null) legR.xRot = stride;
+            if (legL != null) legL.xRot = -stride;
+            if (armR != null) armR.xRot = -stride * 0.6F;
+            if (armL != null) armL.xRot = stride * 0.6F;
+            float p = s.progress;
+            switch (s.action) {
+                case 1, 2 -> { if (armL != null) armL.xRot = chop(p, -1.8F, 0.4F, 0.55F); }
+                case 3 -> { if (armL != null) armL.xRot = -1.5F * hold(p, 0.1F, 0.4F, 0.78F); }
+                case 4 -> {
+                    ModelPart auto = m.bone("Automaton");
+                    if (auto != null) auto.xRot = 0.25F * hold(p, 0.2F, 0.38F, 0.85F);
+                }
+                default -> { }
+            }
+        });
+
+        BoneEliteRenderer.register(NewMobEntities.BASALT_RIFT_MARAUDER, "basalt_rift_marauder", 1.05F, (m, s) -> {
+            ModelPart root = m.bone("root");
+            if (root == null) return;
+            root.zRot = (float) Math.sin(s.walkAnimationPos * 0.55F) * 0.06F * Math.min(1.0F, s.walkAnimationSpeed * 2.0F);
+            float p = s.progress;
+            switch (s.action) {
+                case 1, 2, 3 -> root.xRot = chop(p, -0.22F, 0.2F, 0.5F);
+                case 4, 6 -> root.xRot = chop(p, -0.35F, 0.3F, 0.6F);
+                case 5 -> root.xRot = 0.28F * hold(p, 0.2F, 0.35F, 0.75F);
+                default -> { }
+            }
+        });
     }
 }

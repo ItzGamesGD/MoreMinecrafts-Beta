@@ -1344,7 +1344,7 @@
   "entity.moreminecrafts.magma_core_siege_golem": "Magma-Core Siege Golem",
   "entity.moreminecrafts.coral_crested_harpooner": "Coral-Crested Harpooner",
   "entity.moreminecrafts.ember_blaze_hound": "Ember-Spit Blaze-Hound",
-    "moreminecrafts.ui.quest.sub.monster_hunt.elite": "Elite Hunt",
+  "moreminecrafts.ui.quest.sub.monster_hunt.elite": "Elite Hunt",
   "moreminecrafts.xpq.evt.elite_1.title": "Elite Encounter",
   "moreminecrafts.xpq.evt.elite_1.description": "Defeat 1 elite mob",
   "moreminecrafts.xpq.evt.elite_1.objective": "Defeat 1 elite mob",
@@ -1362,12 +1362,14 @@
   "item.moreminecrafts.t1_sustained_recovery": "Sustained Recovery (T1, provisional)",
   "item.moreminecrafts.t1_sprint_acceleration": "Sprint Acceleration (T1, provisional)",
   "item.moreminecrafts.t1_double_jump": "Double Jump (T1, provisional)",
-  "container.moreminecrafts.royal_chest.primary": "Royal Chest (Primary)",
-  "container.moreminecrafts.royal_chest.secondary": "Royal Chest (Secondary)",
   "item.moreminecrafts.st01_pyramid_map": "Colossal Pyramid Map",
   "item.moreminecrafts.st01_pyramid_map.charting": "Charting a Colossal Pyramid Map...",
   "entity.moreminecrafts.buried_mummy": "Buried Mummy",
   "entity.moreminecrafts.crypt_archer": "Crypt Archer",
   "entity.moreminecrafts.funeral_servant": "Funeral Servant",
-  "entity.moreminecrafts.gilded_mummy": "Gilded Mummy"
+  "entity.moreminecrafts.gilded_mummy": "Gilded Mummy",
+  "entity.moreminecrafts.piglin_bastion_executioner": "Piglin Bastion Executioner",
+  "entity.moreminecrafts.crimson_nether_golem": "Crimson Nether Golem",
+  "entity.moreminecrafts.abyssal_diving_bell_automaton": "Abyssal Diving-Bell Automaton",
+  "entity.moreminecrafts.basalt_rift_marauder": "Basalt Rift Marauder"
 }

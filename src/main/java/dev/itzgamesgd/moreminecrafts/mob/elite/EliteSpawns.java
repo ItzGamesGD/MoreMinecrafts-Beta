@@ -36,10 +36,13 @@ public final class EliteSpawns {
         // Regular roster mobs: ordinary weighted spawns (no chunk gate). Weights are the design baseline split per species.
         registerRegular(NewMobEntities.CORAL_CRESTED_HARPOONER, HARPOONER_WEIGHT, 1, 2, true, Biomes.DEEP_OCEAN);
         registerRegular(NewMobEntities.EMBER_BLAZE_HOUND, HOUND_WEIGHT, 1, 3, false, Biomes.BASALT_DELTAS, Biomes.CRIMSON_FOREST, Biomes.NETHER_WASTES);
-        registerGroup(List.of(NewMobEntities.ABYSSAL_TRIDENT_GUARD, NewMobEntities.ABYSSAL_CRAB_JUGGERNAUT),
+        registerRegular(NewMobEntities.PIGLIN_BASTION_EXECUTIONER, 8, 1, 1, false, Biomes.CRIMSON_FOREST);
+        registerGroup(List.of(NewMobEntities.ABYSSAL_TRIDENT_GUARD, NewMobEntities.ABYSSAL_CRAB_JUGGERNAUT,
+                        NewMobEntities.ABYSSAL_DIVING_BELL_AUTOMATON),
                 true, Biomes.DEEP_OCEAN);
         registerGroup(List.of(NewMobEntities.BASALT_COLOSSUS_GOLEM, NewMobEntities.CRIMSON_PYRE_EXECUTIONER,
-                        NewMobEntities.MAGMA_WYRM_GUARD, NewMobEntities.MAGMA_CORE_SIEGE_GOLEM),
+                        NewMobEntities.MAGMA_WYRM_GUARD, NewMobEntities.MAGMA_CORE_SIEGE_GOLEM,
+                        NewMobEntities.CRIMSON_NETHER_GOLEM),
                 false, Biomes.BASALT_DELTAS, Biomes.CRIMSON_FOREST);
     }
 

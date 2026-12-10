@@ -25,20 +25,26 @@ public final class NewMobEntities {
     public static final EntityType<EliteMob> MAGMA_CORE_SIEGE_GOLEM = type("magma_core_siege_golem", 2.2F, 3.0F, 2.6F, true);
     public static final EntityType<EliteMob> CORAL_CRESTED_HARPOONER = type("coral_crested_harpooner", 1.0F, 2.4F, 2.0F, false);
     public static final EntityType<EliteMob> EMBER_BLAZE_HOUND = type("ember_blaze_hound", 1.3F, 1.6F, 1.3F, true);
+    public static final EntityType<EliteMob> PIGLIN_BASTION_EXECUTIONER = type("piglin_bastion_executioner", 1.1F, 2.0F, 1.75F, true);
+    public static final EntityType<EliteMob> CRIMSON_NETHER_GOLEM = type("crimson_nether_golem", 1.8F, 2.5F, 2.1F, true);
+    public static final EntityType<EliteMob> ABYSSAL_DIVING_BELL_AUTOMATON = type("abyssal_diving_bell_automaton", 1.4F, 2.55F, 2.15F, false);
+    public static final EntityType<EliteMob> BASALT_RIFT_MARAUDER = type("basalt_rift_marauder", 1.5F, 2.7F, 2.3F, true);
 
     /**
-     * The six elites. They are excluded from the ordinary bestiary (they get their own elite bestiary) but are included
-     * in contracts as strong targets. The two regular roster mobs (harpooner, blaze hound) count in the ordinary bestiary.
+     * Elites excluded from the ordinary bestiary (they get their own elite bestiary) and included in contracts as
+     * strong targets. Regular roster mobs (harpooner, blaze hound, piglin bastion executioner) count as ordinary.
      */
     public static final java.util.Set<String> ELITE_IDS = java.util.Set.of(
             "moreminecrafts:basalt_colossus_golem", "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:magma_wyrm_guard",
-            "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem");
+            "moreminecrafts:crimson_pyre_executioner", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:magma_core_siege_golem",
+            "moreminecrafts:crimson_nether_golem", "moreminecrafts:abyssal_diving_bell_automaton", "moreminecrafts:basalt_rift_marauder");
 
     private NewMobEntities() {}
 
     /** The sea species: placed in water by the natural spawner, so they must accept liquid in their spawn box. */
     public static final java.util.Set<String> SEA_IDS = java.util.Set.of(
-            "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:abyssal_trident_guard", "moreminecrafts:coral_crested_harpooner");
+            "moreminecrafts:abyssal_crab_juggernaut", "moreminecrafts:abyssal_trident_guard",
+            "moreminecrafts:coral_crested_harpooner", "moreminecrafts:abyssal_diving_bell_automaton");
 
     public static boolean isSea(EntityType<?> type) {
         return SEA_IDS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
@@ -58,7 +64,8 @@ public final class NewMobEntities {
 
     public static void initialize() {
         for (EntityType<EliteMob> t : java.util.List.of(BASALT_COLOSSUS_GOLEM, ABYSSAL_CRAB_JUGGERNAUT, MAGMA_WYRM_GUARD,
-                CRIMSON_PYRE_EXECUTIONER, ABYSSAL_TRIDENT_GUARD, MAGMA_CORE_SIEGE_GOLEM, CORAL_CRESTED_HARPOONER, EMBER_BLAZE_HOUND)) {
+                CRIMSON_PYRE_EXECUTIONER, ABYSSAL_TRIDENT_GUARD, MAGMA_CORE_SIEGE_GOLEM, CORAL_CRESTED_HARPOONER, EMBER_BLAZE_HOUND,
+                PIGLIN_BASTION_EXECUTIONER, CRIMSON_NETHER_GOLEM, ABYSSAL_DIVING_BELL_AUTOMATON, BASALT_RIFT_MARAUDER)) {
             FabricDefaultAttributeRegistry.register(t, EliteDefs.attributes(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath()));
         }
         EliteCommand.register();

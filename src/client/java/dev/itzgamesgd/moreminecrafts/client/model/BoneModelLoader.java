@@ -80,6 +80,7 @@ public final class BoneModelLoader {
         float[] pivot = floats(bone.getAsJsonArray("pivot"));
         List<ModelPart.Cube> cubes = new ArrayList<>();
         Map<String, ModelPart> sub = new LinkedHashMap<>();
+        int cubeIndex = 0;
         for (JsonElement ce : bone.getAsJsonArray("cubes")) {
             JsonObject cube = ce.getAsJsonObject();
             cubeCount[0]++;
@@ -92,10 +93,11 @@ public final class BoneModelLoader {
                         o[0] - pivot[0], o[1] - pivot[1], o[2] - pivot[2],
                         rad(r[0]), rad(r[1]), rad(r[2])));
                 cubePart.resetPose();
-                sub.put(cube.get("name").getAsString(), cubePart);
+                sub.put(cube.get("name").getAsString() + "#" + cubeIndex, cubePart);
             } else {
                 cubes.add(built);
             }
+            cubeIndex++;
         }
         for (JsonObject child : children.getOrDefault(bone.get("name").getAsString(), List.of())) {
             sub.put(child.get("name").getAsString(), build(child, children, registry, texW, texH, cubeCount));

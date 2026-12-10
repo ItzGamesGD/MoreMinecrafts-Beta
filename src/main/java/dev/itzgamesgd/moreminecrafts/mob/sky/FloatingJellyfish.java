@@ -88,6 +88,9 @@ public final class FloatingJellyfish extends BoneSkillMonster {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt) {
+            level.sendParticles(ParticleTypes.GLOW, getX(), getY() + 0.4, getZ(), 10, 0.4, 0.35, 0.4, 0.04);
+        }
         if (hurt && source.getEntity() instanceof LivingEntity living && living != this) {
             attacker = living;
             anger = Tuning.ANGER_TICKS;
@@ -138,7 +141,16 @@ public final class FloatingJellyfish extends BoneSkillMonster {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.8),
                     t -> t != this && t.isAlive() && t.getType() != getType())) {
                 if (e instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())) continue;
-                if (scripted || e == attacker) e.hurtServer(level, damageSources().mobAttack(this), Tuning.STING_DAMAGE);
+                if (scripted || e == attacker) {
+                    if (e.hurtServer(level, damageSources().mobAttack(this), Tuning.STING_DAMAGE)) {
+                        Vec3 away = e.position().subtract(position()).multiply(1, 0, 1);
+                        if (away.lengthSqr() > 1.0E-4) {
+                            Vec3 push = away.normalize().scale(0.32);
+                            e.setDeltaMovement(e.getDeltaMovement().add(push.x, 0.12, push.z));
+                            e.syncVelocity = true;
+                        }
+                    }
+                }
             }
         }
     }
