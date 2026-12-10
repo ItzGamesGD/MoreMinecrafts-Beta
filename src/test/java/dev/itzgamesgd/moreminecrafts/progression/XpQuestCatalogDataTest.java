@@ -391,7 +391,8 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.elytra_25k", "xpq.exp.walk_50k", "xpq.grw.spent_10k");
     /** Former pending-tracker quests registered once QuestPendingTechGameTests covers their evidence source. */
     static final java.util.Set<String> PENDING_TECH_REGISTERED = java.util.Set.of(
-            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3");
+            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3",
+            "xpq.eqp.accessory_full", "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

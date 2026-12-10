@@ -4344,9 +4344,10 @@
    "rewardRawXp": 1250,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "max_accessories_equipped"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "equipment",
    "layer": "ADDED",
@@ -4825,9 +4826,10 @@
    "rewardRawXp": 2800,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "t2_enhance_reached_15"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "growth",
    "layer": "BASE",
@@ -5038,9 +5040,10 @@
    "rewardRawXp": 3750,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "t2_enhance_reached_20"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "equipment",
    "layer": "ADDED",
