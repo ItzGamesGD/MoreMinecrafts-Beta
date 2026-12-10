@@ -1371,5 +1371,12 @@
   "entity.moreminecrafts.piglin_bastion_executioner": "Piglin Bastion Executioner",
   "entity.moreminecrafts.crimson_nether_golem": "Crimson Nether Golem",
   "entity.moreminecrafts.abyssal_diving_bell_automaton": "Abyssal Diving-Bell Automaton",
-  "entity.moreminecrafts.basalt_rift_marauder": "Basalt Rift Marauder"
+  "entity.moreminecrafts.basalt_rift_marauder": "Basalt Rift Marauder",
+  "item.moreminecrafts.rift_core": "Rift Core",
+  "item.moreminecrafts.void_rift_gauntlet": "Void Rift Gauntlet",
+  "entity.moreminecrafts.crying_obsidian_rift_weaver": "Crying Obsidian Rift-Weaver",
+  "entity.moreminecrafts.rift_weaver_arm": "Rift-Weaver Arm",
+  "entity.moreminecrafts.soul_lantern_ferryman": "Soul-Lantern Ferryman",
+  "entity.moreminecrafts.ferryman_skull": "Soul Skull",
+  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "Prismarine Sea Dragon"
 }

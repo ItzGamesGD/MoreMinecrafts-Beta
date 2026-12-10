@@ -1,0 +1,35 @@
+name: Phase 3/4 boss video capture
+on:
+  push:
+    branches: [claude/phase34-bosses-20261209]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check rigged boss models are up to date
+        run: python3 tools/bbmodel/rig_phase34_bosses.py --check
+      - name: Install virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox xdotool x11-utils scrot libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers mesa-utils vulkan-tools ffmpeg python3-pil
+      - name: Record the bosses in a real client
+        run: bash scripts/phase34-boss-video/capture.sh
+      - name: Upload videos and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase34-boss-video-${{ github.sha }}
+          path: phase34-boss-results/
+          if-no-files-found: error

@@ -27,6 +27,7 @@
       "dev.itzgamesgd.moreminecrafts.endpalace.St06NaturalProbe"
     ],
     "fabric-gametest": [
+      "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03TerrainGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03WorldgenAndGameplayGameTests",
