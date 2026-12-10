@@ -394,7 +394,8 @@ final class XpQuestCatalogDataTest {
             "xpq.eqp.accessory_full", "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20",
             "xpq.frm.composite_foods", "xpq.cft.sleeping_bag", "xpq.cft.mm_blocks", "xpq.alc.potion_types_5",
             "xpq.alc.splash_potion", "xpq.alc.enhanced_pair", "xpq.frm.trades_30", "xpq.exp.structures_5",
-            "xpq.grw.first_tree_node", "xpq.frm.tame_two", "xpq.exp.cave_biomes_2");
+            "xpq.grw.first_tree_node", "xpq.frm.tame_two", "xpq.exp.cave_biomes_2",
+            "xpq.cmb.long_shot_25", "xpq.cmb.mace_smash_10", "xpq.min.adamantium_debris");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",
