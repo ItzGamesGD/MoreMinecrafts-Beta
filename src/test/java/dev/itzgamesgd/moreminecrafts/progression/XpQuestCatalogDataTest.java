@@ -103,8 +103,7 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.archaeology_30", "xpq.cmb.shield_500", "xpq.cmb.trident_50", "xpq.alc.potions_250");
     static final java.util.Set<String> Q1B_SOURCE_BLOCKED = java.util.Set.of(
             "xpq.frm.harvest_1000", "xpq.frm.harvest_5000",
-            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
-            "xpq.cft.all_daggers", "xpq.cft.all_greatswords", "xpq.cft.mm_blocks");
+            "xpq.cft.all_daggers", "xpq.cft.all_greatswords");
     static final java.util.Set<String> Q1C_LOOT_REGISTERED = java.util.Set.of(
             "xpq.exp.first_structure_loot", "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot",
             "xpq.exp.temples", "xpq.exp.ocean_relics", "xpq.dim.fortress_loot",
@@ -392,7 +391,10 @@ final class XpQuestCatalogDataTest {
     /** Former pending-tracker quests registered once QuestPendingTechGameTests covers their evidence source. */
     static final java.util.Set<String> PENDING_TECH_REGISTERED = java.util.Set.of(
             "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3",
-            "xpq.eqp.accessory_full", "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20");
+            "xpq.eqp.accessory_full", "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20",
+            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag", "xpq.cft.mm_blocks", "xpq.alc.potion_types_5",
+            "xpq.alc.splash_potion", "xpq.alc.enhanced_pair", "xpq.frm.trades_30", "xpq.exp.structures_5",
+            "xpq.grw.first_tree_node", "xpq.frm.tame_two", "xpq.exp.cave_biomes_2");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

@@ -72,6 +72,19 @@ public final class QuestChapterOneTwoTrackerGameTests {
         for (int i = 0; i < n; i++) s = s.with("research." + nodes.get(i).id(), 1);
         KnowledgeRuntime.updateState(p, s);
     }
+    private static void distinct(ServerPlayer p, String set, java.util.List<String> entries, int n) {
+        ResearchProgressState s = KnowledgeRuntime.state(p);
+        for (int i = 0; i < n; i++) s = QuestRules.observeDistinct(s, set, entries.get(i));
+        KnowledgeRuntime.updateState(p, s);
+    }
+    private static void distinctTest(ServerPlayer p, String set, int n) {
+        ResearchProgressState s = KnowledgeRuntime.state(p);
+        for (int i = 0; i < n; i++) s = QuestRules.observeDistinct(s, set, "test_" + i);
+        KnowledgeRuntime.updateState(p, s);
+    }
+    private static Item itemById(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
+    }
     private static java.util.List<String> trackerEntries(String id) {
         return XpQuestCatalogData.catalog().quests().stream().filter(q -> q.id().equals(id)).findFirst().orElseThrow().tracker().entries();
     }
@@ -94,6 +107,20 @@ public final class QuestChapterOneTwoTrackerGameTests {
                 p -> { for (Block b : List.of(Blocks.OAK_LOG, Blocks.SPRUCE_LOG, Blocks.BIRCH_LOG, Blocks.JUNGLE_LOG, Blocks.ACACIA_LOG,
                         Blocks.DARK_OAK_LOG, Blocks.MANGROVE_LOG, Blocks.CHERRY_LOG, Blocks.PALE_OAK_LOG, Blocks.CRIMSON_STEM)) mined(p, b, 3); },
                 p -> mined(p, Blocks.WARPED_STEM, 1)));
+        cases.add(new Case("xpq.frm.composite_foods",
+                p -> { crafted(p, Items.CAKE, 1); crafted(p, Items.PUMPKIN_PIE, 1); crafted(p, Items.COOKIE, 1); crafted(p, Items.BREAD, 1); },
+                p -> crafted(p, Items.RABBIT_STEW, 1)));
+        cases.add(new Case("xpq.cft.sleeping_bag", QuestChapterOneTwoTrackerGameTests::nothing, p -> crafted(p, itemById("moreminecrafts:exploration_sleeping_bag"), 1)));
+        cases.add(new Case("xpq.frm.tame_two", p -> distinct(p, "set.tamed", trackerEntries("xpq.frm.tame_two"), 1),
+                p -> distinct(p, "set.tamed", trackerEntries("xpq.frm.tame_two"), 2)));
+        cases.add(new Case("xpq.exp.cave_biomes_2", p -> observeEntries(p, "cave_biomes_visited", trackerEntries("xpq.exp.cave_biomes_2"), 1),
+                p -> observeEntries(p, "cave_biomes_visited", trackerEntries("xpq.exp.cave_biomes_2"), 2)));
+        cases.add(new Case("xpq.alc.potion_types_5", p -> observeEach(p, "potion_types_brewed", 4), p -> observeEach(p, "potion_types_brewed", 5)));
+        cases.add(new Case("xpq.alc.splash_potion", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "splash_types_3", 1)));
+        cases.add(new Case("xpq.alc.enhanced_pair", QuestChapterOneTwoTrackerGameTests::nothing, p -> distinctTest(p, "set.potion_enhanced_pairs", 1)));
+        cases.add(new Case("xpq.frm.trades_30", p -> p.awardStat(Stats.TRADED_WITH_VILLAGER, 29), p -> p.awardStat(Stats.TRADED_WITH_VILLAGER, 1)));
+        cases.add(new Case("xpq.exp.structures_5", p -> distinctTest(p, "set.structure_types_entered", 4), p -> distinctTest(p, "set.structure_types_entered", 5)));
+        cases.add(new Case("xpq.grw.first_tree_node", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "t2_enchant_tree_purchases", 1)));
         cases.add(new Case("xpq.frm.breed_20", p -> p.awardStat(Stats.ANIMALS_BRED, 19), p -> p.awardStat(Stats.ANIMALS_BRED, 1)));
         cases.add(new Case("xpq.grw.first_root", QuestChapterOneTwoTrackerGameTests::nothing, p -> {
             var root = ResearchCatalog.allCatalogEntries().stream().filter(XpQuestResearchValue::isRoot).findFirst().orElseThrow();
