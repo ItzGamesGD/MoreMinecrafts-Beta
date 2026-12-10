@@ -257,9 +257,154 @@ public final class EliteDefs {
                 act(1, "crossbow shot", 0, 0, 0, 60, bolt(16, 5, 20, bubble, NONE)),
                 act(2, "melee swipe", 0, 0, 0, 16, cone(8, 4, 3.0, 60, NONE)));
 
-        def("ember_blaze_hound", 28, 0.31, 0.0, 28, 2.6, false,
-                act(1, "bite", 0, 0, 0, 12, cone(6, 5, 2.6, 50, fire(1))),
-                act(2, "snap", 0, 0, 0, 14, cone(7, 5, 2.6, 70, fire(1))),
-                act(3, "ember spit", 120, 4, 14, 16, bolt(8, 4, 14, flame, fire(1))));
+        def("ember_blaze_hound", 28, 0.33, 0.0, 28, 2.6, false,
+                act(1, "bite", 0, 0, 0, 12, cone(6, 5, 2.6, 50, fire(1.5F))),
+                act(2, "snap", 0, 0, 0, 14, cone(7, 5, 2.6, 70, fire(1.5F))),
+                act(3, "ember pounce", 100, 3, 9, 24, dash(6, 8, 0.72, 6, flame, fire(2.0F))));
+
+        def("piglin_bastion_executioner", 75, 0.25, 0.55, 28, 3.0, false,
+                act(1, "heavy hammer slam", 0, 0, 0, 32, (m, t, tick) -> {
+                    if (tick < 18) EliteKit.face(m, t);
+                    if (tick == 12) EliteKit.burst(m, smoke, m.position().add(0, 1.8, 0), 5, 0.35);
+                    if (tick == 20) {
+                        Vec3 front = m.position().add(m.getLookAngle().multiply(1, 0, 1).normalize().scale(1.8));
+                        EliteKit.ring(m, flame, front, 2.4);
+                        EliteKit.cone(m, 3.2, 65, e -> {
+                            if (EliteKit.hurt(m, e, 13)) EliteKit.knock(m, e, 0.9, 0.2);
+                        });
+                    }
+                }));
+
+        // ---------------------------------------------------------------- phase 1 & 2 elites
+        def("crimson_nether_golem", 85, 0.21, 0.85, 28, 3.2, false,
+                act(1, "stem slam", 0, 0, 0, 22, cone(12, 8, 3.2, 55, knock(0.5, 0.1))),
+                act(2, "double sweep", 0, 0, 0, 24, cone(12, 7, 3.4, 90, knock(0.4, 0.05))),
+                act(3, "mycelium ground slam", 220, 0, 5, 28, around(14, 8, 3.5, ParticleTypes.CRIMSON_SPORE, slow(40, 0))),
+                act(4, "crimson root bind", 240, 3, 12, 30, (m, t, tick) -> {
+                    if (tick == 0) m.anchor = t.position();
+                    if (tick < 12) EliteKit.face(m, t);
+                    if (tick % 3 == 0 && tick < 18) EliteKit.ring(m, ParticleTypes.CRIMSON_SPORE, m.anchor, 2.5);
+                    if (tick == 18) {
+                        EliteKit.burst(m, ParticleTypes.CRIMSON_SPORE, m.anchor.add(0, 0.6, 0), 16, 1.2);
+                        EliteKit.radius(m, m.anchor, 2.5, e -> {
+                            if (EliteKit.hurt(m, e, 7)) EliteKit.effect(e, MobEffects.SLOWNESS, 50, 1);
+                        });
+                    }
+                }),
+                act(5, "bark hardening", 260, 0, 14, 80, guard(0.40F, 80, false, ParticleTypes.CRIMSON_SPORE)));
+
+        def("abyssal_diving_bell_automaton", 95, 0.25, 0.75, 32, 3.4, false,
+                act(1, "anchor swing", 0, 0, 0, 20, cone(10, 8, 3.5, 80, knock(0.45, 0.05))),
+                act(2, "anchor slam", 0, 0, 0, 24, cone(13, 10, 3.4, 45, knock(0.6, 0.1))),
+                act(3, "anchor chain pull", 220, 4, 14, 34, (m, t, tick) -> {
+                    if (tick < 14) {
+                        EliteKit.face(m, t);
+                        if (tick % 3 == 0) EliteKit.burst(m, bubble, m.position().add(0, 1.6, 0), 5, 0.5);
+                    }
+                    if (tick == 14) {
+                        // Wide hitbox, fast cast after clear windup: checks front wide corridor.
+                        EliteKit.line(m, 12.0, 2.0, e -> {
+                            if (m.mark == null) m.mark = e;
+                        });
+                        if (m.mark == null) m.mark = EliteKit.ray(m, t, 12.0, bubble);
+                    }
+                    if (m.mark != null && m.mark.isAlive() && tick >= 14 && tick < 24 && m.mark.distanceTo(m) > 2.0) {
+                        Vec3 step = m.position().subtract(m.mark.position()).multiply(1, 0, 1).normalize().scale(0.32);
+                        m.mark.teleportTo(m.mark.getX() + step.x, m.mark.getY(), m.mark.getZ() + step.z);
+                        EliteKit.burst(m, bubble, m.mark.position().add(0, 0.8, 0), 4, 0.3);
+                    }
+                    if (tick == 25 && m.mark != null && m.mark.isAlive() && m.mark.distanceTo(m) < 4.5) {
+                        EliteKit.hurt(m, m.mark, 9);
+                    }
+                }),
+                act(4, "bubble propulsion charge", 220, 4, 15, 34, (m, t, tick) -> {
+                    if (tick < 12) {
+                        EliteKit.face(m, t);
+                        m.getNavigation().stop();
+                        Vec3 back = m.position().subtract(m.getLookAngle().multiply(1, 0, 1).normalize().scale(1.2));
+                        if (tick % 2 == 0) EliteKit.burst(m, bubble, back.add(0, 1.2, 0), 8, 0.5);
+                        if (tick == 11) m.anchor = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+                        return;
+                    }
+                    if (m.anchor.equals(Vec3.ZERO)) m.anchor = m.getLookAngle().multiply(1, 0, 1).normalize();
+                    if (tick - 12 < 14) {
+                        m.setDeltaMovement(m.anchor.x * 0.82, m.getDeltaMovement().y, m.anchor.z * 0.82);
+                        m.syncVelocity = true;
+                        Vec3 back = m.position().subtract(m.anchor.scale(1.1));
+                        EliteKit.burst(m, bubble, back.add(0, 1.1, 0), 8, 0.45);
+                        for (LivingEntity e : EliteKit.victimsIn(m, m.getBoundingBox().inflate(0.8, 0.25, 0.8))) {
+                            if (m.hitSet.add(e.getUUID()) && EliteKit.hurt(m, e, 9)) EliteKit.knock(m, e, 0.75, 0.15);
+                        }
+                    }
+                }));
+
+        def("basalt_rift_marauder", 115, 0.27, 0.75, 32, 3.4, false,
+                act(1, "left jab", 0, 0, 0, 14, cone(6, 7, 3.0, 45, NONE)),
+                act(2, "magma fist sweep", 0, 0, 0, 20, cone(10, 10, 3.5, 80, all(fire(2), knock(0.5, 0.08)))),
+                act(3, "horn gore", 0, 0, 0, 18, cone(9, 9, 3.2, 35, knock(0.65, 0.15))),
+                act(4, "overheat slam", 220, 0, 6, 36, (m, t, tick) -> {
+                    if (tick < 20) {
+                        EliteKit.face(m, t);
+                        if (tick % 2 == 0) EliteKit.burst(m, ParticleTypes.LAVA, m.position().add(0, 1.6, 0), 4, 0.55);
+                        if (tick % 4 == 0) EliteKit.ring(m, flame, m.position(), 3.8 * (tick + 4.0) / 24.0);
+                    }
+                    if (tick == 22) {
+                        EliteKit.burst(m, ParticleTypes.EXPLOSION, m.position().add(0, 0.5, 0), 3, 1.4);
+                        EliteKit.burst(m, flame, m.position().add(0, 0.6, 0), 28, 2.2);
+                        EliteKit.ring(m, ParticleTypes.LAVA, m.position(), 4.2);
+                        EliteKit.radius(m, m.position(), 4.2, e -> {
+                            if (EliteKit.hurt(m, e, 13)) { EliteKit.fire(e, 3); EliteKit.knock(m, e, 0.8, 0.2); }
+                        });
+                    }
+                }),
+                act(5, "magma rift charge", 240, 4, 14, 38, (m, t, tick) -> {
+                    if (tick < 12) {
+                        EliteKit.face(m, t);
+                        m.getNavigation().stop();
+                        if (tick % 2 == 0) EliteKit.burst(m, flame, m.position().add(0, 1.2, 0), 4, 0.4);
+                        if (tick == 11) m.anchor = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+                        return;
+                    }
+                    if (m.anchor.equals(Vec3.ZERO)) m.anchor = m.getLookAngle().multiply(1, 0, 1).normalize();
+                    if (tick < 22) {
+                        m.setDeltaMovement(m.anchor.x * 0.78, m.getDeltaMovement().y, m.anchor.z * 0.78);
+                        m.syncVelocity = true;
+                        EliteKit.burst(m, flame, m.position().add(0, 0.5, 0), 3, 0.35);
+                        for (LivingEntity e : EliteKit.victimsIn(m, m.getBoundingBox().inflate(0.7, 0.2, 0.7))) {
+                            if (m.hitSet.add(e.getUUID()) && EliteKit.hurt(m, e, 8)) EliteKit.knock(m, e, 0.6, 0.15);
+                        }
+                    }
+                    if (tick == 24) {
+                        for (int i = 1; i <= 6; i++) {
+                            Vec3 p = m.position().add(m.anchor.scale(i));
+                            EliteKit.burst(m, ParticleTypes.LAVA, p.add(0, 0.4, 0), 4, 0.35);
+                            EliteKit.burst(m, flame, p.add(0, 0.8, 0), 5, 0.4);
+                        }
+                        EliteKit.line(m, 6.5, 1.5, e -> {
+                            if (EliteKit.hurt(m, e, 11)) EliteKit.fire(e, 3);
+                        });
+                    }
+                }),
+                act(6, "crustal heatwave", 260, 0, 12, 44, (m, t, tick) -> {
+                    if (tick < 16) {
+                        EliteKit.face(m, t);
+                        m.getNavigation().stop();
+                        if (tick % 3 == 0) EliteKit.ring(m, ParticleTypes.LAVA, m.position(), 5.5);
+                    }
+                    if (tick == 18 || tick == 28 || tick == 38) {
+                        double r = tick == 18 ? 2.8 : (tick == 28 ? 4.4 : 6.0);
+                        EliteKit.ring(m, flame, m.position(), r);
+                        for (int i = 0; i < 6; i++) {
+                            double a = (Math.PI * 2.0 * i) / 6.0 + tick * 0.2;
+                            Vec3 p = m.position().add(Math.cos(a) * r, 0.5, Math.sin(a) * r);
+                            EliteKit.burst(m, ParticleTypes.LAVA, p, 5, 0.3);
+                            EliteKit.burst(m, flame, p.add(0, 1.0, 0), 6, 0.35);
+                        }
+                        EliteKit.radius(m, m.position(), r + 0.8, e -> {
+                            double d = e.position().subtract(m.position()).multiply(1, 0, 1).length();
+                            if (Math.abs(d - r) <= 1.4 && EliteKit.hurt(m, e, 10)) EliteKit.fire(e, 2.5F);
+                        });
+                    }
+                }));
     }
 }

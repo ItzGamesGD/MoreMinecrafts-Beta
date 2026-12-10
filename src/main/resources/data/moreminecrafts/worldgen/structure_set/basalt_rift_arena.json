@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "moreminecrafts:basalt_rift_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 8429173,
+    "spacing": 24,
+    "separation": 10
+  }
+}

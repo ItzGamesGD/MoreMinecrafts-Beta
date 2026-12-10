@@ -66,6 +66,10 @@ public final class ModItems {
     public static final Item MERMAID_SCALE = material("mermaid_scale");
     public static final Item VOID_STAR_SHARD = material("void_star_shard");
     public static final Item VOID_GRAVITY_CORE = material("void_gravity_core");
+    // Temporary Rift-Weaver reward items (owner 2026-12-09: provisional reward plan, temporary registration).
+    // No recipe, drop or use yet; placeholder vanilla textures.
+    public static final Item RIFT_CORE = material("rift_core");
+    public static final Item VOID_RIFT_GAUNTLET = register("void_rift_gauntlet", key -> new Item(new Item.Properties().setId(key).stacksTo(1)));
     public static final Item SHIMMERING_SOUL_GLASS = material("shimmering_soul_glass");
     public static final Item FORGEMASTER_SUMMON_EMBER = register("forgemaster_summon_ember", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(

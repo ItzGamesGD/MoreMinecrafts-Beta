@@ -88,7 +88,12 @@ public final class ContractCatalogGameTests implements CustomTestMethodInvoker {
         // Dedicated encounter bosses/displays are outside the approved ordinary contract roster.
         List<String> outsideRoster = List.of("moreminecrafts:tomb_guardian", "moreminecrafts:tomb_vfx", "moreminecrafts:tomb_statue_collider", "moreminecrafts:immortal_gladiator", "moreminecrafts:gold_guide_golem", "moreminecrafts:mother_spider", "moreminecrafts:juvenile_spider",
                 // Summon-only encounter bosses, their projectile and the two summon-only sky mobs are not ordinary contract mobs (no natural spawn yet).
-                "moreminecrafts:piglin_forgemaster", "moreminecrafts:deep_sea_poseidon", "moreminecrafts:poseidon_trident", "moreminecrafts:sky_wyvern", "moreminecrafts:floating_jellyfish");
+                "moreminecrafts:piglin_forgemaster", "moreminecrafts:deep_sea_poseidon", "moreminecrafts:poseidon_trident", "moreminecrafts:sky_wyvern", "moreminecrafts:floating_jellyfish",
+                // Phase 1-2 expansion mobs (not yet added to the approved bounty contract catalog).
+                "moreminecrafts:piglin_bastion_executioner", "moreminecrafts:crimson_nether_golem", "moreminecrafts:abyssal_diving_bell_automaton", "moreminecrafts:basalt_rift_marauder",
+                // Phase 3/4 summon-only bosses (ritual and summon deferred) and their arm and skull entities.
+                "moreminecrafts:crying_obsidian_rift_weaver", "moreminecrafts:rift_weaver_arm", "moreminecrafts:soul_lantern_ferryman",
+                "moreminecrafts:ferryman_skull", "moreminecrafts:hydrothermal_prismarine_sea_dragon");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:immortal_gladiator")), "arena boss is never pooled into ordinary contracts");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:mother_spider") || m.id().equals("moreminecrafts:juvenile_spider")), "nest-only spiders are not ordinary contract mobs");
         BuiltInRegistries.ENTITY_TYPE.keySet().forEach(id -> {
