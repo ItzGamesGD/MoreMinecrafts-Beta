@@ -503,6 +503,21 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
     }
 
     @GameTest
+    public void threshold_min_adamantium_debris(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.min.adamantium_debris");
+    }
+
+    @GameTest
+    public void threshold_cmb_long_shot_25(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.cmb.long_shot_25");
+    }
+
+    @GameTest
+    public void threshold_cmb_mace_smash_10(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.cmb.mace_smash_10");
+    }
+
+    @GameTest
     public void threshold_min_first_custom_ore(GameTestHelper ctx) {
         assertQuestThreshold(ctx, "xpq.min.first_custom_ore");
     }

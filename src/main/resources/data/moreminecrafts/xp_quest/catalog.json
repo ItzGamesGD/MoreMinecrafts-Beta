@@ -4465,7 +4465,7 @@
     "kind": "counter",
     "key": "natural_mined.moreminecrafts:adamantium_debris"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "mining",
    "layer": "ADDED",
@@ -4624,9 +4624,10 @@
    "rewardRawXp": 850,
    "target": 25,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "kills_long_shot"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "ADDED",
@@ -4642,9 +4643,10 @@
    "rewardRawXp": 750,
    "target": 10,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "kills_mace_smash"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "weapons",
    "layer": "ADDED",
