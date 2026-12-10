@@ -15,7 +15,7 @@ REGION_RADIUS="${2:-1}"
 MIN_SEPARATION="${3:-256}"
 # Q09 measurement profile (A = current design values; B/C = relaxation candidates). Results go to results/<profile>/<seed>.
 PROFILE="${PROFILE:-A}"
-case "$PROFILE" in A|B|C) ;; *) echo "ERROR: PROFILE must be A, B or C (got $PROFILE)" >&2; exit 2 ;; esac
+case "$PROFILE" in A|B|C|D) ;; *) echo "ERROR: PROFILE must be A, B, C or D (got $PROFILE)" >&2; exit 2 ;; esac
 
 if [ "$MIN_SEPARATION" -lt 256 ]; then
   echo "ERROR: Minimum separation must never be relaxed below 256 blocks (got $MIN_SEPARATION)" >&2

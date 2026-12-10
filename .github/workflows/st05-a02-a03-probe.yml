@@ -67,7 +67,7 @@ jobs:
             fi
             SEEDS_CSV="$(python3 -c 'import sys; n=int(sys.argv[1]); print(",".join(str(7001 + i) for i in range(n)))' "$INPUT_SEED_COUNT")"
           fi
-          MATRIX_JSON="$(python3 -c 'import json,sys; seeds=[x.strip() for x in sys.argv[1].split(",") if x.strip()]; profiles=[x.strip().upper() for x in sys.argv[2].split(",") if x.strip()]; bad=[p for p in profiles if p not in ("A","B","C")]; (not bad and profiles and seeds and len(seeds)*len(profiles)<=120) or sys.exit("ERROR: profiles must be a non-empty subset of A,B,C; seeds non-empty; at most 120 jobs (bad=%s)" % bad); print(json.dumps([{"profile": p, "seed": s} for p in profiles for s in seeds]))' "$SEEDS_CSV" "$INPUT_PROFILES")"
+          MATRIX_JSON="$(python3 -c 'import json,sys; seeds=[x.strip() for x in sys.argv[1].split(",") if x.strip()]; profiles=[x.strip().upper() for x in sys.argv[2].split(",") if x.strip()]; bad=[p for p in profiles if p not in ("A","B","C","D")]; (not bad and profiles and seeds and len(seeds)*len(profiles)<=120) or sys.exit("ERROR: profiles must be a non-empty subset of A,B,C,D; seeds non-empty; at most 120 jobs (bad=%s)" % bad); print(json.dumps([{"profile": p, "seed": s} for p in profiles for s in seeds]))' "$SEEDS_CSV" "$INPUT_PROFILES")"
           echo "matrix_json=$MATRIX_JSON" >> "$GITHUB_OUTPUT"
           echo "Resolved matrix: $MATRIX_JSON"
 

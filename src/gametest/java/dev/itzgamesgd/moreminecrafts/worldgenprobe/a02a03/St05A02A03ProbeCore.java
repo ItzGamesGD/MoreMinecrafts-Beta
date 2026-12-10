@@ -63,10 +63,12 @@ public final class St05A02A03ProbeCore {
      * Q09 qualification + observed Y window profile. MEASUREMENT ONLY (2026-12-07): profile A is the current design
      * value set; B and C are relaxation candidates measured side by side. Choosing any of them as a rule is an owner decision.
      */
-    public record Q09Profile(String name, int chamberMinWidth, int chamberMinHeight, int minConnectedSpan, int yMin, int yMax) {
-        public static final Q09Profile A = new Q09Profile("A", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX);
-        public static final Q09Profile B = new Q09Profile("B", 24, 14, 48, Y_MIN, Y_MAX);
-        public static final Q09Profile C = new Q09Profile("C", 24, 14, 48, -56, 16);
+    public record Q09Profile(String name, int chamberMinWidth, int chamberMinHeight, int minConnectedSpan, int yMin, int yMax, int minClearanceOpenVoxels) {
+        public static final Q09Profile A = new Q09Profile("A", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 64);
+        public static final Q09Profile B = new Q09Profile("B", 24, 14, 48, Y_MIN, Y_MAX, 64);
+        public static final Q09Profile C = new Q09Profile("C", 24, 14, 48, -56, 16, 64);
+        /** Q09 identical to A; only the candidate clearance check drops the open-air requirement (embedded-in-rock fit). Fluid check unchanged. */
+        public static final Q09Profile D = new Q09Profile("D", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 0);
 
         public int yHeight() {
             return yMax - yMin;
@@ -77,7 +79,8 @@ public final class St05A02A03ProbeCore {
                 case "A" -> A;
                 case "B" -> B;
                 case "C" -> C;
-                default -> throw new IllegalArgumentException("Unknown Q09 profile: " + name + " (expected A, B or C)");
+                case "D" -> D;
+                default -> throw new IllegalArgumentException("Unknown Q09 profile: " + name + " (expected A, B, C or D)");
             };
         }
     }
@@ -790,6 +793,7 @@ public final class St05A02A03ProbeCore {
         t.put("q09_chamber_min_width", profile.chamberMinWidth());
         t.put("q09_chamber_min_height", profile.chamberMinHeight());
         t.put("q09_min_connected_span", profile.minConnectedSpan());
+        t.put("clearance_min_open_voxels", profile.minClearanceOpenVoxels());
         t.put("y_window", List.of(profile.yMin(), profile.yMax()));
         t.put("owned_components", owned);
         t.put("owned_component_voxels", ownedVoxels);
@@ -943,7 +947,7 @@ public final class St05A02A03ProbeCore {
             }
             if (fluidHit) {
                 results.add(new CandidateCheck(cx, cy, cz, orientation, false, "FLUID_HAZARD_IN_CLEARANCE"));
-            } else if (openVoxels < 64) {
+            } else if (openVoxels < profile.minClearanceOpenVoxels()) {
                 results.add(new CandidateCheck(cx, cy, cz, orientation, false, "INSUFFICIENT_CAVERN_CLEARANCE"));
             } else {
                 results.add(new CandidateCheck(cx, cy, cz, orientation, true, "OK"));
