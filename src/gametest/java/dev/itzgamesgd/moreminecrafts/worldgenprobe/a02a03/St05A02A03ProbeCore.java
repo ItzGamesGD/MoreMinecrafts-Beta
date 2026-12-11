@@ -42,14 +42,48 @@ public final class St05A02A03ProbeCore {
     public static final double ROLL_PROBABILITY = 0.75D;
     public static final int PLAN_SCHEMA_VERSION = 1;
 
-    public static final int DEFAULT_MAX_FLOOD_VOXELS_PER_COMPONENT = 250_000;
-    public static final int DEFAULT_MAX_TOTAL_OPS = 2_000_000;
+    /** 2026-12-07: raised from 250_000. The 3-seed smoke (47763989605) had 9 of 10 eligible caverns hit the per-component cap;
+     * 8M exceeds the ~4.7M open voxels of a whole 3x3-region mask, so every component can be labelled completely. */
+    public static final int DEFAULT_MAX_FLOOD_VOXELS_PER_COMPONENT = 8_000_000;
+    /**
+     * Total deterministic flood/scan ops. 2026-12-07: raised from 2_000_000 because the 30-seed run (47748076858) measured
+     * ~4.7M open voxels per 3x3-region mask, so the old cap was reached during the first components and every cavern was
+     * marked BUDGET_EXHAUSTED (0 fit checks, 0 rolls, 0 placements). 40M is ~8x the observed open voxel count and stays a
+     * fixed deterministic cap (no elapsed-time input).
+     */
+    public static final int DEFAULT_MAX_TOTAL_OPS = 40_000_000;
     public static final int DEFAULT_MAX_PROPAGATION_STEPS = 4_096;
 
     private static final long SALT_PRIORITY = 0x5DEECE66DL;
     private static final long SALT_ROLL = 0xB5297A4DL;
     private static final double WILSON_Z_95 = 1.959963984540054D;
     private static final Gson CANONICAL_GSON = new GsonBuilder().disableHtmlEscaping().create();
+
+    /**
+     * Q09 qualification + observed Y window profile. MEASUREMENT ONLY (2026-12-07): profile A is the current design
+     * value set; B and C are relaxation candidates measured side by side. Choosing any of them as a rule is an owner decision.
+     */
+    public record Q09Profile(String name, int chamberMinWidth, int chamberMinHeight, int minConnectedSpan, int yMin, int yMax, int minClearanceOpenVoxels) {
+        public static final Q09Profile A = new Q09Profile("A", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 64);
+        public static final Q09Profile B = new Q09Profile("B", 24, 14, 48, Y_MIN, Y_MAX, 64);
+        public static final Q09Profile C = new Q09Profile("C", 24, 14, 48, -56, 16, 64);
+        /** Q09 identical to A; only the candidate clearance check drops the open-air requirement (embedded-in-rock fit). Fluid check unchanged. */
+        public static final Q09Profile D = new Q09Profile("D", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 0);
+
+        public int yHeight() {
+            return yMax - yMin;
+        }
+
+        public static Q09Profile byName(String name) {
+            return switch (name == null ? "A" : name.trim().toUpperCase(java.util.Locale.ROOT)) {
+                case "A" -> A;
+                case "B" -> B;
+                case "C" -> C;
+                case "D" -> D;
+                default -> throw new IllegalArgumentException("Unknown Q09 profile: " + name + " (expected A, B, C or D)");
+            };
+        }
+    }
 
     public record DeterministicBudget(
             int maxFloodVoxelsPerComponent,
@@ -221,7 +255,8 @@ public final class St05A02A03ProbeCore {
             WilsonInterval wilsonRollRate,
             WilsonInterval wilsonFinalPlacementRate,
             WilsonInterval wilsonFitRate,
-            List<CavernDecision> decisions
+            List<CavernDecision> decisions,
+            Map<String, Object> telemetry
     ) {
         public Map<String, Object> toMap() {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -265,6 +300,7 @@ public final class St05A02A03ProbeCore {
                 decList.add(row);
             }
             m.put("decisions", decList);
+            m.put("telemetry", telemetry);
             return m;
         }
     }
@@ -382,6 +418,18 @@ public final class St05A02A03ProbeCore {
             int[] ownedBounds,
             int minSeparationBlocks,
             DeterministicBudget budget
+    ) {
+        return evaluateA02(mask, seed, dimension, ownedBounds, minSeparationBlocks, budget, Q09Profile.A);
+    }
+
+    public static A02EvaluationResult evaluateA02(
+            VoxelMask mask,
+            long seed,
+            String dimension,
+            int[] ownedBounds,
+            int minSeparationBlocks,
+            DeterministicBudget budget,
+            Q09Profile profile
     ) {
         if (minSeparationBlocks < MIN_SEPARATION_FLOOR) {
             throw new IllegalArgumentException(
@@ -512,13 +560,13 @@ public final class St05A02A03ProbeCore {
                 ));
                 continue;
             }
-            if (!qualifiesQ09(mask, labels, label, comp)) {
+            if (!qualifiesQ09(mask, labels, label, comp, profile)) {
                 continue;
             }
             eligibleCaverns++;
 
             // FIX-01 A: deterministic bounded candidate fit check (<= 8 candidates) BEFORE any roll
-            List<CandidateCheck> checks = evaluatePreRollCandidates(mask, labels, label, comp, budget.maxCandidatesPerCavern());
+            List<CandidateCheck> checks = evaluatePreRollCandidates(mask, labels, label, comp, budget.maxCandidatesPerCavern(), profile);
             candidatesEvaluated += checks.size();
             opCount += checks.size();
 
@@ -694,7 +742,8 @@ public final class St05A02A03ProbeCore {
                 wilson95(winningRolls, rollsDrawn),
                 wilson95(finalPlannedPlacements, eligibleCaverns),
                 wilson95(fitEligibleCaverns, eligibleCaverns),
-                List.copyOf(finalDecisions)
+                List.copyOf(finalDecisions),
+                componentTelemetry(components, mask, labels, ownedBounds, budget, finalDecisions, profile)
         );
     }
 
@@ -708,6 +757,151 @@ public final class St05A02A03ProbeCore {
             boolean initiallyUnresolved,
             String unresolvedReason
     ) {
+    }
+
+    /**
+     * Measurement-only telemetry (2026-12-07). Not part of any decision or hash: size distribution of owned components,
+     * how many touch the XZ observation frontier, how many are clipped by the fixed Y window, and decision reason counts.
+     */
+    private static Map<String, Object> componentTelemetry(
+            List<CavernComponent> components, VoxelMask mask, int[] labels, int[] ownedBounds, DeterministicBudget budget,
+            List<CavernDecision> decisions, Q09Profile profile) {
+        long[] edges = {1_000L, 10_000L, 100_000L, 250_000L, 1_000_000L, Long.MAX_VALUE};
+        String[] names = {"lt_1k", "1k_10k", "10k_100k", "100k_250k", "250k_1m", "ge_1m"};
+        Map<String, Object> hist = new LinkedHashMap<>();
+        for (String n : names) hist.put(n, 0);
+        int owned = 0, frontier = 0, yClipped = 0, exhausted = 0, largeFrontier = 0;
+        long maxVoxels = 0, ownedVoxels = 0;
+        int yTop = mask.yMin() + mask.heightY() - 1;
+        for (CavernComponent c : components) {
+            if (!isOwned(c.anchorX(), c.anchorZ(), ownedBounds)) continue;
+            owned++;
+            ownedVoxels += c.voxelCount();
+            maxVoxels = Math.max(maxVoxels, c.voxelCount());
+            for (int i = 0; i < edges.length; i++) {
+                if (c.voxelCount() < edges[i]) { hist.put(names[i], (Integer) hist.get(names[i]) + 1); break; }
+            }
+            if (c.touchesFrontier()) frontier++;
+            if (c.minY() <= mask.yMin() || c.maxY() >= yTop) yClipped++;
+            if (c.budgetExhausted()) exhausted++;
+            if (c.touchesFrontier() && c.voxelCount() >= 250_000) largeFrontier++;
+        }
+        Map<String, Object> reasons = new java.util.TreeMap<>();
+        for (CavernDecision d : decisions) reasons.merge(d.status() + "/" + d.reason(), 1, (a, b) -> (Integer) a + (Integer) b);
+        Map<String, Object> t = new LinkedHashMap<>();
+        t.put("q09_profile", profile.name());
+        t.put("q09_chamber_min_width", profile.chamberMinWidth());
+        t.put("q09_chamber_min_height", profile.chamberMinHeight());
+        t.put("q09_min_connected_span", profile.minConnectedSpan());
+        t.put("clearance_min_open_voxels", profile.minClearanceOpenVoxels());
+        t.put("y_window", List.of(profile.yMin(), profile.yMax()));
+        t.put("owned_components", owned);
+        t.put("owned_component_voxels", ownedVoxels);
+        t.put("max_component_voxels", maxVoxels);
+        t.put("component_size_histogram", hist);
+        t.put("frontier_touching_components", frontier);
+        t.put("large_frontier_components_ge_250k", largeFrontier);
+        t.put("y_window_clipped_components", yClipped);
+        t.put("component_budget_exhausted", exhausted);
+        t.put("max_flood_voxels_per_component", budget.maxFloodVoxelsPerComponent());
+        t.put("max_total_ops", budget.maxTotalOps());
+        t.put("decision_reason_counts", reasons);
+        // Measurement-only (2026-12-11): arena footprint metrics for every candidate that passed the fit check.
+        Map<Long, Integer> labelById = new java.util.HashMap<>();
+        for (int i = 0; i < components.size(); i++) labelById.put(components.get(i).canonicalId(), i);
+        List<Map<String, Object>> footprints = new ArrayList<>();
+        for (CavernDecision d : decisions) {
+            String st = d.status();
+            if (!(st.equals("PLANNED_PLACEMENT") || st.equals("ROLL_FAILED")
+                    || st.equals("BLOCKED_BY_UNRESOLVED") || st.equals("SPACING_EXCLUDED"))) continue;
+            Integer lbl = labelById.get(d.canonicalId());
+            if (lbl == null) continue;
+            footprints.add(footprintMetrics(mask, labels, lbl, d));
+        }
+        t.put("footprints", footprints);
+        return t;
+    }
+
+    /** WG-Q02 exterior diameter 68 (radius 34), total height 23; WG-Q08 cave connection cap 32 (straight-line proxy only). */
+    private static final int ARENA_RADIUS = 34;
+    private static final int ARENA_HEIGHT = 23;
+    private static final int ARENA_REACH = 32;
+
+    /**
+     * Measurement-only. Cylinder footprint of the arena at the chosen candidate center (center Y = middle of the 23-block height,
+     * an assumption recorded in the output). Counts what the footprint would replace and how exposed the outer wall would be.
+     * Fluid inside the footprint is reported separately (WG-Q44 blocker); nothing here changes any decision.
+     */
+    private static Map<String, Object> footprintMetrics(VoxelMask mask, int[] labels, int label, CavernDecision d) {
+        final int cx = d.cx();
+        final int cz = d.cz();
+        final int y0 = d.cy() - ARENA_HEIGHT / 2;
+        final int y1 = y0 + ARENA_HEIGHT - 1;
+        final int reach = ARENA_RADIUS + ARENA_REACH;
+        final int winY0 = mask.yMin();
+        final int winY1 = mask.yMin() + mask.heightY() - 1;
+        boolean yInside = y0 >= winY0 && y1 <= winY1;
+        boolean xzInside = cx - reach >= mask.originX() && cx + reach < mask.originX() + mask.widthX()
+                && cz - reach >= mask.originZ() && cz + reach < mask.originZ() + mask.widthZ();
+        int total = 0, fluid = 0, caveSame = 0, caveOther = 0, solid = 0;
+        int shell = 0, shellOpenAny = 0, shellOpenSame = 0;
+        int gap = -1;
+        final int rr = ARENA_RADIUS * ARENA_RADIUS;
+        final int shellR = (ARENA_RADIUS + 1) * (ARENA_RADIUS + 1);
+        final int ya = Math.max(y0, winY0);
+        final int yb = Math.min(y1, winY1);
+        for (int x = cx - reach; x <= cx + reach; x++) {
+            int lx = x - mask.originX();
+            if (lx < 0 || lx >= mask.widthX()) continue;
+            for (int z = cz - reach; z <= cz + reach; z++) {
+                int lz = z - mask.originZ();
+                if (lz < 0 || lz >= mask.widthZ()) continue;
+                int dx = x - cx;
+                int dz = z - cz;
+                int r2 = dx * dx + dz * dz;
+                if (r2 > reach * reach) continue;
+                for (int y = ya; y <= yb; y++) {
+                    int idx = mask.index(lx, lz, y - winY0);
+                    boolean open = mask.open()[idx];
+                    boolean fl = mask.fluid()[idx];
+                    boolean same = open && labels[idx] == label;
+                    if (r2 <= rr) {
+                        total++;
+                        if (fl) fluid++;
+                        else if (open) { if (same) caveSame++; else caveOther++; }
+                        else solid++;
+                    } else {
+                        if (r2 <= shellR) {
+                            shell++;
+                            if (open) { shellOpenAny++; if (same) shellOpenSame++; }
+                        }
+                        if (same) {
+                            int dist = (int) Math.ceil(Math.sqrt(r2)) - ARENA_RADIUS;
+                            if (gap < 0 || dist < gap) gap = dist;
+                        }
+                    }
+                }
+            }
+        }
+        if (caveSame > 0) gap = 0;
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("status", d.status());
+        m.put("canonical_id", d.canonicalId());
+        m.put("center", List.of(cx, d.cy(), cz));
+        m.put("center_y_is_arena_middle_assumption", true);
+        m.put("y_inside_window", yInside);
+        m.put("xz_inside_window_with_reach", xzInside);
+        m.put("footprint_voxels_in_window", total);
+        m.put("fluid_voxels", fluid);
+        m.put("solid_voxels_replaced", solid);
+        m.put("same_cave_voxels_consumed", caveSame);
+        m.put("other_cave_voxels_consumed", caveOther);
+        m.put("shell_voxels", shell);
+        m.put("shell_open_voxels", shellOpenAny);
+        m.put("shell_open_same_cave_voxels", shellOpenSame);
+        m.put("nearest_same_cave_gap_blocks", gap);
+        m.put("cave_within_reach_32", gap >= 0 && gap <= ARENA_REACH);
+        return m;
     }
 
     private static boolean isOwned(int wx, int wz, int[] ownedBounds) {
@@ -745,10 +939,12 @@ public final class St05A02A03ProbeCore {
      * Q09 qualification proxy: representative open chamber width >= 32, height >= 18,
      * and connected horizontal span >= 64. Pure function of the deterministic mask.
      */
-    private static boolean qualifiesQ09(VoxelMask mask, int[] labels, int label, CavernComponent comp) {
-        if (comp.spanX() < CHAMBER_MIN_WIDTH || comp.spanZ() < CHAMBER_MIN_WIDTH) return false;
-        if (comp.spanY() < CHAMBER_MIN_HEIGHT) return false;
-        if (comp.maxHorizontalSpan() < MIN_CONNECTED_SPAN) return false;
+    private static boolean qualifiesQ09(VoxelMask mask, int[] labels, int label, CavernComponent comp, Q09Profile profile) {
+        final int minW = profile.chamberMinWidth();
+        final int minH = profile.chamberMinHeight();
+        if (comp.spanX() < minW || comp.spanZ() < minW) return false;
+        if (comp.spanY() < minH) return false;
+        if (comp.maxHorizontalSpan() < profile.minConnectedSpan()) return false;
         // Verify at least one 32x32 XZ footprint of columns with vertical run >= 18 open voxels in this component
         int lx0 = comp.minX() - mask.originX();
         int lx1 = comp.maxX() - mask.originX() + 1;
@@ -763,7 +959,7 @@ public final class St05A02A03ProbeCore {
                 boolean tallEnough = false;
                 for (int y = 0; y < mask.heightY(); y++) {
                     if (labels[mask.index(lx0 + x, lz0 + z, y)] == label) {
-                        if (++run >= CHAMBER_MIN_HEIGHT) {
+                        if (++run >= minH) {
                             tallEnough = true;
                             break;
                         }
@@ -777,13 +973,13 @@ public final class St05A02A03ProbeCore {
                         - sat[x * (wz + 1) + z];
             }
         }
-        for (int x = 0; x + CHAMBER_MIN_WIDTH <= wx; x++) {
-            for (int z = 0; z + CHAMBER_MIN_WIDTH <= wz; z++) {
-                int sum = sat[(x + CHAMBER_MIN_WIDTH) * (wz + 1) + (z + CHAMBER_MIN_WIDTH)]
-                        - sat[x * (wz + 1) + (z + CHAMBER_MIN_WIDTH)]
-                        - sat[(x + CHAMBER_MIN_WIDTH) * (wz + 1) + z]
+        for (int x = 0; x + minW <= wx; x++) {
+            for (int z = 0; z + minW <= wz; z++) {
+                int sum = sat[(x + minW) * (wz + 1) + (z + minW)]
+                        - sat[x * (wz + 1) + (z + minW)]
+                        - sat[(x + minW) * (wz + 1) + z]
                         + sat[x * (wz + 1) + z];
-                if (sum == CHAMBER_MIN_WIDTH * CHAMBER_MIN_WIDTH) {
+                if (sum == minW * minW) {
                     return true;
                 }
             }
@@ -800,7 +996,8 @@ public final class St05A02A03ProbeCore {
             int[] labels,
             int label,
             CavernComponent comp,
-            int maxCandidates
+            int maxCandidates,
+            Q09Profile profile
     ) {
         int midX = (comp.minX() + comp.maxX()) / 2;
         int midZ = (comp.minZ() + comp.maxZ()) / 2;
@@ -846,7 +1043,7 @@ public final class St05A02A03ProbeCore {
             }
             if (fluidHit) {
                 results.add(new CandidateCheck(cx, cy, cz, orientation, false, "FLUID_HAZARD_IN_CLEARANCE"));
-            } else if (openVoxels < 64) {
+            } else if (openVoxels < profile.minClearanceOpenVoxels()) {
                 results.add(new CandidateCheck(cx, cy, cz, orientation, false, "INSUFFICIENT_CAVERN_CLEARANCE"));
             } else {
                 results.add(new CandidateCheck(cx, cy, cz, orientation, true, "OK"));

@@ -13,6 +13,9 @@ set -euo pipefail
 SEEDS_CSV="${1:-7001,7002,7003}"
 REGION_RADIUS="${2:-1}"
 MIN_SEPARATION="${3:-256}"
+# Q09 measurement profile (A = current design values; B/C = relaxation candidates). Results go to results/<profile>/<seed>.
+PROFILE="${PROFILE:-A}"
+case "$PROFILE" in A|B|C|D) ;; *) echo "ERROR: PROFILE must be A, B, C or D (got $PROFILE)" >&2; exit 2 ;; esac
 
 if [ "$MIN_SEPARATION" -lt 256 ]; then
   echo "ERROR: Minimum separation must never be relaxed below 256 blocks (got $MIN_SEPARATION)" >&2
@@ -21,8 +24,8 @@ fi
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 RUN_DIR="$ROOT/build/st05-a02-a03-probe/run"
-RES_ROOT="$ROOT/build/st05-a02-a03-probe/results"
-LOG_ROOT="$ROOT/build/st05-a02-a03-probe/logs"
+RES_ROOT="$ROOT/build/st05-a02-a03-probe/results/$PROFILE"
+LOG_ROOT="$ROOT/build/st05-a02-a03-probe/logs/$PROFILE"
 mkdir -p "$RUN_DIR" "$RES_ROOT" "$LOG_ROOT"
 printf 'eula=true\n' > "$RUN_DIR/eula.txt"
 
@@ -55,7 +58,7 @@ run_jvm() {
 
   (
     cd "$ROOT"
-    JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.a02a03.out=$out_file -Dmm.st05.a02a03.mode=$mode -Dmm.st05.a02a03.regionRadius=$REGION_RADIUS -Dmm.st05.a02a03.minSeparation=$MIN_SEPARATION -Dmm.st05.a02a03.store=$store_dir" \
+    JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.a02a03.out=$out_file -Dmm.st05.a02a03.mode=$mode -Dmm.st05.a02a03.regionRadius=$REGION_RADIUS -Dmm.st05.a02a03.minSeparation=$MIN_SEPARATION -Dmm.st05.a02a03.store=$store_dir -Dmm.st05.a02a03.profile=$PROFILE" \
       timeout "${PROBE_TIMEOUT:-1800}" ./gradlew --no-daemon ${GRADLE_ARGS:-} runSt05A02A03Probe -q > "$log_file" 2>&1
   ) || {
     echo "FAILED seed=$seed mode=$mode (see $log_file)" >&2
@@ -70,7 +73,7 @@ IFS=',' read -r -a SEED_LIST <<< "$SEEDS_CSV"
 for raw_seed in "${SEED_LIST[@]}"; do
   seed="$(echo "$raw_seed" | tr -d '[:space:]')"
   [ -z "$seed" ] && continue
-  echo "=== Running ST-05 A02/A03 isolated probe for seed=$seed (region_radius=$REGION_RADIUS, min_separation=$MIN_SEPARATION) ==="
+  echo "=== Running ST-05 A02/A03 isolated probe for seed=$seed profile=$PROFILE (region_radius=$REGION_RADIUS, min_separation=$MIN_SEPARATION) ==="
   run_jvm "$seed" "a02-order"   "world_${seed}_a02_${RUN_STAMP}"
   a03_world="world_${seed}_a03_${RUN_STAMP}"
   run_jvm "$seed" "a03-prepare" "$a03_world"
