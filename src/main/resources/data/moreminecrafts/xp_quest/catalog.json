@@ -491,9 +491,11 @@
    "rewardRawXp": 750,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "knowledge_seen",
+    "key": "ore_types_mined",
+    "entries": []
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch1",
    "branch": "caves",
    "layer": "BASE",
@@ -1359,9 +1361,10 @@
    "rewardRawXp": 1150,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "book_options_applied"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch2",
    "branch": "growth",
    "layer": "BASE",
@@ -3137,9 +3140,10 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.mobs_captured"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -4180,9 +4184,10 @@
    "rewardRawXp": 1300,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "research_tier",
+    "key": "T2"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "research",
    "layer": "BASE",
@@ -4330,9 +4335,10 @@
    "rewardRawXp": 1100,
    "target": 100,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "kills_t2_weapon"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "combat",
    "layer": "ADDED",
@@ -4348,9 +4354,10 @@
    "rewardRawXp": 750,
    "target": 50,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "kills_gauntlet"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "combat",
    "layer": "ADDED",
@@ -4404,9 +4411,10 @@
    "rewardRawXp": 1100,
    "target": 10,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.mobs_captured"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "farming",
    "layer": "ADDED",
@@ -4811,9 +4819,10 @@
    "rewardRawXp": 4750,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "omen_raid_wins"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "sea_and_raids",
    "layer": "BASE",
@@ -5393,9 +5402,10 @@
    "rewardRawXp": 3750,
    "target": 12,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.accessories_obtained"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_equipment",
    "layer": "ADDED",

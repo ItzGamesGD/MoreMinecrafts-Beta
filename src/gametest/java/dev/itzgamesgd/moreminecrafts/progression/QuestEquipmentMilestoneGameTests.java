@@ -1,11 +1,18 @@
 package dev.itzgamesgd.moreminecrafts.progression;
 
 import dev.itzgamesgd.moreminecrafts.registry.ModItems;
+import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import dev.itzgamesgd.moreminecrafts.accessory.AccessoryDefinition;
+import dev.itzgamesgd.moreminecrafts.accessory.AccessoryLoadout;
+import dev.itzgamesgd.moreminecrafts.accessory.AccessorySlotRules;
+import dev.itzgamesgd.moreminecrafts.equipment.EquipmentAttachments;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 
 /**
  * Automated gate for {@code xpq.eqp.t2_plus15}, {@code xpq.eqp.t2_plus20} (T2 weapon enhancement milestones,
@@ -77,6 +84,47 @@ public final class QuestEquipmentMilestoneGameTests {
         XpQuestHooks.accessoryEquipped(player, 1);
         XpQuestTracking.reconcile(player);
         ctx.assertTrue(KnowledgeRuntime.state(player).equals(done), id + " is idempotent and never revoked");
+        ctx.succeed();
+    }
+    private static ItemStack accessoryStack(AccessoryDefinition definition) {
+        return new ItemStack(BuiltInRegistries.ITEM.getOptional(Identifier.parse("moreminecrafts:" + definition.registryId()))
+                .orElseThrow(() -> new IllegalStateException("Missing accessory item " + definition.registryId())));
+    }
+
+    @GameTest
+    public void accessoryAllCountsTwelveDistinctAccessoriesHeldOrEquipped(GameTestHelper ctx) {
+        String id = "xpq.eqp.accessory_all";
+        XpQuestTracking.register(spec(id));
+        ServerPlayer player = ctx.makeMockServerPlayerInLevel();
+        ServerPlayer other = ctx.makeMockServerPlayerInLevel();
+        List<AccessoryDefinition> all = AccessoryDefinition.ALL;
+        ctx.assertTrue(all.size() >= 12, "at least twelve accessory types exist, found " + all.size());
+
+        // Ten distinct accessories in the inventory, the same one twice counting once.
+        for (int i = 0; i < 10; i++) player.getInventory().setItem(i, accessoryStack(all.get(i)));
+        player.getInventory().setItem(10, accessoryStack(all.get(0)));
+        XpQuestTracking.reconcile(player);
+        ctx.assertTrue(KnowledgeRuntime.state(player).questProgress(id) == 10
+                && !KnowledgeRuntime.state(player).questComplete(id), id + " counts distinct accessories only");
+
+        // The eleventh is equipped in its category slot; the twelfth is held.
+        ItemStack worn = accessoryStack(all.get(10));
+        int slot = AccessorySlotRules.slotFor(worn);
+        player.setAttached(EquipmentAttachments.ACCESSORIES, AccessoryLoadout.empty().with(slot, worn));
+        XpQuestTracking.reconcile(player);
+        ctx.assertTrue(KnowledgeRuntime.state(player).questProgress(id) == 11, "an equipped accessory counts too");
+
+        player.getInventory().setItem(11, accessoryStack(all.get(11)));
+        XpQuestTracking.reconcile(player);
+        XpQuestTracking.reconcile(other);
+        ResearchProgressState done = KnowledgeRuntime.state(player);
+        ctx.assertTrue(done.questComplete(id), id + " completes at twelve distinct accessories");
+        ctx.assertTrue(KnowledgeRuntime.state(other).questProgress(id) == 0, id + " stays isolated per player");
+
+        // Dropping everything never revokes the record.
+        for (int i = 0; i < 12; i++) player.getInventory().setItem(i, ItemStack.EMPTY);
+        XpQuestTracking.reconcile(player);
+        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete(id), "the record survives dropping the accessories");
         ctx.succeed();
     }
 }
