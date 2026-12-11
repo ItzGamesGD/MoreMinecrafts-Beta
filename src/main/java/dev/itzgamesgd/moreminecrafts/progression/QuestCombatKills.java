@@ -37,6 +37,8 @@ public final class QuestCombatKills {
     static final String BANDIT_WARRIOR = "kills_bandit_warrior";
     static final String LONG_SHOT = "kills_long_shot";
     static final String MACE_SMASH = "kills_mace_smash";
+    static final String T2_WEAPON_KILLS = "kills_t2_weapon";
+    static final String GAUNTLET_KILLS = "kills_gauntlet";
     static final String BREEZE_BURST = "breeze_burst_60s";
     static final long BREEZE_BURST_WINDOW_TICKS = 60L * 20L;
     static final double LONG_SHOT_DISTANCE = 30.0D;
@@ -97,6 +99,11 @@ public final class QuestCombatKills {
                 next = QuestRules.addCounter(next, NETHERITE_GREATSWORD, 1);
         }
         if (personal && source.is(DamageTypes.MACE_SMASH)) next = QuestRules.addCounter(next, MACE_SMASH, 1);
+        if (weapon != null && !weapon.isEmpty() && XpQuestHooks.isT2Weapon(weapon))
+            next = QuestRules.addCounter(next, T2_WEAPON_KILLS, 1);
+        if (personal && weapon != null && (weapon.is(dev.itzgamesgd.moreminecrafts.registry.ModItems.GAUNTLET)
+                || weapon.is(dev.itzgamesgd.moreminecrafts.registry.ModItems.VOID_RIFT_GAUNTLET)))
+            next = QuestRules.addCounter(next, GAUNTLET_KILLS, 1);
         if (source.getEntity() == player && source.getDirectEntity() instanceof AbstractArrow arrow
                 && arrow.getOwner() == player && weapon != null
                 && (weapon.getItem() instanceof BowItem || weapon.getItem() instanceof CrossbowItem)
