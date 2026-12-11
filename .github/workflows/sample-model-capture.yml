@@ -1,0 +1,89 @@
+name: Sample Model Capture
+
+# Validation-only preview of owner-supplied model candidates (inputs/elite-models-*): converts + independently validates each
+# .bbmodel, registers throw-away preview entities in the gametest mod only (never shipped), and captures front /
+# three-quarter / back screenshots in a real client. No gameplay registration, stats, spawns or loot are involved.
+on:
+  push:
+    branches: [claude/elite-model-inputs-20261207]
+    paths:
+      - ".github/workflows/sample-model-capture.yml"
+      - "inputs/elite-models-*/**"
+      - "scripts/visual_validation/sample_model_prepare.py"
+      - "tools/bbmodel/**"
+      - "src/gametest/java/dev/itzgamesgd/moreminecrafts/sample/**"
+      - "src/client/java/dev/itzgamesgd/moreminecrafts/client/model/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: sample-model-capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software renderer and PNG tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Convert and validate candidate models
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/sample-model-capture
+          python3 scripts/visual_validation/sample_model_prepare.py inputs/elite-models-20261207 \
+            src/gametest/resources/assets/moreminecrafts 2>&1 | tee build/sample-model-capture/prepare.log
+      - name: Wire preview entrypoints for this run only
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('src/gametest/resources/fabric.mod.json')
+          d = json.loads(p.read_text())
+          d['entrypoints']['main'].append('dev.itzgamesgd.moreminecrafts.sample.SampleModelRegistry')
+          d['entrypoints']['client'] = ['dev.itzgamesgd.moreminecrafts.sample.SampleModelClient']
+          d['entrypoints']['fabric-client-gametest'] = ['dev.itzgamesgd.moreminecrafts.sample.SampleModelCapture']
+          p.write_text(json.dumps(d, indent=2) + '\n')
+          PY
+      - name: Capture front / three-quarter / back in Minecraft
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+          export JAVA_TOOL_OPTIONS='-Dmoreminecrafts.sample.capture=true -Dmm.st05.natural=false'
+          icd=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          if [[ -n "$icd" ]]; then export VK_ICD_FILENAMES="$icd"; fi
+          xvfb-run -a -s '-screen 0 1920x1080x24 +extension GLX +render -noreset' bash -euo pipefail -c '
+            openbox --sm-disable > build/sample-model-capture/openbox.log 2>&1 &
+            trap "kill $! 2>/dev/null || true" EXIT
+            ./gradlew runClientGameTest --args="--width 1920 --height 1080" --no-daemon --max-workers=2 2>&1 | tee build/sample-model-capture/client.log
+          '
+          grep -q SAMPLE_MODEL_CAPTURE_COMPLETE build/sample-model-capture/client.log
+      - name: Collect screenshots
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/sample-model-capture
+          find build -path '*/screenshots/*sample-*.png' -exec cp {} build/sample-model-capture/ \;
+          echo "screenshots: $(find build/sample-model-capture -name '*sample-*.png' | wc -l)"
+      - name: Require all 24 screenshots
+        shell: bash
+        run: test "$(find build/sample-model-capture -name '*sample-*.png' | wc -l)" -eq 24
+      - name: Upload captures and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-model-captures
+          path: build/sample-model-capture/
+          if-no-files-found: error
