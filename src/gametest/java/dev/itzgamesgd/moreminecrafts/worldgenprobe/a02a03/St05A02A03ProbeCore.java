@@ -743,7 +743,7 @@ public final class St05A02A03ProbeCore {
                 wilson95(finalPlannedPlacements, eligibleCaverns),
                 wilson95(fitEligibleCaverns, eligibleCaverns),
                 List.copyOf(finalDecisions),
-                componentTelemetry(components, mask, ownedBounds, budget, finalDecisions, profile)
+                componentTelemetry(components, mask, labels, ownedBounds, budget, finalDecisions, profile)
         );
     }
 
@@ -764,7 +764,7 @@ public final class St05A02A03ProbeCore {
      * how many touch the XZ observation frontier, how many are clipped by the fixed Y window, and decision reason counts.
      */
     private static Map<String, Object> componentTelemetry(
-            List<CavernComponent> components, VoxelMask mask, int[] ownedBounds, DeterministicBudget budget,
+            List<CavernComponent> components, VoxelMask mask, int[] labels, int[] ownedBounds, DeterministicBudget budget,
             List<CavernDecision> decisions, Q09Profile profile) {
         long[] edges = {1_000L, 10_000L, 100_000L, 250_000L, 1_000_000L, Long.MAX_VALUE};
         String[] names = {"lt_1k", "1k_10k", "10k_100k", "100k_250k", "250k_1m", "ge_1m"};
@@ -806,7 +806,102 @@ public final class St05A02A03ProbeCore {
         t.put("max_flood_voxels_per_component", budget.maxFloodVoxelsPerComponent());
         t.put("max_total_ops", budget.maxTotalOps());
         t.put("decision_reason_counts", reasons);
+        // Measurement-only (2026-12-11): arena footprint metrics for every candidate that passed the fit check.
+        Map<Long, Integer> labelById = new java.util.HashMap<>();
+        for (int i = 0; i < components.size(); i++) labelById.put(components.get(i).canonicalId(), i);
+        List<Map<String, Object>> footprints = new ArrayList<>();
+        for (CavernDecision d : decisions) {
+            String st = d.status();
+            if (!(st.equals("PLANNED_PLACEMENT") || st.equals("ROLL_FAILED")
+                    || st.equals("BLOCKED_BY_UNRESOLVED") || st.equals("SPACING_EXCLUDED"))) continue;
+            Integer lbl = labelById.get(d.canonicalId());
+            if (lbl == null) continue;
+            footprints.add(footprintMetrics(mask, labels, lbl, d));
+        }
+        t.put("footprints", footprints);
         return t;
+    }
+
+    /** WG-Q02 exterior diameter 68 (radius 34), total height 23; WG-Q08 cave connection cap 32 (straight-line proxy only). */
+    private static final int ARENA_RADIUS = 34;
+    private static final int ARENA_HEIGHT = 23;
+    private static final int ARENA_REACH = 32;
+
+    /**
+     * Measurement-only. Cylinder footprint of the arena at the chosen candidate center (center Y = middle of the 23-block height,
+     * an assumption recorded in the output). Counts what the footprint would replace and how exposed the outer wall would be.
+     * Fluid inside the footprint is reported separately (WG-Q44 blocker); nothing here changes any decision.
+     */
+    private static Map<String, Object> footprintMetrics(VoxelMask mask, int[] labels, int label, CavernDecision d) {
+        final int cx = d.cx();
+        final int cz = d.cz();
+        final int y0 = d.cy() - ARENA_HEIGHT / 2;
+        final int y1 = y0 + ARENA_HEIGHT - 1;
+        final int reach = ARENA_RADIUS + ARENA_REACH;
+        final int winY0 = mask.yMin();
+        final int winY1 = mask.yMin() + mask.heightY() - 1;
+        boolean yInside = y0 >= winY0 && y1 <= winY1;
+        boolean xzInside = cx - reach >= mask.originX() && cx + reach < mask.originX() + mask.widthX()
+                && cz - reach >= mask.originZ() && cz + reach < mask.originZ() + mask.widthZ();
+        int total = 0, fluid = 0, caveSame = 0, caveOther = 0, solid = 0;
+        int shell = 0, shellOpenAny = 0, shellOpenSame = 0;
+        int gap = -1;
+        final int rr = ARENA_RADIUS * ARENA_RADIUS;
+        final int shellR = (ARENA_RADIUS + 1) * (ARENA_RADIUS + 1);
+        final int ya = Math.max(y0, winY0);
+        final int yb = Math.min(y1, winY1);
+        for (int x = cx - reach; x <= cx + reach; x++) {
+            int lx = x - mask.originX();
+            if (lx < 0 || lx >= mask.widthX()) continue;
+            for (int z = cz - reach; z <= cz + reach; z++) {
+                int lz = z - mask.originZ();
+                if (lz < 0 || lz >= mask.widthZ()) continue;
+                int dx = x - cx;
+                int dz = z - cz;
+                int r2 = dx * dx + dz * dz;
+                if (r2 > reach * reach) continue;
+                for (int y = ya; y <= yb; y++) {
+                    int idx = mask.index(lx, lz, y - winY0);
+                    boolean open = mask.open()[idx];
+                    boolean fl = mask.fluid()[idx];
+                    boolean same = open && labels[idx] == label;
+                    if (r2 <= rr) {
+                        total++;
+                        if (fl) fluid++;
+                        else if (open) { if (same) caveSame++; else caveOther++; }
+                        else solid++;
+                    } else {
+                        if (r2 <= shellR) {
+                            shell++;
+                            if (open) { shellOpenAny++; if (same) shellOpenSame++; }
+                        }
+                        if (same) {
+                            int dist = (int) Math.ceil(Math.sqrt(r2)) - ARENA_RADIUS;
+                            if (gap < 0 || dist < gap) gap = dist;
+                        }
+                    }
+                }
+            }
+        }
+        if (caveSame > 0) gap = 0;
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("status", d.status());
+        m.put("canonical_id", d.canonicalId());
+        m.put("center", List.of(cx, d.cy(), cz));
+        m.put("center_y_is_arena_middle_assumption", true);
+        m.put("y_inside_window", yInside);
+        m.put("xz_inside_window_with_reach", xzInside);
+        m.put("footprint_voxels_in_window", total);
+        m.put("fluid_voxels", fluid);
+        m.put("solid_voxels_replaced", solid);
+        m.put("same_cave_voxels_consumed", caveSame);
+        m.put("other_cave_voxels_consumed", caveOther);
+        m.put("shell_voxels", shell);
+        m.put("shell_open_voxels", shellOpenAny);
+        m.put("shell_open_same_cave_voxels", shellOpenSame);
+        m.put("nearest_same_cave_gap_blocks", gap);
+        m.put("cave_within_reach_32", gap >= 0 && gap <= ARENA_REACH);
+        return m;
     }
 
     private static boolean isOwned(int wx, int wz, int[] ownedBounds) {
