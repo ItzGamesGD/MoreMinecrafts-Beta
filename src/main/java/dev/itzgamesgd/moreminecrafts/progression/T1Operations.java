@@ -58,7 +58,12 @@ public final class T1Operations {
         int roll=BookOptionRules.roll(max,b.level(),max,rng);
         Map<String,Integer> options=new HashMap<>(options(equipment));options.put(b.id(),roll);
         RawXp.pay(player,T1Balance.BOOK_OPTION_XP);
-        equipment.set(ModDataComponents.BOOK_OPTIONS,Map.copyOf(options));source.shrink(1);return true;
+        equipment.set(ModDataComponents.BOOK_OPTIONS,Map.copyOf(options));source.shrink(1);
+        if(player instanceof ServerPlayer serverPlayer){
+            XpQuestTracking.addCounter(serverPlayer,"book_options_applied",1);
+            XpQuestTracking.reconcile(serverPlayer);
+        }
+        return true;
     }
     public static Map<String,Integer> options(ItemStack stack){return stack.getOrDefault(ModDataComponents.BOOK_OPTIONS,Map.of());}
     public static int option(ItemStack stack,String path){String id=path.indexOf(':')>=0?path:"minecraft:"+path;return enchantments(stack).getOrDefault(id,0)>0?options(stack).getOrDefault(id,0):0;}

@@ -31,6 +31,9 @@ final class QuestInventoryScanner {
     /** Distinct-set key recording each T2 elemental core a player has ever held (never revoked). */
     static final String T2_CORES_SET = "set.t2_cores_obtained";
 
+    /** Distinct-set key recording each accessory type a player has ever held or equipped (never revoked). */
+    static final String ACCESSORIES_SET = "set.accessories_obtained";
+
     /** The five T2 elemental cores; only those with a live acquisition source can be observed in practice. */
     private static final Set<Item> T2_CORES = Set.of(ModItems.EYE_OF_TYPHOON, ModItems.HEART_OF_THUNDER,
             ModItems.BURNING_HEART, ModItems.HEART_OF_CURRENTS, ModItems.ANCIENT_HEART);
@@ -51,6 +54,10 @@ final class QuestInventoryScanner {
         for (int i = 0; i < size; i++) {
             ItemStack stack = inventory.getItem(i);
             if (stack.isEmpty()) continue;
+
+            if (stack.getItem() instanceof dev.itzgamesgd.moreminecrafts.accessory.AccessoryItem accessory) {
+                state = QuestRules.observeDistinct(state, ACCESSORIES_SET, accessory.definition().registryId());
+            }
 
             if (T2_CORES.contains(stack.getItem())) {
                 // Achievement recording (OWNER_DECISIONS Z9 style): the first time a core is held counts for good.
@@ -98,6 +105,13 @@ final class QuestInventoryScanner {
                     tier3Rig = true;
                 }
             }
+        }
+
+        // Equipped accessories live in their own attachment, not in the 41 inventory slots.
+        for (ItemStack worn : player.getAttachedOrElse(dev.itzgamesgd.moreminecrafts.equipment.EquipmentAttachments.ACCESSORIES,
+                dev.itzgamesgd.moreminecrafts.accessory.AccessoryLoadout.empty()).stacks()) {
+            if (worn.getItem() instanceof dev.itzgamesgd.moreminecrafts.accessory.AccessoryItem accessory)
+                state = QuestRules.observeDistinct(state, ACCESSORIES_SET, accessory.definition().registryId());
         }
 
         int trio = (weapon10 ? 1 : 0) + (tool10 ? 1 : 0) + (armor10 ? 1 : 0);
