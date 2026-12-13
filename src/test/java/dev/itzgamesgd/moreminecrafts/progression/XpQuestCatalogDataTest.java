@@ -397,7 +397,8 @@ final class XpQuestCatalogDataTest {
             "xpq.grw.first_tree_node", "xpq.frm.tame_two", "xpq.exp.cave_biomes_2",
             "xpq.cmb.long_shot_25", "xpq.cmb.mace_smash_10", "xpq.min.adamantium_debris",
             "xpq.frm.first_capture", "xpq.frm.capture_10", "xpq.cmb.elemental_100", "xpq.cmb.gauntlet_50",
-            "xpq.grw.t2_research_5");
+            "xpq.grw.t2_research_5", "xpq.min.ore_types_5", "xpq.boss.omen_raids_3", "xpq.eqp.accessory_all",
+            "xpq.eqp.first_book_option");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

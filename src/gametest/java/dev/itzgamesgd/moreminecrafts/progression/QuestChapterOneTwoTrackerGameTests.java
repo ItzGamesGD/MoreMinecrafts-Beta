@@ -121,6 +121,8 @@ public final class QuestChapterOneTwoTrackerGameTests {
         cases.add(new Case("xpq.frm.trades_30", p -> p.awardStat(Stats.TRADED_WITH_VILLAGER, 29), p -> p.awardStat(Stats.TRADED_WITH_VILLAGER, 1)));
         cases.add(new Case("xpq.exp.structures_5", p -> distinctTest(p, "set.structure_types_entered", 4), p -> distinctTest(p, "set.structure_types_entered", 5)));
         cases.add(new Case("xpq.grw.first_tree_node", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "t2_enchant_tree_purchases", 1)));
+        cases.add(new Case("xpq.min.ore_types_5", p -> observeEach(p, "ore_types_mined", 4), p -> observeEach(p, "ore_types_mined", 5)));
+        cases.add(new Case("xpq.eqp.first_book_option", QuestChapterOneTwoTrackerGameTests::nothing, p -> counter(p, "book_options_applied", 1)));
         cases.add(new Case("xpq.frm.breed_20", p -> p.awardStat(Stats.ANIMALS_BRED, 19), p -> p.awardStat(Stats.ANIMALS_BRED, 1)));
         cases.add(new Case("xpq.grw.first_root", QuestChapterOneTwoTrackerGameTests::nothing, p -> {
             var root = ResearchCatalog.allCatalogEntries().stream().filter(XpQuestResearchValue::isRoot).findFirst().orElseThrow();
