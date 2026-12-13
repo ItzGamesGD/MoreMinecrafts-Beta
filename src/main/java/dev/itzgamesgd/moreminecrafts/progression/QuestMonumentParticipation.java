@@ -32,6 +32,11 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 public final class QuestMonumentParticipation {
     static final long WINDOW_TICKS = 12_000L;
     static final String CLEARED = "set.monuments_cleared";
+    /** xpq.boss.monument_10min: a monument cleared within ten minutes of the player's first fight inside it. */
+    static final String FAST_CLEARS = "monument_fast_clears";
+    static final long FAST_CLEAR_TICKS = 10 * 60 * 20L;
+    /** First combat tick per player and monument, kept in memory (a restart only forfeits the timed bonus). */
+    private static final java.util.Map<UUID, java.util.Map<Long, Long>> FIRST_COMBAT = new java.util.HashMap<>();
     private static final int CLEARED_CAP = 3;
     private static final ResourceKey<Structure> MONUMENT = ResourceKey.create(Registries.STRUCTURE,
             Identifier.withDefaultNamespace("monument"));
@@ -80,6 +85,7 @@ public final class QuestMonumentParticipation {
     private static void record(ServerLevel level, ServerPlayer player, StructureStart monument, boolean elderDamage) {
         if (!monument.isValid()) return;
         data(level).recordParticipation(monument.getChunkPos().pack(), player.getUUID(), level.getGameTime(), elderDamage);
+        noteFirstCombat(player.getUUID(), monument.getChunkPos().pack(), level.getGameTime());
     }
 
     private static MonumentRewardData data(ServerLevel level) {
@@ -91,10 +97,24 @@ public final class QuestMonumentParticipation {
         MinecraftServer server = level.getServer();
         for (UUID participant : rewards.qualifiedParticipants(monumentKey, level.getGameTime(), WINDOW_TICKS)) {
             ServerPlayer player = server.getPlayerList().getPlayer(participant);
-            if (player != null) credit(player, monumentKey);
+            if (player != null) {
+                credit(player, monumentKey);
+                creditFastClear(player, monumentKey, level.getGameTime());
+            }
             else rewards.addPendingCredit(participant, monumentKey);
         }
         rewards.clearParticipants(monumentKey);
+    }
+
+    static void noteFirstCombat(UUID player, long monumentKey, long gameTick) {
+        FIRST_COMBAT.computeIfAbsent(player, ignored -> new java.util.HashMap<>()).putIfAbsent(monumentKey, gameTick);
+    }
+
+    /** Counts a clear finished within ten minutes of this player's first fight in that monument, then forgets it. */
+    static void creditFastClear(ServerPlayer player, long monumentKey, long now) {
+        java.util.Map<Long, Long> monuments = FIRST_COMBAT.get(player.getUUID());
+        Long first = monuments == null ? null : monuments.remove(monumentKey);
+        if (first != null && now - first <= FAST_CLEAR_TICKS) XpQuestTracking.addCounter(player, FAST_CLEARS, 1);
     }
 
     static void applyPendingCredits(ServerPlayer player) {

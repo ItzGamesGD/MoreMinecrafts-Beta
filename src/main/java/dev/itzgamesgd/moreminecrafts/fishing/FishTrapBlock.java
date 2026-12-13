@@ -41,6 +41,8 @@ public final class FishTrapBlock extends BaseEntityBlock {
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         level.setBlock(pos.relative(state.getValue(FACING)), state.setValue(PART, BedPart.HEAD), 3);
+        if (!level.isClientSide() && placer instanceof net.minecraft.server.level.ServerPlayer player
+                && level.getBlockEntity(primary(pos, state)) instanceof FishTrapBlockEntity trap) trap.setOwner(player.getUUID());
     }
 
     private static BlockPos primary(BlockPos pos, BlockState state) {

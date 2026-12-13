@@ -13,6 +13,7 @@ public final class QuestVaultRewards {
     public static void rewarded(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state) {
         if (player == null || level == null || pos == null || state == null
                 || !(state.getBlock() instanceof VaultBlock)) return;
+        dev.itzgamesgd.moreminecrafts.colosseum.QuestArena.vaultOpened(player, level, pos, state.getValue(VaultBlock.OMINOUS));
         String key = state.getValue(VaultBlock.OMINOUS) ? "set.ominous_vault_rewards" : "set.normal_vault_rewards";
         String vault = level.dimension().identifier() + ":" + pos.asLong();
         ResearchProgressState before = KnowledgeRuntime.state(player);

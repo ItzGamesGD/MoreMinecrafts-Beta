@@ -2227,13 +2227,14 @@
    "id": "xpq.exp.parachute_landing",
    "tab": "exploration",
    "tier": "MID",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "parachute_safe_landings"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch3",
    "branch": "exploration",
    "layer": "ADDED",
@@ -2977,9 +2978,10 @@
    "rewardRawXp": 500,
    "target": 64,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "portable_furnace_smelted"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "crafting",
    "layer": "ADDED",
@@ -3120,9 +3122,10 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "auto_farm_harvests"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3234,9 +3237,10 @@
    "rewardRawXp": 1100,
    "target": 1000,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "drill_blocks"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "mining",
    "layer": "ADDED",
@@ -3340,13 +3344,14 @@
    "id": "xpq.exp.sleeping_bag_biomes",
    "tab": "exploration",
    "tier": "MID",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 500,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.sleeping_bag_biomes"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "exploration",
    "layer": "ADDED",
@@ -3514,9 +3519,10 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fish_trap_catches"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "fishing",
    "layer": "ADDED",
@@ -4281,9 +4287,10 @@
    "rewardRawXp": 750,
    "target": 10,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "injector_uses"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4575,13 +4582,14 @@
    "id": "xpq.fsh.giant_catch",
    "tab": "fishing",
    "tier": "LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 1100,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fish_giant_catches"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "fishing",
    "layer": "ADDED",
@@ -4716,9 +4724,10 @@
    "rewardRawXp": 1500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "advancement",
+    "key": "minecraft:nether/create_beacon"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "misc",
    "layer": "BASE",
@@ -4753,9 +4762,10 @@
    "rewardRawXp": 3200,
    "target": 2,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "twin_simultaneous_kills"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "sea_and_raids",
    "layer": "BASE",
@@ -4767,14 +4777,14 @@
    "id": "xpq.boss.monument_clear",
    "tab": "boss",
    "tier": "LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 3500,
    "target": 1,
    "tracker": {
     "kind": "distinct_set",
     "key": "set.monuments_cleared"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "sea_and_raids",
    "layer": "BASE",
@@ -4790,9 +4800,10 @@
    "rewardRawXp": 2500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "monument_fast_clears"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "sea_and_raids",
    "layer": "BASE",
@@ -4804,14 +4815,14 @@
    "id": "xpq.boss.monuments_3",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 4900,
    "target": 3,
    "tracker": {
     "kind": "distinct_set",
     "key": "set.monuments_cleared"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "sea_and_raids",
    "layer": "BASE",
@@ -4940,9 +4951,10 @@
    "rewardRawXp": 2000,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "wither_trial_kills"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "misc",
    "layer": "BASE",
@@ -4958,9 +4970,10 @@
    "rewardRawXp": 3500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "advancement",
+    "key": "minecraft:nether/create_full_beacon"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "misc",
    "layer": "BASE",
@@ -5174,7 +5187,7 @@
     ],
     "divisor": 100
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",
@@ -5474,7 +5487,7 @@
     "key": "crops_harvested",
     "seedCondition": "crops_harvested"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_farming",
    "layer": "ADDED",
@@ -5494,7 +5507,7 @@
     "key": "crops_harvested",
     "seedCondition": "crops_harvested"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "records_farming",
    "layer": "ADDED",
@@ -5735,13 +5748,82 @@
    "id": "xpq.exp.biomes_all_overworld",
    "tab": "exploration",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 3150,
-   "target": 1,
+   "target": 66,
    "tracker": {
-    "kind": "pending"
+    "kind": "knowledge_seen",
+    "key": "biomes_visited",
+    "entries": [
+     "minecraft:badlands",
+     "minecraft:bamboo_jungle",
+     "minecraft:basalt_deltas",
+     "minecraft:beach",
+     "minecraft:birch_forest",
+     "minecraft:cherry_grove",
+     "minecraft:cold_ocean",
+     "minecraft:crimson_forest",
+     "minecraft:dappled_forest",
+     "minecraft:dark_forest",
+     "minecraft:deep_cold_ocean",
+     "minecraft:deep_dark",
+     "minecraft:deep_frozen_ocean",
+     "minecraft:deep_lukewarm_ocean",
+     "minecraft:deep_ocean",
+     "minecraft:desert",
+     "minecraft:dripstone_caves",
+     "minecraft:end_barrens",
+     "minecraft:end_highlands",
+     "minecraft:end_midlands",
+     "minecraft:eroded_badlands",
+     "minecraft:flower_forest",
+     "minecraft:forest",
+     "minecraft:frozen_ocean",
+     "minecraft:frozen_peaks",
+     "minecraft:frozen_river",
+     "minecraft:grove",
+     "minecraft:ice_spikes",
+     "minecraft:jagged_peaks",
+     "minecraft:jungle",
+     "minecraft:lukewarm_ocean",
+     "minecraft:lush_caves",
+     "minecraft:mangrove_swamp",
+     "minecraft:meadow",
+     "minecraft:mushroom_fields",
+     "minecraft:nether_wastes",
+     "minecraft:ocean",
+     "minecraft:old_growth_birch_forest",
+     "minecraft:old_growth_pine_taiga",
+     "minecraft:old_growth_spruce_taiga",
+     "minecraft:pale_garden",
+     "minecraft:plains",
+     "minecraft:river",
+     "minecraft:savanna",
+     "minecraft:savanna_plateau",
+     "minecraft:small_end_islands",
+     "minecraft:snowy_beach",
+     "minecraft:snowy_plains",
+     "minecraft:snowy_slopes",
+     "minecraft:snowy_taiga",
+     "minecraft:soul_sand_valley",
+     "minecraft:sparse_jungle",
+     "minecraft:stony_peaks",
+     "minecraft:stony_shore",
+     "minecraft:sulfur_caves",
+     "minecraft:sunflower_plains",
+     "minecraft:swamp",
+     "minecraft:taiga",
+     "minecraft:the_end",
+     "minecraft:warm_ocean",
+     "minecraft:warped_forest",
+     "minecraft:windswept_forest",
+     "minecraft:windswept_gravelly_hills",
+     "minecraft:windswept_hills",
+     "minecraft:windswept_savanna",
+     "minecraft:wooded_badlands"
+    ]
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "exploration",
    "layer": "ADDED",
@@ -5847,13 +5929,14 @@
    "id": "xpq.boss.arena_enter",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 1500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_entered"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5863,13 +5946,14 @@
    "id": "xpq.boss.arena_round_1",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 1500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_round_1"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5881,13 +5965,14 @@
    "id": "xpq.boss.arena_round_3",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 2000,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_round_3"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5899,13 +5984,14 @@
    "id": "xpq.boss.arena_round_5",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 2500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_round_5"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5917,13 +6003,14 @@
    "id": "xpq.boss.arena_vault",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 2000,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_vault_opened"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5935,13 +6022,14 @@
    "id": "xpq.boss.arena_no_down",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 3500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_no_down"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5953,13 +6041,14 @@
    "id": "xpq.boss.arena_30min",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 3500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_30min"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5971,13 +6060,14 @@
    "id": "xpq.boss.arena_solo",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 4050,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_solo"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -5989,13 +6079,14 @@
    "id": "xpq.boss.arena_3_runs",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 4050,
    "target": 3,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_full_clears"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "arena",
    "layer": "BASE",
@@ -6007,13 +6098,14 @@
    "id": "xpq.boss.immortal_gladiator",
    "tab": "boss",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 4350,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "arena_gladiator_defeated"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch7",
    "branch": "misc",
    "layer": "BASE",

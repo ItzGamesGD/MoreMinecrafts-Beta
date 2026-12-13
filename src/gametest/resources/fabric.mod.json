@@ -154,6 +154,9 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestMovementResearchGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestEnchantChainGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestResearchEffectGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestEquipmentItemGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.QuestBossExplorationGameTests",
+      "dev.itzgamesgd.moreminecrafts.colosseum.QuestArenaGameTests",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests",
       "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests"
     ],

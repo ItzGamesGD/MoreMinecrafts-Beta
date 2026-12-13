@@ -289,6 +289,13 @@ public final class XpQuestHooks {
     }
 
     /** Confirmed custom fishing capture with rolled grade (1-5). */
+    /** xpq.fsh.giant_catch: a fish at least 90% of its species' maximum length. */
+    public static void fishCaught(ServerPlayer player, String speciesId, int grade, int lengthTenthsCm, int maxLengthTenthsCm) {
+        fishCaught(player, speciesId, grade);
+        if (maxLengthTenthsCm > 0 && lengthTenthsCm * 10L >= maxLengthTenthsCm * 9L)
+            XpQuestTracking.addCounter(player, "fish_giant_catches", 1);
+    }
+
     public static void fishCaught(ServerPlayer player, String speciesId, int grade) {
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = before;

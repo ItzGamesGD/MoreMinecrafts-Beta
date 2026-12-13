@@ -163,6 +163,8 @@ public final class PortableFurnaceMenu extends FurnaceMenu {
                     player.level().getRandom().nextInt(10000))) result = result.copyWithCount(result.getCount() + 1);
             input.shrink(1);
             contents.setItem(0, input);
+            // XP quest evidence (xpq.cft.portable_furnace): one input item smelted in the portable furnace.
+            dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking.addCounter(player, "portable_furnace_smelted", 1);
             ItemStack output = contents.getItem(2);
             if (output.isEmpty()) contents.setItem(2, result.copy()); else output.grow(result.getCount());
             state.set(2, 0);

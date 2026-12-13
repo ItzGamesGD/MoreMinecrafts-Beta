@@ -21,6 +21,11 @@ import net.minecraft.world.level.storage.ValueOutput;
 public final class FishTrapBlockEntity extends BaseContainerBlockEntity {
     private NonNullList<ItemStack> items = NonNullList.withSize(LowerEquipmentRules.FISH_TRAP_SLOTS, ItemStack.EMPTY);
     private int productionTicks;
+    /** The player who placed this trap; credited for xpq.fsh.fish_trap when it catches a fish. */
+    private java.util.UUID owner;
+
+    public void setOwner(java.util.UUID owner) { this.owner = owner; setChanged(); }
+    public java.util.UUID owner() { return owner; }
 
     public FishTrapBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.FISH_TRAP, pos, state); }
 
@@ -39,7 +44,11 @@ public final class FishTrapBlockEntity extends BaseContainerBlockEntity {
         fish.set(ModDataComponents.FISH_LENGTH_TENTHS_CM, length);
         fish.set(ModDataComponents.FISH_WEIGHT_TENTHS_KG, FishingLogic.rollWeight(species, length, random));
         for (int i = 0; i < trap.items.size(); i++) if (trap.items.get(i).isEmpty()) {
-            trap.items.set(i, fish); trap.setChanged(); return;
+            trap.items.set(i, fish); trap.setChanged();
+            if (trap.owner != null && level.getServer().getPlayerList().getPlayer(trap.owner)
+                    instanceof net.minecraft.server.level.ServerPlayer placer)
+                dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking.addCounter(placer, "fish_trap_catches", 1);
+            return;
         }
     }
 
@@ -58,9 +67,17 @@ public final class FishTrapBlockEntity extends BaseContainerBlockEntity {
         super.loadAdditional(input); ContainerHelper.loadAllItems(input, items);
         productionTicks = Math.max(0, Math.min(LowerEquipmentRules.FISH_TRAP_INTERVAL_TICKS - 1,
                 input.getIntOr("ProductionTicks", 0)));
+        owner = input.getString("Owner").flatMap(value -> {
+            try {
+                return java.util.Optional.of(java.util.UUID.fromString(value));
+            } catch (IllegalArgumentException malformed) {
+                return java.util.Optional.empty();
+            }
+        }).orElse(null);
     }
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output); ContainerHelper.saveAllItems(output, items);
         output.putInt("ProductionTicks", productionTicks);
+        if (owner != null) output.putString("Owner", owner.toString());
     }
 }

@@ -123,7 +123,8 @@ public final class FishingChallenges {
             var biome = player.level().getBiome(player.blockPosition()).unwrapKey();
             biome.ifPresent(key -> dev.itzgamesgd.moreminecrafts.progression.KnowledgeRuntime.recordDistinctCondition(
                     player, "water_biomes_fished", key.identifier().toString()));
-            dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.fishCaught(player, roll.species().id(), roll.grade());
+            dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.fishCaught(player, roll.species().id(), roll.grade(),
+                    roll.lengthTenthsCm(), roll.species().lengthDistribution().maximum());
         }
         if (caught) {
             dev.itzgamesgd.moreminecrafts.progression.KnowledgeRuntime.recordCondition(player, "fishing_successes",
