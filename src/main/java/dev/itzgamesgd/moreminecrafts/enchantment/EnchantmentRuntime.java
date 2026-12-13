@@ -39,6 +39,9 @@ import net.minecraft.world.phys.Vec3;
 /** Server-authoritative effects that cannot be expressed by vanilla enchantment components. */
 public final class EnchantmentRuntime {
     private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, ModIds.id("vein_mining_ores"));
+    /** XP quest counters for blocks broken by the chain itself (Vein Mining and Lumberjack). */
+    public static final String VEIN_EXTRA_BLOCKS = "vein_extra_blocks";
+    public static final String LUMBERJACK_EXTRA_LOGS = "lumberjack_extra_logs";
     private static final ThreadLocal<MiningOperation> MINING = new ThreadLocal<>();
     private static final ThreadLocal<Integer> BREAK_DEPTH = ThreadLocal.withInitial(() -> 0);
     private static final ThreadLocal<BlockPos> ACTIVE_DROP = new ThreadLocal<>();
@@ -119,6 +122,9 @@ public final class EnchantmentRuntime {
                 CHAIN_BREAK.remove();
             }
             operation.tool().setDamageValue(operation.initialDamage());
+            // XP quest evidence: only the extra blocks the enchantment itself broke (never the origin block).
+            if (additional > 0) dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking.addCounter(serverPlayer,
+                    operation.lumber() ? LUMBERJACK_EXTRA_LOGS : VEIN_EXTRA_BLOCKS, additional);
             int total = additional + 1;
             int unbreaking = ModEnchantments.level(level, operation.tool(), Enchantments.UNBREAKING);
             int option = dev.itzgamesgd.moreminecrafts.progression.T1Operations.option(operation.tool(), "unbreaking");

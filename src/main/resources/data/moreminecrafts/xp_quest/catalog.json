@@ -3358,13 +3358,14 @@
    "id": "xpq.frm.soil_study_harvest",
    "tab": "farming",
    "tier": "LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 1100,
    "target": 500,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "soil_study_harvests"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3376,13 +3377,14 @@
    "id": "xpq.frm.villager_discount_20",
    "tab": "farming",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 750,
    "target": 20,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "research_discounted_trades"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -3470,13 +3472,14 @@
    "id": "xpq.min.lumberjack_200",
    "tab": "mining",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 750,
    "target": 200,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "lumberjack_extra_logs"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "mining",
    "layer": "ADDED",
@@ -3488,13 +3491,14 @@
    "id": "xpq.min.vein_500",
    "tab": "mining",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 750,
    "target": 500,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "vein_extra_blocks"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "mining",
    "layer": "ADDED",
@@ -4533,13 +4537,14 @@
    "id": "xpq.alc.shock_10",
    "tab": "alchemy",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 700,
    "target": 10,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.shocked_mobs"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "alchemy",
    "layer": "ADDED",
@@ -4551,13 +4556,14 @@
    "id": "xpq.eqp.custom_enchant_5",
    "tab": "equipment",
    "tier": "LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 1100,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.mm_enchantments_held"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "equipment",
    "layer": "ADDED",
@@ -5710,13 +5716,14 @@
    "id": "xpq.eqp.custom_enchant_all",
    "tab": "equipment",
    "tier": "ENDGAME",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 3150,
    "target": 11,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.mm_enchantments_held"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "equipment",
    "layer": "ADDED",
