@@ -390,15 +390,14 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.elytra_25k", "xpq.exp.walk_50k", "xpq.grw.spent_10k");
     /** Former pending-tracker quests registered once QuestPendingTechGameTests covers their evidence source. */
     static final java.util.Set<String> PENDING_TECH_REGISTERED = java.util.Set.of(
-            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3",
-            "xpq.eqp.accessory_full", "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20",
-            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag", "xpq.cft.mm_blocks", "xpq.alc.potion_types_5",
-            "xpq.alc.splash_potion", "xpq.alc.enhanced_pair", "xpq.frm.trades_30", "xpq.exp.structures_5",
-            "xpq.grw.first_tree_node", "xpq.frm.tame_two", "xpq.exp.cave_biomes_2",
-            "xpq.cmb.long_shot_25", "xpq.cmb.mace_smash_10", "xpq.min.adamantium_debris",
+            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3", "xpq.eqp.accessory_full",
+            "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20", "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
+            "xpq.cft.mm_blocks", "xpq.alc.potion_types_5", "xpq.alc.splash_potion", "xpq.alc.enhanced_pair",
+            "xpq.frm.trades_30", "xpq.exp.structures_5", "xpq.grw.first_tree_node", "xpq.frm.tame_two",
+            "xpq.exp.cave_biomes_2", "xpq.cmb.long_shot_25", "xpq.cmb.mace_smash_10", "xpq.min.adamantium_debris",
             "xpq.frm.first_capture", "xpq.frm.capture_10", "xpq.cmb.elemental_100", "xpq.cmb.gauntlet_50",
             "xpq.grw.t2_research_5", "xpq.min.ore_types_5", "xpq.boss.omen_raids_3", "xpq.eqp.accessory_all",
-            "xpq.eqp.first_book_option");
+            "xpq.eqp.first_book_option", "xpq.grw.wall_jump_50", "xpq.grw.fall_roll_20", "xpq.grw.climbing_100");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

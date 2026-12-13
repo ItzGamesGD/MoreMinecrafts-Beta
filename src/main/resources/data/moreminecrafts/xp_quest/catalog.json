@@ -985,9 +985,7 @@
    "tracker": {
     "kind": "knowledge_seen",
     "key": "potion_types_brewed",
-    "entries": [
-
-    ]
+    "entries": []
    },
    "registered": true,
    "chapter": "ch2",
@@ -3396,13 +3394,15 @@
    "id": "xpq.grw.climbing_100",
    "tab": "growth",
    "tier": "MID",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 450,
    "target": 100,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "climb_mm",
+    "divisor": 1000
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "growth",
    "layer": "ADDED",
@@ -3414,13 +3414,14 @@
    "id": "xpq.grw.fall_roll_20",
    "tab": "growth",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 700,
    "target": 20,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "fall_rolls"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "growth",
    "layer": "ADDED",
@@ -3450,13 +3451,14 @@
    "id": "xpq.grw.wall_jump_50",
    "tab": "growth",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 700,
    "target": 50,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "wall_jumps"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "growth",
    "layer": "ADDED",

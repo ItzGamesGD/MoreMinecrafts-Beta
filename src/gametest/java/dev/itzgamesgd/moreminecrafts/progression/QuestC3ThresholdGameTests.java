@@ -104,7 +104,7 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
         XpQuestCatalogData.Tracker t = spec.tracker();
         ResearchProgressState s = KnowledgeRuntime.state(player);
         switch (t.kind()) {
-            case "counter" -> s = s.with("quest.counter." + t.key(), amount);
+            case "counter" -> s = s.with("quest.counter." + t.key(), amount * t.divisor());
             case "counter_sum" -> s = s.with("quest.counter." + t.entries().get(0), amount);
             case "knowledge_seen" -> {
                 for (int i = 0; i < amount; i++)
