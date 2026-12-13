@@ -64,3 +64,6 @@ bcd89841d713a91222a519cf9ba2ac9d213e8e78:src/main/resources/data/moreminecrafts/
 
 # 2026-12-06: same generic-api-key false positive for the identical 29-character lowercase quest-registry identifier in xp_quest/catalog.json reapplied to v2 schema in PR #342. Exact fingerprint only.
 0ee247212a74a8774cc454c3db17073b0157b5d5:src/main/resources/data/moreminecrafts/xp_quest/catalog.json:generic-api-key:5373
+
+# 2026-12-10: generic-api-key false positive. The flagged value is the 15-character lowercase quest counter name in the elemental_100 tracker of xp_quest/catalog.json (PR #365, line 4336); it is not a credential. Verified by scanning that single commit locally with gitleaks 8.30.1 and redaction, without sending any value anywhere. Owner approved this exact fingerprint on 2026-12-11. Matched values are deliberately not recorded here.
+719527444e8383d8e7ba989a5a3e41a4b4a235ca:src/main/resources/data/moreminecrafts/xp_quest/catalog.json:generic-api-key:4336

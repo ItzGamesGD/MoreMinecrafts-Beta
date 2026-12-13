@@ -3137,9 +3137,10 @@
    "rewardRawXp": 500,
    "target": 1,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.mobs_captured"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "farming",
    "layer": "ADDED",
@@ -4180,9 +4181,10 @@
    "rewardRawXp": 1300,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "research_tier",
+    "key": "T2"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "research",
    "layer": "BASE",
@@ -4330,9 +4332,10 @@
    "rewardRawXp": 1100,
    "target": 100,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "kills_t2_weapon"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "combat",
    "layer": "ADDED",
@@ -4348,9 +4351,10 @@
    "rewardRawXp": 750,
    "target": 50,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "kills_gauntlet"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "combat",
    "layer": "ADDED",
@@ -4404,9 +4408,10 @@
    "rewardRawXp": 1100,
    "target": 10,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.mobs_captured"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch5",
    "branch": "farming",
    "layer": "ADDED",

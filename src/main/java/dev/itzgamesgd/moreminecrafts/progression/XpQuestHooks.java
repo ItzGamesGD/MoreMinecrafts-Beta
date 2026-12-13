@@ -457,6 +457,20 @@ public final class XpQuestHooks {
         }
     }
 
+    static final String MOBS_CAPTURED_SET = "set.mobs_captured";
+
+    /** Chapter 4/5 capture quests: records each distinct mob type captured with a capture tool (never revoked). */
+    public static void mobCaptured(ServerPlayer player, net.minecraft.world.entity.Mob mob) {
+        if (player == null || mob == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = observeBounded(before, MOBS_CAPTURED_SET,
+                BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
     /** Chapter 3 Y4 / Chapter 4 G4: records first valid accessory equipped and peak simultaneous count. */
     public static void accessoryEquipped(ServerPlayer player) {
         accessoryEquipped(player, 1);

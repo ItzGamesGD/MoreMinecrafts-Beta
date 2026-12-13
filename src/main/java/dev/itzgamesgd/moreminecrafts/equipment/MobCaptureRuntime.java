@@ -45,7 +45,7 @@ public final class MobCaptureRuntime {
                 || id.equals("minecraft:ender_dragon");
     }
 
-    private static boolean capture(ServerPlayer player, ServerLevel level, ItemStack tool, Mob mob) {
+    public static boolean capture(ServerPlayer player, ServerLevel level, ItemStack tool, Mob mob) {
         if (!mob.isAlive() || mob.isRemoved() || mob.isPassenger() || !mob.getPassengers().isEmpty()) return false;
         // A complete instance snapshot, not merely a species-level spawn egg.
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
@@ -59,6 +59,7 @@ public final class MobCaptureRuntime {
         // allowed: a full inventory simply cancels the capture transaction.
         if (!player.getInventory().add(egg)) return false;
         mob.remove(Entity.RemovalReason.DISCARDED);
+        dev.itzgamesgd.moreminecrafts.progression.XpQuestHooks.mobCaptured(player, mob);
         if (!player.hasInfiniteMaterials()) tool.hurtAndBreak(1, level, player, broken -> {});
         return true;
     }
