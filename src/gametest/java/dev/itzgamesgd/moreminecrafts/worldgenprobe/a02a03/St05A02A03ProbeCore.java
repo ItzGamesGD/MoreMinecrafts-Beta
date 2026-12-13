@@ -63,12 +63,19 @@ public final class St05A02A03ProbeCore {
      * Q09 qualification + observed Y window profile. MEASUREMENT ONLY (2026-12-07): profile A is the current design
      * value set; B and C are relaxation candidates measured side by side. Choosing any of them as a rule is an owner decision.
      */
-    public record Q09Profile(String name, int chamberMinWidth, int chamberMinHeight, int minConnectedSpan, int yMin, int yMax, int minClearanceOpenVoxels) {
-        public static final Q09Profile A = new Q09Profile("A", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 64);
-        public static final Q09Profile B = new Q09Profile("B", 24, 14, 48, Y_MIN, Y_MAX, 64);
-        public static final Q09Profile C = new Q09Profile("C", 24, 14, 48, -56, 16, 64);
+    public record Q09Profile(String name, int chamberMinWidth, int chamberMinHeight, int minConnectedSpan, int yMin, int yMax, int minClearanceOpenVoxels,
+            boolean componentFrontierBlocks, boolean fluidBlocksFit) {
+        public static final Q09Profile A = new Q09Profile("A", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 64, true, true);
+        public static final Q09Profile B = new Q09Profile("B", 24, 14, 48, Y_MIN, Y_MAX, 64, true, true);
+        public static final Q09Profile C = new Q09Profile("C", 24, 14, 48, -56, 16, 64, true, true);
         /** Q09 identical to A; only the candidate clearance check drops the open-air requirement (embedded-in-rock fit). Fluid check unchanged. */
-        public static final Q09Profile D = new Q09Profile("D", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 0);
+        public static final Q09Profile D = new Q09Profile("D", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 0, true, true);
+        /**
+         * D plus the two owner decisions of 2026-12-13, as a MEASUREMENT: a candidate is unresolved only when its own
+         * min-separation neighbourhood is not fully observed (not when its cavern touches the observation frontier
+         * somewhere else), and water inside the 9x9x8 clearance box no longer fails the fit (water is covered, not avoided).
+         */
+        public static final Q09Profile E = new Q09Profile("E", CHAMBER_MIN_WIDTH, CHAMBER_MIN_HEIGHT, MIN_CONNECTED_SPAN, Y_MIN, Y_MAX, 0, false, false);
 
         public int yHeight() {
             return yMax - yMin;
@@ -80,7 +87,8 @@ public final class St05A02A03ProbeCore {
                 case "B" -> B;
                 case "C" -> C;
                 case "D" -> D;
-                default -> throw new IllegalArgumentException("Unknown Q09 profile: " + name + " (expected A, B, C or D)");
+                case "E" -> E;
+                default -> throw new IllegalArgumentException("Unknown Q09 profile: " + name + " (expected A, B, C, D or E)");
             };
         }
     }
@@ -586,8 +594,9 @@ public final class St05A02A03ProbeCore {
                 ));
             } else {
                 boolean unobservedBorder = touchesUnobservedSpacingBorder(chosen.cx(), chosen.cz(), ownedBounds, minSeparationBlocks);
-                boolean unresolved = comp.touchesFrontier() || unobservedBorder;
-                String unresolvedReason = comp.touchesFrontier() ? "OPEN_FRONTIER_COMPONENT" : "UNOBSERVED_SPACING_NEIGHBORHOOD";
+                boolean componentFrontier = profile.componentFrontierBlocks() && comp.touchesFrontier();
+                boolean unresolved = componentFrontier || unobservedBorder;
+                String unresolvedReason = componentFrontier ? "OPEN_FRONTIER_COMPONENT" : "UNOBSERVED_SPACING_NEIGHBORHOOD";
                 fitEligible.add(new FitCandidate(
                         comp, chosen.cx(), chosen.cy(), chosen.cz(),
                         checks.size(), deterministicPriority(seed, comp.canonicalId()),
@@ -794,6 +803,8 @@ public final class St05A02A03ProbeCore {
         t.put("q09_chamber_min_height", profile.chamberMinHeight());
         t.put("q09_min_connected_span", profile.minConnectedSpan());
         t.put("clearance_min_open_voxels", profile.minClearanceOpenVoxels());
+        t.put("component_frontier_blocks", profile.componentFrontierBlocks());
+        t.put("fluid_blocks_fit", profile.fluidBlocksFit());
         t.put("y_window", List.of(profile.yMin(), profile.yMax()));
         t.put("owned_components", owned);
         t.put("owned_component_voxels", ownedVoxels);
@@ -1031,7 +1042,7 @@ public final class St05A02A03ProbeCore {
                 for (int dz = -4; dz <= 4 && !fluidHit; dz++) {
                     for (int dy = 0; dy < 8; dy++) {
                         int idx = mask.index(lx + dx, lz + dz, ly + dy);
-                        if (mask.fluid()[idx]) {
+                        if (mask.fluid()[idx] && profile.fluidBlocksFit()) {
                             fluidHit = true;
                             break;
                         }
