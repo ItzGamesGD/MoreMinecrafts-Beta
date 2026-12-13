@@ -22,16 +22,23 @@ Any agent whose task touches one of these items must say so in its report immedi
 | Ferryman visual effects | Test-only placeholder shapes; final VFX to be made with a modelling AI tool. |
 | Rift-Weaver arena and ritual | Pre-placed dormant boss, Ender Dragon style; new grand arena delegated to another session. |
 | Ferryman arena, entrance scene, summon | Under re-brainstorm (final-boss tier). |
-| Sea dragon skills, summon, drops | Under brainstorm. Natural spawn (16-chunk cap) and per-segment hitboxes are follow-up work, not implemented. |
-| Deep Sea Poseidon | Locked; do not remove. `포세이돈의 창` deferred. |
+| Sea dragon skills, summon, drops | Under brainstorm; the drop list must include the `포세이돈의 창` signature material (owner 2026-12-13). Natural spawn (16-chunk cap) and per-segment hitboxes are follow-up work, not implemented. |
+| Deep Sea Poseidon | Locked; do not remove. `포세이돈의 창` (T3) no longer waits for it: owner 2026-12-13 fixed the sea dragon (`hydrothermal_prismarine_sea_dragon`) as its signature-material boss. Material name, quantity and drop rate are not decided. |
 | Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Under brainstorm. |
 | Korean names of Rift-Weaver and Ferryman | Missing (English text in ko_kr). |
 | Boss bestiary | Created (owner 2026-12-09): 10 bosses leave the ordinary bestiary (66 -> 59 types). Boss quests and XP rewards are not defined yet; only the `boss` tracker key exists. Sky Wyvern stays ordinary; Warden is not listed. |
-| `타나토스의 철퇴` (T3) | Preparation started in another session; the rule "do not hard-lock T3/T4 recipes around boss drops" still applies. |
+| `타나토스의 철퇴` (T3) | Design approved 2026-12-13 ([T3 design](design/T3_WEAPONS_DESIGN_2026-12-13.md)); not implemented. Per T3 Structure Option 2 the old rule "do not hard-lock T3 recipes around boss drops" no longer applies to T3 (T4 stays deferred). Signature-material boss is `soul_lantern_ferryman` (owner 2026-12-13, kept). Material name, quantity and drop rate are not decided. |
 
 ## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
 
 Phase 1–2 mob decisions and deferrals are recorded in [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md). The 2026-12-09 owner decisions are: the Frozen-Mermaid Sea Dragon (프리즈머린 해룡) is a boss that replaces `심해의 해신`; the Abyssal Diving-Bell Automaton's third skill is deferred and will be proposed again before a decision. Later 2026-12-09 decisions (Phase 3/4 boss implementation, sea dragon swimming, remaining-item decisions) are recorded in the same document; temporary and deferred items are listed in the section above.
+
+## T3 Special weapons design — 2026-12-13 (OWNER APPROVED, DESIGN ONLY)
+
+> **CURRENT AUTHORITY for T3 Special 7 weapons design.** Read [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md). This section is **design authority**, not implementation, numeric balance freeze, or live-test acceptance.
+
+- Covers all seven LOCKED T3 Special weapons: Thanatos Mace, Poseidon Spear, Flame Axe, Thunder God's Axe, Holy Sword Solaris, Moonlit Afterglow, and Frozen Sword (including Frozen Sword's future T4 promotion brainstorming directions).
+- Adopts `left-click passive + right-click + F-key` (plus `Shift+Jump` on Moonlit Afterglow) input structure for T3+ weapons, and **Structure Option 2** (boss signature material crafting dependency with balanced boss difficulty) as an owner-approved exception for T3. Multiplayer player-count scaling bonuses remain prohibited.
 
 ## Latest T2 material, recipe, and acquisition authority — 2026-10-27 (OWNER APPROVED, DESIGN ONLY)
 
@@ -323,9 +330,10 @@ Avoid turning this into a full combinatorial catalyst matrix. Resolve during the
 
 ### Boss and higher-tier dependency order
 
-**Boss -> T3/T4 reward dependency — DEFERRED**
+**Boss -> T3/T4 reward dependency — T3 EXCEPTION APPROVED (2026-12-13); T4 DEFERRED**
 
-Do not hard-lock T3/T4 recipes around undefined boss drops.
+- **T3:** By owner decision (2026-12-13), T3 adopts **Structure Option 2** (boss signature material crafting dependency, with boss difficulty balanced for T2 progression) as recorded in [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md).
+- **T4:** Do not hard-lock T4 recipes around undefined boss drops.
 
 Preferred order for later design:
 
