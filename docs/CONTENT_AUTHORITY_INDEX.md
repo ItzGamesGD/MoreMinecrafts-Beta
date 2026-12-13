@@ -10,6 +10,13 @@ This file is the compact authority map for the recovered cumulative line.
 
 It does not replace the detailed design documents. When an older document conflicts with a newer reconciliation document listed here, the newer reconciliation is authoritative for implementation.
 
+## T3 Special weapons design — 2026-12-13 (OWNER APPROVED, DESIGN ONLY)
+
+> **CURRENT AUTHORITY for T3 Special 7 weapons design.** Read [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md). This section is **design authority**, not implementation, numeric balance freeze, or live-test acceptance.
+
+- Covers all seven LOCKED T3 Special weapons: Thanatos Mace, Poseidon Spear, Flame Axe, Thunder God's Axe, Holy Sword Solaris, Moonlit Afterglow, and Frozen Sword (including Frozen Sword's future T4 promotion brainstorming directions).
+- Adopts `left-click passive + right-click + F-key` (plus `Shift+Jump` on Moonlit Afterglow) input structure for T3+ weapons, and **Structure Option 2** (boss signature material crafting dependency with balanced boss difficulty) as an owner-approved exception for T3. Multiplayer player-count scaling bonuses remain prohibited.
+
 ## Latest T2 material, recipe, and acquisition authority — 2026-10-27 (OWNER APPROVED, DESIGN ONLY)
 
 > **CURRENT OVERRIDE for T2 crafting and elemental core acquisition.** Read [Sky Islands / T2 Context — §18 Q1–Q21 reconciliation](design/SKY_ISLANDS_T2_CONTEXT_2026-10-27.md#18-2026-10-27-t2-q1q21-최종-설계-통합-체크포인트--current-owner-authority) first. This section is **design authority**, not implementation, CI, or live-test acceptance.
@@ -300,9 +307,10 @@ Avoid turning this into a full combinatorial catalyst matrix. Resolve during the
 
 ### Boss and higher-tier dependency order
 
-**Boss -> T3/T4 reward dependency — DEFERRED**
+**Boss -> T3/T4 reward dependency — T3 EXCEPTION APPROVED (2026-12-13); T4 DEFERRED**
 
-Do not hard-lock T3/T4 recipes around undefined boss drops.
+- **T3:** By owner decision (2026-12-13), T3 adopts **Structure Option 2** (boss signature material crafting dependency, with boss difficulty balanced for T2 progression) as recorded in [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md).
+- **T4:** Do not hard-lock T4 recipes around undefined boss drops.
 
 Preferred order for later design:
 
