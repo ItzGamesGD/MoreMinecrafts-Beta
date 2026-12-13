@@ -104,12 +104,16 @@ public final class QuestC3ThresholdGameTests implements CustomTestMethodInvoker 
         XpQuestCatalogData.Tracker t = spec.tracker();
         ResearchProgressState s = KnowledgeRuntime.state(player);
         switch (t.kind()) {
-            case "counter" -> s = s.with("quest.counter." + t.key(), amount);
+            case "counter" -> s = s.with("quest.counter." + t.key(), amount * t.divisor());
             case "counter_sum" -> s = s.with("quest.counter." + t.entries().get(0), amount);
             case "knowledge_seen" -> {
+                // The spawn biome is the measured baseline, so an explicit entry list must not re-inject it.
+                String spawn = player.level().getBiome(player.blockPosition()).unwrapKey()
+                        .map(k -> k.identifier().toString()).orElse("");
+                java.util.List<String> pool = t.entries().stream().filter(e -> !e.equals(spawn)).toList();
                 for (int i = 0; i < amount; i++)
                     s = s.with(KnowledgeConditionSemantics.distinctObservationKey(t.key(),
-                            t.entries().isEmpty() ? "test_" + i : t.entries().get(i)), 1);
+                            t.entries().isEmpty() ? "test_" + i : pool.get(i)), 1);
             }
             case "research_discipline_complete" -> {
                 if (amount >= 1) {

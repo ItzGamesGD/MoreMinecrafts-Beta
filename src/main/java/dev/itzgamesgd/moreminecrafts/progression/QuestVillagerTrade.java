@@ -33,6 +33,8 @@ public final class QuestVillagerTrade {
     static final String PROFESSIONS_SET = "set.villager_professions_traded";
     static final String LIBRARIAN_MENDING_TRADES = "librarian_mending_trades";
     static final String EXPLORER_MAPS_SET = "set.explorer_maps";
+    /** Trades made while the Villager Trading research discount reduced the offer (xpq.frm.villager_discount_20). */
+    static final String DISCOUNTED_TRADES = "research_discounted_trades";
     static final Set<String> EXPLORER_MAP_DECORATIONS = Set.of(
             "minecraft:monument", "minecraft:mansion", "minecraft:trial_chambers");
 
@@ -102,9 +104,21 @@ public final class QuestVillagerTrade {
             }
         }
 
+        if (discountApplied(player, offer)) {
+            next = QuestRules.addCounter(next, DISCOUNTED_TRADES, 1);
+        }
+
         if (!next.equals(before)) {
             KnowledgeRuntime.updateState(player, next);
             XpQuestTracking.reconcile(player);
         }
+    }
+
+    /** Mirrors ResearchVillagerDiscount.apply: researched, not a fixed book offer, and a base price it can lower. */
+    static boolean discountApplied(ServerPlayer player, MerchantOffer offer) {
+        int level = ResearchBatch2Runtime.level(player, ResearchVillagerDiscount.ID);
+        if (level <= 0 || T1Supply.isFixedBookOffer(offer)) return false;
+        int base = offer.getBaseCostA().getCount();
+        return ResearchVillagerDiscount.discountedCost(base, level) < base;
     }
 }

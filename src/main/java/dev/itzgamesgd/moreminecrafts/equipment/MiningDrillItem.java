@@ -34,7 +34,11 @@ public final class MiningDrillItem extends Item {
     }
 
     @Override public boolean mineBlock(ItemStack drill, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
+        // XP quest evidence (xpq.min.drill_1000): a block the fuelled drill actually mined.
+        boolean fuelled = !level.isClientSide() && hasFuel(drill);
         if (!level.isClientSide()) consumeOneFuelPoint(drill);
+        if (fuelled && miner instanceof net.minecraft.server.level.ServerPlayer player)
+            dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking.addCounter(player, "drill_blocks", 1);
         return true; // deliberately avoids vanilla durability damage while retaining normal break/drop pipeline
     }
 

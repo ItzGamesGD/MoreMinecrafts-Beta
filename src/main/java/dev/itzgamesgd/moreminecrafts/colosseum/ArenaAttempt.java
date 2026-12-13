@@ -72,6 +72,8 @@ public final class ArenaAttempt {
     long startMillis, graceExpiryMillis, lastSeenMillis;
     long onlineTicks;
     int intermissionLeft, blockedTicks, peak;
+    /** XP quest evidence (xpq.boss.arena_no_down): any roster member died during this attempt (kept in memory). */
+    boolean anyMemberDied;
     boolean bossRequested, bossDefeated;
     UUID bossEntity;
     long bossChunk;
@@ -167,7 +169,7 @@ public final class ArenaAttempt {
         // 1. death events (deterministic: queue order)
         for (UUID u : deathQueue) {
             Member m = roster.get(u);
-            if (m != null) m.dead = true;
+            if (m != null) { m.dead = true; anyMemberDied = true; }
             pending.remove(u);
         }
         deathQueue.clear();

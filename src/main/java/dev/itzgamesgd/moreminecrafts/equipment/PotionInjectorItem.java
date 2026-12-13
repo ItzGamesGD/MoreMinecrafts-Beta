@@ -40,6 +40,9 @@ public final class PotionInjectorItem extends Item {
             ItemStack potion = inventory.getItem(slot);
             if (!isUsablePotion(potion)) continue;
             potion.get(DataComponents.POTION_CONTENTS).applyToLivingEntity(player, 1.0F);
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+                // XP quest evidence (xpq.alc.injector): one potion applied through the injector.
+                dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking.addCounter(serverPlayer, "injector_uses", 1);
             potion.shrink(1);
             inventory.setItem(slot, potion);
             if (!player.addItem(new ItemStack(Items.GLASS_BOTTLE)))

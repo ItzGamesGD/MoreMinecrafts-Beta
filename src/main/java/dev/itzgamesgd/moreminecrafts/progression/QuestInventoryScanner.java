@@ -34,6 +34,9 @@ final class QuestInventoryScanner {
     /** Distinct-set key recording each accessory type a player has ever held or equipped (never revoked). */
     static final String ACCESSORIES_SET = "set.accessories_obtained";
 
+    /** Distinct-set key recording each MoreMinecrafts enchantment ever held on an item (never revoked). */
+    static final String MM_ENCHANTS_SET = "set.mm_enchantments_held";
+
     /** The five T2 elemental cores; only those with a live acquisition source can be observed in practice. */
     private static final Set<Item> T2_CORES = Set.of(ModItems.EYE_OF_TYPHOON, ModItems.HEART_OF_THUNDER,
             ModItems.BURNING_HEART, ModItems.HEART_OF_CURRENTS, ModItems.ANCIENT_HEART);
@@ -87,9 +90,11 @@ final class QuestInventoryScanner {
                 }
             }
 
-            if (!customEnchant && T1Operations.enchantments(stack).keySet().stream()
-                    .anyMatch(id -> id.startsWith("moreminecrafts:"))) {
+            for (String enchantment : T1Operations.enchantments(stack).keySet()) {
+                if (!enchantment.startsWith("moreminecrafts:")) continue;
                 customEnchant = true;
+                // xpq.eqp.custom_enchant_5 / _all: each MoreMinecrafts enchantment ever held (gear or book).
+                state = QuestRules.observeDistinct(state, MM_ENCHANTS_SET, enchantment);
             }
 
             RodEquipment rod = stack.get(ModDataComponents.ROD_EQUIPMENT);

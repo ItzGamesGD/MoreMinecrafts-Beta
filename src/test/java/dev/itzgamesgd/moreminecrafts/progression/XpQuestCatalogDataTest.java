@@ -59,7 +59,8 @@ final class XpQuestCatalogDataTest {
         assertEquals(List.of("xpq.cmb.breeze_burst"), spec("xpq.eqp.first_t2_weapon").parents());
         assertEquals(List.of("xpq.exp.floating_ruins"), spec("xpq.dim.sky_feathers_2").parents());
         assertEquals("NOW", spec("xpq.dim.sky_feathers_2").status());
-        assertTrue(CATALOG.quests().stream().filter(q -> q.chapter().equals("ch7")).allMatch(q -> q.status().equals("VERIFY")));
+        // Owner approval 2026-12-11: chapter 7 moved from VERIFY to NOW behind QuestArenaGameTests.
+        assertTrue(CATALOG.quests().stream().filter(q -> q.chapter().equals("ch7")).allMatch(q -> q.status().equals("NOW")));
         assertFalse(spec("xpq.eqp.first_t2_core").parents().isEmpty());
         assertEquals("ch5", spec("xpq.eqp.first_t2_core").chapter());
         assertEquals("branch-not-core", spec("xpq.eqp.first_t2_core").branch().equals("core") ? "core" : "branch-not-core");
@@ -82,7 +83,8 @@ final class XpQuestCatalogDataTest {
     static final java.util.Set<String> FISHING_REGISTRATION_APPROVED = java.util.Set.of(
             "xpq.fsh.first_sale", "xpq.fsh.first_catch", "xpq.fsh.freshwater_4", "xpq.fsh.first_module", "xpq.fsh.grade_four",
             "xpq.fsh.sale_64", "xpq.fsh.multi_catch", "xpq.fsh.tier3_rig", "xpq.fsh.water_biomes_8", "xpq.fsh.grade_five",
-            "xpq.fsh.ocean_trio", "xpq.fsh.catch_500", "xpq.fsh.emerald_500", "xpq.fsh.full_catalogue", "xpq.fsh.grade_five_5");
+            "xpq.fsh.ocean_trio", "xpq.fsh.catch_500", "xpq.fsh.emerald_500", "xpq.fsh.full_catalogue", "xpq.fsh.grade_five_5",
+            "xpq.fsh.fish_trap", "xpq.fsh.giant_catch");
 
     @Test void fishingTabQuestsStayUnregisteredExceptTheOwnerApprovedSet() {
         for (var q : CATALOG.quests())
@@ -102,7 +104,6 @@ final class XpQuestCatalogDataTest {
             "xpq.cft.anvil_50", "xpq.cft.redstone_100",
             "xpq.exp.archaeology_30", "xpq.cmb.shield_500", "xpq.cmb.trident_50", "xpq.alc.potions_250");
     static final java.util.Set<String> Q1B_SOURCE_BLOCKED = java.util.Set.of(
-            "xpq.frm.harvest_1000", "xpq.frm.harvest_5000",
             "xpq.cft.all_daggers", "xpq.cft.all_greatswords");
     static final java.util.Set<String> Q1C_LOOT_REGISTERED = java.util.Set.of(
             "xpq.exp.first_structure_loot", "xpq.exp.mineshaft_loot", "xpq.exp.dungeon_loot",
@@ -297,9 +298,10 @@ final class XpQuestCatalogDataTest {
                 "snowy|moreminecrafts:frozen_zombie|moreminecrafts:ice_spider",
                 "fungal|moreminecrafts:fungal_zombie", "wild_slime|moreminecrafts:wild_slime"), habitats.tracker().entries());
 
+        // Owner approval 2026-12-11: VERIFY quests move to NOW once a test proves the mechanic (QuestMonumentGameTests).
         for (String id : List.of("xpq.boss.monument_clear", "xpq.boss.monuments_3")) {
-            assertEquals("VERIFY", spec(id).status());
-            assertFalse(spec(id).registered());
+            assertEquals("NOW", spec(id).status());
+            assertTrue(spec(id).registered());
         }
 
         XpQuestCatalogData.Spec witherSkulls = spec("xpq.cmb.wither_skulls_3");
@@ -390,15 +392,24 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.elytra_25k", "xpq.exp.walk_50k", "xpq.grw.spent_10k");
     /** Former pending-tracker quests registered once QuestPendingTechGameTests covers their evidence source. */
     static final java.util.Set<String> PENDING_TECH_REGISTERED = java.util.Set.of(
-            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3",
-            "xpq.eqp.accessory_full", "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20",
-            "xpq.frm.composite_foods", "xpq.cft.sleeping_bag", "xpq.cft.mm_blocks", "xpq.alc.potion_types_5",
-            "xpq.alc.splash_potion", "xpq.alc.enhanced_pair", "xpq.frm.trades_30", "xpq.exp.structures_5",
-            "xpq.grw.first_tree_node", "xpq.frm.tame_two", "xpq.exp.cave_biomes_2",
-            "xpq.cmb.long_shot_25", "xpq.cmb.mace_smash_10", "xpq.min.adamantium_debris",
+            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3", "xpq.eqp.accessory_full",
+            "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20", "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
+            "xpq.cft.mm_blocks", "xpq.alc.potion_types_5", "xpq.alc.splash_potion", "xpq.alc.enhanced_pair",
+            "xpq.frm.trades_30", "xpq.exp.structures_5", "xpq.grw.first_tree_node", "xpq.frm.tame_two",
+            "xpq.exp.cave_biomes_2", "xpq.cmb.long_shot_25", "xpq.cmb.mace_smash_10", "xpq.min.adamantium_debris",
             "xpq.frm.first_capture", "xpq.frm.capture_10", "xpq.cmb.elemental_100", "xpq.cmb.gauntlet_50",
             "xpq.grw.t2_research_5", "xpq.min.ore_types_5", "xpq.boss.omen_raids_3", "xpq.eqp.accessory_all",
-            "xpq.eqp.first_book_option");
+            "xpq.eqp.first_book_option", "xpq.grw.wall_jump_50", "xpq.grw.fall_roll_20", "xpq.grw.climbing_100",
+            "xpq.min.vein_500", "xpq.min.lumberjack_200", "xpq.frm.villager_discount_20",
+            "xpq.frm.soil_study_harvest", "xpq.alc.shock_10", "xpq.eqp.custom_enchant_5",
+            "xpq.eqp.custom_enchant_all", "xpq.min.drill_1000", "xpq.alc.injector", "xpq.cft.portable_furnace",
+            "xpq.frm.auto_farm", "xpq.fsh.fish_trap", "xpq.bld.beacon_1", "xpq.bld.beacon_4",
+            "xpq.boss.wither_trial", "xpq.boss.twin_simultaneous", "xpq.exp.parachute_landing",
+            "xpq.fsh.giant_catch", "xpq.exp.sleeping_bag_biomes", "xpq.exp.biomes_all_overworld",
+            "xpq.frm.harvest_1000", "xpq.frm.harvest_5000", "xpq.boss.monument_clear", "xpq.boss.monuments_3",
+            "xpq.boss.monument_10min", "xpq.exp.sail_20k", "xpq.boss.arena_enter", "xpq.boss.arena_round_1",
+            "xpq.boss.arena_round_3", "xpq.boss.arena_round_5", "xpq.boss.arena_vault", "xpq.boss.arena_no_down",
+            "xpq.boss.arena_30min", "xpq.boss.arena_solo", "xpq.boss.arena_3_runs", "xpq.boss.immortal_gladiator");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

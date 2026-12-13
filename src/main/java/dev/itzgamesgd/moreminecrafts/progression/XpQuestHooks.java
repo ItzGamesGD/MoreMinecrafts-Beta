@@ -289,6 +289,13 @@ public final class XpQuestHooks {
     }
 
     /** Confirmed custom fishing capture with rolled grade (1-5). */
+    /** xpq.fsh.giant_catch: a fish at least 90% of its species' maximum length. */
+    public static void fishCaught(ServerPlayer player, String speciesId, int grade, int lengthTenthsCm, int maxLengthTenthsCm) {
+        fishCaught(player, speciesId, grade);
+        if (maxLengthTenthsCm > 0 && lengthTenthsCm * 10L >= maxLengthTenthsCm * 9L)
+            XpQuestTracking.addCounter(player, "fish_giant_catches", 1);
+    }
+
     public static void fishCaught(ServerPlayer player, String speciesId, int grade) {
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = before;
@@ -458,6 +465,22 @@ public final class XpQuestHooks {
     }
 
     static final String MOBS_CAPTURED_SET = "set.mobs_captured";
+    static final String SHOCKED_MOBS_SET = "set.shocked_mobs";
+
+    /** xpq.alc.shock_10: a distinct non-player creature the player shocked (directly or through their projectile). */
+    public static void shockApplied(net.minecraft.world.entity.Entity source, net.minecraft.world.entity.LivingEntity victim) {
+        ServerPlayer player = source instanceof ServerPlayer direct ? direct
+                : source instanceof net.minecraft.world.entity.projectile.Projectile projectile
+                        && projectile.getOwner() instanceof ServerPlayer owner ? owner : null;
+        if (player == null || victim == null || victim instanceof net.minecraft.world.entity.player.Player) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = observeBounded(before, SHOCKED_MOBS_SET, victim.getUUID().toString());
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
 
     /** Chapter 4/5 capture quests: records each distinct mob type captured with a capture tool (never revoked). */
     public static void mobCaptured(ServerPlayer player, net.minecraft.world.entity.Mob mob) {
