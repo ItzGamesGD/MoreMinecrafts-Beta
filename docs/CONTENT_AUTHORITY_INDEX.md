@@ -18,6 +18,7 @@ Any agent whose task touches one of these items must say so in its report immedi
 |---|---|
 | `rift_core`, `void_rift_gauntlet` (Rift-Weaver rewards) | Temporary registration. No recipe, drop or use; placeholder vanilla textures. |
 | `우는 흑요석 파편`, `차원 직조의 부적` | Fully excluded. Do not add. |
+| `균열의 눈` (`rift_eye`) recipe — **tell the owner when `공허의 별조각` gets a source** | Owner 2026-12-14: temporary recipe uses 2 end rods in place of 2 `공허의 별조각` (no source yet; it waits on End structures ST-07/ST-08). Shapeless: ender eye 1 + crying obsidian 4 + end rod 2 + amethyst shard 2. When `void_star_shard` becomes obtainable, report it to the owner and switch the end rods back to `공허의 별조각` (the adopted recipe). Placeholder ender-eye texture; ritual not implemented. |
 | Rift-Weaver, Ferryman, sea dragon stats | Inherited from Deep Sea Poseidon until the equipment system is settled. Values without a Poseidon counterpart are test values. |
 | Ferryman visual effects | Test-only placeholder shapes; final VFX to be made with a modelling AI tool. |
 | Rift-Weaver arena and ritual | Owner 2026-12-14: End main island 1:1 reuse (after Ender Dragon), 4-catalyst summon ritual closing return portal (catalyst adopted: four `균열의 눈` (`rift_eye`), see the design document), planetary Block Display rings + lasers + tick surface replacement (island & pillars), restored on kill. Implementation pending. |

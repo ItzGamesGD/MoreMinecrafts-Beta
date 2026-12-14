@@ -69,6 +69,9 @@ public final class ModItems {
     // Temporary Rift-Weaver reward items (owner 2026-12-09: provisional reward plan, temporary registration).
     // No recipe, drop or use yet; placeholder vanilla textures.
     public static final Item RIFT_CORE = material("rift_core");
+    // Owner 2026-12-14: Rift-Weaver summon catalyst (four are placed on the return portal's sides). Placeholder vanilla
+    // texture; the ritual itself is not implemented yet. Recipe uses end rods in place of void_star_shard for now.
+    public static final Item RIFT_EYE = material("rift_eye");
     public static final Item VOID_RIFT_GAUNTLET = register("void_rift_gauntlet", key -> new Item(new Item.Properties().setId(key).stacksTo(1)));
     public static final Item SHIMMERING_SOUL_GLASS = material("shimmering_soul_glass");
     public static final Item FORGEMASTER_SUMMON_EMBER = register("forgemaster_summon_ember", key ->

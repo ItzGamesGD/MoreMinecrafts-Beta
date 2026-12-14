@@ -169,6 +169,7 @@ public final class Phase34BossGameTests {
     @GameTest
     public void temporaryRiftRewardItemsAreRegistered(GameTestHelper ctx) {
         ctx.assertTrue(ModItems.RIFT_CORE != null && ModItems.VOID_RIFT_GAUNTLET != null, "temporary reward items exist");
+        ctx.assertTrue(ModItems.RIFT_EYE != null && new net.minecraft.world.item.ItemStack(ModItems.RIFT_EYE).getMaxStackSize() == 64, "rift eye catalyst exists and stacks");
         ctx.assertTrue(new net.minecraft.world.item.ItemStack(ModItems.VOID_RIFT_GAUNTLET).getMaxStackSize() == 1, "gauntlet does not stack");
         ctx.succeed();
     }
