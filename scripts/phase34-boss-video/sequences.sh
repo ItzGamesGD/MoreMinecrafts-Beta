@@ -132,13 +132,15 @@ record dragon-route-high-corner-view 14; wait "$act"
 # 6. Skills (owner 2026-12-14), aimed at a durable golem on the pool floor that provoked the dragon. Each skill stops the
 # dragon, which curls into its S-coil while it aims; the lunge stretches it out along the rush.
 golem 6.5 0.5; dragon_at -6.5 67 0.5 -90; provoke
-cam 0.5 68 -9.5 0.5 66 0.5; sleep 1
+# Wide view from the pool side, high enough to see the dragon, the golem and the effects between them.
+cam -1.5 71 -15.5 -0.5 65.5 0.5; sleep 1
 skill skill_vent_bubble_pillar; record dragon-vent-bubble-pillar 3.5
 dragon_at -6.5 67 0.5 -90; skill skill_pressure_breath; record dragon-pressure-breath 3.5
 dragon_at -6.5 67 0.5 -90; skill skill_splitting_current_orb; record dragon-splitting-current-orb 6
 dragon_at -9.5 67 0.5 -90; skill skill_predator_lunge_bite; record dragon-predator-lunge-bite 3.5
 # Roar: a pig with AI floats next to the dragon so the push is visible (the golem resists knockback).
 dragon_at 2.5 65 0.5 -90; rcon 'summon minecraft:pig 4.5 65 2.5 {PersistenceRequired:1b}'; sleep 0.5
+cam 2.5 69 -9.5 2.5 66 0.5; sleep 0.5
 skill skill_abyssal_pressure_roar; record dragon-abyssal-pressure-roar 3
 clear_scene
 rcon 'fill -21 63 -21 21 77 21 minecraft:air'

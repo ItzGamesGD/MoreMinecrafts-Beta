@@ -113,7 +113,7 @@ public final class VfxCues {
         Vec3 d = to.subtract(from);
         double len = d.length();
         ParticleOptions particle = switch (cue) {
-            case DRAGON_PILLAR -> ParticleTypes.BUBBLE_COLUMN_UP;
+            case DRAGON_PILLAR -> TIDE_BRIGHT;
             case DRAGON_BREATH -> TIDE_BRIGHT;
             case DRAGON_ORB_SPIKE -> TIDE_BRIGHT;
             default -> TIDE_PALE; // aim lines
@@ -123,6 +123,9 @@ public final class VfxCues {
             Vec3 p = from.add(d.scale((double) i / points));
             double spread = cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH ? radius * 0.5 : 0.0;
             level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
+        }
+        if (cue == Cue.DRAGON_PILLAR) {
+            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, from.x, from.y + len * 0.5, from.z, (int) (len * 3), radius * 0.5, len * 0.5, radius * 0.5, 0.0);
         }
         if (cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH) {
             level.sendParticles(ParticleTypes.BUBBLE, to.x, to.y, to.z, 6, radius * 0.5, radius * 0.5, radius * 0.5, 0.05);
