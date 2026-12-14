@@ -133,7 +133,7 @@ public final class Phase34BossGameTests {
         ctx.runAfterDelay(20, () -> {
             ctx.assertTrue(dragon.isAlive(), "dragon survives in water");
             ctx.assertTrue(dragon.submerged() && dragon.isNoGravity(), "free-swimming: no gravity while submerged");
-            ctx.assertTrue(dragon.skillNames().isEmpty(), "skills are deferred by the owner");
+            ctx.assertTrue(dragon.skillNames().size() == 5, "five skills (owner 2026-12-14)");
             ctx.succeed();
         });
     }
