@@ -1,6 +1,6 @@
 # ST-05 worldgen measurement decisions (2026-12-13)
 
-**Status: DESIGN DECISION RECORD ONLY — WORLDGEN IMPLEMENTATION REMAINS ON HOLD (WG-Q45).**
+**Status: DESIGN DECISION RECORD ONLY — WORLDGEN IMPLEMENTATION REMAINS ON HOLD (WG-Q45). Chosen placement rule: profile E with a 1,000-voxel water limit (decision 7).**
 
 This document records owner decisions given in chat on 2026-12-09 to 2026-12-13 about how the ST-05 arena may be placed in
 natural caves, together with the measurements those decisions rest on. No separate owner-approval document exists; the
@@ -18,8 +18,9 @@ this record. Existing authority documents are not altered.
 | 4 | "확인" (on the exposure result) → outer-wall exposure to cave air of about 20 % on average (range 1 % to 49 %) is acknowledged as acceptable. | Measured sample only |
 | 5 | "검토 승인" → review replacing the "whole cavern touches the observation frontier" block with a candidate-neighbourhood rule. | **Review/measurement only**, not a rule change |
 | 6 | "권장안으로 해서 해줘" (2026-12-14), answering the proposal below → water inside the footprint is covered **up to 1,000 voxels (about 1.2 % of the 83,375-voxel footprint)**; a candidate with more water in its footprint is rejected. Measured effect on profile E: 34 placements (1.13 per world) instead of 38 (1.27). | Water inside the footprint only; the limit value is the assistant's recommendation accepted by the owner, not an owner-chosen number. |
+| 7 | "E+물 1000칸 한도로 확정할게 그 빈도가 가장 좋아" (2026-12-14) → **profile E with the 1,000-voxel water limit is the chosen design rule for ST-05 placement**: Q09 thresholds unchanged (A); candidate fit without the open-air clearance requirement (D); a candidate is unresolved only when its own minimum-separation neighbourhood is not fully observed; water inside the footprint is covered up to 1,000 voxels. Owner reason: the resulting frequency (34 placements over 30 worlds, 1.13 per world, about one per 5,700 chunks) is the best of the measured options. | **Design rule only.** It does **not** lift WG-Q45, does not authorize implementation, and does not solve the stable chunk-local cavern identity (WG-Q11), so the measured frequency is an upper bound. |
 
-Not decided and not implied: Q09 relaxation (profiles B and C were measured only), the frontier rule itself, the OBS_MARGIN
+Not decided and not implied: Q09 relaxation (profiles B and C were measured only; Q09 stays at the WG-Q09 values), the OBS_MARGIN
 value, any change to the 32-block cave-connection cap, the 75 % roll, the eight-candidate cap, the >= 256 block minimum
 separation, or the terrain-repair limits (WG-Q07, WG-Q29).
 
@@ -72,6 +73,7 @@ current rule blocks by whole-cavern extent, which grows with cave size.
 
 ## 5. Next steps (all subject to owner approval)
 
-1. Confirm the arena Y reference (WG-Q03 "center/reference Y").
-2. Decide how a stable chunk-local cavern identity is defined (WG-Q11); the profile E number is an upper bound until then.
+1. Owner to decide whether WG-Q45 is lifted for a staged implementation of the chosen rule (decision 7).
+2. Confirm the arena Y reference (WG-Q03 "center/reference Y").
+3. Decide how a stable chunk-local cavern identity is defined (WG-Q11); the profile E number is an upper bound until then.
 3. Decide whether to lift WG-Q45 for a staged implementation, starting with cavern identity and the placement-candidate pipeline.
