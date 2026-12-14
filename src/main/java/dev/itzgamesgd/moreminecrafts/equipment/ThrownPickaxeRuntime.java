@@ -2,6 +2,7 @@ package dev.itzgamesgd.moreminecrafts.equipment;
 
 import com.mojang.math.Transformation;
 import dev.itzgamesgd.moreminecrafts.core.ModIds;
+import dev.itzgamesgd.moreminecrafts.enchantment.EnchantmentRuntime;
 import dev.itzgamesgd.moreminecrafts.mixin.DisplayAccessor;
 import dev.itzgamesgd.moreminecrafts.progression.KnowledgeRuntime;
 import dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking;
@@ -83,6 +84,8 @@ public final class ThrownPickaxeRuntime {
     }
 
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
+    /** Displays of live flights, recorded before they join the world so the load cleanup never removes them. */
+    private static final Set<UUID> LIVE_DISPLAYS = new HashSet<>();
 
     private ThrownPickaxeRuntime() {}
 
@@ -110,7 +113,7 @@ public final class ThrownPickaxeRuntime {
         // A display copy left behind by a crash or an unload mid-flight is only cosmetic: discard it when it loads.
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof Display.ItemDisplay display && display.entityTags().contains(DISPLAY_TAG)
-                    && FLIGHTS.values().stream().noneMatch(f -> f.display == display)) display.discard();
+                    && !LIVE_DISPLAYS.contains(display.getUUID())) display.discard();
         });
     }
 
@@ -141,6 +144,13 @@ public final class ThrownPickaxeRuntime {
 
     /** True while the player has a pickaxe in the air. */
     public static boolean flying(ServerPlayer player) { return FLIGHTS.containsKey(player.getUUID()); }
+
+    /** True while the player's flight shows its spinning display in the world. */
+    public static boolean displayShown(ServerPlayer player) {
+        Flight flight = FLIGHTS.get(player.getUUID());
+        return flight != null && flight.display != null && !flight.display.isRemoved()
+                && flight.level.getEntity(flight.display.getUUID()) == flight.display;
+    }
 
     /** Advances the player's flight by one server tick (what the server tick does); false when nothing is in flight. */
     public static boolean advance(ServerPlayer player) {
@@ -183,7 +193,11 @@ public final class ThrownPickaxeRuntime {
         DisplayAccessor accessor = (DisplayAccessor) (Object) display;
         accessor.moreminecrafts$setPosRotInterpolationDuration(1);
         accessor.moreminecrafts$setViewRange(1.0F);
-        level.addFreshEntity(display);
+        LIVE_DISPLAYS.add(display.getUUID());
+        if (!level.addFreshEntity(display)) {
+            LIVE_DISPLAYS.remove(display.getUUID());
+            return null;
+        }
         return display;
     }
 
@@ -229,7 +243,10 @@ public final class ThrownPickaxeRuntime {
         while (!queue.isEmpty() && mined < VEIN_LIMIT) {
             BlockPos pos = queue.removeFirst();
             if (!canMine(player, level, pos, target, pos.equals(origin))) continue;
-            if (!player.gameMode.destroyBlock(pos)) continue;
+            // The throw keeps its own limit: Vein Mining on the tool does not chain past it. A break that a hook or
+            // block refused can still report true, so only a block that is really gone counts.
+            if (!EnchantmentRuntime.breakWithoutChain(() -> player.gameMode.destroyBlock(pos))) continue;
+            if (level.getBlockState(pos).is(target.getBlock())) continue;
             mined++;
             if (!vein) break;
             for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
@@ -254,7 +271,10 @@ public final class ThrownPickaxeRuntime {
     /** Ends the in-memory flight and removes its cosmetic display; the stored tool is untouched. */
     private static void end(UUID owner) {
         Flight flight = FLIGHTS.remove(owner);
-        if (flight != null && flight.display != null) flight.display.discard();
+        if (flight != null && flight.display != null) {
+            LIVE_DISPLAYS.remove(flight.display.getUUID());
+            flight.display.discard();
+        }
     }
 
     /** Hands the stored tool back exactly once: into the inventory, otherwise dropped at the player's feet. */
