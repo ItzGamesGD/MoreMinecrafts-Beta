@@ -140,6 +140,8 @@ public final class Phase34BossGameTests {
 
     @GameTest(maxTicks = 100)
     public void ferrymanSoulWaveRingHitsTheGroundedAndMissesTheJumper(GameTestHelper ctx) {
+        // The default test structure has no floor: lay one so the ring has ground to run along.
+        for (int fx = 0; fx < 8; fx++) for (int fz = 0; fz < 8; fz++) ctx.setBlock(new BlockPos(fx, 0, fz), Blocks.STONE);
         SoulLanternFerryman boss = ctx.spawn(BoneMobs.SOUL_LANTERN_FERRYMAN, new BlockPos(1, 1, 1));
         boss.setScripted(true);
         // Both stand 4 blocks away (inside the ring's path); one is lifted 1 block above the floor (a jump or dash).

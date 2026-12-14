@@ -6,24 +6,33 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.Blocks;
 
 /** Owner-approved 2026-12-14 elite changes: automaton pressure valve release and the harpooner's attack motions. */
 public final class EliteSkillGameTests {
     @GameTest(maxTicks = 80)
     public void automatonPressureValveHurtsAndPushesEveryoneAround(GameTestHelper ctx) {
-        EliteMob automaton = ctx.spawn(NewMobEntities.ABYSSAL_DIVING_BELL_AUTOMATON, new BlockPos(3, 1, 3));
+        // The default test structure has no floor: lay one so the mobs stay put and can be pushed along it.
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) ctx.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        EliteMob automaton = ctx.spawn(NewMobEntities.ABYSSAL_DIVING_BELL_AUTOMATON, new BlockPos(2, 1, 3));
         automaton.setNoAi(true);
-        Mob cow = ctx.spawn(EntityTypes.COW, new BlockPos(5, 1, 3));
-        cow.setNoAi(true);
+        // The cow keeps its AI: a no-AI mob is not moved by knockback. A push shows as one big step in a single tick.
+        Mob cow = ctx.spawn(EntityTypes.COW, new BlockPos(4, 1, 3));
         EliteDef.Action valve = EliteDefs.get("abyssal_diving_bell_automaton").action(5);
         ctx.assertTrue(valve != null && valve.isSkill() && valve.cooldown() >= 200 && valve.cooldown() <= 280,
                 "the valve is the third skill, with a 10-14 s cooldown");
-        double x0 = cow.getX();
         float hp0 = cow.getHealth();
+        double[] x = new double[20];
         ctx.runAfterDelay(2, () -> ctx.assertTrue(automaton.start(5, false), "the valve skill can start"));
-        ctx.runAfterDelay(50, () -> {
+        for (int i = 0; i < x.length; i++) {
+            final int k = i;
+            ctx.runAfterDelay(18 + i, () -> x[k] = cow.getX());
+        }
+        ctx.runAfterDelay(45, () -> {
+            double biggestStep = 0;
+            for (int i = 1; i < x.length; i++) biggestStep = Math.max(biggestStep, Math.abs(x[i] - x[i - 1]));
             ctx.assertTrue(cow.getHealth() < hp0, "the release hurts a bystander: " + cow.getHealth());
-            ctx.assertTrue(Math.abs(cow.getX() - x0) > 0.4, "the release pushes a bystander away: moved " + (cow.getX() - x0));
+            ctx.assertTrue(biggestStep > 0.5, "the release pushes a bystander away in one burst: biggest one-tick step " + biggestStep);
             ctx.assertTrue(!automaton.start(5, false), "the skill is on cooldown afterwards");
             ctx.succeed();
         });
