@@ -27,4 +27,12 @@ class AutomatonLootResourceTest {
         }
         assertTrue(found, "the automaton loot table contains the tidal relic core");
     }
+
+    /** Owner delegated the reward numbers (2026-12-14): more enhancement stones, a sea-enchanted book, a rare used trident. */
+    @Test void seaRewardsArePresent() throws Exception {
+        String text = Files.readString(Path.of("src/main/resources/data/moreminecrafts/loot_table/entities/abyssal_diving_bell_automaton.json"));
+        assertTrue(text.contains("\"minecraft:enchant_randomly\"") && text.contains("\"minecraft:book\""), "sea-enchanted book pool");
+        assertTrue(text.contains("\"minecraft:trident\"") && text.contains("\"minecraft:set_damage\""), "used trident pool");
+        assertTrue(text.contains("\"moreminecrafts:enhancement_stone\""), "enhancement stone pool");
+    }
 }

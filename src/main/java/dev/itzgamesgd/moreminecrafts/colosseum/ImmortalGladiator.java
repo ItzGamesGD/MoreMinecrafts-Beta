@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.colosseum;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -116,7 +117,7 @@ public final class ImmortalGladiator extends Monster {
             combat.windup--;getNavigation().stop();
             if(combat.windup%4==0) {
                 particles(l,ParticleTypes.CRIT,3);
-                for(int i=1;i<=8;i++) l.sendParticles(ParticleTypes.END_ROD,getX()+combat.dirX*i,getY()+.15,getZ()+combat.dirZ*i,1,0,0,0,0);
+                for(int i=1;i<=8;i++) VfxCues.emit(l, VfxCues.Cue.GLADIATOR_CHARGE_LINE, ParticleTypes.END_ROD,getX()+combat.dirX*i,getY()+.15,getZ()+combat.dirZ*i,1,0,0,0,0);
             }
             return;
         }
@@ -164,7 +165,7 @@ public final class ImmortalGladiator extends Monster {
         if(hurt && source.getEntity() instanceof ServerPlayer)combat.attackedWithoutRetaliation();
         return hurt;
     }
-    private void particles(ServerLevel l,net.minecraft.core.particles.SimpleParticleType type,int count) {l.sendParticles(type,getX(),getY()+2,getZ(),count,.6,1,.6,.02);}
+    private void particles(ServerLevel l,net.minecraft.core.particles.SimpleParticleType type,int count) {VfxCues.emit(l, VfxCues.Cue.GLADIATOR_AURA, type,getX(),getY()+2,getZ(),count,.6,1,.6,.02);}
     @Override public boolean shouldDropExperience() {return false;} // No separately approved direct XP reward.
     @Override protected void dropEquipment(ServerLevel l) { } // Sword/shield are encounter equipment, never collectible loot.
     /** The only collectible loot: Gladiator's Bloodied Crest, 100% x1 (2026-11-13 T2 record, U-08). Frozen/vanished bosses never reach a kill. */

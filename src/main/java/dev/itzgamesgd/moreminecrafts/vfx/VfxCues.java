@@ -10,7 +10,9 @@ import net.minecraft.world.phys.Vec3;
  * Named visual cues of the mob and boss skills (owner 2026-12-14: gameplay is implemented complete first, the final VFX is
  * made afterwards from the finished behaviour). Skill code only says WHAT happens and WHERE ({@link #play}); this class
  * decides how it looks. Today every cue is a test-only placeholder made of vanilla particles. When the final VFX exists
- * (custom particle types, model-based effect entities), only {@link #render} changes; no skill code is touched.
+ * (custom particle types, model-based effect entities), it is plugged in per cue with {@link #replace}; no skill code is
+ * touched. Newer skills use {@link #play} (size-aware placeholder here); the bosses made before 2026-12-14 use
+ * {@link #emit}, which keeps their exact old particles as the placeholder.
  *
  * <p>Rules for cue users, so replacing the visuals never changes gameplay:
  * <ul>
@@ -29,7 +31,64 @@ public final class VfxCues {
         // Abyssal Diving-Bell Automaton
         AUTOMATON_VALVE_TELEGRAPH, AUTOMATON_VALVE_RELEASE,
         // Soul-Lantern Ferryman
-        FERRYMAN_WAVE_RING_TELEGRAPH, FERRYMAN_WAVE_RING
+        FERRYMAN_WAVE_RING_TELEGRAPH, FERRYMAN_WAVE_RING,
+        FERRYMAN_SCYTHE, FERRYMAN_SKULL_CIRCLE, FERRYMAN_SKULL_SPAWN, FERRYMAN_SKULL_TRAIL, FERRYMAN_SKULL_BURST,
+        FERRYMAN_MINION_CIRCLE, FERRYMAN_MINION_SUMMONED, FERRYMAN_SPIRAL_CIRCLES, FERRYMAN_LASER_WARNING, FERRYMAN_LASER_BEAM,
+        FERRYMAN_CORE_OMEN, FERRYMAN_CORE_OMEN_FILL, FERRYMAN_CORE_FALL, FERRYMAN_CORE_IMPACT, FERRYMAN_FIRE_WEAKNESS,
+        // Crying Obsidian Rift-Weaver
+        RIFT_GAUGE_STAGE, RIFT_ARM_STRIKE_IMPACT, RIFT_ARM_LASER_AIM, RIFT_ARM_LASER_FIRE, RIFT_ARM_LASER_BEAM,
+        RIFT_EYE_CHARGE, RIFT_EYE_AIM, RIFT_EYE_LASER, RIFT_TELEPORT_OUT, RIFT_TELEPORT_IN, RIFT_BLAST_TELEGRAPH, RIFT_BLAST,
+        RIFT_BLINK, RIFT_GRAVITY_CAST, RIFT_GRAVITY_LIFT_START, RIFT_GRAVITY_HOLD, RIFT_WATER_WEAKNESS,
+        // Deep Sea Poseidon (locked) and its trident
+        POSEIDON_STRIKE, POSEIDON_PULL_SPIN, POSEIDON_PULL_STREAM, POSEIDON_PULL_VICTIM, POSEIDON_CHARGE_TELEGRAPH,
+        POSEIDON_CHARGE_TRAIL, POSEIDON_TRIDENT_CATCH, POSEIDON_TRIDENT_TRAIL,
+        // Piglin Forgemaster
+        FORGEMASTER_LEAP_LANDING, FORGEMASTER_STRIKE, FORGEMASTER_SLASH, FORGEMASTER_QUAKE_LINE, FORGEMASTER_QUAKE_TELEGRAPH,
+        FORGEMASTER_QUAKE_PILLAR, FORGEMASTER_FURNACE_BREATH, FORGEMASTER_OVERHEAT,
+        // Tomb Guardian and its statues
+        TOMB_AWAKENING, TOMB_ATTACK_WARNING, TOMB_SAND_BURST, TOMB_STATUE_CIRCLE, TOMB_STATUE_CIRCLE_GLYPHS, TOMB_STATUE_RISE,
+        TOMB_WAVE_RING, TOMB_WAVE_DEBRIS,
+        // Immortal Gladiator
+        GLADIATOR_CHARGE_LINE, GLADIATOR_AURA
+    }
+
+    /**
+     * Final-VFX hook: a replacement registered for a cue draws instead of the placeholder (return true), or adds to it
+     * (return false). {@code at} is the cue position, {@code size}/{@code progress} come from {@link #play}, and
+     * {@code spread} is the placeholder's particle spread (zero for {@link #play}).
+     */
+    @FunctionalInterface
+    public interface Replacement {
+        boolean play(ServerLevel level, Cue cue, Vec3 at, double size, double progress, Vec3 spread);
+    }
+
+    private static final java.util.Map<Cue, Replacement> REPLACEMENTS = new java.util.EnumMap<>(Cue.class);
+
+    /** Registers the final visual for {@code cue} (called once at mod start by the VFX code). */
+    public static void replace(Cue cue, Replacement replacement) {
+        REPLACEMENTS.put(cue, replacement);
+    }
+
+    private static boolean replaced(ServerLevel level, Cue cue, Vec3 at, double size, double progress, Vec3 spread) {
+        Replacement r = REPLACEMENTS.get(cue);
+        return r != null && r.play(level, cue, at, size, progress, spread);
+    }
+
+    /**
+     * Cue whose placeholder is given at the call site (older skills, migrated 2026-12-14 without changing their look).
+     * Draws exactly what the old {@code sendParticles} call drew unless a replacement takes over.
+     */
+    public static void emit(ServerLevel level, Cue cue, ParticleOptions placeholder, double x, double y, double z,
+                            int count, double dx, double dy, double dz, double speed) {
+        if (replaced(level, cue, new Vec3(x, y, z), 0.0, 1.0, new Vec3(dx, dy, dz))) return;
+        level.sendParticles(placeholder, x, y, z, count, dx, dy, dz, speed);
+    }
+
+    /** As {@link #emit}, for the force-visible particle form. */
+    public static void emit(ServerLevel level, Cue cue, ParticleOptions placeholder, boolean overrideLimiter, boolean alwaysShow,
+                            double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
+        if (replaced(level, cue, new Vec3(x, y, z), 0.0, 1.0, new Vec3(dx, dy, dz))) return;
+        level.sendParticles(placeholder, overrideLimiter, alwaysShow, x, y, z, count, dx, dy, dz, speed);
     }
 
     private static final ParticleOptions SOUL_CYAN = new DustParticleOptions(0x30E8D8, 1.3F);
@@ -37,6 +96,7 @@ public final class VfxCues {
 
     /** Plays {@code cue} at {@code at}. {@code size} is the server-side radius/length, {@code progress} runs 0..1. */
     public static void play(ServerLevel level, Cue cue, Vec3 at, double size, double progress) {
+        if (replaced(level, cue, at, size, progress, Vec3.ZERO)) return;
         render(level, cue, at, size, progress);
     }
 
@@ -55,6 +115,7 @@ public final class VfxCues {
             }
             case FERRYMAN_WAVE_RING_TELEGRAPH -> ring(level, SOUL_PALE, at, size * Math.max(0.1, progress), 24);
             case FERRYMAN_WAVE_RING -> ring(level, SOUL_CYAN, at, size, Math.max(16, (int) (size * 8)));
+            default -> { } // cues drawn through emit() carry their own placeholder
         }
     }
 

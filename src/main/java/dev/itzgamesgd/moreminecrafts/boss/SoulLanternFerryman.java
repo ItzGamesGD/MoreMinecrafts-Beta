@@ -255,7 +255,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         for (int i = -4; i <= 4; i++) {
             double a = Math.atan2(facing.z, facing.x) + i * Math.PI / 12;
             Vec3 p = chest.add(Math.cos(a) * 2.5, 0, Math.sin(a) * 2.5);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, 0, 0, 0, 0.0);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_SCYTHE, ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, 0, 0, 0, 0.0);
         }
         for (LivingEntity e : victims(level, chest, facing, 3.8, 120.0, 2.0)) {
             if (!hittable(e) || e instanceof FerrymanSkull) continue;
@@ -277,7 +277,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         if (tick < 34 && tick % 2 == 0) {
             for (int i = 0; i < 16; i++) {
                 Vec3 p = circlePoint(spin + i * Math.PI / 8, 1.6);
-                level.sendParticles(CYAN_SMALL, p.x, p.y, p.z, 1, 0, 0, 0, 0.0);
+                VfxCues.emit(level, VfxCues.Cue.FERRYMAN_SKULL_CIRCLE, CYAN_SMALL, p.x, p.y, p.z, 1, 0, 0, 0, 0.0);
             }
         }
         if (tick == 2) playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.5F, 1.2F);
@@ -299,7 +299,7 @@ public final class SoulLanternFerryman extends BoneBoss {
 
     private void minionTick(ServerLevel level, int tick) {
         Vec3 c = position();
-        if (tick < 30 && tick % 2 == 0) ring(level, c, 1.0 + tick * 0.06, CYAN);
+        if (tick < 30 && tick % 2 == 0) ring(level, VfxCues.Cue.FERRYMAN_MINION_CIRCLE, c, 1.0 + tick * 0.06, CYAN);
         if (tick == 0) playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.5F, 0.8F);
         if (tick != 30) return;
         int room = Math.min(Tuning.MINIONS_PER_CAST, Tuning.MAX_MINIONS - minions.size());
@@ -313,7 +313,7 @@ public final class SoulLanternFerryman extends BoneBoss {
             if (getTarget() != null) sk.setTarget(getTarget());
             level.addFreshEntity(sk);
             minions.add(sk.getUUID());
-            level.sendParticles(ParticleTypes.SOUL, sk.getX(), sk.getY() + 1.0, sk.getZ(), 10, 0.3, 0.6, 0.3, 0.03);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_MINION_SUMMONED, ParticleTypes.SOUL, sk.getX(), sk.getY() + 1.0, sk.getZ(), 10, 0.3, 0.6, 0.3, 0.03);
         }
     }
 
@@ -332,7 +332,7 @@ public final class SoulLanternFerryman extends BoneBoss {
                     int marks = 8 + k * 6;
                     for (int m = 0; m < marks; m++) {
                         double a = base + m * Math.PI * 2 / marks;
-                        level.sendParticles(k == 0 ? CYAN : CYAN_SMALL, c.x + Math.cos(a) * r, c.y + 0.15, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0.0);
+                        VfxCues.emit(level, VfxCues.Cue.FERRYMAN_SPIRAL_CIRCLES, k == 0 ? CYAN : CYAN_SMALL, c.x + Math.cos(a) * r, c.y + 0.15, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0.0);
                     }
                 }
             }
@@ -360,9 +360,9 @@ public final class SoulLanternFerryman extends BoneBoss {
             Vec3 base = new Vec3(l[0], l[1], l[2]);
             int fire = (int) l[3];
             if (tickCount < fire) {
-                ring(level, base, 0.9, WARN);
+                ring(level, VfxCues.Cue.FERRYMAN_LASER_WARNING, base, 0.9, WARN);
             } else if (tickCount < fire + 4) {
-                for (double y = 0; y <= 8; y += 0.5) level.sendParticles(CYAN, base.x, base.y + y, base.z, 1, 0.05, 0, 0.05, 0.0);
+                for (double y = 0; y <= 8; y += 0.5) VfxCues.emit(level, VfxCues.Cue.FERRYMAN_LASER_BEAM, CYAN, base.x, base.y + y, base.z, 1, 0.05, 0, 0.05, 0.0);
                 if (tickCount == fire) {
                     playSound(SoundEvents.BEACON_DEACTIVATE, 0.8F, 2.0F);
                     for (LivingEntity e : along(level, base, base.add(0, 8, 0), 0.6)) {
@@ -416,11 +416,11 @@ public final class SoulLanternFerryman extends BoneBoss {
         if (tick < omen) {
             if (tick % 2 == 0) {
                 double done = tick / (double) omen;
-                ring(level, coreCentre, Tuning.CORE_RADIUS, WARN);
+                ring(level, VfxCues.Cue.FERRYMAN_CORE_OMEN, coreCentre, Tuning.CORE_RADIUS, WARN);
                 int marks = (int) (24 * done);
                 for (int m = 0; m < marks; m++) {
                     double a = m * Math.PI * 2 / 24;
-                    level.sendParticles(CYAN, coreCentre.x + Math.cos(a) * Tuning.CORE_RADIUS * 0.6, coreCentre.y + 0.15,
+                    VfxCues.emit(level, VfxCues.Cue.FERRYMAN_CORE_OMEN_FILL, CYAN, coreCentre.x + Math.cos(a) * Tuning.CORE_RADIUS * 0.6, coreCentre.y + 0.15,
                             coreCentre.z + Math.sin(a) * Tuning.CORE_RADIUS * 0.6, 1, 0, 0, 0, 0.0);
                 }
             }
@@ -440,11 +440,11 @@ public final class SoulLanternFerryman extends BoneBoss {
         }
         if (fall < Tuning.CORE_LOCK_TICKS) {
             double y = coreCentre.y + 12.0 * (1.0 - fall / (double) Tuning.CORE_LOCK_TICKS);
-            level.sendParticles(ParticleTypes.SCULK_SOUL, coreCentre.x, y, coreCentre.z, 6, 0.4, 0.4, 0.4, 0.0);
-            level.sendParticles(CYAN, coreCentre.x, y, coreCentre.z, 10, 0.5, 0.5, 0.5, 0.0);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_CORE_FALL, ParticleTypes.SCULK_SOUL, coreCentre.x, y, coreCentre.z, 6, 0.4, 0.4, 0.4, 0.0);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_CORE_FALL, CYAN, coreCentre.x, y, coreCentre.z, 10, 0.5, 0.5, 0.5, 0.0);
         } else if (fall == Tuning.CORE_LOCK_TICKS) {
-            level.sendParticles(ParticleTypes.SOUL, coreCentre.x, coreCentre.y + 0.5, coreCentre.z, 60, 1.5, 0.5, 1.5, 0.08);
-            level.sendParticles(ParticleTypes.EXPLOSION, coreCentre.x, coreCentre.y + 0.5, coreCentre.z, 2, 0.6, 0.3, 0.6, 0.0);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_CORE_IMPACT, ParticleTypes.SOUL, coreCentre.x, coreCentre.y + 0.5, coreCentre.z, 60, 1.5, 0.5, 1.5, 0.08);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_CORE_IMPACT, ParticleTypes.EXPLOSION, coreCentre.x, coreCentre.y + 0.5, coreCentre.z, 2, 0.6, 0.3, 0.6, 0.0);
             level.playSound(null, coreCentre.x, coreCentre.y, coreCentre.z, SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 1.5F, 0.6F);
             for (LivingEntity e : within(level, coreCentre.add(0, 0.5, 0), Tuning.CORE_RADIUS)) {
                 if (e instanceof FerrymanSkull || minions.contains(e.getUUID())) continue;
@@ -453,11 +453,11 @@ public final class SoulLanternFerryman extends BoneBoss {
         }
     }
 
-    private static void ring(ServerLevel level, Vec3 at, double r, ParticleOptions p) {
+    private static void ring(ServerLevel level, VfxCues.Cue cue, Vec3 at, double r, ParticleOptions p) {
         int n = Math.max(12, (int) (r * 8));
         for (int i = 0; i < n; i++) {
             double a = i * Math.PI * 2 / n;
-            level.sendParticles(p, at.x + Math.cos(a) * r, at.y + 0.15, at.z + Math.sin(a) * r, 1, 0, 0, 0, 0.0);
+            VfxCues.emit(level, cue, p, at.x + Math.cos(a) * r, at.y + 0.15, at.z + Math.sin(a) * r, 1, 0, 0, 0, 0.0);
         }
     }
 
@@ -469,7 +469,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         Entity direct = source.getDirectEntity();
         if (source.is(DamageTypeTags.IS_FIRE) || (direct != null && direct != source.getEntity() && direct.isOnFire())) {
             amount *= Tuning.FIRE_MULTIPLIER; // "the soul burns"
-            level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.5, getZ(), 12, 0.4, 0.8, 0.4, 0.02);
+            VfxCues.emit(level, VfxCues.Cue.FERRYMAN_FIRE_WEAKNESS, ParticleTypes.FLAME, getX(), getY() + 1.5, getZ(), 12, 0.4, 0.8, 0.4, 0.02);
         }
         return super.hurtServer(level, source, amount);
     }
