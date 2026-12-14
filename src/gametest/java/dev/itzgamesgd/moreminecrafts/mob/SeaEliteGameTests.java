@@ -71,23 +71,33 @@ public final class SeaEliteGameTests {
     }
 
     @GameTest
-    public void divingBellAutomatonDropsASeaEnchantedBookThirtyPercentOfKills(GameTestHelper ctx) {
-        // Owner 2026-12-14: an elite kill reward at a fixed 30%, outside the loot table (no T1 loot-book filter).
+    public void divingBellAutomatonDropsABookOptionBookThirtyPercentOfKills(GameTestHelper ctx) {
+        // Owner 2026-12-14: an elite kill reward at a fixed 30%, outside the loot table (no T1 loot-book filter); any Book
+        // Option, lower levels twice as common as the next level up.
         var random = net.minecraft.util.RandomSource.create(4242L);
-        int trials = 4000, books = 0;
+        int trials = 6000, books = 0;
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        int[] sharpness = new int[6];
         for (int i = 0; i < trials; i++) {
             var book = dev.itzgamesgd.moreminecrafts.mob.elite.EliteRewards.rollAutomatonBook(ctx.getLevel().registryAccess(), random);
             if (book.isEmpty()) continue;
             books++;
             ItemStack stack = book.get();
-            ctx.assertTrue(stack.is(Items.ENCHANTED_BOOK), "the reward is an enchanted book");
-            var stored = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(stack);
-            ctx.assertTrue(stored.size() == 1, "one enchantment per book, got " + stored.size());
-            String id = stored.keySet().iterator().next().unwrapKey().orElseThrow().identifier().getPath();
-            ctx.assertTrue(dev.itzgamesgd.moreminecrafts.mob.elite.EliteRewards.SEA_ENCHANTMENTS.contains(id), "sea enchantment, got " + id);
+            var option = dev.itzgamesgd.moreminecrafts.progression.T1Operations.book(stack);
+            ctx.assertTrue(option.isPresent(), "the reward is a valid Book Option book");
+            seen.add(option.get().id());
+            if (option.get().id().equals("minecraft:sharpness")) sharpness[option.get().level()]++;
         }
         double rate = books / (double) trials;
         ctx.assertTrue(Math.abs(rate - 0.30) <= 0.03, "book rate near 30%, got " + rate);
+        ctx.assertTrue(seen.size() == dev.itzgamesgd.moreminecrafts.progression.BookOptionRules.MAXIMUMS.size(), "every Book Option can drop, saw " + seen.size());
+        ctx.assertTrue(sharpness[1] > sharpness[2] && sharpness[2] > sharpness[3], "lower levels are commoner: " + java.util.Arrays.toString(sharpness));
+        // Exact level weights: max 5 -> 16:8:4:2:1.
+        int[] lv = new int[6];
+        var r2 = net.minecraft.util.RandomSource.create(7L);
+        for (int i = 0; i < 31000; i++) lv[dev.itzgamesgd.moreminecrafts.mob.elite.EliteRewards.rollLevel(5, r2)]++;
+        ctx.assertTrue(Math.abs(lv[1] / 31000.0 - 16 / 31.0) < 0.02 && Math.abs(lv[5] / 31000.0 - 1 / 31.0) < 0.006, "weights 16:8:4:2:1, got " + java.util.Arrays.toString(lv));
+        ctx.assertTrue(dev.itzgamesgd.moreminecrafts.mob.elite.EliteRewards.rollLevel(1, r2) == 1, "single-level options are always level 1");
         ctx.succeed();
     }
 
