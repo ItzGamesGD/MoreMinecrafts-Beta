@@ -20,6 +20,7 @@ clear_scene() {
   rcon 'kill @e[type=moreminecrafts:crying_obsidian_rift_weaver]' 'kill @e[type=moreminecrafts:soul_lantern_ferryman]' \
     'kill @e[type=moreminecrafts:hydrothermal_prismarine_sea_dragon]' 'kill @e[type=moreminecrafts:rift_weaver_arm]' \
     'kill @e[type=moreminecrafts:ferryman_skull]' 'kill @e[type=minecraft:iron_golem]' 'kill @e[type=minecraft:skeleton]' \
+    'kill @e[type=moreminecrafts:abyssal_diving_bell_automaton]' 'kill @e[type=moreminecrafts:coral_crested_harpooner]' 'kill @e[type=minecraft:cow]' \
     'kill @e[type=minecraft:pig]' 'kill @e[type=minecraft:enderman]' 'kill @e[type=minecraft:item]' \
     'kill @e[type=minecraft:experience_orb]'
   sleep 1.5
@@ -86,6 +87,8 @@ cam 9.0 74 9.0 0.5 64 0.0; sleep 1
 skill skill_spiral_lasers; record ferryman-spiral-circles-and-lasers 6.5
 cam 7.0 70 9.0 0.5 64 4.5; sleep 1
 skill skill_soul_core; record ferryman-soul-core-lock-and-fall 4.5
+cam 5.0 68 -9.5 0.5 64.5 -2.5; sleep 1
+skill skill_soul_wave_ring; record ferryman-soul-wave-ring 6.5
 cam 5.0 66 2.5 0.5 65.5 -2.5; sleep 1
 ( for i in 1 2; do sleep 0.7; mark "FIRE_HIT $i"; rcon "damage $B 3 minecraft:on_fire"; done ) & act=$!
 record ferryman-fire-weakness 2.5; wait "$act"
@@ -128,10 +131,30 @@ cam -18.5 72 -18.5 0.5 66 0.5; sleep 0.5
 record dragon-route-high-corner-view 14; wait "$act"
 clear_scene
 rcon 'fill -21 63 -21 21 77 21 minecraft:air'
+
+# ---------------------------------------------------------------- Elite follow-ups (owner 2026-12-14)
+# The elites run their scripted actions through /mmelite act; both mobs and the cow they hit have no AI so only the forced
+# action plays. Automaton: 3rd skill (pressure valve release, id 5). Harpooner: new melee motions (thrust id 3, sweep id 4).
+elite() { # elite <type> id <cow-x>
+  rcon "summon moreminecrafts:$1 0.5 64 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[-90f,0f],Tags:[\"elite_seq\"]}" \
+       "summon minecraft:cow $3 64 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"elite_victim\"]}"
+  sleep 1
+}
+act() { mark "ACT $1 $2"; rcon "mmelite act @e[tag=elite_seq,limit=1] $2"; }
+clear_scene; rcon 'fill -16 64 -16 16 78 20 minecraft:air' 'fill -16 63 -16 16 63 20 minecraft:stone'
+elite abyssal_diving_bell_automaton 5 3.5
+cam 0.5 66.5 -7.5 1.5 65 0.5; sleep 1
+act automaton 5; record elite-automaton-pressure-valve-release 3.5
+clear_scene
+elite coral_crested_harpooner 3 2.2
+cam 0.5 65.5 -5.0 1.2 64.8 0.5; sleep 1
+act harpooner 3; record elite-harpooner-thrust 2.5
+act harpooner 4; record elite-harpooner-sweep 2.5
+clear_scene
 mark SEQUENCES_DONE
 
 # One reel per boss (all of its clips back to back) for quick review.
-for b in rift ferryman dragon; do
+for b in rift ferryman dragon elite; do
   list="$OUT/sequences/$b-list.txt"; : > "$list"
   for f in "$OUT"/sequences/$b-*/preview.mp4; do printf "file '%s'\n" "$(realpath "$f")" >> "$list"; done
   ffmpeg -loglevel error -y -f concat -safe 0 -i "$list" -vf fps=10,scale=640:-2 -c:v libx264 -pix_fmt yuv420p "$OUT/$b-reel.mp4" || true

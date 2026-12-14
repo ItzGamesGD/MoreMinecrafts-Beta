@@ -42,7 +42,11 @@ final class EliteCombatGoal extends Goal {
         }
 
         if (def.ranged()) {
-            if (dist < 2.5 && mob.start(2, false)) return;
+            if (dist < 2.5) {
+                // Close range: rotate through every melee motion (all basic actions except the ranged shot, id 1).
+                int[] melee = java.util.Arrays.stream(def.actions()).filter(x -> !x.isSkill() && x.id() != 1).mapToInt(EliteDef.Action::id).toArray();
+                if (melee.length > 0 && mob.start(melee[nextPattern++ % melee.length], false)) return;
+            }
             if (dist < 6.0) {
                 Vec3 away = mob.position().subtract(t.position()).normalize().scale(6.0).add(mob.position());
                 mob.getNavigation().moveTo(away.x, away.y, away.z, 1.15);

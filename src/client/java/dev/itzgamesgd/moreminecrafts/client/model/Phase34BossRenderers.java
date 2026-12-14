@@ -91,6 +91,7 @@ public final class Phase34BossRenderers {
             case 2 -> root.xRot -= Math.min(0.18F, s.poseTicks * 0.02F);                                    // lean back, circle behind
             case 4 -> root.yRot += s.poseTicks * 0.05F;                                                     // slow turn while casting
             case 5 -> root.xRot += Math.min(0.15F, s.poseTicks * 0.01F);                                    // omen: lean in
+            case 6 -> root.xRot -= (float) Math.sin(Math.min(1.0F, s.poseTicks / 40.0F) * Math.PI) * 0.16F;   // wave ring: rear back, release
             default -> { }
         }
     }

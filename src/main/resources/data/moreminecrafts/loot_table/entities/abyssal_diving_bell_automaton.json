@@ -10,7 +10,11 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 3, "max": 6 }
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 6
+              }
             }
           ]
         }
@@ -25,13 +29,20 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 2, "max": 5 }
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
             }
           ]
         }
       ],
       "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.75 }
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.75
+        }
       ]
     },
     {
@@ -43,7 +54,10 @@
         }
       ],
       "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.35 }
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
       ]
     },
     {
@@ -53,9 +67,6 @@
           "type": "minecraft:item",
           "name": "moreminecrafts:tidal_relic_core"
         }
-      ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.4 }
       ]
     }
   ],

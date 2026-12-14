@@ -1,7 +1,7 @@
 name: Phase 3/4 boss video capture
 on:
   push:
-    branches: [claude/phase34-bosses-20261209]
+    branches: [claude/phase34-bosses-20261209, claude/boss-followup-skills-20261214]
   workflow_dispatch:
 permissions:
   contents: read

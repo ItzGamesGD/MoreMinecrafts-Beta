@@ -138,6 +138,26 @@ public final class Phase34BossGameTests {
         });
     }
 
+    @GameTest(maxTicks = 100)
+    public void ferrymanSoulWaveRingHitsTheGroundedAndMissesTheJumper(GameTestHelper ctx) {
+        SoulLanternFerryman boss = ctx.spawn(BoneMobs.SOUL_LANTERN_FERRYMAN, new BlockPos(1, 1, 1));
+        boss.setScripted(true);
+        // Both stand 4 blocks away (inside the ring's path); one is lifted 1 block above the floor (a jump or dash).
+        Mob grounded = ctx.spawn(EntityTypes.IRON_GOLEM, new BlockPos(5, 1, 1));
+        Mob jumper = ctx.spawn(EntityTypes.IRON_GOLEM, new BlockPos(5, 2, 2));
+        grounded.setNoAi(true);
+        jumper.setNoAi(true);
+        jumper.setNoGravity(true);
+        float g0 = grounded.getHealth(), j0 = jumper.getHealth();
+        ctx.runAfterDelay(3, () -> ctx.assertTrue(boss.forceSkill("skill_soul_wave_ring", boss.position().add(1, 0, 0)),
+                "the ring skill starts (6th skill)"));
+        ctx.runAfterDelay(75, () -> {
+            ctx.assertTrue(grounded.getHealth() < g0, "the ring hurts a target standing on the floor: " + grounded.getHealth());
+            ctx.assertTrue(jumper.getHealth() == j0, "jumping or dashing over the ring dodges it: " + jumper.getHealth());
+            ctx.succeed();
+        });
+    }
+
     @GameTest
     public void temporaryRiftRewardItemsAreRegistered(GameTestHelper ctx) {
         ctx.assertTrue(ModItems.RIFT_CORE != null && ModItems.VOID_RIFT_GAUNTLET != null, "temporary reward items exist");

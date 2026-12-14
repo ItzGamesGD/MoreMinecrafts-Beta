@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.mob.elite;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleOptions;
@@ -255,7 +256,10 @@ public final class EliteDefs {
         // ---------------------------------------------------------------- regular mobs (basic attacks and at most one skill)
         def("coral_crested_harpooner", 26, 0.26, 0.0, 24, 3.0, true,
                 act(1, "crossbow shot", 0, 0, 0, 60, bolt(16, 5, 20, bubble, NONE)),
-                act(2, "melee swipe", 0, 0, 0, 16, cone(8, 4, 3.0, 60, NONE)));
+                act(2, "melee swipe", 0, 0, 0, 16, cone(8, 4, 3.0, 60, NONE)),
+                // Owner 2026-12-14: the harpooner gets attack motions only, no new skills. Same damage as its swipe.
+                act(3, "harpoon thrust", 0, 0, 0, 18, cone(9, 4, 3.4, 25, NONE)),
+                act(4, "harpoon sweep", 0, 0, 0, 20, cone(10, 4, 3.0, 110, NONE)));
 
         def("ember_blaze_hound", 28, 0.33, 0.0, 28, 2.6, false,
                 act(1, "bite", 0, 0, 0, 12, cone(6, 5, 2.6, 50, fire(1.5F))),
@@ -335,6 +339,27 @@ public final class EliteDefs {
                         for (LivingEntity e : EliteKit.victimsIn(m, m.getBoundingBox().inflate(0.8, 0.25, 0.8))) {
                             if (m.hitSet.add(e.getUUID()) && EliteKit.hurt(m, e, 9)) EliteKit.knock(m, e, 0.75, 0.15);
                         }
+                    }
+                }),
+                // Pressure valve release (owner 2026-12-14): after a telegraph, a 360-degree burst of high-pressure bubbles that
+                // pushes everyone around away. Radius, damage and cooldown are PROVISIONAL (numbers not decided); the cooldown
+                // sits in the elite skill range (10-14 s) so skill, basic attack, skill stays the rhythm.
+                act(5, "pressure valve release", 260, 0, 5.0, 36, (m, t, tick) -> {
+                    final int release = 20;
+                    final double radius = 4.5;
+                    if (tick < release) {
+                        EliteKit.face(m, t);
+                        m.getNavigation().stop();
+                        m.setDeltaMovement(0, m.getDeltaMovement().y, 0);
+                        if (tick % 2 == 0 && m.level() instanceof net.minecraft.server.level.ServerLevel level)
+                            VfxCues.play(level, VfxCues.Cue.AUTOMATON_VALVE_TELEGRAPH, m.position(), radius, (tick + 1.0) / release);
+                    }
+                    if (tick == release) {
+                        if (m.level() instanceof net.minecraft.server.level.ServerLevel level)
+                            VfxCues.play(level, VfxCues.Cue.AUTOMATON_VALVE_RELEASE, m.position(), radius, 1.0);
+                        EliteKit.radius(m, m.position(), radius, e -> {
+                            if (EliteKit.hurt(m, e, 5)) EliteKit.knock(m, e, 0.95, 0.25);
+                        });
                     }
                 }));
 
