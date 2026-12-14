@@ -106,6 +106,30 @@ public final class Phase34BossGameTests {
         });
     }
 
+    @GameTest(maxTicks = 80)
+    public void ferrymanSoulWaveRingSpreadsThenContractsAndHitsGroundTargets(GameTestHelper ctx) {
+        // Owner 2026-12-14: sixth skill. Radii, timings and damage are test values and are not asserted.
+        ctx.assertTrue(SoulLanternFerryman.SKILLS.size() == 6 && SoulLanternFerryman.SKILLS.contains("skill_soul_wave_ring"), "six skills incl. the soul wave ring");
+        int omen = SoulLanternFerryman.Tuning.WAVE_OMEN_TICKS, spread = SoulLanternFerryman.Tuning.WAVE_SPREAD_TICKS;
+        int hold = SoulLanternFerryman.Tuning.WAVE_HOLD_TICKS, contract = SoulLanternFerryman.Tuning.WAVE_CONTRACT_TICKS;
+        double max = SoulLanternFerryman.Tuning.WAVE_MAX_RADIUS;
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(omen - 1) < 0, "no ring during the omen");
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(omen) < SoulLanternFerryman.waveRadius(omen + spread / 2), "the ring spreads outward");
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(omen + spread) == max, "the ring reaches the edge");
+        int contracting = omen + spread + hold;
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract / 2) < SoulLanternFerryman.waveRadius(contracting), "the ring contracts inward");
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract - 1) < 1.0, "the ring closes on the centre");
+        SoulLanternFerryman boss = ctx.spawn(BoneMobs.SOUL_LANTERN_FERRYMAN, new BlockPos(2, 1, 2));
+        boss.setScripted(true);
+        Mob victim = ctx.spawn(EntityTypes.ZOMBIE, new BlockPos(6, 1, 2));
+        victim.setNoAi(true);
+        ctx.runAfterDelay(2, () -> ctx.assertTrue(boss.forceSkill("skill_soul_wave_ring", victim.position()), "the soul wave ring must start"));
+        ctx.runAfterDelay(2 + omen + spread, () -> {
+            ctx.assertTrue(victim.getLastHurtByMob() == boss, "a target standing on the floor in the ring's path is hit");
+            ctx.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 30)
     public void ferrymanTakesMoreDamageFromFire(GameTestHelper ctx) {
         ServerLevel level = ctx.getLevel();
