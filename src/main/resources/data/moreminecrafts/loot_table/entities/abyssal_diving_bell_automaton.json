@@ -39,11 +39,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "moreminecrafts:enhancement_stone"
+          "name": "moreminecrafts:enhancement_stone",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": { "type": "minecraft:uniform", "min": 1, "max": 2 }
+            }
+          ]
         }
-      ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.35 }
       ]
     },
     {
@@ -53,9 +56,50 @@
           "type": "minecraft:item",
           "name": "moreminecrafts:tidal_relic_core"
         }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:depth_strider",
+                "minecraft:respiration",
+                "minecraft:aqua_affinity",
+                "minecraft:impaling",
+                "minecraft:riptide",
+                "minecraft:loyalty",
+                "minecraft:channeling"
+              ]
+            }
+          ]
+        }
       ],
       "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.4 }
+        { "condition": "minecraft:random_chance", "chance": 0.3 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trident",
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": { "type": "minecraft:uniform", "min": 0.25, "max": 0.75 }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        { "condition": "minecraft:random_chance", "chance": 0.1 }
       ]
     }
   ],

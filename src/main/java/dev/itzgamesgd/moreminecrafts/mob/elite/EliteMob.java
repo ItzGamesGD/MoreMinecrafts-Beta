@@ -105,13 +105,32 @@ public final class EliteMob extends Monster {
         entityData.set(ACTION, id);
         entityData.set(ACTION_TICKS, 0);
         entityData.set(PINNED, -1);
-        if (a.isSkill()) cooldowns[id] = a.cooldown();
+        if (a.isSkill()) {
+            cooldowns[id] = a.cooldown();
+            int gap = EliteDefs.skillGap(def.id());
+            if (gap > 0) {
+                for (EliteDef.Action other : def.actions())
+                    if (other.isSkill() && other.id() != id) cooldowns[other.id()] = Math.max(cooldowns[other.id()], a.duration() + gap);
+            }
+        }
         hitSet.clear();
         mark = null;
         scratch = 0;
         anchor = Vec3.ZERO;
         return true;
     }
+
+    /** Test hook: start an action through the normal cooldown rules. */
+    public boolean forceAction(int id) { return start(id, false); }
+
+    /** Test hook: whether the skill with this id is off cooldown. */
+    public boolean skillReady(int id) { return ready(id); }
+
+    /** Test hook: whether this mob defines the action and it is a skill (has a cooldown) rather than a basic attack. */
+    public boolean isSkillAction(int id) { EliteDef.Action a = def.action(id); return a != null && a.isSkill(); }
+
+    /** Test hook: whether this mob defines an action with this id. */
+    public boolean hasAction(int id) { return def.action(id) != null; }
 
     /** Test hook: show an action's pose frozen at the given progress percent (-1 releases). */
     public void pin(int id, int percent) {
