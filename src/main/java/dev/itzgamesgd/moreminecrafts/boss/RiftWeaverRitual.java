@@ -117,6 +117,11 @@ public final class RiftWeaverRitual {
 
     /** Places an eye at the socket {@code clicked}; the fourth eye starts the ritual with the given remake radius. */
     static Result placeEye(ServerLevel level, BlockPos clicked, int radius) {
+        return placeEye(level, clicked, radius, Tuning.SCAN_UP);
+    }
+
+    /** As above, with the column scan starting {@code scanUp} blocks over the altar (GameTests keep it inside their structure). */
+    static Result placeEye(ServerLevel level, BlockPos clicked, int radius, int scanUp) {
         if (!level.getBlockState(clicked).is(Blocks.BEDROCK)) return Result.NOT_HERE;
         Direction side = null;
         BlockPos centre = null;
@@ -146,6 +151,7 @@ public final class RiftWeaverRitual {
         level.playSound(null, clicked.getX() + 0.5, clicked.getY() + 1.0, clicked.getZ() + 0.5,
                 SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 0.6F);
         if (data.eyes != 0b1111) return Result.PLACED;
+        data.scanUp = scanUp;
         return start(level, data, radius) ? Result.STARTED : Result.PORTAL_CLOSED;
     }
 
@@ -299,7 +305,7 @@ public final class RiftWeaverRitual {
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         for (int[] col : columns)
             if (!level.isLoaded(probe.set(col[0], data.cy, col[1]))) return false;
-        int top = data.cy + Tuning.SCAN_UP, bottom = data.cy - Tuning.SCAN_DOWN;
+        int top = data.cy + data.scanUp, bottom = data.cy - Tuning.SCAN_DOWN;
         for (int[] col : columns) {
             for (int y = top; y >= bottom; y--) {
                 BlockPos p = new BlockPos(col[0], y, col[1]);

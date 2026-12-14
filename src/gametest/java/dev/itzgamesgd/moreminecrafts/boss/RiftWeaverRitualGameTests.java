@@ -14,6 +14,8 @@ import net.minecraft.world.phys.AABB;
  */
 public final class RiftWeaverRitualGameTests {
     private static final int R = 3;
+    /** The test world has terrain above the structure; the scan starts just over the 3-high pillar. */
+    private static final int SCAN_UP = 4;
     private static final BlockPos C = new BlockPos(4, 2, 4);
     private static final BlockPos PILLAR = new BlockPos(6, 2, 6);
 
@@ -55,7 +57,7 @@ public final class RiftWeaverRitualGameTests {
             ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(0, 0, 3)), R) == RiftWeaverRitual.Result.PLACED, "eye 3");
             ctx.assertTrue(displays(ctx, RiftArenaDisplay.ROLE_EYE).size() == 3, "three placed eyes are shown");
             ctx.assertTrue(portalBlocks(ctx) == portal0 && portal0 > 0, "the portal stays open with three eyes");
-            ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(0, 0, -3)), R) == RiftWeaverRitual.Result.STARTED,
+            ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(0, 0, -3)), R, SCAN_UP) == RiftWeaverRitual.Result.STARTED,
                     "the fourth eye starts the ritual");
             ctx.assertTrue(portalBlocks(ctx) == 0, "the return portal disappears");
             ctx.assertTrue(displays(ctx, RiftArenaDisplay.ROLE_EYE).isEmpty(), "all four eyes are used up");

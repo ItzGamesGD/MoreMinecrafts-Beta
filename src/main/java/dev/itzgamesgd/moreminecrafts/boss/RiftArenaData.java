@@ -29,6 +29,8 @@ public final class RiftArenaData extends SavedData {
     int radius;
     /** Columns closer than this to the centre are already remade. */
     int doneRadius;
+    /** How far above the altar a column scan starts. Not saved: only GameTests lower it, to stay inside their structure. */
+    int scanUp = RiftWeaverRitual.Tuning.SCAN_UP;
     String boss = "";
     /** Return-portal blocks the ritual removed. */
     final List<Long> portal = new ArrayList<>();
@@ -101,6 +103,7 @@ public final class RiftArenaData extends SavedData {
         tick = 0;
         radius = 0;
         doneRadius = 0;
+        scanUp = RiftWeaverRitual.Tuning.SCAN_UP;
         boss = "";
         portal.clear();
         endStone.clear();
