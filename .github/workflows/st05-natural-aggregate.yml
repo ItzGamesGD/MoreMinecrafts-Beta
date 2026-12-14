@@ -1,0 +1,44 @@
+name: ST05 natural sampling - re-aggregate an earlier run
+# Push-triggered on this branch only: downloads the per-seed artifacts of the run named in tools/st05-natural-sampling/aggregate_run.env
+# and prints the construction / restart / variant summary (aggregate_build.py) next to the placement summary. Not part of CI gating.
+on:
+  push:
+    branches: [claude/project-thread-877bfd]
+    paths:
+      - '.github/workflows/st05-natural-aggregate.yml'
+      - 'tools/st05-natural-sampling/aggregate_run.env'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: run
+        run: |
+          set -euo pipefail
+          . tools/st05-natural-sampling/aggregate_run.env
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: st05-sampling-seed-*
+          path: collected
+          merge-multiple: false
+          run-id: ${{ steps.run.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Aggregate
+        run: |
+          set -euo pipefail
+          mkdir -p build/st05-natural-sampling
+          for d in collected/st05-sampling-seed-*; do
+            seed=${d##*-}
+            mkdir -p "build/st05-natural-sampling/$seed"
+            cp -r "$d"/. "build/st05-natural-sampling/$seed/" 2>/dev/null || true
+          done
+          python3 -I tools/st05-natural-sampling/aggregate_final.py build/st05-natural-sampling
+          echo; echo '== construction / restart / variants =='
+          python3 -I tools/st05-natural-sampling/aggregate_build.py build/st05-natural-sampling
