@@ -152,6 +152,7 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestRealCraftGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestHookBatchGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestMovementResearchGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.ThrownPickaxeGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestEnchantChainGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestResearchEffectGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestEquipmentItemGameTests",
