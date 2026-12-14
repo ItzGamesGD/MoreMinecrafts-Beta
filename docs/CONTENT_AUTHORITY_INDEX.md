@@ -327,6 +327,8 @@ Avoid turning this into a full combinatorial catalyst matrix. Resolve during the
 
 Do not hard-lock T3/T4 recipes around undefined boss drops.
 
+> **AMENDED 2026-12-14 (owner, explicit approval): exception for one item.** The Soul-Lantern Ferryman drops a required crafting material for `타나토스의 철퇴` (T3) at 100%. This is the only exception; the rule above still applies to every other T3/T4 recipe and boss drop. See the "Temporary and deferred mob/boss items" table at the top of this file.
+
 Preferred order for later design:
 
 1. boss role and encounter identity
