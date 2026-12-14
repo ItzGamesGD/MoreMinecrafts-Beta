@@ -23,13 +23,26 @@ jobs:
           set -euo pipefail
           . tools/st05-natural-sampling/aggregate_run.env
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: st05-sampling-seed-*
-          path: collected
-          merge-multiple: false
-          run-id: ${{ steps.run.outputs.run_id }}
-          github-token: ${{ github.token }}
+      - name: Download the per-seed artifacts one at a time (parallel downloads hit the secondary rate limit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.run.outputs.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p collected
+          for page in 1 2 3; do
+            gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=100&page=$page" --jq '.artifacts[] | select(.name | startswith("st05-sampling-seed-")) | "\(.id) \(.name)"'
+          done > list.txt
+          wc -l list.txt
+          while read -r id name; do
+            for try in 1 2 3 4; do
+              if gh api "repos/$REPO/actions/artifacts/$id/zip" > a.zip 2>/dev/null; then break; fi
+              sleep $((try * 20))
+            done
+            mkdir -p "collected/$name" && (cd "collected/$name" && unzip -qo ../../a.zip) || echo "could not read $name"
+            sleep 1
+          done < list.txt
       - name: Aggregate
         run: |
           set -euo pipefail
