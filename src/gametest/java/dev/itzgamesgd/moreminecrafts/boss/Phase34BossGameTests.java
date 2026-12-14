@@ -121,7 +121,7 @@ public final class Phase34BossGameTests {
         ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract - 1) < 1.0, "the ring closes on the centre");
         SoulLanternFerryman boss = ctx.spawn(BoneMobs.SOUL_LANTERN_FERRYMAN, new BlockPos(2, 1, 2));
         boss.setScripted(true);
-        Mob victim = ctx.spawn(EntityTypes.ZOMBIE, new BlockPos(6, 1, 2));
+        Mob victim = ctx.spawn(EntityTypes.COW, new BlockPos(6, 1, 2)); // does not burn in daylight
         victim.setNoAi(true);
         ctx.runAfterDelay(2, () -> ctx.assertTrue(boss.forceSkill("skill_soul_wave_ring", victim.position()), "the soul wave ring must start"));
         ctx.runAfterDelay(2 + omen + spread, () -> {

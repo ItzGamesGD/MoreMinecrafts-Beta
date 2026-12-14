@@ -389,7 +389,8 @@ public final class SoulLanternFerryman extends BoneBoss {
             if (!hittable(e) || e instanceof FerrymanSkull || minions.contains(e.getUUID())) continue;
             double d = e.position().subtract(c).multiply(1, 0, 1).length();
             if (Math.abs(d - r) > Tuning.WAVE_BAND || e.getY() - c.y > Tuning.WAVE_HEIGHT) continue;
-            if (waveHit.add(e.getUUID())) e.hurtServer(level, damageSources().mobAttack(this), Tuning.WAVE_DAMAGE);
+            // Recorded only when the hit lands, so a target still in hurt-invulnerability is tried again while in the band.
+            if (!waveHit.contains(e.getUUID()) && e.hurtServer(level, damageSources().mobAttack(this), Tuning.WAVE_DAMAGE)) waveHit.add(e.getUUID());
         }
     }
 
