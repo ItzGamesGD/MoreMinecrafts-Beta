@@ -1,6 +1,6 @@
 # ST-05 worldgen measurement decisions (2026-12-13)
 
-**Status: DESIGN DECISION RECORD ONLY — WORLDGEN IMPLEMENTATION REMAINS ON HOLD (WG-Q45). Chosen placement rule: profile E with a 1,000-voxel water limit (decision 7).**
+**Status: DESIGN DECISION RECORD ONLY. Decision 8 (2026-12-14) supersedes decisions 6 and 7: the existing natural generator on `main` (`St05NaturalGeneration`, Stage 0-D/E/F) stays as the implementation; no water-volume limit and no probe-E rule are added. Nothing here changes code.**
 
 This document records owner decisions given in chat on 2026-12-09 to 2026-12-13 about how the ST-05 arena may be placed in
 natural caves, together with the measurements those decisions rest on. No separate owner-approval document exists; the
@@ -17,8 +17,9 @@ this record. Existing authority documents are not altered.
 | 3 | "덮어서 허용" → water inside the arena footprint is covered by the arena blocks rather than rejecting the candidate. Refined by decision 6 (1,000-voxel limit). | Water **inside the footprint** only. Water outside the footprint that could flow into entrances is **not decided** (see section 4). |
 | 4 | "확인" (on the exposure result) → outer-wall exposure to cave air of about 20 % on average (range 1 % to 49 %) is acknowledged as acceptable. | Measured sample only |
 | 5 | "검토 승인" → review replacing the "whole cavern touches the observation frontier" block with a candidate-neighbourhood rule. | **Review/measurement only**, not a rule change |
-| 6 | "권장안으로 해서 해줘" (2026-12-14), answering the proposal below → water inside the footprint is covered **up to 1,000 voxels (about 1.2 % of the 83,375-voxel footprint)**; a candidate with more water in its footprint is rejected. Measured effect on profile E: 34 placements (1.13 per world) instead of 38 (1.27). | Water inside the footprint only; the limit value is the assistant's recommendation accepted by the owner, not an owner-chosen number. |
-| 7 | "E+물 1000칸 한도로 확정할게 그 빈도가 가장 좋아" (2026-12-14) → **profile E with the 1,000-voxel water limit is the chosen design rule for ST-05 placement**: Q09 thresholds unchanged (A); candidate fit without the open-air clearance requirement (D); a candidate is unresolved only when its own minimum-separation neighbourhood is not fully observed; water inside the footprint is covered up to 1,000 voxels. Owner reason: the resulting frequency (34 placements over 30 worlds, 1.13 per world, about one per 5,700 chunks) is the best of the measured options. | **Design rule only.** It does **not** lift WG-Q45, does not authorize implementation, and does not solve the stable chunk-local cavern identity (WG-Q11), so the measured frequency is an upper bound. |
+| 6 (superseded by 8) | "권장안으로 해서 해줘" (2026-12-14), answering the proposal below → water inside the footprint is covered **up to 1,000 voxels (about 1.2 % of the 83,375-voxel footprint)**; a candidate with more water in its footprint is rejected. Measured effect on profile E: 34 placements (1.13 per world) instead of 38 (1.27). | Water inside the footprint only; the limit value is the assistant's recommendation accepted by the owner, not an owner-chosen number. |
+| 7 (superseded by 8) | "E+물 1000칸 한도로 확정할게 그 빈도가 가장 좋아" (2026-12-14) → **profile E with the 1,000-voxel water limit is the chosen design rule for ST-05 placement**: Q09 thresholds unchanged (A); candidate fit without the open-air clearance requirement (D); a candidate is unresolved only when its own minimum-separation neighbourhood is not fully observed; water inside the footprint is covered up to 1,000 voxels. Owner reason: the resulting frequency (34 placements over 30 worlds, 1.13 per world, about one per 5,700 chunks) is the best of the measured options. | **Design rule only.** It does **not** lift WG-Q45, does not authorize implementation, and does not solve the stable chunk-local cavern identity (WG-Q11), so the measured frequency is an upper bound. |
+| 8 | "기존으로 하고 계속 진행해" (2026-12-14), after being told that the existing generator already seals bounded water bodies of any size (WG-Q26), already treats a candidate as unresolved only by its own 256-block neighbourhood, and that adding the E rule plus a 1,000-voxel water limit would be extra implementation and could lower the frequency → **keep the existing generator as is.** Decisions 6 and 7 are **superseded and not applied.** | The profile E / water-limit numbers below stay as probe measurements only. |
 
 Not decided and not implied: Q09 relaxation (profiles B and C were measured only; Q09 stays at the WG-Q09 values), the OBS_MARGIN
 value, any change to the 32-block cave-connection cap, the 75 % roll, the eight-candidate cap, the >= 256 block minimum
@@ -71,8 +72,24 @@ current rule blocks by whole-cavern extent, which grows with cave size.
 5. **WG-Q08 path cap and WG-Q37 terrain-modification score** are not validated by these measurements.
 6. **Live validation.** No in-game placement, restart, or reload of a real arena has been run. The A03 consistency checks still use synthetic fixtures.
 
-## 5. Next steps (all subject to owner approval)
+## 5. Existing generator versus the probe (comparison of 2026-12-14)
 
-1. Owner to decide whether WG-Q45 is lifted for a staged implementation of the chosen rule (decision 7).
-2. Confirm the arena Y reference (WG-Q03 "center/reference Y").
-3. Decide how a stable chunk-local cavern identity is defined (WG-Q11); the profile E number is an upper bound until then.
+| Item | Existing generator on `main` | Probe profile E |
+|---|---|---|
+| Cavern identity | Core regions plus witness voxels, stable across partial observations; unprovable groups are deferred (WG-Q11 approach of the Stage 0-D01 decision) | Whole-component identity (not chunk-stable) |
+| Qualification | Fully open 32x32x18 box or cylinder, path >= 64, reference Y -40 to -10 | Flood-fill proxy of Q09 |
+| Unresolved | Candidate whose 256-block neighbourhood leaves the observed universe, or sits near an unprovable group | Same idea (neighbourhood only) |
+| Water in the arena area | Bounded water bodies of any size are sealed with masonry; a major lava lake is rejected (WG-Q26) | 1,000-voxel limit (not applied) |
+| Other structures | Excluded (body radius 38) | Not modelled (A04 not finalized) |
+| Open-air 9x9x8 clearance | Does not exist | Probe-only check, removed in profile D |
+
+Frequency recorded earlier for the **existing generator** (live sampling, `docs/st05/ST05_NATURAL_SAMPLING_PLAN.md` on branch `claude/quest-redesign-task-review-d4fj3x`, not on `main`): 460 seeds, 11,500 regions of 256x256 blocks, 101 reservations = 0.88 % of regions, about 0.22 per seed (a 5x5-region area of about 6,400 chunks), roughly one per 29,000 chunks; 73.9 % of rolls won. These are reservation decisions only; construction, variant split, restart consistency and live-client checks are not covered there.
+
+The probe results in section 2 (0.4 per world for A, 0.8 for D, 1.27 for E) use a different qualification proxy and do not model other structures, so they are **not** predictions for the existing generator. The probe improvement from A to D came from removing a check the generator never had.
+
+## 6. Open items and next steps (all subject to owner approval)
+
+1. The existing generator's frequency (about 0.22 per 5x5-region world) is lower than any probe figure; the owner has not yet stated a numeric target frequency.
+2. A02 and A03 owner gates are still recorded as open in the existing documents.
+3. Construction results across seeds, the 50/25/25 variant split, restart/reload consistency and live-client checks remain to be done on the existing generator.
+4. Confirm the arena Y reference (WG-Q03 "center/reference Y").
