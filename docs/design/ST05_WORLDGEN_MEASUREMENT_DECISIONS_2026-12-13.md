@@ -14,9 +14,10 @@ this record. Existing authority documents are not altered.
 |---|---|---|
 | 1 | "A안 승인" → keep the WG-Q09 qualification thresholds unchanged (width >= 32, height >= 18, path >= 64) and widen the **sampling region** instead of relaxing the rule. | Measurement setup |
 | 2 | "D는 승인해도 될듯" → the candidate fit check may drop the "open air around the centre" requirement (>= 64 open voxels in a 9x9x8 box around the candidate centre). The arena may be embedded in rock (consistent with WG-Q02 and WG-Q03). Profile **D** in the probe. | **Candidate rule for owner review; design only** |
-| 3 | "덮어서 허용" → water inside the arena footprint is covered by the arena blocks rather than rejecting the candidate. | Water **inside the footprint** only. Water outside the footprint that could flow into entrances is **not decided** (see section 4). |
+| 3 | "덮어서 허용" → water inside the arena footprint is covered by the arena blocks rather than rejecting the candidate. Refined by decision 6 (1,000-voxel limit). | Water **inside the footprint** only. Water outside the footprint that could flow into entrances is **not decided** (see section 4). |
 | 4 | "확인" (on the exposure result) → outer-wall exposure to cave air of about 20 % on average (range 1 % to 49 %) is acknowledged as acceptable. | Measured sample only |
 | 5 | "검토 승인" → review replacing the "whole cavern touches the observation frontier" block with a candidate-neighbourhood rule. | **Review/measurement only**, not a rule change |
+| 6 | "권장안으로 해서 해줘" (2026-12-14), answering the proposal below → water inside the footprint is covered **up to 1,000 voxels (about 1.2 % of the 83,375-voxel footprint)**; a candidate with more water in its footprint is rejected. Measured effect on profile E: 34 placements (1.13 per world) instead of 38 (1.27). | Water inside the footprint only; the limit value is the assistant's recommendation accepted by the owner, not an owner-chosen number. |
 
 Not decided and not implied: Q09 relaxation (profiles B and C were measured only), the frontier rule itself, the OBS_MARGIN
 value, any change to the 32-block cave-connection cap, the 75 % roll, the eight-candidate cap, the >= 256 block minimum
@@ -33,6 +34,7 @@ acceptance results. Seeds are 7001-7030 for the 30-seed rows. Region radius 2 me
 | `48261378543` | A | 30 / 2 | 70 eligible, 35 fit, 12 placements (0.4 per seed), final placement rate 17 % of eligible (95 % interval about 10 % to 28 %). |
 | `48478508723` | D | 30 / 2 | 70 eligible, 69 fit, 24 placements (0.8 per seed). Only 1 fit failure (fluid in the 9x9x8 box). |
 | `48851006743` | D + full-footprint metrics | 30 / 2 | Of the 24 placements, **6 have water somewhere in the full 68-block x 23-block footprint** (87 to 4,609 voxels). Excluding them gives 18 placements (0.6 per seed). |
+| `49124270640` | E | 30 / 2 | 70 eligible, 70 fit, 38 placements (1.27 per world), 11 roll losses, minimum observed separation 288.5 blocks (>= 256 holds), gates G1-G7 pass. 12 of the 38 have water in the footprint (87 to 8,224 voxels); 26 have none. Water-limit effect: <= 500 voxels 31 placements, <= 1,000 voxels 34 (**recommended limit**), <= 2,000 voxels 36. The four above 1,000 voxels hold 1,612 / 1,843 / 4,609 / 8,224 voxels (1.9 % to 9.9 % of the footprint). |
 
 Footprint metrics (run `48851006743`, planned placements, n = 24; "safe" = no fluid in the whole footprint, n = 18):
 
@@ -52,7 +54,7 @@ current rule blocks by whole-cavern extent, which grows with cave size.
 - **B**: width 24, height 14, path 48. **C**: B with Y window -56 to 16 (outside the WG-Q03 centre range -40 to -10; not recommended).
 - **D**: A without the open-air clearance requirement.
 - **E**: D, plus (a) a candidate is unresolved only when its own minimum-separation neighbourhood is not fully observed,
-  and (b) water in the 9x9x8 box does not fail the fit. Run `49124270640` was dispatched on 2026-12-13; its results are not part of this record.
+  and (b) water in the 9x9x8 box does not fail the fit. Results are the run `49124270640` row in section 2. Remaining blocks (20) are sample-window edge effects (18 unobserved spacing neighbourhood, 2 propagated).
 
 ## 4. Open items and caveats
 
@@ -70,6 +72,6 @@ current rule blocks by whole-cavern extent, which grows with cave size.
 
 ## 5. Next steps (all subject to owner approval)
 
-1. Read run `49124270640` (profile E) and compare it with D on the same 30 seeds.
-2. Confirm the arena Y reference (WG-Q03 "center/reference Y").
+1. Confirm the arena Y reference (WG-Q03 "center/reference Y").
+2. Decide how a stable chunk-local cavern identity is defined (WG-Q11); the profile E number is an upper bound until then.
 3. Decide whether to lift WG-Q45 for a staged implementation, starting with cavern identity and the placement-candidate pipeline.
