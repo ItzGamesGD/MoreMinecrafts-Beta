@@ -75,9 +75,10 @@ public final class ModItems {
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
                     dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterEntities.PIGLIN_FORGEMASTER,
                     new Item.Properties().setId(key)));
+    // Owner 2026-12-14: the sea dragon inherits this conch (Deep Sea Poseidon stays registered but locked).
     public static final Item POSEIDON_SUMMON_CONCH = register("poseidon_summon_conch", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
-                    dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.DEEP_SEA_POSEIDON,
+                    dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON,
                     new Item.Properties().setId(key)));
     private static final ResourceKey<Item> FOUNDATION_PROBE_KEY =
             ResourceKey.create(Registries.ITEM, ModIds.id("foundation_probe"));

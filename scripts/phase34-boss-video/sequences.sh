@@ -19,7 +19,7 @@ cam() { # cam x y z target_x target_y target_z
 clear_scene() {
   rcon 'kill @e[type=moreminecrafts:crying_obsidian_rift_weaver]' 'kill @e[type=moreminecrafts:soul_lantern_ferryman]' \
     'kill @e[type=moreminecrafts:hydrothermal_prismarine_sea_dragon]' 'kill @e[type=moreminecrafts:rift_weaver_arm]' \
-    'kill @e[type=moreminecrafts:ferryman_skull]' 'kill @e[type=minecraft:iron_golem]' 'kill @e[type=minecraft:skeleton]' \
+    'kill @e[type=moreminecrafts:ferryman_skull]' 'kill @e[type=moreminecrafts:sea_dragon_orb]' 'kill @e[type=minecraft:iron_golem]' 'kill @e[type=minecraft:skeleton]' \
     'kill @e[type=moreminecrafts:abyssal_diving_bell_automaton]' 'kill @e[type=moreminecrafts:coral_crested_harpooner]' 'kill @e[type=minecraft:cow]' \
     'kill @e[type=minecraft:pig]' 'kill @e[type=minecraft:enderman]' 'kill @e[type=minecraft:item]' \
     'kill @e[type=minecraft:experience_orb]'
@@ -96,7 +96,7 @@ record ferryman-fire-weakness 2.5; wait "$act"
 record ferryman-death 3.5; wait "$act"
 clear_scene
 
-# ---------------------------------------------------------------- Sea dragon (skeleton only: swimming, no skills)
+# ---------------------------------------------------------------- Sea dragon (swimming, then the five skills)
 # Owner 2026-12-09 option A: it stretches out and wriggles along its path while swimming, curls back into the S-coil
 # and floats when it stops. Goals are given with /mmmob swimto (forward, sideways, diagonal); the dragon is scripted so
 # nothing else steers it. Cameras sit inside the pool (glass and water fog hide it from outside).
@@ -129,6 +129,17 @@ dragon_at -10.5 67 -10.5 0
 cam -18.5 72 -18.5 0.5 66 0.5; sleep 0.5
 ( swimto 10.5 67 -10.5; sleep 3.2; swimto 10.5 68 10.5; sleep 3.2; swimto -10.5 67 -2.5; sleep 3.2; swimto -10.5 67 -10.5 ) & act=$!
 record dragon-route-high-corner-view 14; wait "$act"
+# 6. Skills (owner 2026-12-14), aimed at a durable golem on the pool floor that provoked the dragon. Each skill stops the
+# dragon, which curls into its S-coil while it aims; the lunge stretches it out along the rush.
+golem 6.5 0.5; dragon_at -6.5 67 0.5 -90; provoke
+cam 0.5 68 -9.5 0.5 66 0.5; sleep 1
+skill skill_vent_bubble_pillar; record dragon-vent-bubble-pillar 3.5
+dragon_at -6.5 67 0.5 -90; skill skill_pressure_breath; record dragon-pressure-breath 3.5
+dragon_at -6.5 67 0.5 -90; skill skill_splitting_current_orb; record dragon-splitting-current-orb 6
+dragon_at -9.5 67 0.5 -90; skill skill_predator_lunge_bite; record dragon-predator-lunge-bite 3.5
+# Roar: a pig with AI floats next to the dragon so the push is visible (the golem resists knockback).
+dragon_at 2.5 65 0.5 -90; rcon 'summon minecraft:pig 4.5 65 2.5 {PersistenceRequired:1b}'; sleep 0.5
+skill skill_abyssal_pressure_roar; record dragon-abyssal-pressure-roar 3
 clear_scene
 rcon 'fill -21 63 -21 21 77 21 minecraft:air'
 

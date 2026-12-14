@@ -24,6 +24,10 @@ public final class BossSummonItem extends Item {
         this.bossType = bossType;
     }
 
+    public EntityType<? extends LivingEntity> bossType() {
+        return bossType;
+    }
+
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide() || !(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;

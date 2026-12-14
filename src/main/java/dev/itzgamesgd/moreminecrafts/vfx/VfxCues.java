@@ -35,6 +35,10 @@ public final class VfxCues {
         FERRYMAN_SCYTHE, FERRYMAN_SKULL_CIRCLE, FERRYMAN_SKULL_SPAWN, FERRYMAN_SKULL_TRAIL, FERRYMAN_SKULL_BURST,
         FERRYMAN_MINION_CIRCLE, FERRYMAN_MINION_SUMMONED, FERRYMAN_SPIRAL_CIRCLES, FERRYMAN_LASER_WARNING, FERRYMAN_LASER_BEAM,
         FERRYMAN_CORE_OMEN, FERRYMAN_CORE_OMEN_FILL, FERRYMAN_CORE_FALL, FERRYMAN_CORE_IMPACT, FERRYMAN_FIRE_WEAKNESS,
+        // Hydrothermal Prismarine Sea Dragon (line cues: see playLine)
+        DRAGON_PILLAR_TELEGRAPH, DRAGON_PILLAR, DRAGON_BREATH_AIM, DRAGON_BREATH, DRAGON_ORB_FORM, DRAGON_ORB_TRAIL,
+        DRAGON_ORB_DEFLECT, DRAGON_ORB_SPIKE, DRAGON_LUNGE_AIM, DRAGON_LUNGE_TRAIL, DRAGON_BITE, DRAGON_ROAR_TELEGRAPH,
+        DRAGON_ROAR,
         // Crying Obsidian Rift-Weaver
         RIFT_GAUGE_STAGE, RIFT_ARM_STRIKE_IMPACT, RIFT_ARM_LASER_AIM, RIFT_ARM_LASER_FIRE, RIFT_ARM_LASER_BEAM,
         RIFT_EYE_CHARGE, RIFT_EYE_AIM, RIFT_EYE_LASER, RIFT_TELEPORT_OUT, RIFT_TELEPORT_IN, RIFT_BLAST_TELEGRAPH, RIFT_BLAST,
@@ -100,6 +104,34 @@ public final class VfxCues {
         render(level, cue, at, size, progress);
     }
 
+    /**
+     * Line-shaped cue (beam, pillar, aim line, spike) from {@code from} to {@code to}; {@code radius} is the server hit
+     * radius around the segment. A replacement receives {@code to - from} as its {@code spread}.
+     */
+    public static void playLine(ServerLevel level, Cue cue, Vec3 from, Vec3 to, double radius, double progress) {
+        if (replaced(level, cue, from, radius, progress, to.subtract(from))) return;
+        Vec3 d = to.subtract(from);
+        double len = d.length();
+        ParticleOptions particle = switch (cue) {
+            case DRAGON_PILLAR -> ParticleTypes.BUBBLE_COLUMN_UP;
+            case DRAGON_BREATH -> TIDE_BRIGHT;
+            case DRAGON_ORB_SPIKE -> TIDE_BRIGHT;
+            default -> TIDE_PALE; // aim lines
+        };
+        int points = Math.max(2, (int) Math.ceil(len * 2.0));
+        for (int i = 0; i <= points; i++) {
+            Vec3 p = from.add(d.scale((double) i / points));
+            double spread = cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH ? radius * 0.5 : 0.0;
+            level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
+        }
+        if (cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH) {
+            level.sendParticles(ParticleTypes.BUBBLE, to.x, to.y, to.z, 6, radius * 0.5, radius * 0.5, radius * 0.5, 0.05);
+        }
+    }
+
+    private static final ParticleOptions TIDE_BRIGHT = new DustParticleOptions(0x40F0E0, 1.4F);
+    private static final ParticleOptions TIDE_PALE = new DustParticleOptions(0xA0FFF4, 0.8F);
+
     // ------------------------------------------------------------------ placeholder renderer (replace with final VFX)
 
     private static void render(ServerLevel level, Cue cue, Vec3 at, double size, double progress) {
@@ -115,7 +147,30 @@ public final class VfxCues {
             }
             case FERRYMAN_WAVE_RING_TELEGRAPH -> ring(level, SOUL_PALE, at, size * Math.max(0.1, progress), 24);
             case FERRYMAN_WAVE_RING -> ring(level, SOUL_CYAN, at, size, Math.max(16, (int) (size * 8)));
+            case DRAGON_PILLAR_TELEGRAPH -> {
+                ring(level, TIDE_PALE, at, size, 18);
+                level.sendParticles(ParticleTypes.BUBBLE, at.x, at.y + 0.3, at.z, 2 + (int) (progress * 8), size * 0.5, 0.1, size * 0.5, 0.02);
+            }
+            case DRAGON_ORB_FORM -> sphere(level, TIDE_BRIGHT, at, size * Math.max(0.2, progress), 10);
+            case DRAGON_ORB_TRAIL -> level.sendParticles(ParticleTypes.BUBBLE, at.x, at.y, at.z, 2, size * 0.3, size * 0.3, size * 0.3, 0.0);
+            case DRAGON_ORB_DEFLECT -> level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 12, size, size, size, 0.1);
+            case DRAGON_LUNGE_TRAIL -> level.sendParticles(ParticleTypes.BUBBLE, at.x, at.y, at.z, 6, size * 0.5, size * 0.5, size * 0.5, 0.05);
+            case DRAGON_BITE -> sphere(level, TIDE_BRIGHT, at, size, 12);
+            case DRAGON_ROAR_TELEGRAPH -> sphere(level, TIDE_PALE, at, size * Math.max(0.1, progress), 16);
+            case DRAGON_ROAR -> {
+                sphere(level, TIDE_BRIGHT, at, size, 40);
+                level.sendParticles(ParticleTypes.BUBBLE, at.x, at.y, at.z, 30, size * 0.5, size * 0.5, size * 0.5, 0.2);
+            }
             default -> { } // cues drawn through emit() carry their own placeholder
+        }
+    }
+
+    private static void sphere(ServerLevel level, ParticleOptions particle, Vec3 centre, double radius, int points) {
+        double golden = Math.PI * (3.0 - Math.sqrt(5.0));
+        for (int i = 0; i < points; i++) {
+            double y = 1.0 - 2.0 * (i + 0.5) / points, r = Math.sqrt(1.0 - y * y), a = i * golden;
+            level.sendParticles(particle, centre.x + Math.cos(a) * r * radius, centre.y + y * radius, centre.z + Math.sin(a) * r * radius,
+                    1, 0.0, 0.0, 0.0, 0.0);
         }
     }
 
