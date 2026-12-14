@@ -77,10 +77,13 @@ public final class ModItems {
                     new Item.Properties().setId(key)));
     // Owner 2026-12-14: the conch is temporarily taken over by the sea dragon (Deep Sea Poseidon stays registered but
     // locked). The deep-ocean thermal altar's form and world placement are still being designed, so until then the
-    // conch keeps its existing use rules (anywhere, 8 blocks ahead, refused while one is alive).
+    // conch keeps its existing use rules (8 blocks ahead, refused while one is alive), but only in the ocean (owner
+    // 2026-12-14: the sea dragon is summoned only in the sea, before and after the altar exists).
     public static final Item POSEIDON_SUMMON_CONCH = register("poseidon_summon_conch", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
                     dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON,
+                    dev.itzgamesgd.moreminecrafts.boss.BossSummonItem.OCEAN_ONLY,
+                    "The sea dragon can only be summoned in the ocean.",
                     new Item.Properties().setId(key)));
     private static final ResourceKey<Item> FOUNDATION_PROBE_KEY =
             ResourceKey.create(Registries.ITEM, ModIds.id("foundation_probe"));

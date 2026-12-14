@@ -97,6 +97,16 @@ public final class SeaEliteGameTests {
         ctx.assertTrue(conch.bossType() == dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON,
                 "the conch summons the sea dragon (Deep Sea Poseidon is locked)");
         ctx.assertTrue(dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.DEEP_SEA_POSEIDON != null, "Deep Sea Poseidon stays registered");
+        // Ocean only: refused on dry ground and in non-ocean water. (The test world's biome is not an ocean, so the
+        // accepted case is covered by the rule itself rather than asserted here.)
+        BlockPos dry = ctx.absolutePos(new BlockPos(1, 1, 1));
+        ctx.assertTrue(!conch.allowsAt(ctx.getLevel(), dry), "refused out of water");
+        ctx.setBlock(new BlockPos(2, 1, 2), net.minecraft.world.level.block.Blocks.WATER);
+        BlockPos water = ctx.absolutePos(new BlockPos(2, 1, 2));
+        boolean oceanBiome = ctx.getLevel().getBiome(water).is(net.minecraft.tags.BiomeTags.IS_OCEAN);
+        ctx.assertTrue(conch.allowsAt(ctx.getLevel(), water) == oceanBiome, "in water the rule follows the ocean biome check");
+        ctx.assertTrue(((dev.itzgamesgd.moreminecrafts.boss.BossSummonItem) ModItems.FORGEMASTER_SUMMON_EMBER).allowsAt(ctx.getLevel(), dry),
+                "summon items without a place rule are unaffected");
         ctx.succeed();
     }
 }
