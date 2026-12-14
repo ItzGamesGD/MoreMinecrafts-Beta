@@ -1380,5 +1380,13 @@
   "entity.moreminecrafts.soul_lantern_ferryman": "Soul-Lantern Ferryman",
   "entity.moreminecrafts.ferryman_skull": "Soul Skull",
   "entity.moreminecrafts.sea_dragon_orb": "Current Orb",
-  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "Prismarine Sea Dragon"
+  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "Prismarine Sea Dragon",
+  "entity.moreminecrafts.rift_arena_display": "Rift Ritual Display",
+  "moreminecrafts.rift_eye.not_here": "A rift eye can only be placed on the bedrock at one of the four sides of an open return portal.",
+  "moreminecrafts.rift_eye.occupied": "A rift eye is already placed here.",
+  "moreminecrafts.rift_eye.busy": "The rift is already open.",
+  "moreminecrafts.rift_eye.dragon_alive": "It cannot be placed while the Ender Dragon is alive.",
+  "moreminecrafts.rift_eye.placed": "Rift eyes %s/4",
+  "moreminecrafts.rift_eye.portal_closed": "The return portal is closed, so the rift did not open. It continues once the portal opens again.",
+  "moreminecrafts.rift_eye.started": "The rift opens..."
 }

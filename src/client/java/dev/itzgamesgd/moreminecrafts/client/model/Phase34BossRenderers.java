@@ -55,6 +55,7 @@ public final class Phase34BossRenderers {
         EntityRendererRegistry.register(BoneMobs.SOUL_LANTERN_FERRYMAN, ctx -> new Procedural<>(ctx,
                 "soul_lantern_ferryman", 1.0F, 0.7F, List.of(), Phase34BossRenderers::animateFerryman));
         EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, ctx -> new SkullRenderer<FerrymanSkull>(ctx, "soul_lantern_ferryman", 6.0F));
+        EntityRendererRegistry.register(BoneMobs.RIFT_ARENA_DISPLAY, ctx -> new net.minecraft.client.renderer.entity.DisplayRenderer.ItemDisplayRenderer(ctx) {});
         EntityRendererRegistry.register(BoneMobs.SEA_DRAGON_ORB, ctx -> new SkullRenderer<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb>(ctx, "hydrothermal_prismarine_sea_dragon", 16.0F));
         EntityRendererRegistry.register(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, ctx -> new Procedural<>(ctx,
                 "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, List.of(), new DragonBody()));
