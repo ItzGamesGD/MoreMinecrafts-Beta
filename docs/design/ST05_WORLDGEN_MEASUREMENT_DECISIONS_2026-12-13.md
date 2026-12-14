@@ -76,4 +76,3 @@ current rule blocks by whole-cavern extent, which grows with cave size.
 1. Owner to decide whether WG-Q45 is lifted for a staged implementation of the chosen rule (decision 7).
 2. Confirm the arena Y reference (WG-Q03 "center/reference Y").
 3. Decide how a stable chunk-local cavern identity is defined (WG-Q11); the profile E number is an upper bound until then.
-3. Decide whether to lift WG-Q45 for a staged implementation, starting with cavern identity and the placement-candidate pipeline.
