@@ -85,6 +85,9 @@ public final class ChamberCore {
         public boolean diskAnyY;
         public int pathBox = -1, pathDisk = -1;   // traversable path from the centre: 1 reaches >=64 steps, 0 exhausted <64, 2 unknown (window edge)
         public int obsRx, obsRz;   // observing region
+        /** The observed set lies within the opening height of the snapshot's top or bottom face. The Y band is the same for every window and the true
+         *  component contains the observed one, so such a component is partial in EVERY window: it can never become a chamber, whatever the universe. */
+        public boolean yEdge;
         public boolean suitable() { return suitKey >= 0; }
         public int centerX() { return kx(suitKey) + SUIT_W / 2; }
         public int centerZ() { return kz(suitKey) + SUIT_W / 2; }
@@ -248,6 +251,7 @@ public final class ChamberCore {
             c.complete = c.minX - w.ox >= p.cw && w.ox + w.wx - 1 - c.maxX >= p.cw
                 && c.minZ - w.oz >= p.cw && w.oz + w.wz - 1 - c.maxZ >= p.cw
                 && c.minY - w.oy >= p.ch && w.oy + w.h - 1 - c.maxY >= p.ch;
+            c.yEdge = c.minY - w.oy < p.ch || w.oy + w.h - 1 - c.maxY < p.ch;
             if (c.complete) c.id = chamberId(seed, p, c.anchor);
             coreVox += n;
             comps.add(c);
@@ -382,6 +386,8 @@ public final class ChamberCore {
         public int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
         public final List<String> views = new ArrayList<>();
         public boolean knownSuitablePart;
+        /** At least one linked view touches the Y band edge ({@link Comp#yEdge}): the cave can never be observed complete, so it can never be a chamber. */
+        public boolean neverChamber;
         public long budgetUsed;
         public String status = "DEFERRED_BOUNDARY_PARTIAL";
         public String id() { return Long.toHexString(provisionalKey); }
@@ -495,6 +501,7 @@ public final class ChamberCore {
             g.minX = Math.min(g.minX, c.minX); g.maxX = Math.max(g.maxX, c.maxX); g.minZ = Math.min(g.minZ, c.minZ); g.maxZ = Math.max(g.maxZ, c.maxZ);
             g.views.add(viewName.get(c));
             if (c.suitable()) g.knownSuitablePart = true;
+            if (c.yEdge) g.neverChamber = true;
         }
         r.groups.addAll(gm.values());
         r.groups.sort(Comparator.comparingLong(g -> g.provisionalKey));
@@ -519,7 +526,10 @@ public final class ChamberCore {
     }
 
     public static long priority(long seed, long id) { return mix(seed ^ SALT_PRIORITY ^ id); }
-    public static boolean rollWin(long seed, long id) { return (mix(seed ^ SALT_ROLL ^ id) >>> 11) * 0x1.0p-53 < 0.75; }
+    public static boolean rollWin(long seed, long id) { return rollWin(seed, id, 0.75); }
+    /** The roll's uniform value in [0,1) (same hash as always); a roll with chance p wins when the value is below p, so a lower p only removes winners. */
+    public static double rollValue(long seed, long id) { return (mix(seed ^ SALT_ROLL ^ id) >>> 11) * 0x1.0p-53; }
+    public static boolean rollWin(long seed, long id, double p) { return rollValue(seed, id) < p; }
 
     static boolean near(double ax, double az, double bx, double bz) { double dx = ax - bx, dz = az - bz; return dx * dx + dz * dz < (double) SPACING * SPACING; }
 

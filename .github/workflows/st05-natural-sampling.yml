@@ -9,7 +9,7 @@ on:
       - 'tools/st05-natural-sampling/batch.env'
       - 'tools/st05-natural-sampling/run_sampling.sh'
       - 'tools/st05-natural-sampling/aggregate_final.py'
-      - 'tools/st05-natural-sampling/aggregate_diag.py'
+      - 'tools/st05-natural-sampling/aggregate_rolls.py'
   workflow_dispatch:
     inputs:
       seed_start:
@@ -121,7 +121,7 @@ jobs:
             mkdir -p "build/st05-natural-sampling/$seed"
             cp -r "$d"/. "build/st05-natural-sampling/$seed/" 2>/dev/null || true
           done
-          { python3 -I tools/st05-natural-sampling/aggregate.py build/st05-natural-sampling; echo; echo '== final placement rate after retries =='; python3 -I tools/st05-natural-sampling/aggregate_final.py build/st05-natural-sampling; echo; echo '== counterfactuals (DIAG) =='; python3 -I tools/st05-natural-sampling/aggregate_diag.py build/st05-natural-sampling; } | tee aggregate.txt
+          { python3 -I tools/st05-natural-sampling/aggregate.py build/st05-natural-sampling; echo; echo '== final placement rate after retries =='; python3 -I tools/st05-natural-sampling/aggregate_final.py build/st05-natural-sampling; echo; echo '== reservations at other roll chances (DIAG), target 110 = 2.2 x 50 =='; python3 -I tools/st05-natural-sampling/aggregate_rolls.py build/st05-natural-sampling 110; } | tee aggregate.txt
       - uses: actions/upload-artifact@v4
         with:
           name: st05-sampling-aggregate
