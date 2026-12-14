@@ -190,6 +190,12 @@ public final class EliteMob extends Monster {
     }
 
     @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        EliteRewards.drop(this, level);
+    }
+
+    @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         String id = def.id();
         if ("ember_blaze_hound".equals(id)) {

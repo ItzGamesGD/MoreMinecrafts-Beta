@@ -65,10 +65,38 @@ public final class SeaEliteGameTests {
         }
         ctx.assertTrue(cores == trials, "tidal relic core: exactly one every kill, got " + cores + "/" + trials);
         ctx.assertTrue(stoneKills == trials, "enhancement stone every kill, got " + stoneKills + "/" + trials);
-        // Sea enchanted books are rolled but then pass the existing T1 supply filter (T1LootMixin keeps 0.5% of loot books),
-        // so they are not asserted here until the owner decides whether this drop is exempt.
         ctx.assertTrue(tridents > 0, "tridents can drop");
         zombie.discard();
+        ctx.succeed();
+    }
+
+    @GameTest
+    public void divingBellAutomatonDropsASeaEnchantedBookThirtyPercentOfKills(GameTestHelper ctx) {
+        // Owner 2026-12-14: an elite kill reward at a fixed 30%, outside the loot table (no T1 loot-book filter).
+        var random = net.minecraft.util.RandomSource.create(4242L);
+        int trials = 4000, books = 0;
+        for (int i = 0; i < trials; i++) {
+            var book = dev.itzgamesgd.moreminecrafts.mob.elite.EliteRewards.rollAutomatonBook(ctx.getLevel().registryAccess(), random);
+            if (book.isEmpty()) continue;
+            books++;
+            ItemStack stack = book.get();
+            ctx.assertTrue(stack.is(Items.ENCHANTED_BOOK), "the reward is an enchanted book");
+            var stored = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(stack);
+            ctx.assertTrue(stored.size() == 1, "one enchantment per book, got " + stored.size());
+            String id = stored.keySet().iterator().next().unwrapKey().orElseThrow().identifier().getPath();
+            ctx.assertTrue(dev.itzgamesgd.moreminecrafts.mob.elite.EliteRewards.SEA_ENCHANTMENTS.contains(id), "sea enchantment, got " + id);
+        }
+        double rate = books / (double) trials;
+        ctx.assertTrue(Math.abs(rate - 0.30) <= 0.03, "book rate near 30%, got " + rate);
+        ctx.succeed();
+    }
+
+    @GameTest
+    public void summonConchNowSummonsTheSeaDragon(GameTestHelper ctx) {
+        var conch = (dev.itzgamesgd.moreminecrafts.boss.BossSummonItem) ModItems.POSEIDON_SUMMON_CONCH;
+        ctx.assertTrue(conch.bossType() == dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON,
+                "the conch summons the sea dragon (Deep Sea Poseidon is locked)");
+        ctx.assertTrue(dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.DEEP_SEA_POSEIDON != null, "Deep Sea Poseidon stays registered");
         ctx.succeed();
     }
 }
