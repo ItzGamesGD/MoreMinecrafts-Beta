@@ -119,13 +119,17 @@ public final class Phase34BossGameTests {
         int contracting = omen + spread + hold;
         ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract / 2) < SoulLanternFerryman.waveRadius(contracting), "the ring contracts inward");
         ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract - 1) < 1.0, "the ring closes on the centre");
+        for (int x = 0; x < 8; x++)
+            for (int z = 0; z < 8; z++) ctx.setBlock(new BlockPos(x, 0, z), Blocks.STONE); // one shared floor
         SoulLanternFerryman boss = ctx.spawn(BoneMobs.SOUL_LANTERN_FERRYMAN, new BlockPos(2, 1, 2));
         boss.setScripted(true);
-        Mob victim = ctx.spawn(EntityTypes.COW, new BlockPos(6, 1, 2)); // does not burn in daylight
+        Mob victim = ctx.spawn(EntityTypes.COW, new BlockPos(5, 1, 2)); // does not burn in daylight
         victim.setNoAi(true);
         ctx.runAfterDelay(2, () -> ctx.assertTrue(boss.forceSkill("skill_soul_wave_ring", victim.position()), "the soul wave ring must start"));
         ctx.runAfterDelay(2 + omen + spread, () -> {
-            ctx.assertTrue(victim.getLastHurtByMob() == boss, "a target standing on the floor in the ring's path is hit");
+            ctx.assertTrue(victim.getLastHurtByMob() == boss, "a target standing on the floor in the ring's path is hit (victim "
+                    + victim.position() + " health " + victim.getHealth() + "/" + victim.getMaxHealth() + ", boss " + boss.position()
+                    + " skill '" + boss.currentSkillName() + "')");
             ctx.succeed();
         });
     }
