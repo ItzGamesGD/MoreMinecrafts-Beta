@@ -54,7 +54,8 @@ public final class Phase34BossRenderers {
         EntityRendererRegistry.register(BoneMobs.RIFT_WEAVER_ARM, ArmRenderer::new);
         EntityRendererRegistry.register(BoneMobs.SOUL_LANTERN_FERRYMAN, ctx -> new Procedural<>(ctx,
                 "soul_lantern_ferryman", 1.0F, 0.7F, List.of(), Phase34BossRenderers::animateFerryman));
-        EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, SkullRenderer::new);
+        EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, ctx -> new SkullRenderer<FerrymanSkull>(ctx, "soul_lantern_ferryman", 6.0F));
+        EntityRendererRegistry.register(BoneMobs.SEA_DRAGON_ORB, ctx -> new SkullRenderer<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb>(ctx, "hydrothermal_prismarine_sea_dragon", 16.0F));
         EntityRendererRegistry.register(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, ctx -> new Procedural<>(ctx,
                 "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, List.of(), new DragonBody()));
     }
@@ -412,15 +413,21 @@ public final class Phase34BossRenderers {
 
     public static final class SkullState extends EntityRenderState {
         boolean hurt;
+        boolean hidden;
     }
 
-    static final class SkullRenderer extends EntityRenderer<FerrymanSkull, SkullState> {
-        private static final Identifier TEXTURE = ModIds.id("textures/entity/soul_lantern_ferryman.png");
+    /** Placeholder spinning cube for small boss projectiles (Ferryman skulls, sea dragon current orbs). */
+    static final class SkullRenderer<E extends net.minecraft.world.entity.LivingEntity> extends EntityRenderer<E, SkullState> {
+        private final Identifier texture;
+        private final float half;
         private final EntityModel<SkullState> model;
 
-        SkullRenderer(EntityRendererProvider.Context ctx) {
+        SkullRenderer(EntityRendererProvider.Context ctx, String texture, float sizePixels) {
             super(ctx);
-            ModelPart.Cube cube = new ModelPart.Cube(0, 0, -3.0F, -3.0F, -3.0F, 6.0F, 6.0F, 6.0F, 0.0F, 0.0F, 0.0F, false, 64, 64,
+            this.texture = ModIds.id("textures/entity/" + texture + ".png");
+            this.half = Math.max(0.25F, sizePixels / 32.0F); // the skull keeps its old 6 px cube raised 0.25
+            float h = sizePixels / 2.0F;
+            ModelPart.Cube cube = new ModelPart.Cube(0, 0, -h, -h, -h, sizePixels, sizePixels, sizePixels, 0.0F, 0.0F, 0.0F, false, 64, 64,
                     EnumSet.allOf(Direction.class));
             model = new EntityModel<>(new ModelPart(List.of(), Map.of("skull", new ModelPart(List.of(cube), Map.of())))) {};
         }
@@ -431,20 +438,23 @@ public final class Phase34BossRenderers {
         }
 
         @Override
-        public void extractRenderState(FerrymanSkull skull, SkullState state, float partialTick) {
-            super.extractRenderState(skull, state, partialTick);
-            state.hurt = skull.hurtTime > 0;
+        public void extractRenderState(E entity, SkullState state, float partialTick) {
+            super.extractRenderState(entity, state, partialTick);
+            state.hurt = entity.hurtTime > 0;
+            state.hidden = entity.isInvisible();
         }
 
         @Override
         public void submit(SkullState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-            pose.pushPose();
-            pose.translate(0.0F, 0.25F, 0.0F);
-            pose.rotateDegrees(Axis.YP, state.ageInTicks * 12.0F);
-            pose.rotateDegrees(Axis.XP, state.ageInTicks * 7.0F);
-            int overlay = OverlayTexture.pack(OverlayTexture.u(0.0F), OverlayTexture.v(state.hurt));
-            collector.submitModel(model, state, pose, RenderTypes.entityCutout(TEXTURE), FULL_BRIGHT, overlay, 0);
-            pose.popPose();
+            if (!state.hidden) {
+                pose.pushPose();
+                pose.translate(0.0F, half, 0.0F);
+                pose.rotateDegrees(Axis.YP, state.ageInTicks * 12.0F);
+                pose.rotateDegrees(Axis.XP, state.ageInTicks * 7.0F);
+                int overlay = OverlayTexture.pack(OverlayTexture.u(0.0F), OverlayTexture.v(state.hurt));
+                collector.submitModel(model, state, pose, RenderTypes.entityCutout(texture), FULL_BRIGHT, overlay, 0);
+                pose.popPose();
+            }
             super.submit(state, pose, collector, camera);
         }
     }
