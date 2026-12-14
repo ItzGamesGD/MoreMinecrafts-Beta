@@ -20,14 +20,14 @@ Any agent whose task touches one of these items must say so in its report immedi
 | `우는 흑요석 파편`, `차원 직조의 부적` | Fully excluded. Do not add. |
 | Rift-Weaver, Ferryman, sea dragon stats | Inherited from Deep Sea Poseidon until the equipment system is settled. Values without a Poseidon counterpart are test values. |
 | Ferryman visual effects | Test-only placeholder shapes; final VFX to be made with a modelling AI tool. |
-| Rift-Weaver arena and ritual | Pre-placed dormant boss, Ender Dragon style; new grand arena delegated to another session. |
-| Ferryman arena, entrance scene, summon | Under re-brainstorm (final-boss tier). |
-| Sea dragon skills, summon, drops | Under brainstorm. Natural spawn (16-chunk cap) and per-segment hitboxes are follow-up work, not implemented. |
+| Rift-Weaver arena and ritual | Owner 2026-12-14: End main island 1:1 reuse (after Ender Dragon), 4-catalyst summon ritual closing return portal, planetary Block Display rings + lasers + tick surface replacement (island & pillars), restored on kill. Implementation pending. |
+| Ferryman arena, entrance scene, summon | Owner 2026-12-14: 6th skill (`수축하는 영혼 파동 고리`) approved; Bastion-or-larger Nether dungeon with bottom arena approved in direction (awaiting owner reference for layout/entrance/summon). |
+| Sea dragon skills, summon, drops | Owner 2026-12-14: 5 skills approved; natural spawn (16-chunk cap) discarded; ritual-only at deep-ocean thermal altar reusing `poseidon_summon_conch`. Per-segment hitboxes and implementation pending. |
 | Deep Sea Poseidon | Locked; do not remove. `포세이돈의 창` deferred. |
-| Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Under brainstorm. |
+| Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Owner 2026-12-14: Automaton 3rd skill (`잠수벨 과압 밸브 방출`) and `tidal_relic_core` 100% + sea loot direction approved; harpooner adds attack motions only (no skills), existing loot kept. Implementation pending. |
 | Korean names of Rift-Weaver and Ferryman | Missing (English text in ko_kr). |
 | Boss bestiary | Created (owner 2026-12-09): 10 bosses leave the ordinary bestiary (66 -> 59 types). Boss quests and XP rewards are not defined yet; only the `boss` tracker key exists. Sky Wyvern stays ordinary; Warden is not listed. |
-| `타나토스의 철퇴` (T3) | Preparation started in another session; the rule "do not hard-lock T3/T4 recipes around boss drops" still applies. |
+| `타나토스의 철퇴` (T3) | Owner 2026-12-14: Ferryman drops a required `타나토스의 철퇴` crafting material at 100% (overrides the earlier "do not hard-lock T3/T4 recipes around boss drops" rule for this item). Preparation in another session. |
 
 ## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
 
