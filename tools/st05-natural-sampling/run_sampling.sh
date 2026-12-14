@@ -2,6 +2,7 @@
 # ST-05 natural generation sampling over many seeds.
 # Usage: run_sampling.sh <seed>...
 # env:   GRID (default 3: GRID x GRID ownership regions are scanned), SETTLE (default 90 s without a new record), MAX_WAIT (default 3600 s),
+#        DIAG=1 (default 0): the server logs counterfactual reservation counts per scan (measurement only, no decision changes),
 #        WAIT_RETRIES=1 (default 0): phase A also waits until every retry of BLOCKED_BY_UNRESOLVED decisions has finished,
 #        BUILD=1 (default 0): after the scan, restart on the same world with virtual players at every reservation so the driver builds the arenas (phase B),
 #        then restart again (phase C) to check that a restart rebuilds nothing and changes no record.
@@ -22,7 +23,7 @@ rss_kb() { ps -o rss= -p "$(pgrep -f 'fabric.dli.config=.*loom-cache' | head -1)
 tree_hash() { (cd "$1" 2>/dev/null && find . -type f -print0 | sort -z | xargs -0 -r sha256sum | sha256sum | cut -c1-16) || echo none; }
 # launch <focus> <logfile>: starts the server in the background, sets $gpid
 launch() {
-  ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$1" ./gradlew --no-daemon -q runSt05NaturalSampling < /dev/null > "$2" 2>&1 ) &
+  ( cd "$root" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmm.st05.natural.focus=$1$([ "${DIAG:-0}" = "1" ] && echo ' -Dmm.st05.natural.diag=true')" ./gradlew --no-daemon -q runSt05NaturalSampling < /dev/null > "$2" 2>&1 ) &
   gpid=$!
 }
 

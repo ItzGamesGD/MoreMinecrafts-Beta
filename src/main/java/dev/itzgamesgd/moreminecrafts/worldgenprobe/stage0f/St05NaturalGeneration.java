@@ -450,14 +450,80 @@ public final class St05NaturalGeneration {
         }
         rf.summary = sum.toString();
         if (!pr.invariantViolations.isEmpty()) throw new IllegalStateException("pipeline invariant violations: " + pr.invariantViolations);
+        if (Boolean.getBoolean("mm.st05.natural.diag")) {
+            try { diagnose(rt, rx, rz, radius, res, universe, env, pr); } catch (Throwable t) { LOG.warn("[ST05-NATURAL] diag failed region={},{}", rx, rz, t); }
+        }
         return rf;
+    }
+
+    // ------------------------------------------------------------------------------------------------ diagnostics (sampling only, -Dmm.st05.natural.diag=true)
+    /**
+     * Measurement only: logs which structure types reject this region's candidates and how many reservations the region WOULD get if one exclusion rule were relaxed.
+     * Changes no decision, record or world state (the counterfactual runs use an environment without the final-terrain preflight, so they count won rolls).
+     */
+    private static void diagnose(Runtime rt, int rx, int rz, int radius, ChamberCore.Resolution res, int[] universe, NaturalEnv env, PlacementPipeline.Result pr) {
+        Map<String, Integer> hits = new TreeMap<>(), only = new TreeMap<>();
+        for (Chamber c : res.chambers.values()) {
+            if (c.ownerRx != rx || c.ownerRz != rz || !"REJECTED_STRUCTURE".equals(pr.status.get(c.id))) continue;
+            Set<String> names = new java.util.TreeSet<>();
+            for (int[] b : env.structuresNear(c.diskCx, c.diskCz, PlacementPipeline.ENVELOPE_R))
+                if (circleHitsBox(c.diskCx, c.diskCz, PlacementPipeline.BODY_R, b)) names.add(env.nameOf(b));
+            for (String n : names) hits.merge(n, 1, Integer::sum);
+            only.merge(names.size() == 1 ? names.iterator().next() : "MULTIPLE", 1, Integer::sum);
+        }
+        int wide = 0;
+        for (ChamberCore.Group g : res.groups) if (g.maxX - g.minX >= ChamberCore.OWN + 2 * ChamberCore.MARGIN || g.maxZ - g.minZ >= ChamberCore.OWN + 2 * ChamberCore.MARGIN) wide++;
+        String base = cf(rt, rx, rz, res, universe, env, null, -1);
+        String g512 = cf(rt, rx, rz, res, universe, env, null, ChamberCore.OWN + 2 * ChamberCore.MARGIN);
+        String gall = cf(rt, rx, rz, res, universe, env, null, 0);
+        String mine = cf(rt, rx, rz, res, universe, env, "mineshaft", -1);
+        String mineG512 = cf(rt, rx, rz, res, universe, env, "mineshaft", ChamberCore.OWN + 2 * ChamberCore.MARGIN);
+        String noStruct = cf(rt, rx, rz, res, universe, env, "*", -1);
+        LOG.info("[ST05-NATURAL] diag region={},{} universe={}x{} groups={} wide_groups={} cf base={} g512={} gall={} mine={} mine_g512={} nostruct={} struct_hits={} struct_only={}",
+            rx, rz, 2 * radius + 1, 2 * radius + 1, res.groups.size(), wide, base, g512, gall, mine, mineG512, noStruct, hits, only);
+    }
+
+    private static boolean circleHitsBox(int cx, int cz, int r, int[] b) {
+        double dx = Math.max(0, Math.max(b[0] - cx, cx - b[2])), dz = Math.max(0, Math.max(b[1] - cz, cz - b[3]));
+        return dx * dx + dz * dz <= (double) r * r;
+    }
+
+    /** won/blocked/rejected_structure for this region's chambers, with structures whose id contains {@code dropStructure} ignored ("*" = all) and groups at least {@code groupSpan} wide dropped (0 = all, -1 = none). */
+    private static String cf(Runtime rt, int rx, int rz, ChamberCore.Resolution res, int[] universe, NaturalEnv env, String dropStructure, int groupSpan) {
+        ChamberCore.Resolution r2 = new ChamberCore.Resolution();
+        r2.chambers.putAll(res.chambers);
+        for (ChamberCore.Group g : res.groups) {
+            boolean drop = groupSpan == 0 || (groupSpan > 0 && (g.maxX - g.minX >= groupSpan || g.maxZ - g.minZ >= groupSpan));
+            if (!drop) r2.groups.add(g);
+        }
+        PlacementPipeline.Env e2 = new PlacementPipeline.Env() {
+            public List<int[]> structuresNear(int cx, int cz, int r) {
+                List<int[]> out = new ArrayList<>();
+                for (int[] b : env.structuresNear(cx, cz, r)) {
+                    if (dropStructure != null && (dropStructure.equals("*") || env.nameOf(b).contains(dropStructure))) continue;
+                    out.add(b);
+                }
+                return out;
+            }
+            public String preflight(Chamber c, Measure m, int cx, int cz, int floorY) { return null; }
+        };
+        PlacementPipeline.Result p = PlacementPipeline.run(r2, rt.seed, MEASURE, universe, e2);
+        int won = 0, blocked = 0, struct = 0;
+        for (Chamber c : res.chambers.values()) {
+            if (c.ownerRx != rx || c.ownerRz != rz) continue;
+            String st = p.status.getOrDefault(c.id, "UNSET");
+            if (st.equals("PLACEMENT_RESERVED")) won++; else if (st.equals(BLOCKED)) blocked++; else if (st.equals("REJECTED_STRUCTURE")) struct++;
+        }
+        return won + "/" + blocked + "/" + struct;
     }
 
     /** Placement environment: structure exclusion from STRUCTURE_STARTS and the post-roll final-terrain preflight (fluid only), as in the Stage 0-E live run. */
     private static final class NaturalEnv implements PlacementPipeline.Env {
         final ServerLevel level;
         final Map<Long, List<int[]>> chunkBoxes = new HashMap<>();
+        final Map<int[], String> names = new java.util.IdentityHashMap<>();   // diagnostics only: structure id of each box
         NaturalEnv(ServerLevel level) { this.level = level; }
+        String nameOf(int[] b) { return names.getOrDefault(b, "?"); }
 
         List<int[]> boxesOf(int cxk, int czk) {
             return chunkBoxes.computeIfAbsent(((long) cxk << 32) ^ (czk & 0xFFFFFFFFL), k -> {
@@ -466,7 +532,8 @@ public final class St05NaturalGeneration {
                 for (var e : ch.getAllStarts().entrySet()) {
                     StructureStart st = e.getValue();
                     if (!st.isValid()) continue;
-                    for (var piece : st.getPieces()) { var b = piece.getBoundingBox(); out.add(new int[]{b.minX(), b.minZ(), b.maxX(), b.maxZ()}); }
+                    String name = String.valueOf(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(st.getStructure()));
+                    for (var piece : st.getPieces()) { var b = piece.getBoundingBox(); int[] box = new int[]{b.minX(), b.minZ(), b.maxX(), b.maxZ()}; names.put(box, name); out.add(box); }
                 }
                 return out;
             });
