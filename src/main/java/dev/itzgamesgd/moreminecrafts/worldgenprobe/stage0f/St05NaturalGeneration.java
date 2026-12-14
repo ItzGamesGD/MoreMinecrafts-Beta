@@ -75,7 +75,7 @@ public final class St05NaturalGeneration {
      * Natural-generation rule set (owner decision 2026-12-14, ~2.2x the measured frequency): an unresolved cave group that touches the Y band edge can never become a chamber,
      * so it no longer blocks its spacing neighbours; the single roll per accepted candidate uses ROLL_CHANCE instead of 75%. Probes keep {@link PlacementPipeline.Policy#LEGACY}.
      */
-    static final double ROLL_CHANCE = 0.75;
+    static final double ROLL_CHANCE = 0.50;   // 200-seed sample (7461-7660): 110 reservations with the new group rule = 2.2x the 50 of the old rules at 75%
     static final PlacementPipeline.Policy POLICY = new PlacementPipeline.Policy(true, ROLL_CHANCE);
 
     private static final int TILE = ChamberCore.OWN;       // noise tiles are one ownership region wide

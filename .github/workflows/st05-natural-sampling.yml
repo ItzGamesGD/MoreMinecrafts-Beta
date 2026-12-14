@@ -75,9 +75,9 @@ jobs:
         env:
           GRID: ${{ github.event_name == 'push' && '3' || inputs.grid }}
           SETTLE: '60'
-          BUILD: '0'
+          BUILD: '1'
           WAIT_RETRIES: '1'
-          DIAG: '1'
+          DIAG: '0'
           MAX_WAIT: '5400'
         run: |
           set -euo pipefail
