@@ -7,16 +7,12 @@ import dev.itzgamesgd.moreminecrafts.progression.ProgressionScreenData;
 import dev.itzgamesgd.moreminecrafts.progression.ProgressionPurchaseGate;
 import dev.itzgamesgd.moreminecrafts.progression.ProgressionPurchasePolicy;
 import dev.itzgamesgd.moreminecrafts.progression.RawXp;
+import dev.itzgamesgd.moreminecrafts.progression.ResearchMaterials;
 import dev.itzgamesgd.moreminecrafts.progression.ResearchProgressState;
-import java.util.HashMap;
 import java.util.Map;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 /** Read-only screen data and validated request helpers for future progression screens. */
 public final class ProgressionClientApi {
@@ -78,30 +74,31 @@ public final class ProgressionClientApi {
     public static java.util.List<ProgressionScreenData.ResearchRow> research(String discipline) {
         var player = Minecraft.getInstance().player;
         if (player == null) return java.util.List.of();
-        Map<String,Integer> materials = new HashMap<>();
-        for (int slot = 0; slot < Math.min(36, player.getInventory().getContainerSize()); slot++) {
-            var stack = player.getInventory().getItem(slot);
-            if (!stack.isEmpty()) materials.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
-                    stack.getCount(), Integer::sum);
-        }
+        java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+        for (int slot = 0; slot < Math.min(36, player.getInventory().getContainerSize()); slot++)
+            stacks.add(player.getInventory().getItem(slot));
+        Map<String,Integer> materials = ResearchMaterials.totals(stacks);
         return ProgressionScreenData.research(state(), discipline, materials, RawXp.available(player));
     }
     public static java.util.List<ProgressionScreenData.QuestRow> quests(String category) {
         return ProgressionScreenData.quests(state(), category);
     }
     public static String materialName(String itemId) {
-        Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(itemId));
-        return item == null || item == Items.AIR ? itemId : new ItemStack(item).getHoverName().getString();
+        ItemStack icon = ResearchMaterials.icon(itemId);
+        if (ResearchMaterials.isTag(itemId)) {
+            String fallback = icon.isEmpty() ? itemId : icon.getHoverName().getString();
+            return net.minecraft.network.chat.Component.translatableWithFallback(
+                    ResearchMaterials.tagTranslationKey(itemId), fallback).getString();
+        }
+        return icon.isEmpty() ? itemId : icon.getHoverName().getString();
     }
     public static int materialCount(String itemId) {
         var player = Minecraft.getInstance().player;
         if (player == null) return 0;
-        Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(itemId));
-        if (item == null || item == Items.AIR) return 0;
         int count = 0;
         for (int slot = 0; slot < Math.min(36, player.getInventory().getContainerSize()); slot++) {
             var stack = player.getInventory().getItem(slot);
-            if (!stack.isEmpty() && stack.getItem() == item) count += stack.getCount();
+            if (ResearchMaterials.matches(itemId, stack)) count += stack.getCount();
         }
         return count;
     }

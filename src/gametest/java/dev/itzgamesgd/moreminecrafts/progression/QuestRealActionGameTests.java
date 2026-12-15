@@ -326,6 +326,42 @@ public final class QuestRealActionGameTests implements CustomTestMethodInvoker {
         ctx.succeed();
     }
 
+    // A research cost written as an item tag (#minecraft:logs) is paid with any mix of items in that tag.
+    @GameTest(maxTicks = 20)
+    public void aTagCostIsPaidWithAnyItemsInTheTag(GameTestHelper ctx) {
+        ServerPlayer player = survival(ctx);
+        String id = "v3.research.02";
+        ResearchDefinition definition = ResearchCatalog.byId(id);
+        ResearchDefinition.MaterialCost logs = definition.cost(1).materials().stream()
+                .filter(material -> material.itemId().equals("#minecraft:logs")).findFirst().orElseThrow();
+        for (String prerequisite : definition.researchPrerequisites()) buy(player, prerequisite, 1);
+        for (int knowledge : definition.knowledgePrerequisites())
+            if (!KnowledgeRuntime.state(player).hasKnowledge(knowledge)) KnowledgeRuntime.grantKnowledge(player, knowledge);
+        player.getInventory().clearContent();
+        for (ResearchDefinition.MaterialCost material : definition.cost(1).materials())
+            if (material != logs) give(player, material.itemId(), material.count());
+        int half = logs.count() / 2;
+        for (int left = half; left > 0; left -= 64)
+            player.getInventory().add(new ItemStack(Items.OAK_LOG, Math.min(64, left)));
+        for (int left = logs.count() - half; left > 0; left -= 64)
+            player.getInventory().add(new ItemStack(Items.SPRUCE_LOG, Math.min(64, left)));
+        player.getInventory().add(new ItemStack(Items.STONE, 5));
+        RawXp.setTotal(player, definition.cost(1).rawXp());
+        ResearchPurchaseService.Result result = ResearchPurchaseService.purchase(player, id, 1);
+        ctx.assertTrue(result == ResearchPurchaseService.Result.PURCHASED, "a mixed-log payment buys the research, got " + result);
+        ctx.assertTrue(KnowledgeRuntime.state(player).researchLevel(id) == 1, "the research is owned");
+        int logsLeft = 0;
+        int stoneLeft = 0;
+        for (int slot = 0; slot < 36; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (stack.is(net.minecraft.tags.ItemTags.LOGS)) logsLeft += stack.getCount();
+            if (stack.is(Items.STONE)) stoneLeft += stack.getCount();
+        }
+        ctx.assertTrue(logsLeft == 0, "every log was paid, " + logsLeft + " left");
+        ctx.assertTrue(stoneLeft == 5, "items outside the tag are untouched");
+        ctx.succeed();
+    }
+
     /** Buys {@code id} up to {@code level} through the purchase service, prerequisites first, paying its real price. */
     private static void buy(ServerPlayer player, String id, int level) {
         ResearchDefinition definition = ResearchCatalog.byId(id);
@@ -347,7 +383,8 @@ public final class QuestRealActionGameTests implements CustomTestMethodInvoker {
     }
 
     private static void give(ServerPlayer player, String itemId, int count) {
-        Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(itemId));
+        Item item = ResearchMaterials.icon(itemId).getItem();
+        if (item == Items.AIR) throw new IllegalStateException("No item for research material " + itemId);
         int stackSize = new ItemStack(item).getMaxStackSize();
         for (int left = count; left > 0; left -= stackSize) {
             if (!player.getInventory().add(new ItemStack(item, Math.min(stackSize, left))))
