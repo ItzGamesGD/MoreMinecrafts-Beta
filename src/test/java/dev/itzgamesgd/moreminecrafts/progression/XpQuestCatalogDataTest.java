@@ -325,10 +325,11 @@ final class XpQuestCatalogDataTest {
         List<String> broken = problems(quests);
         assertTrue(broken.stream().anyMatch(p -> p.contains("reward")) && broken.stream().anyMatch(p -> p.contains("budget")));
 
+        // No VERIFY quest is left in the catalog, so the check marks a registered quest VERIFY to prove the rule.
         quests = new ArrayList<>(CATALOG.quests());
-        int verify = indexOf(quests, "VERIFY");
+        int verify = indexOf(quests, "NOW");
         q = quests.get(verify);
-        quests.set(verify, copy(q, q.rewardRawXp(), true, q.parents(), q.chapter()));
+        quests.set(verify, withStatus(q, "VERIFY", true));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("registered while VERIFY")));
 
         quests = new ArrayList<>(CATALOG.quests());
@@ -362,6 +363,10 @@ final class XpQuestCatalogDataTest {
                                                 List<String> parents, String chapter) {
         return new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), q.status(), reward, q.target(), q.tracker(),
                 registered, chapter, q.branch(), q.layer(), parents, q.itemRewards());
+    }
+    private static XpQuestCatalogData.Spec withStatus(XpQuestCatalogData.Spec q, String status, boolean registered) {
+        return new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), status, q.rewardRawXp(), q.target(), q.tracker(),
+                registered, q.chapter(), q.branch(), q.layer(), q.parents(), q.itemRewards());
     }
     private static XpQuestCatalogData.Spec withId(XpQuestCatalogData.Spec q, String id) {
         return new XpQuestCatalogData.Spec(id, q.tab(), q.tier(), q.status(), q.rewardRawXp(), q.target(), q.tracker(),
@@ -409,7 +414,8 @@ final class XpQuestCatalogDataTest {
             "xpq.frm.harvest_1000", "xpq.frm.harvest_5000", "xpq.boss.monument_clear", "xpq.boss.monuments_3",
             "xpq.boss.monument_10min", "xpq.exp.sail_20k", "xpq.boss.arena_enter", "xpq.boss.arena_round_1",
             "xpq.boss.arena_round_3", "xpq.boss.arena_round_5", "xpq.boss.arena_vault", "xpq.boss.arena_no_down",
-            "xpq.boss.arena_30min", "xpq.boss.arena_solo", "xpq.boss.arena_3_runs", "xpq.boss.immortal_gladiator");
+            "xpq.boss.arena_30min", "xpq.boss.arena_solo", "xpq.boss.arena_3_runs", "xpq.boss.immortal_gladiator",
+            "xpq.grw.throwable_pickaxe");
     /** Chapter 1/2 connected v2 quests registered with a case in QuestChapterOneTwoTrackerGameTests (fishing and source-blocked quests excluded). */
     static final java.util.Set<String> V2_CH12_REGISTERED = java.util.Set.of(
             "xpq.eqp.custom_enchant", "xpq.eqp.enhance_5", "xpq.min.amethyst_spyglass", "xpq.grw.first_research", "xpq.grw.knowledge_10",

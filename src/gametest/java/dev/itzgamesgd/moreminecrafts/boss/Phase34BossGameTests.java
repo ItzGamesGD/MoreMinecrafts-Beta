@@ -106,6 +106,34 @@ public final class Phase34BossGameTests {
         });
     }
 
+    @GameTest(maxTicks = 80)
+    public void ferrymanSoulWaveRingSpreadsThenContractsAndHitsGroundTargets(GameTestHelper ctx) {
+        // Owner 2026-12-14: sixth skill. Radii, timings and damage are test values and are not asserted.
+        ctx.assertTrue(SoulLanternFerryman.SKILLS.size() == 6 && SoulLanternFerryman.SKILLS.contains("skill_soul_wave_ring"), "six skills incl. the soul wave ring");
+        int omen = SoulLanternFerryman.Tuning.WAVE_OMEN_TICKS, spread = SoulLanternFerryman.Tuning.WAVE_SPREAD_TICKS;
+        int hold = SoulLanternFerryman.Tuning.WAVE_HOLD_TICKS, contract = SoulLanternFerryman.Tuning.WAVE_CONTRACT_TICKS;
+        double max = SoulLanternFerryman.Tuning.WAVE_MAX_RADIUS;
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(omen - 1) < 0, "no ring during the omen");
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(omen) < SoulLanternFerryman.waveRadius(omen + spread / 2), "the ring spreads outward");
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(omen + spread) == max, "the ring reaches the edge");
+        int contracting = omen + spread + hold;
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract / 2) < SoulLanternFerryman.waveRadius(contracting), "the ring contracts inward");
+        ctx.assertTrue(SoulLanternFerryman.waveRadius(contracting + contract - 1) < 1.0, "the ring closes on the centre");
+        for (int x = 0; x < 8; x++)
+            for (int z = 0; z < 8; z++) ctx.setBlock(new BlockPos(x, 0, z), Blocks.STONE); // one shared floor
+        SoulLanternFerryman boss = ctx.spawn(BoneMobs.SOUL_LANTERN_FERRYMAN, new BlockPos(2, 1, 2));
+        boss.setScripted(true);
+        Mob victim = ctx.spawn(EntityTypes.COW, new BlockPos(5, 1, 2)); // does not burn in daylight
+        victim.setNoAi(true);
+        ctx.runAfterDelay(2, () -> ctx.assertTrue(boss.forceSkill("skill_soul_wave_ring", victim.position()), "the soul wave ring must start"));
+        ctx.runAfterDelay(2 + omen + spread, () -> {
+            ctx.assertTrue(victim.getLastHurtByMob() == boss, "a target standing on the floor in the ring's path is hit (victim "
+                    + victim.position() + " health " + victim.getHealth() + "/" + victim.getMaxHealth() + ", boss " + boss.position()
+                    + " skill '" + boss.currentSkillName() + "')");
+            ctx.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 30)
     public void ferrymanTakesMoreDamageFromFire(GameTestHelper ctx) {
         ServerLevel level = ctx.getLevel();
@@ -133,7 +161,7 @@ public final class Phase34BossGameTests {
         ctx.runAfterDelay(20, () -> {
             ctx.assertTrue(dragon.isAlive(), "dragon survives in water");
             ctx.assertTrue(dragon.submerged() && dragon.isNoGravity(), "free-swimming: no gravity while submerged");
-            ctx.assertTrue(dragon.skillNames().isEmpty(), "skills are deferred by the owner");
+            ctx.assertTrue(dragon.skillNames().equals(PrismarineSeaDragon.SKILLS), "the five owner-confirmed skills (2026-12-14) are registered");
             ctx.succeed();
         });
     }
@@ -141,6 +169,7 @@ public final class Phase34BossGameTests {
     @GameTest
     public void temporaryRiftRewardItemsAreRegistered(GameTestHelper ctx) {
         ctx.assertTrue(ModItems.RIFT_CORE != null && ModItems.VOID_RIFT_GAUNTLET != null, "temporary reward items exist");
+        ctx.assertTrue(ModItems.RIFT_EYE != null && new net.minecraft.world.item.ItemStack(ModItems.RIFT_EYE).getMaxStackSize() == 64, "rift eye catalyst exists and stacks");
         ctx.assertTrue(new net.minecraft.world.item.ItemStack(ModItems.VOID_RIFT_GAUNTLET).getMaxStackSize() == 1, "gauntlet does not stack");
         ctx.succeed();
     }

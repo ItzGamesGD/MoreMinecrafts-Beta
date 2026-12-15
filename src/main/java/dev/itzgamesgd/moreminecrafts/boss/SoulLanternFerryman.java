@@ -44,15 +44,17 @@ import net.minecraft.world.phys.Vec3;
  *       radius and speed and alternating spin, then vanish; after a 0.1-0.2 s floor warning, vertical lasers rain;</li>
  *   <li>omen circle under the target: if still inside when it completes, the target's position is locked and a heavy
  *       compressed soul core falls from the sky;</li>
- *   <li>soul scythe: close staff slash with a short weakening.</li>
+ *   <li>soul scythe: close staff slash with a short weakening;</li>
+ *   <li>contracting soul wave ring (owner 2026-12-14): a low soul ring spreads from the centre to the edge, then
+ *       contracts back inward; dodge it by jumping over it or dashing through it.</li>
  * </ol>
  * Weak to fire. Visual effects are test-only placeholder particle shapes (owner 2026-12-09). Boss stats inherit Deep
  * Sea Poseidon's (owner 2026-12-09); PROVISIONAL values have no counterpart and are test values.
  */
 public final class SoulLanternFerryman extends BoneBoss {
     public static final List<String> SKILLS = List.of("attack_soul_scythe", "skill_skull_volley", "skill_minion_summon",
-            "skill_spiral_lasers", "skill_soul_core");
-    private static final int SCYTHE = 1, SKULLS = 2, MINIONS = 3, SPIRAL = 4, CORE = 5;
+            "skill_spiral_lasers", "skill_soul_core", "skill_soul_wave_ring");
+    private static final int SCYTHE = 1, SKULLS = 2, MINIONS = 3, SPIRAL = 4, CORE = 5, WAVE = 6;
 
     public static final class Tuning {
         private Tuning() {}
@@ -77,6 +79,12 @@ public final class SoulLanternFerryman extends BoneBoss {
         public static final double KEEP_DISTANCE = 7.0;
         public static final double HOVER = 0.6;
         public static final int COOLDOWN_MIN = 200, COOLDOWN_SPREAD = 80;
+        // Contracting soul wave ring (owner 2026-12-14 approved the skill; every number below is a test value).
+        public static final double WAVE_MAX_RADIUS = 9.0;
+        public static final int WAVE_OMEN_TICKS = 12, WAVE_SPREAD_TICKS = 30, WAVE_HOLD_TICKS = 6, WAVE_CONTRACT_TICKS = 30;
+        public static final double WAVE_BAND = 0.7;         // half width of the ring band
+        public static final double WAVE_HEIGHT = 0.9;       // feet higher than this above the floor clear the ring (jump)
+        public static final float WAVE_DAMAGE = 6.0F;
     }
 
     private static final ParticleOptions CYAN = new DustParticleOptions(0x30E8D8, 1.3F);
@@ -90,6 +98,8 @@ public final class SoulLanternFerryman extends BoneBoss {
     private LivingEntity coreTarget;
     private Vec3 coreCentre, lockPos;
     private float spin;
+    private Vec3 waveCentre;
+    private final java.util.Set<UUID> waveHit = new java.util.HashSet<>();
 
     public SoulLanternFerryman(EntityType<? extends SoulLanternFerryman> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE);
@@ -175,6 +185,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         if (dist <= 3.5) begin(SCYTHE, target.position());
         else if (ready(CORE) && sees && dist <= 18 && random.nextInt(6) == 0) begin(CORE, target.position());
         else if (ready(SPIRAL) && dist <= 9 && random.nextInt(5) == 0) begin(SPIRAL, target.position());
+        else if (ready(WAVE) && dist <= Tuning.WAVE_MAX_RADIUS && random.nextInt(5) == 0) begin(WAVE, target.position());
         else if (ready(SKULLS) && sees && random.nextInt(5) == 0) begin(SKULLS, target.position());
         else if (ready(MINIONS) && minions.size() < Tuning.MAX_MINIONS && random.nextInt(8) == 0) begin(MINIONS, target.position());
     }
@@ -191,13 +202,14 @@ public final class SoulLanternFerryman extends BoneBoss {
             case MINIONS -> 40;
             case SPIRAL -> Tuning.RINGS * Tuning.RING_INTERVAL + 8 + Tuning.LASER_COUNT * 4 + 10;
             case CORE -> Tuning.CORE_OMEN_TICKS + Tuning.CORE_LOCK_TICKS + 6;
+            case WAVE -> Tuning.WAVE_OMEN_TICKS + Tuning.WAVE_SPREAD_TICKS + Tuning.WAVE_HOLD_TICKS + Tuning.WAVE_CONTRACT_TICKS + 4;
             default -> 1;
         };
     }
 
     @Override
     protected boolean tracksTarget(int id, int tick) {
-        return id == SCYTHE ? tick < 10 : id != SPIRAL;
+        return id == SCYTHE ? tick < 10 : id != SPIRAL && id != WAVE;
     }
 
     @Override
@@ -207,6 +219,10 @@ public final class SoulLanternFerryman extends BoneBoss {
             coreTarget = getTarget();
             coreCentre = coreTarget != null ? coreTarget.position() : toward;
             lockPos = null;
+        }
+        if (id == WAVE) {
+            waveCentre = null;
+            waveHit.clear();
         }
     }
 
@@ -228,6 +244,7 @@ public final class SoulLanternFerryman extends BoneBoss {
             case MINIONS -> minionTick(level, tick);
             case SPIRAL -> spiralTick(level, tick);
             case CORE -> coreTick(level, tick);
+            case WAVE -> waveTick(level, tick);
             default -> { }
         }
     }
@@ -337,6 +354,43 @@ public final class SoulLanternFerryman extends BoneBoss {
                 p = c.add(Math.cos(a) * r, 0, Math.sin(a) * r);
             }
             lasers.add(new double[]{p.x, groundY(level, p.add(0, 1.0, 0)), p.z, tickCount + Tuning.LASER_WARNING});
+        }
+    }
+
+    /** Current radius of the soul wave ring at {@code tick}, or -1 while it is not out (omen and after). */
+    public static double waveRadius(int tick) {
+        int t = tick - Tuning.WAVE_OMEN_TICKS;
+        if (t < 0) return -1;
+        if (t < Tuning.WAVE_SPREAD_TICKS) return Tuning.WAVE_MAX_RADIUS * (t + 1) / Tuning.WAVE_SPREAD_TICKS;
+        t -= Tuning.WAVE_SPREAD_TICKS;
+        if (t < Tuning.WAVE_HOLD_TICKS) return Tuning.WAVE_MAX_RADIUS;
+        t -= Tuning.WAVE_HOLD_TICKS;
+        if (t < Tuning.WAVE_CONTRACT_TICKS) return Tuning.WAVE_MAX_RADIUS * (Tuning.WAVE_CONTRACT_TICKS - t - 1) / Tuning.WAVE_CONTRACT_TICKS;
+        return -1;
+    }
+
+    private void waveTick(ServerLevel level, int tick) {
+        if (tick == 0 || waveCentre == null) waveCentre = new Vec3(getX(), groundY(level, position()), getZ());
+        Vec3 c = waveCentre;
+        if (tick < Tuning.WAVE_OMEN_TICKS) {
+            if (tick % 3 == 0) ring(level, c, 1.0, CYAN);
+            if (tick == 0) playSound(SoundEvents.BEACON_DEACTIVATE, 1.5F, 0.6F);
+            return;
+        }
+        // One hit per entity while spreading, and again while contracting.
+        if (tick == Tuning.WAVE_OMEN_TICKS + Tuning.WAVE_SPREAD_TICKS) waveHit.clear();
+        if (tick == Tuning.WAVE_OMEN_TICKS || tick == Tuning.WAVE_OMEN_TICKS + Tuning.WAVE_SPREAD_TICKS + Tuning.WAVE_HOLD_TICKS)
+            playSound(SoundEvents.WARDEN_SONIC_CHARGE, 1.2F, 1.6F);
+        double r = waveRadius(tick);
+        if (r <= 0) return;
+        ring(level, c, r, CYAN);
+        if (tick % 2 == 0) ring(level, c.add(0, 0.35, 0), r, CYAN_SMALL);
+        for (LivingEntity e : within(level, c, r + Tuning.WAVE_BAND + 1.0)) {
+            if (!hittable(e) || e instanceof FerrymanSkull || minions.contains(e.getUUID())) continue;
+            double d = e.position().subtract(c).multiply(1, 0, 1).length();
+            if (Math.abs(d - r) > Tuning.WAVE_BAND || e.getY() - c.y > Tuning.WAVE_HEIGHT) continue;
+            // Recorded only when the hit lands, so a target still in hurt-invulnerability is tried again while in the band.
+            if (!waveHit.contains(e.getUUID()) && e.hurtServer(level, damageSources().mobAttack(this), Tuning.WAVE_DAMAGE)) waveHit.add(e.getUUID());
         }
     }
 

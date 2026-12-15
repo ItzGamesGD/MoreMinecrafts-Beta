@@ -1,13 +1,10 @@
 package dev.itzgamesgd.moreminecrafts.progression;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
@@ -97,31 +94,31 @@ public final class ResearchPurchaseService {
     }
 
     private static Map<String, Integer> materialTotals(ServerPlayer player) {
-        Map<String, Integer> totals = new HashMap<>();
         var inventory = player.getInventory();
-        for (int slot = 0; slot < PLAYER_STORAGE_SLOTS; slot++) {
-            ItemStack stack = inventory.getItem(slot);
-            if (!stack.isEmpty()) totals.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
-                    stack.getCount(), Integer::sum);
-        }
-        return totals;
+        List<ItemStack> stacks = new ArrayList<>(PLAYER_STORAGE_SLOTS);
+        for (int slot = 0; slot < PLAYER_STORAGE_SLOTS; slot++) stacks.add(inventory.getItem(slot));
+        return ResearchMaterials.totals(stacks);
     }
 
+    /** Takes each material from the first matching storage slots; a tag material takes any item in the tag. */
     private static List<Debit> planDebits(ServerPlayer player, List<ResearchDefinition.MaterialCost> materials) {
-        Map<String, Integer> remaining = new HashMap<>();
+        Map<String, Integer> remaining = new java.util.LinkedHashMap<>();
         for (var material : materials) remaining.merge(material.itemId(), material.count(), Integer::sum);
         List<Debit> result = new ArrayList<>();
         var inventory = player.getInventory();
         for (int slot = 0; slot < PLAYER_STORAGE_SLOTS; slot++) {
             ItemStack stack = inventory.getItem(slot);
             if (stack.isEmpty()) continue;
-            String itemId = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-            int need = remaining.getOrDefault(itemId, 0);
-            if (need <= 0) continue;
-            int take = Math.min(need, stack.getCount());
-            result.add(new Debit(slot, take));
-            if (take == need) remaining.remove(itemId);
-            else remaining.put(itemId, need - take);
+            int left = stack.getCount();
+            for (var it = remaining.entrySet().iterator(); it.hasNext() && left > 0; ) {
+                var need = it.next();
+                if (!ResearchMaterials.matches(need.getKey(), stack)) continue;
+                int take = Math.min(need.getValue(), left);
+                result.add(new Debit(slot, take));
+                left -= take;
+                if (take == need.getValue()) it.remove();
+                else need.setValue(need.getValue() - take);
+            }
         }
         return remaining.isEmpty() ? result : null;
     }
