@@ -18,20 +18,28 @@ Any agent whose task touches one of these items must say so in its report immedi
 |---|---|
 | `rift_core`, `void_rift_gauntlet` (Rift-Weaver rewards) | Temporary registration. No recipe, drop or use; placeholder vanilla textures. |
 | `우는 흑요석 파편`, `차원 직조의 부적` | Fully excluded. Do not add. |
+| `균열의 눈` (`rift_eye`) recipe — **tell the owner when `공허의 별조각` gets a source** | Owner 2026-12-14: temporary recipe uses 2 end rods in place of 2 `공허의 별조각` (no source yet; it waits on End structures ST-07/ST-08). Shapeless: ender eye 1 + crying obsidian 4 + end rod 2 + amethyst shard 2. When `void_star_shard` becomes obtainable, report it to the owner and switch the end rods back to `공허의 별조각` (the adopted recipe). Placeholder ender-eye texture; the ritual is implemented (see the next row). |
 | Rift-Weaver, Ferryman, sea dragon stats | Inherited from Deep Sea Poseidon until the equipment system is settled. Values without a Poseidon counterpart are test values. |
 | Ferryman visual effects | Test-only placeholder shapes; final VFX to be made with a modelling AI tool. |
-| Rift-Weaver arena and ritual | Pre-placed dormant boss, Ender Dragon style; new grand arena delegated to another session. |
-| Ferryman arena, entrance scene, summon | Under re-brainstorm (final-boss tier). |
-| Sea dragon skills, summon, drops | Under brainstorm. Natural spawn (16-chunk cap) and per-segment hitboxes are follow-up work, not implemented. |
-| Deep Sea Poseidon | Locked; do not remove. `포세이돈의 창` deferred. |
-| Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Under brainstorm. |
+| Rift-Weaver arena and ritual | Owner 2026-12-14: End main island 1:1 reuse (after Ender Dragon), 4-catalyst summon ritual closing return portal (catalyst adopted: four `균열의 눈` (`rift_eye`), see the design document), planetary Block Display rings + lasers + tick surface replacement (island & pillars), restored on kill. Owner 2026-12-14: all four eyes needed, all used up, no refund on a lost fight. Implemented 2026-12-14 (`RiftWeaverRitual`); timings, sizes and the remake palette are provisional (design document "추가 3"). Live validation pending. |
+| Ferryman arena, entrance scene, summon | Owner 2026-12-14: 6th skill (`수축하는 영혼 파동 고리`) approved and implemented 2026-12-14 as `skill_soul_wave_ring` (radius 9, 12/30/6/30-tick omen/spread/hold/contract, 6 damage: all test values); Bastion-or-larger Nether dungeon with bottom arena approved in direction (awaiting owner reference for layout/entrance/summon). Owner 2026-12-15: **do not aim at an arena**; make a **new Nether structure** for the wide, still-empty lava-lake spaces, built around rewards worth the large space. How the Ferryman fits into it is not decided yet. |
+| Sea dragon skills, summon, drops | Owner 2026-12-14: 5 skills approved; natural spawn (16-chunk cap) discarded; ritual-only at deep-ocean thermal altar reusing `poseidon_summon_conch`. Owner 2026-12-14 (later): the conch takes over for the sea dragon now; the altar's form and world placement are still being designed. Owner: the sea dragon is summoned **only in the sea**, before and after the altar exists. Implemented: the conch summons the sea dragon 8 blocks ahead, refused while one is alive and refused unless that point is water in an ocean biome. The drop list must include the `포세이돈의 창` signature material (owner 2026-12-13, reconfirmed 2026-12-14). Skills implemented 2026-12-14 (ported from PR #371 commit 50f1a22: vent bubble pillars, high-pressure breath, splitting current orb, predator lunge bite, abyssal pressure roar; chosen only under water; bite 11 and pillar 8 inherit Poseidon, other numbers provisional; visuals through `VfxCues` DRAGON_* placeholders). Per-segment hitboxes: owner 2026-12-15 **every segment takes the same damage**; implemented 2026-12-15 (`SeaDragonBody`, `SeaDragonSegment`: 8 never-saved invisible 1-block hitboxes laid along the resting coil or the swum path like the renderer, each hit passed to the dragon unchanged; size and count provisional, live validation pending). Drops pending. |
+| Deep Sea Poseidon | Locked; do not remove. No summon path while locked (its conch now summons the sea dragon). `포세이돈의 창` (T3) no longer waits for it: owner 2026-12-13 fixed the sea dragon (`hydrothermal_prismarine_sea_dragon`) as its signature-material boss (reconfirmed 2026-12-14). Material name, quantity and drop rate are not decided. |
+| Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Owner 2026-12-14: Automaton 3rd skill (`잠수벨 과압 밸브 방출`) and `tidal_relic_core` 100% + sea loot direction approved; harpooner adds attack motions only (no skills), existing loot kept. Implemented 2026-12-14 with temporary test values: valve 7 damage / 4.5 radius / 260-tick cooldown, 40-tick shared skill gap; loot `enhancement_stone` 1-2 every kill, trident 10%. Enchanted book: owner 2026-12-14 (later) fixed it at **30% as an elite kill reward**, dropped in code outside the loot table so the T1 loot-book supply filter does not apply. Owner then chose a **Book Option book** instead of a sea enchantment (sea enchantments are not Book Options and cannot be used in the anvil): any of the 15 Book Options with equal chance, random level weighted 2^(max−level) so lower levels are commoner (distribution delegated to the agent, details in the design document). |
 | Korean names of Rift-Weaver and Ferryman | Missing (English text in ko_kr). |
 | Boss bestiary | Created (owner 2026-12-09): 10 bosses leave the ordinary bestiary (66 -> 59 types). Boss quests and XP rewards are not defined yet; only the `boss` tracker key exists. Sky Wyvern stays ordinary; Warden is not listed. |
-| `타나토스의 철퇴` (T3) | Preparation started in another session; the rule "do not hard-lock T3/T4 recipes around boss drops" still applies. |
+| `타나토스의 철퇴` (T3) | Design approved 2026-12-13 ([T3 design](design/T3_WEAPONS_DESIGN_2026-12-13.md)); not implemented. Per T3 Structure Option 2 the old rule "do not hard-lock T3 recipes around boss drops" no longer applies to T3 (T4 stays deferred) — owner 2026-12-14 confirmed this T3-wide scope. Signature-material boss is `soul_lantern_ferryman` (owner 2026-12-13, kept); it drops the required material at **100%** (owner 2026-12-14). Material name and quantity are not decided. |
 
 ## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
 
 Phase 1–2 mob decisions and deferrals are recorded in [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md). The 2026-12-09 owner decisions are: the Frozen-Mermaid Sea Dragon (프리즈머린 해룡) is a boss that replaces `심해의 해신`; the Abyssal Diving-Bell Automaton's third skill is deferred and will be proposed again before a decision. Later 2026-12-09 decisions (Phase 3/4 boss implementation, sea dragon swimming, remaining-item decisions) are recorded in the same document; temporary and deferred items are listed in the section above.
+
+## T3 Special weapons design — 2026-12-13 (OWNER APPROVED, DESIGN ONLY)
+
+> **CURRENT AUTHORITY for T3 Special 7 weapons design.** Read [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md). This section is **design authority**, not implementation, numeric balance freeze, or live-test acceptance.
+
+- Covers all seven LOCKED T3 Special weapons: Thanatos Mace, Poseidon Spear, Flame Axe, Thunder God's Axe, Holy Sword Solaris, Moonlit Afterglow, and Frozen Sword (including Frozen Sword's future T4 promotion brainstorming directions).
+- Adopts `left-click passive + right-click + F-key` (plus `Shift+Jump` on Moonlit Afterglow) input structure for T3 weapons only (T4 weapons keep their own locked controls, e.g. 천궁 left-click mode cycle and right-click draw/fire), and **Structure Option 2** (boss signature material crafting dependency with balanced boss difficulty) as an owner-approved exception for T3. Multiplayer player-count scaling bonuses remain prohibited.
 
 ## Latest T2 material, recipe, and acquisition authority — 2026-10-27 (OWNER APPROVED, DESIGN ONLY)
 
@@ -325,9 +333,10 @@ Avoid turning this into a full combinatorial catalyst matrix. Resolve during the
 
 ### Boss and higher-tier dependency order
 
-**Boss -> T3/T4 reward dependency — DEFERRED**
+**Boss -> T3/T4 reward dependency — T3 EXCEPTION APPROVED (2026-12-13); T4 DEFERRED**
 
-Do not hard-lock T3/T4 recipes around undefined boss drops.
+- **T3:** By owner decision (2026-12-13), T3 adopts **Structure Option 2** (boss signature material crafting dependency, with boss difficulty balanced for T2 progression) as recorded in [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md). Owner 2026-12-14 confirmed the T3-wide scope.
+- **T4:** Do not hard-lock T4 recipes around undefined boss drops.
 
 Preferred order for later design:
 

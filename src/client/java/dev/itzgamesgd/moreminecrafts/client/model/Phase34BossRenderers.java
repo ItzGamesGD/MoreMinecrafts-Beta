@@ -55,6 +55,8 @@ public final class Phase34BossRenderers {
         EntityRendererRegistry.register(BoneMobs.SOUL_LANTERN_FERRYMAN, ctx -> new Procedural<>(ctx,
                 "soul_lantern_ferryman", 1.0F, 0.7F, List.of(), Phase34BossRenderers::animateFerryman));
         EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, ctx -> new SkullRenderer<FerrymanSkull>(ctx, "soul_lantern_ferryman", 6.0F));
+        EntityRendererRegistry.register(BoneMobs.RIFT_ARENA_DISPLAY, ctx -> new net.minecraft.client.renderer.entity.DisplayRenderer.ItemDisplayRenderer(ctx) {});
+        EntityRendererRegistry.register(BoneMobs.SEA_DRAGON_SEGMENT, net.minecraft.client.renderer.entity.NoopRenderer::new);
         EntityRendererRegistry.register(BoneMobs.SEA_DRAGON_ORB, ctx -> new SkullRenderer<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb>(ctx, "hydrothermal_prismarine_sea_dragon", 16.0F));
         EntityRendererRegistry.register(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, ctx -> new Procedural<>(ctx,
                 "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, List.of(), new DragonBody()));
@@ -92,7 +94,7 @@ public final class Phase34BossRenderers {
             case 2 -> root.xRot -= Math.min(0.18F, s.poseTicks * 0.02F);                                    // lean back, circle behind
             case 4 -> root.yRot += s.poseTicks * 0.05F;                                                     // slow turn while casting
             case 5 -> root.xRot += Math.min(0.15F, s.poseTicks * 0.01F);                                    // omen: lean in
-            case 6 -> root.xRot -= (float) Math.sin(Math.min(1.0F, s.poseTicks / 40.0F) * Math.PI) * 0.16F;   // wave ring: rear back, release
+            case 6 -> root.xRot -= Math.min(0.12F, s.poseTicks * 0.015F);                                   // soul wave: rise back, staff up
             default -> { }
         }
     }

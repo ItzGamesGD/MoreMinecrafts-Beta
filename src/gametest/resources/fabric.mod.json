@@ -29,6 +29,8 @@
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSkillGameTests",
+      "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegmentGameTests",
+      "dev.itzgamesgd.moreminecrafts.boss.RiftWeaverRitualGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.elite.EliteSkillGameTests",
       "dev.itzgamesgd.moreminecrafts.worldgen.BlockChangeCostGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
@@ -50,6 +52,7 @@
       "dev.itzgamesgd.moreminecrafts.progression.KnowledgeAnimalFeedGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestProgressGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.CustomMobGameTests",
+      "dev.itzgamesgd.moreminecrafts.mob.SeaEliteGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyNormalMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyMobSpawnGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianGameTests",

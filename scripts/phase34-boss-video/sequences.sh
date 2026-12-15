@@ -147,7 +147,7 @@ rcon 'fill -21 63 -21 21 77 21 minecraft:air'
 
 # ---------------------------------------------------------------- Elite follow-ups (owner 2026-12-14)
 # The elites run their scripted actions through /mmelite act; both mobs and the cow they hit have no AI so only the forced
-# action plays. Automaton: 3rd skill (pressure valve release, id 5). Harpooner: new melee motions (thrust id 3, sweep id 4).
+# action plays. Automaton: 3rd skill (pressure valve release, id 5). Harpooner: new melee motions (thrust id 2, sweep id 3).
 elite() { # elite <type> id <cow-x>
   rcon "summon moreminecrafts:$1 0.5 64 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[-90f,0f],Tags:[\"elite_seq\"]}" \
        "summon minecraft:cow $3 64 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"elite_victim\"]}"
@@ -159,10 +159,10 @@ elite abyssal_diving_bell_automaton 5 3.5
 cam 0.5 66.5 -7.5 1.5 65 0.5; sleep 1
 act automaton 5; record elite-automaton-pressure-valve-release 3.5
 clear_scene
-elite coral_crested_harpooner 3 2.2
+elite coral_crested_harpooner 2 2.2
 cam 0.5 65.5 -5.0 1.2 64.8 0.5; sleep 1
-act harpooner 3; record elite-harpooner-thrust 2.5
-act harpooner 4; record elite-harpooner-sweep 2.5
+act harpooner 2; record elite-harpooner-thrust 2.5
+act harpooner 3; record elite-harpooner-sweep 2.5
 clear_scene
 mark SEQUENCES_DONE
 

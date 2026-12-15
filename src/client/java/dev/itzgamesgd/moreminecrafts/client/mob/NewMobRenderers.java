@@ -5,7 +5,7 @@ import net.minecraft.client.model.geom.ModelPart;
 
 /**
  * Registers renderers and procedural animation for the custom-geometry mob roster: a walk cycle, idle sway and one
- * pose per scripted action (1-2 basic attacks, 3-5 skills). Poses are driven by the synced action id and progress,
+ * pose per scripted action (basic attacks and skills by synced action id). Poses are driven by the synced action id and progress,
  * with the hit moment matching the server script's hit tick.
  */
 public final class NewMobRenderers {
@@ -194,7 +194,19 @@ public final class NewMobRenderers {
             float p = s.progress;
             switch (s.action) {
                 case 1 -> { float aim = hold(p, 0.05F, 0.2F, 0.9F); armR.xRot = -1.45F * aim + 0.25F * seg(p, 0.27F, 0.32F) * (1F - seg(p, 0.32F, 0.5F)); armL.xRot = -1.35F * aim; }
-                case 2 -> { armR.xRot = chop(p, -2.0F, 0.3F, 0.5F); }
+                case 2 -> {
+                    // Forward thrust: pull the harpoon back, then drive it straight forward at the hit tick (8/16).
+                    armR.xRot = p < 0.5F ? lerp(0F, 0.6F, ease(seg(p, 0F, 0.45F))) : lerp(0.6F, -1.6F, ease(seg(p, 0.5F, 0.6F))) * (1F - seg(p, 0.75F, 1F));
+                    armL.xRot = -0.9F * hold(p, 0.1F, 0.45F, 0.8F);
+                    body.xRot = 0.2F * hold(p, 0.45F, 0.6F, 0.8F);
+                }
+                case 3 -> {
+                    // Horizontal sweep: wind to one side, swing across at the hit tick (10/18).
+                    float sw = hold(p, 0.05F, 0.3F, 0.85F);
+                    armR.xRot = -1.3F * sw;
+                    armR.zRot = 0.4F * sw;
+                    body.yRot = lerp(-0.8F, 0.8F, ease(seg(p, 0.45F, 0.65F))) * sw;
+                }
                 default -> { }
             }
         });
@@ -254,6 +266,16 @@ public final class NewMobRenderers {
                 case 4 -> {
                     ModelPart auto = m.bone("Automaton");
                     if (auto != null) auto.xRot = 0.25F * hold(p, 0.2F, 0.38F, 0.85F);
+                }
+                case 5 -> {
+                    // Pressure valve release: shudder while pressure builds (telegraph), arms thrown wide at the burst (20/36).
+                    ModelPart auto = m.bone("Automaton");
+                    float build = hold(p, 0.05F, 0.5F, 0.56F);
+                    float burst = hold(p, 0.54F, 0.6F, 0.85F);
+                    if (auto != null) auto.zRot = (float) Math.sin(p * 40F * PI) * 0.04F * build;
+                    if (auto != null) auto.xRot = 0.12F * build - 0.1F * burst;
+                    if (armR != null) { armR.xRot = -0.4F * build; armR.zRot = 1.1F * burst; }
+                    if (armL != null) { armL.xRot = -0.4F * build; armL.zRot = -1.1F * burst; }
                 }
                 default -> { }
             }

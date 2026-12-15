@@ -69,16 +69,25 @@ public final class ModItems {
     // Temporary Rift-Weaver reward items (owner 2026-12-09: provisional reward plan, temporary registration).
     // No recipe, drop or use yet; placeholder vanilla textures.
     public static final Item RIFT_CORE = material("rift_core");
+    // Owner 2026-12-14: Rift-Weaver summon catalyst (four are placed on the return portal's sides). Placeholder vanilla
+    // texture; the ritual is RiftWeaverRitual. Recipe uses end rods in place of void_star_shard for now.
+    public static final Item RIFT_EYE = register("rift_eye", key ->
+            new dev.itzgamesgd.moreminecrafts.boss.RiftEyeItem(new Item.Properties().setId(key)));
     public static final Item VOID_RIFT_GAUNTLET = register("void_rift_gauntlet", key -> new Item(new Item.Properties().setId(key).stacksTo(1)));
     public static final Item SHIMMERING_SOUL_GLASS = material("shimmering_soul_glass");
     public static final Item FORGEMASTER_SUMMON_EMBER = register("forgemaster_summon_ember", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
                     dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterEntities.PIGLIN_FORGEMASTER,
                     new Item.Properties().setId(key)));
-    // Owner 2026-12-14: the sea dragon inherits this conch (Deep Sea Poseidon stays registered but locked).
+    // Owner 2026-12-14: the conch is temporarily taken over by the sea dragon (Deep Sea Poseidon stays registered but
+    // locked). The deep-ocean thermal altar's form and world placement are still being designed, so until then the
+    // conch keeps its existing use rules (8 blocks ahead, refused while one is alive), but only in the ocean (owner
+    // 2026-12-14: the sea dragon is summoned only in the sea, before and after the altar exists).
     public static final Item POSEIDON_SUMMON_CONCH = register("poseidon_summon_conch", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
                     dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON,
+                    dev.itzgamesgd.moreminecrafts.boss.BossSummonItem.OCEAN_ONLY,
+                    "The sea dragon can only be summoned in the ocean.",
                     new Item.Properties().setId(key)));
     private static final ResourceKey<Item> FOUNDATION_PROBE_KEY =
             ResourceKey.create(Registries.ITEM, ModIds.id("foundation_probe"));

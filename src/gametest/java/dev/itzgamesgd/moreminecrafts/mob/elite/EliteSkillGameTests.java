@@ -41,15 +41,15 @@ public final class EliteSkillGameTests {
     @GameTest(maxTicks = 60)
     public void harpoonerHasMeleeMotionsButNoNewSkills(GameTestHelper ctx) {
         EliteDef def = EliteDefs.get("coral_crested_harpooner");
-        ctx.assertTrue(def.action(3) != null && !def.action(3).isSkill(), "harpoon thrust is a basic motion");
-        ctx.assertTrue(def.action(4) != null && !def.action(4).isSkill(), "harpoon sweep is a basic motion");
+        ctx.assertTrue(def.action(2) != null && !def.action(2).isSkill(), "harpoon thrust is a basic motion");
+        ctx.assertTrue(def.action(3) != null && !def.action(3).isSkill(), "harpoon sweep is a basic motion");
         for (EliteDef.Action a : def.actions()) ctx.assertTrue(!a.isSkill(), "no skills were added: " + a.name());
         EliteMob harpooner = ctx.spawn(NewMobEntities.CORAL_CRESTED_HARPOONER, new BlockPos(3, 1, 3));
         harpooner.setNoAi(true);
         Mob cow = ctx.spawn(EntityTypes.COW, new BlockPos(5, 1, 3));
         cow.setNoAi(true);
         float hp0 = cow.getHealth();
-        ctx.runAfterDelay(2, () -> ctx.assertTrue(harpooner.start(3, false), "the thrust can start"));
+        ctx.runAfterDelay(2, () -> ctx.assertTrue(harpooner.start(2, false), "the thrust can start"));
         ctx.runAfterDelay(30, () -> {
             ctx.assertTrue(cow.getHealth() < hp0, "the thrust hits a target in front: " + cow.getHealth());
             ctx.succeed();
