@@ -1,0 +1,42 @@
+name: ST-11 Nether Lava Candidates Capture
+# Design-round evidence only: places the five ST-11 candidate templates on Nether lava-sea sites in a test world and
+# captures every manifest view. Nothing here registers a structure in worldgen.
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: World seed
+        default: '1101'
+      only:
+        description: Comma-separated candidate ids (empty = all five)
+        default: ''
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software graphics
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Committed templates match the generator
+        run: python3 -I tools/st11-nether-lava/st11_candidates.py build --no-preview --check
+      - name: Capture candidates on Nether lava seas
+        env:
+          SEED: ${{ inputs.seed }}
+          ONLY: ${{ inputs.only }}
+        run: bash tools/st11-nether-lava/capture.sh "$SEED" "$ONLY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-candidate-captures
+          path: build/st11-nether-lava/captures/
+          if-no-files-found: error
+          retention-days: 30
