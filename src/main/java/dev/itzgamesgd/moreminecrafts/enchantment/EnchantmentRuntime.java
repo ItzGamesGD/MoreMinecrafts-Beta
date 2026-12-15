@@ -39,10 +39,15 @@ import net.minecraft.world.phys.Vec3;
 /** Server-authoritative effects that cannot be expressed by vanilla enchantment components. */
 public final class EnchantmentRuntime {
     private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, ModIds.id("vein_mining_ores"));
+    /** XP quest counters for blocks broken by the chain itself (Vein Mining and Lumberjack). */
+    public static final String VEIN_EXTRA_BLOCKS = "vein_extra_blocks";
+    public static final String LUMBERJACK_EXTRA_LOGS = "lumberjack_extra_logs";
     private static final ThreadLocal<MiningOperation> MINING = new ThreadLocal<>();
     private static final ThreadLocal<Integer> BREAK_DEPTH = ThreadLocal.withInitial(() -> 0);
     private static final ThreadLocal<BlockPos> ACTIVE_DROP = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> CHAIN_BREAK = ThreadLocal.withInitial(() -> false);
+    /** Set while a caller with its own block limit breaks blocks (the thrown pickaxe): Vein Mining and Lumberjack do not chain. */
+    private static final ThreadLocal<Boolean> NO_CHAIN = ThreadLocal.withInitial(() -> false);
     private static final ThreadLocal<Boolean> EXACT_DURABILITY = ThreadLocal.withInitial(() -> false);
     private static final Map<UUID, Integer> AIR_JUMPS = new HashMap<>();
     private static final Set<UUID> ELYTRA_LAUNCH_PENDING = new HashSet<>();
@@ -78,8 +83,8 @@ public final class EnchantmentRuntime {
         }
 
         if (MINING.get() != null) return true;
-        int vein = ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINING);
-        int lumber = ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK);
+        int vein = NO_CHAIN.get() ? 0 : ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINING);
+        int lumber = NO_CHAIN.get() ? 0 : ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK);
         boolean autoSmelt = ModEnchantments.level(level, tool, ModEnchantments.AUTO_SMELT) > 0
                 && ModEnchantments.level(level, tool, Enchantments.SILK_TOUCH) == 0;
         if (vein > 0 && state.is(ORES)) {
@@ -119,6 +124,9 @@ public final class EnchantmentRuntime {
                 CHAIN_BREAK.remove();
             }
             operation.tool().setDamageValue(operation.initialDamage());
+            // XP quest evidence: only the extra blocks the enchantment itself broke (never the origin block).
+            if (additional > 0) dev.itzgamesgd.moreminecrafts.progression.XpQuestTracking.addCounter(serverPlayer,
+                    operation.lumber() ? LUMBERJACK_EXTRA_LOGS : VEIN_EXTRA_BLOCKS, additional);
             int total = additional + 1;
             int unbreaking = ModEnchantments.level(level, operation.tool(), Enchantments.UNBREAKING);
             int option = dev.itzgamesgd.moreminecrafts.progression.T1Operations.option(operation.tool(), "unbreaking");
@@ -127,6 +135,20 @@ public final class EnchantmentRuntime {
             applyExactDurability(operation.tool(), cost, serverPlayer);
         }
         finishReplant(serverLevel, serverPlayer);
+    }
+
+    /**
+     * Runs a block break whose caller enforces its own block limit: Vein Mining and Lumberjack do not chain further,
+     * while Auto Smelt, Auto Replant and every vanilla enchantment apply as usual.
+     */
+    public static boolean breakWithoutChain(java.util.function.BooleanSupplier action) {
+        boolean previous = NO_CHAIN.get();
+        NO_CHAIN.set(true);
+        try {
+            return action.getAsBoolean();
+        } finally {
+            NO_CHAIN.set(previous);
+        }
     }
 
     /** Brackets the complete vanilla/Fabric destroy call so cancellation and exceptions cannot leak state. */

@@ -284,8 +284,9 @@ public final class QuestMonumentGameTests implements CustomTestMethodInvoker {
             hit(level, player, elder(level, c.inside()), 100_000F);
             ctx.assertTrue(cleared(player) == 3 && cleared(bystander) == 0,
                     "three genuinely different monuments are three");
-            ctx.assertTrue(QuestCatalog.byId("xpq.boss.monument_clear") == null && QuestCatalog.byId("xpq.boss.monuments_3") == null,
-                    "the VERIFY monument quests remain unregistered");
+            // Owner approval 2026-12-11: the monument quests moved from VERIFY to NOW behind this test.
+            ctx.assertTrue(QuestCatalog.byId("xpq.boss.monument_clear") != null && QuestCatalog.byId("xpq.boss.monuments_3") != null,
+                    "the monument quests are registered");
             ctx.succeed();
         }, a, b, c);
     }

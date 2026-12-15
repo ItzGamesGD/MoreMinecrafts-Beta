@@ -28,7 +28,15 @@ public final class ResearchMovementRuntime {
         BlockPos lastWallJump;
         boolean previousShift;
         int hangingTicks;
+        int climbMm;
     }
+
+    /** XP quest evidence counters (never revoked). */
+    static final String WALL_JUMPS = "wall_jumps";
+    static final String FALL_ROLLS = "fall_rolls";
+    static final String CLIMB_MM = "climb_mm";
+    /** Height climbed per climbing tick, in millimetres (1.5 blocks/second at 20 ticks/second). */
+    static final int CLIMB_MM_PER_TICK = (int) Math.round(ResearchMovementRules.climbVelocityPerTick() * 1000.0D);
 
     private ResearchMovementRuntime() {}
 
@@ -69,6 +77,7 @@ public final class ResearchMovementRuntime {
                     player.setDeltaMovement(velocity.x, ResearchMovementRules.climbVelocityPerTick(), velocity.z);
                     player.fallDistance = 0;
                     state.hangingTicks = 0;
+                    recordClimbTick(player);
                 }
             } else if (KnowledgeRuntime.researched(player, "climbing")
                     && player.horizontalCollision && shift && state.hangingTicks < HANG_TICKS) {
@@ -117,6 +126,7 @@ public final class ResearchMovementRuntime {
         player.fallDistance = 0;
         state.lastWallJump = wall.immutable();
         state.wallUntil = 0;
+        XpQuestTracking.addCounter(player, WALL_JUMPS, 1);
         return true;
     }
 
@@ -126,6 +136,17 @@ public final class ResearchMovementRuntime {
         State state = STATE.get(player.getUUID());
         if (state == null || !ResearchMovementRules.inGraceWindow(player.level().getGameTime(), state.rollUntil)) return false;
         state.rollUntil = 0;
+        XpQuestTracking.addCounter(player, FALL_ROLLS, 1);
         return true;
+    }
+
+    /** One climbing tick; the climbed height is flushed to the quest counter once per whole block. */
+    static void recordClimbTick(ServerPlayer player) {
+        State state = STATE.computeIfAbsent(player.getUUID(), ignored -> new State());
+        state.climbMm += CLIMB_MM_PER_TICK;
+        if (state.climbMm >= 1000) {
+            XpQuestTracking.addCounter(player, CLIMB_MM, state.climbMm);
+            state.climbMm = 0;
+        }
     }
 }

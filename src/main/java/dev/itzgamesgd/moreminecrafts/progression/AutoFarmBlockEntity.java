@@ -33,6 +33,11 @@ public final class AutoFarmBlockEntity extends BaseContainerBlockEntity implemen
 
     private NonNullList<ItemStack> items = NonNullList.withSize(TOTAL, ItemStack.EMPTY);
     private int cursor;
+    /** The player who placed this farm; credited for xpq.frm.auto_farm when it harvests. */
+    private java.util.UUID owner;
+
+    public void setOwner(java.util.UUID owner) { this.owner = owner; setChanged(); }
+    public java.util.UUID owner() { return owner; }
 
     public AutoFarmBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AUTO_FARM, pos, state);
@@ -52,7 +57,7 @@ public final class AutoFarmBlockEntity extends BaseContainerBlockEntity implemen
         }
     }
 
-    private boolean harvest(ServerLevel level, BlockPos pos, BlockState current, CropBlock crop) {
+    boolean harvest(ServerLevel level, BlockPos pos, BlockState current, CropBlock crop) {
         Item seed = cropSeed(current);
         if (seed == null) return false; // Add an explicit adapter before supporting other modded crops.
         NonNullList<ItemStack> staging = NonNullList.withSize(TOTAL, ItemStack.EMPTY);
@@ -75,6 +80,8 @@ public final class AutoFarmBlockEntity extends BaseContainerBlockEntity implemen
         if (!level.setBlockAndUpdate(pos, crop.getStateForAge(0))) return false;
         items = staging;
         setChanged();
+        if (owner != null && level.getServer().getPlayerList().getPlayer(owner) instanceof net.minecraft.server.level.ServerPlayer placer)
+            XpQuestTracking.addCounter(placer, "auto_farm_harvests", 1);
         return true;
     }
 
@@ -122,9 +129,19 @@ public final class AutoFarmBlockEntity extends BaseContainerBlockEntity implemen
     @Override protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input); ContainerHelper.loadAllItems(input, items);
         cursor = Math.floorMod(input.getIntOr("Cursor", 0), 81);
+        owner = input.getString("Owner").flatMap(AutoFarmBlockEntity::parseUuid).orElse(null);
     }
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output); ContainerHelper.saveAllItems(output, items);
         output.putInt("Cursor", cursor);
+        if (owner != null) output.putString("Owner", owner.toString());
+    }
+
+    static java.util.Optional<java.util.UUID> parseUuid(String value) {
+        try {
+            return java.util.Optional.of(java.util.UUID.fromString(value));
+        } catch (IllegalArgumentException malformed) {
+            return java.util.Optional.empty();
+        }
     }
 }

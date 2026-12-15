@@ -289,6 +289,13 @@ public final class XpQuestHooks {
     }
 
     /** Confirmed custom fishing capture with rolled grade (1-5). */
+    /** xpq.fsh.giant_catch: a fish at least 90% of its species' maximum length. */
+    public static void fishCaught(ServerPlayer player, String speciesId, int grade, int lengthTenthsCm, int maxLengthTenthsCm) {
+        fishCaught(player, speciesId, grade);
+        if (maxLengthTenthsCm > 0 && lengthTenthsCm * 10L >= maxLengthTenthsCm * 9L)
+            XpQuestTracking.addCounter(player, "fish_giant_catches", 1);
+    }
+
     public static void fishCaught(ServerPlayer player, String speciesId, int grade) {
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = before;
@@ -422,6 +429,8 @@ public final class XpQuestHooks {
         write(player, before, QuestRules.addCounter(before, "conduits_activated", 1));
     }
 
+    private static final int[] T2_ENHANCE_MILESTONES = {5, 15, 20};
+
     /** Returns true for any T2 elemental weapon eligible for Chapter 5 T1/T2 quests. */
     public static boolean isT2Weapon(net.minecraft.world.item.ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
@@ -443,9 +452,42 @@ public final class XpQuestHooks {
         if (player == null || level <= 0) return;
         ResearchProgressState before = KnowledgeRuntime.state(player);
         ResearchProgressState next = QuestRules.seedCounter(before, "highest_enhancement_level", level);
-        if (level >= 5 && isT2Weapon(equipment)) {
-            next = QuestRules.seedCounter(next, "t2_enhance_reached_5", 1);
+        if (isT2Weapon(equipment)) {
+            // Milestones are recorded once and never revoked (T1 +5, chapter 6 +15 and +20).
+            for (int milestone : T2_ENHANCE_MILESTONES) {
+                if (level >= milestone) next = QuestRules.seedCounter(next, "t2_enhance_reached_" + milestone, 1);
+            }
         }
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+    static final String MOBS_CAPTURED_SET = "set.mobs_captured";
+    static final String SHOCKED_MOBS_SET = "set.shocked_mobs";
+
+    /** xpq.alc.shock_10: a distinct non-player creature the player shocked (directly or through their projectile). */
+    public static void shockApplied(net.minecraft.world.entity.Entity source, net.minecraft.world.entity.LivingEntity victim) {
+        ServerPlayer player = source instanceof ServerPlayer direct ? direct
+                : source instanceof net.minecraft.world.entity.projectile.Projectile projectile
+                        && projectile.getOwner() instanceof ServerPlayer owner ? owner : null;
+        if (player == null || victim == null || victim instanceof net.minecraft.world.entity.player.Player) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = observeBounded(before, SHOCKED_MOBS_SET, victim.getUUID().toString());
+        if (!next.equals(before)) {
+            KnowledgeRuntime.updateState(player, next);
+            XpQuestTracking.reconcile(player);
+        }
+    }
+
+
+    /** Chapter 4/5 capture quests: records each distinct mob type captured with a capture tool (never revoked). */
+    public static void mobCaptured(ServerPlayer player, net.minecraft.world.entity.Mob mob) {
+        if (player == null || mob == null) return;
+        ResearchProgressState before = KnowledgeRuntime.state(player);
+        ResearchProgressState next = observeBounded(before, MOBS_CAPTURED_SET,
+                BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
         if (!next.equals(before)) {
             KnowledgeRuntime.updateState(player, next);
             XpQuestTracking.reconcile(player);

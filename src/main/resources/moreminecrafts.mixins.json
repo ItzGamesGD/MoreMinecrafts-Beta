@@ -148,6 +148,7 @@
     "QuestVillagerTradeMixin",
     "QuestCartographerLevelMixin",
     "QuestSculkShriekerMixin",
+    "QuestShockEffectMixin",
     "QuestConduitMixin",
     "QuestCropGrowthMixin",
     "QuestSweetBerryMixin"

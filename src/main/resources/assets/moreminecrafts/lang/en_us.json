@@ -1388,5 +1388,8 @@
   "moreminecrafts.rift_eye.dragon_alive": "It cannot be placed while the Ender Dragon is alive.",
   "moreminecrafts.rift_eye.placed": "Rift eyes %s/4",
   "moreminecrafts.rift_eye.portal_closed": "The return portal is closed, so the rift did not open. It continues once the portal opens again.",
-  "moreminecrafts.rift_eye.started": "The rift opens..."
+  "moreminecrafts.rift_eye.started": "The rift opens...",
+  "tag.item.minecraft.logs": "Logs",
+  "tag.item.minecraft.planks": "Planks",
+  "tag.item.minecraft.wool": "Wool"
 }

@@ -71,6 +71,14 @@ loom {
             runDir = "build/st01-p8a-probe/run"
             ideConfigGenerated false
         }
+        // ST-06 Obsidian Sky Palace natural placement probe (tools/end-sky-palace/run_probe.sh); inert unless -Dmm.st06.probe.out is set; not part of check/build/CI.
+        st06PalaceProbe {
+            server()
+            name = "ST-06 Sky Palace Placement Probe"
+            source sourceSets.gametest
+            runDir = "build/st06-sky-palace/run"
+            ideConfigGenerated false
+        }
         st03NaturalProbe {
             server()
             name = "ST-03 V2 Natural Placement Probe"
@@ -92,6 +100,13 @@ loom {
             name = "ST-05 Cavern Identity Probe"
             source sourceSets.gametest
             runDir = "build/st05-worldgen-probe/run"
+            ideConfigGenerated false
+        }
+        // ST-05 natural generation sampling (tools/st05-natural-sampling/run_sampling.sh): a NORMAL server (main source set, natural driver active); not part of check/build/CI.
+        st05NaturalSampling {
+            server()
+            name = "ST-05 Natural Sampling Server"
+            runDir = "build/st05-natural-sampling/run"
             ideConfigGenerated false
         }
         // ST-05 isolated A02/A03 feasibility probe (tools/st05-a02-a03-probe/run_a02_a03_probe.sh); inert unless -Dmm.st05.a02a03.out is set; not part of check/build/CI.

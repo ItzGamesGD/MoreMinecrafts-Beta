@@ -1312,5 +1312,8 @@
   "moreminecrafts.rift_eye.dragon_alive": "엔더 드래곤이 살아 있는 동안에는 놓을 수 없습니다.",
   "moreminecrafts.rift_eye.placed": "균열의 눈 %s/4",
   "moreminecrafts.rift_eye.portal_closed": "귀환 관문이 닫혀 있어 균열이 열리지 않았습니다. 관문이 다시 열리면 이어집니다.",
-  "moreminecrafts.rift_eye.started": "균열이 열립니다..."
+  "moreminecrafts.rift_eye.started": "균열이 열립니다...",
+  "tag.item.minecraft.logs": "원목",
+  "tag.item.minecraft.planks": "판자",
+  "tag.item.minecraft.wool": "양털"
 }

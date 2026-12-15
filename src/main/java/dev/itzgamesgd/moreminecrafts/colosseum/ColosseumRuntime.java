@@ -222,6 +222,7 @@ public final class ColosseumRuntime {
                 if(delivery==null || !delivery.matches(ctl.attempt().attemptId,k.round(),k.ominous())) {ctl.isolate("missing or mismatched shared reward plan");break;}
                 if(!deliverReward(level,site,ctl,delivery))break;
             }
+            if(!ctl.quarantined() && ctl.attempt()!=null) QuestArena.onActions(level, ctl.attempt(), actions, now);
         }
         if(ctl.attempt()!=null && ctl.attempt().cleanupPending && !ctl.quarantined()) finishCleanup(level,site,ctl);
         if(!ctl.quarantined() && (ctl.active() || wasActive || hadCooldown || hadCleanup || !actions.isEmpty())) ArenaRecovery.save(level.getServer(),ctl,false);

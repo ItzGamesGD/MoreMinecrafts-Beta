@@ -21,6 +21,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class SoilStudyRuntime {
     public static final String ID = "v3.research.16";
+    /** XP quest counter for xpq.frm.soil_study_harvest. */
+    static final String SOIL_STUDY_HARVESTS = "soil_study_harvests";
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> RESEARCH_SEEDS =
             net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
                     net.minecraft.resources.Identifier.fromNamespaceAndPath("moreminecrafts", "research_seeds"));
@@ -91,7 +93,10 @@ public final class SoilStudyRuntime {
     static List<ItemStack> applySeedYield(ServerPlayer harvester, BlockState state, List<ItemStack> vanillaDrops,
             List<ItemStack> drops, DoubleSupplier random) {
         if (harvester.isCreative() || !(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) return drops;
-        return seedYieldDrops(ResearchBatch2Runtime.level(harvester, ID), vanillaDrops, drops, random);
+        int level = ResearchBatch2Runtime.level(harvester, ID);
+        // XP quest evidence: a mature crop harvested by a player who holds the Soil Study research.
+        if (level >= 1) XpQuestTracking.addCounter(harvester, SOIL_STUDY_HARVESTS, 1);
+        return seedYieldDrops(level, vanillaDrops, drops, random);
     }
 
     static List<ItemStack> seedYieldDrops(int level, List<ItemStack> vanillaDrops, List<ItemStack> drops,

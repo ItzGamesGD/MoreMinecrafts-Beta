@@ -37,6 +37,18 @@ public final class QuestCombatKills {
     static final String BANDIT_WARRIOR = "kills_bandit_warrior";
     static final String LONG_SHOT = "kills_long_shot";
     static final String MACE_SMASH = "kills_mace_smash";
+    static final String T2_WEAPON_KILLS = "kills_t2_weapon";
+    static final String GAUNTLET_KILLS = "kills_gauntlet";
+    /** xpq.boss.wither_trial: a Wither killed within five minutes (6,000 ticks) of being summoned. */
+    static final String WITHER_TRIAL = "wither_trial_kills";
+    static final int WITHER_TRIAL_TICKS = 5 * 60 * 20;
+    /** xpq.boss.twin_simultaneous: 1 after killing one boss while the other lived in the same dimension, 2 for the pair. */
+    static final String TWIN_SIMULTANEOUS = "twin_simultaneous_kills";
+    static final long TWIN_WINDOW_TICKS = 10 * 60 * 20;
+    private static final Identifier WITHER_ID = Identifier.parse("minecraft:wither");
+    private static final Identifier DRAGON_ID = Identifier.parse("minecraft:ender_dragon");
+    private static final java.util.Map<UUID, TwinPending> TWIN_PENDING = new java.util.HashMap<>();
+    private record TwinPending(Identifier expected, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, long until) {}
     static final String BREEZE_BURST = "breeze_burst_60s";
     static final long BREEZE_BURST_WINDOW_TICKS = 60L * 20L;
     static final double LONG_SHOT_DISTANCE = 30.0D;
@@ -66,6 +78,27 @@ public final class QuestCombatKills {
         return QuestRules.seedCounter(state, BREEZE_BURST, times.size());
     }
 
+    /**
+     * The first boss counts once if the other boss is alive in the same dimension; the second completes the pair
+     * when it dies to the same player in that dimension within ten minutes. A broken attempt never reaches 2.
+     */
+    static ResearchProgressState recordTwinKill(ServerPlayer player, ResearchProgressState state, LivingEntity victim, Identifier type) {
+        if (!(victim.level() instanceof net.minecraft.server.level.ServerLevel level)) return state;
+        long now = level.getGameTime();
+        TwinPending pending = TWIN_PENDING.get(player.getUUID());
+        if (pending != null && pending.expected().equals(type) && pending.dimension().equals(level.dimension()) && now <= pending.until()) {
+            TWIN_PENDING.remove(player.getUUID());
+            return QuestRules.seedCounter(state, TWIN_SIMULTANEOUS, 2);
+        }
+        Identifier other = WITHER_ID.equals(type) ? DRAGON_ID : WITHER_ID;
+        boolean otherAlive = WITHER_ID.equals(other)
+                ? !level.getEntities(net.minecraft.world.entity.EntityTypes.WITHER, LivingEntity::isAlive).isEmpty()
+                : level.getDragons().stream().anyMatch(LivingEntity::isAlive);
+        if (!otherAlive) return state;
+        TWIN_PENDING.put(player.getUUID(), new TwinPending(other, level.dimension(), now + TWIN_WINDOW_TICKS));
+        return QuestRules.seedCounter(state, TWIN_SIMULTANEOUS, 1);
+    }
+
     static void died(LivingEntity victim, DamageSource source) {
         if (victim instanceof Player || victim.level().isClientSide()) return;
         if (victim.getType().getCategory() != MobCategory.MONSTER) return;
@@ -76,6 +109,12 @@ public final class QuestCombatKills {
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType());
         if (BREEZE_ID.equals(type)) {
             next = recordBreezeKill(player, next, victim.level().getGameTime());
+        }
+        if (WITHER_ID.equals(type) && victim.tickCount <= WITHER_TRIAL_TICKS) {
+            next = QuestRules.addCounter(next, WITHER_TRIAL, 1);
+        }
+        if (WITHER_ID.equals(type) || DRAGON_ID.equals(type)) {
+            next = recordTwinKill(player, next, victim, type);
         }
         if (type.getNamespace().equals("moreminecrafts")) {
             switch (type.getPath()) {
@@ -97,6 +136,11 @@ public final class QuestCombatKills {
                 next = QuestRules.addCounter(next, NETHERITE_GREATSWORD, 1);
         }
         if (personal && source.is(DamageTypes.MACE_SMASH)) next = QuestRules.addCounter(next, MACE_SMASH, 1);
+        if (weapon != null && !weapon.isEmpty() && XpQuestHooks.isT2Weapon(weapon))
+            next = QuestRules.addCounter(next, T2_WEAPON_KILLS, 1);
+        if (personal && weapon != null && (weapon.is(dev.itzgamesgd.moreminecrafts.registry.ModItems.GAUNTLET)
+                || weapon.is(dev.itzgamesgd.moreminecrafts.registry.ModItems.VOID_RIFT_GAUNTLET)))
+            next = QuestRules.addCounter(next, GAUNTLET_KILLS, 1);
         if (source.getEntity() == player && source.getDirectEntity() instanceof AbstractArrow arrow
                 && arrow.getOwner() == player && weapon != null
                 && (weapon.getItem() instanceof BowItem || weapon.getItem() instanceof CrossbowItem)

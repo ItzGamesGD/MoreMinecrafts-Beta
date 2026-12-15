@@ -25,6 +25,8 @@ public final class ParachuteItem extends Item {
         if (player.onGround()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SLOW_FALL_TICKS, 0));
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+            dev.itzgamesgd.moreminecrafts.progression.QuestParachuteLanding.deployed(serverPlayer);
         if (!player.hasInfiniteMaterials()) player.getItemInHand(hand).shrink(1);
         return InteractionResult.SUCCESS_SERVER;
     }

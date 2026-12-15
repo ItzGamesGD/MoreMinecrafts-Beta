@@ -1,0 +1,72 @@
+name: ST-06 Sky Palace Placement
+on:
+  push:
+    branches: ['claude/end-sky-palace-**']
+    paths:
+      - 'src/**'
+      - 'tools/end-sky-palace/**'
+      - 'inputs/end_structure_obsidian_sky_palace/**'
+      - '.github/workflows/st06-sky-palace.yml'
+      - 'build.gradle'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Committed ST-06 templates match the owner export
+        run: python3 -I tools/end-sky-palace/sky_palace_tool.py install --check
+      - name: Build, unit tests and GameTests
+        run: ./gradlew test build compileGametestJava runGameTest --no-daemon --max-workers=2
+  placement:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [10079, 314159265, 867530926]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Natural End placement, every template cell verified
+        run: bash tools/end-sky-palace/run_probe.sh '${{ matrix.seed }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st06-placement-${{ matrix.seed }}
+          path: build/st06-sky-palace/results/
+          retention-days: 30
+  capture:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software graphics
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Capture naturally generated palaces
+        run: bash tools/end-sky-palace/capture.sh 10079
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st06-client-captures
+          path: build/st06-sky-palace/captures/
+          if-no-files-found: error
+          retention-days: 30

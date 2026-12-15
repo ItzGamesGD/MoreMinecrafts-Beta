@@ -426,7 +426,7 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
             else if (t.kind().equals("distinct_set") || t.kind().equals("distinct_groups"))
                 for (String group : t.entries())
                     for (String id : group.split("\\|"))
-                        ctx.assertTrue(t.key().equals("set.structure_types_entered")
+                        ctx.assertTrue(t.key().equals("set.structure_types_entered") || t.key().equals("set.explorer_maps")
                                 ? ctx.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
                                     .containsKey(Identifier.parse(id))
                                 : t.key().equals("set.substructures_entered")
@@ -442,7 +442,12 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
                 for (String id : t.entries())
                     ctx.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(id)),
                             spec.id() + " names a registered entity type " + id);
-            if (t.kind().equals("counter_sum") || (t.kind().equals("counter") && t.key().startsWith("natural_mined.")))
+            // The splash/lingering sum reads two fixed type counters seeded by XpQuestHooks, not ore keys.
+            boolean potionTypeSum = t.kind().equals("counter_sum") && t.entries().stream().noneMatch(k -> k.startsWith("natural_mined."));
+            if (potionTypeSum)
+                ctx.assertTrue(t.entries().equals(List.of("splash_types_3", "lingering_types_3")),
+                        spec.id() + " sums exactly the splash and lingering type counters the hook seeds");
+            if ((t.kind().equals("counter_sum") && !potionTypeSum) || (t.kind().equals("counter") && t.key().startsWith("natural_mined.")))
                 for (String key : t.kind().equals("counter") ? List.of(t.key()) : t.entries())
                     ctx.assertTrue(BuiltInRegistries.BLOCK.containsKey(Identifier.parse(key.substring("natural_mined.".length())))
                             && QuestOreProvenance.isTrackedOre(BuiltInRegistries.BLOCK.getValue(
@@ -495,6 +500,21 @@ public final class XpQuestEventTrackingGameTests implements CustomTestMethodInvo
     @GameTest
     public void threshold_cmb_trident_50(GameTestHelper ctx) {
         assertQuestThreshold(ctx, "xpq.cmb.trident_50");
+    }
+
+    @GameTest
+    public void threshold_min_adamantium_debris(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.min.adamantium_debris");
+    }
+
+    @GameTest
+    public void threshold_cmb_long_shot_25(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.cmb.long_shot_25");
+    }
+
+    @GameTest
+    public void threshold_cmb_mace_smash_10(GameTestHelper ctx) {
+        assertQuestThreshold(ctx, "xpq.cmb.mace_smash_10");
     }
 
     @GameTest

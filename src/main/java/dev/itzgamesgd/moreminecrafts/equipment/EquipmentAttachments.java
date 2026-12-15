@@ -18,6 +18,14 @@ public final class EquipmentAttachments {
                     .persistent(ItemStack.OPTIONAL_CODEC)
                     .copyOnDeath()
                     .syncWith(ItemStack.OPTIONAL_STREAM_CODEC, AttachmentSyncPredicate.all()));
+    /**
+     * The single pickaxe a player has in flight with the Throwable Pickaxe research. While it flies it exists only
+     * here (never also in the inventory); it is handed back on landing, death or the next join, so it can neither
+     * duplicate nor vanish. Deliberately not copied on death: the death handler drops it where the player died.
+     */
+    public static final AttachmentType<ItemStack> THROWN_PICKAXE = AttachmentRegistry.create(
+            ModIds.id("thrown_pickaxe_in_flight"), builder -> builder.initializer(() -> ItemStack.EMPTY)
+                    .persistent(ItemStack.OPTIONAL_CODEC));
     public static final AttachmentType<AccessoryLoadout> ACCESSORIES = AttachmentRegistry.create(
             ModIds.id("accessory_equipment"), builder -> builder.initializer(AccessoryLoadout::empty)
                     .persistent(AccessoryLoadout.CODEC)

@@ -31,6 +31,8 @@ public final class XpQuestTracking {
         QuestStructureLoot.initialize();
         QuestEndCityVisit.initialize();
         QuestCombatKills.initialize();
+        QuestParachuteLanding.initialize();
+        QuestSleepingBagBiomes.initialize();
         QuestGrandStructureCombat.initialize();
         QuestDragonRematch.initialize();
         QuestMonumentParticipation.initialize();

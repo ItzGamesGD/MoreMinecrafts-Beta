@@ -59,9 +59,9 @@ public final class FishingRodScreen extends AbstractContainerScreen<FishingRodMe
             ItemStack stack = menu.getSlot(i).getItem();
             if (stack.getItem() instanceof FishingEquipmentItem item) {
                 picture(graphics, "tier_" + switch (item.tier()) {
-                    case 1 -> "I";
-                    case 2 -> "II";
-                    default -> "III";
+                    case 1 -> "i";
+                    case 2 -> "ii";
+                    default -> "iii";
                 }, x + CARD_X[i] + 54, y + CARD_Y + 59, 11, 11,
                         switch (item.tier()) { case 1 -> 115; case 2 -> 118; default -> 119; }, 116);
                 int max = stack.getMaxDamage();

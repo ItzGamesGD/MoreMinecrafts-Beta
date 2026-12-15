@@ -193,8 +193,11 @@ public final class XpQuestTrackingGameTests implements CustomTestMethodInvoker {
                 "claimed quest is never rewritten");
         player.awardStat(Stats.CUSTOM.get(Stats.BOAT_ONE_CM), 3_000_000);
         XpQuestTracking.reconcile(player);
-        ctx.assertTrue(state(player).questProgress("xpq.exp.sail_20k") == 0, "unregistered quest is not evaluated");
-        ctx.assertTrue(QuestCatalog.byId("xpq.boss.monument_clear") == null, "VERIFY quest is not registered");
+        // Every evaluable quest is registered now; the quest left unregistered (no source yet for both T2 cores) must
+        // stay out of the quest catalog and never gain progress.
+        for (String id : java.util.List.of("xpq.eqp.all_t2_cores"))
+            ctx.assertTrue(QuestCatalog.byId(id) == null && state(player).questProgress(id) == 0,
+                    id + " stays unregistered and is never evaluated");
         ctx.succeed();
     }
 
