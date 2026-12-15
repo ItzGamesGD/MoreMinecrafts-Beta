@@ -3,6 +3,7 @@
   "package": "dev.itzgamesgd.moreminecrafts.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "RiftWeaverDragonRespawnMixin",
     "SkyTowerTrialCompletionMixin",
     "SkyArcherFreezeConversionMixin",
     "SkyTowerNaturalSpawnMixin",

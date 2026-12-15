@@ -22,6 +22,14 @@ public final class EliteDefs {
 
     private static final Fx NONE = (m, t) -> {};
     private static final Map<String, EliteDef> DEFS = new HashMap<>();
+    /**
+     * Shared skill gap in ticks (owner 2026-12-14, Diving-Bell Automaton): when one skill starts, every other skill of the
+     * same mob is held for at least the skill's duration plus this gap, so a basic attack fits between two skills
+     * (skill -> basic -> skill rhythm). The gap length is a temporary test value.
+     */
+    private static final Map<String, Integer> SKILL_GAP = new HashMap<>();
+
+    static int skillGap(String id) { return SKILL_GAP.getOrDefault(id, 0); }
 
     static EliteDef get(String id) {
         EliteDef d = DEFS.get(id);
@@ -255,7 +263,10 @@ public final class EliteDefs {
         // ---------------------------------------------------------------- regular mobs (basic attacks and at most one skill)
         def("coral_crested_harpooner", 26, 0.26, 0.0, 24, 3.0, true,
                 act(1, "crossbow shot", 0, 0, 0, 60, bolt(16, 5, 20, bubble, NONE)),
-                act(2, "melee swipe", 0, 0, 0, 16, cone(8, 4, 3.0, 60, NONE)));
+                // Owner 2026-12-14: no skills, attack motions only. Close range alternates a forward thrust and a
+                // horizontal sweep; both keep the former melee swipe's damage.
+                act(2, "harpoon thrust", 0, 0, 0, 16, cone(8, 4, 3.0, 30, NONE)),
+                act(3, "harpoon sweep", 0, 0, 0, 18, cone(10, 4, 3.0, 90, NONE)));
 
         def("ember_blaze_hound", 28, 0.33, 0.0, 28, 2.6, false,
                 act(1, "bite", 0, 0, 0, 12, cone(6, 5, 2.6, 50, fire(1.5F))),
@@ -336,7 +347,27 @@ public final class EliteDefs {
                             if (m.hitSet.add(e.getUUID()) && EliteKit.hurt(m, e, 9)) EliteKit.knock(m, e, 0.75, 0.15);
                         }
                     }
+                }),
+                // Owner 2026-12-14: third skill "잠수벨 과압 밸브 방출" — telegraph, then a 360-degree high-pressure bubble
+                // burst that knocks back. Damage, radius, knockback, telegraph and cooldown are temporary test values.
+                act(5, "pressure valve release", 260, 0, 5, 36, (m, t, tick) -> {
+                    if (tick < 20) {
+                        EliteKit.face(m, t);
+                        m.getNavigation().stop();
+                        m.setDeltaMovement(0, m.getDeltaMovement().y, 0);
+                        if (tick % 2 == 0) EliteKit.burst(m, ParticleTypes.CLOUD, m.position().add(0, 1.9, 0), 4, 0.35);
+                        if (tick % 4 == 0) EliteKit.ring(m, bubble, m.position(), 4.5 * (tick + 4.0) / 24.0);
+                    }
+                    if (tick == 20) {
+                        EliteKit.burst(m, ParticleTypes.BUBBLE_POP, m.position().add(0, 1.0, 0), 40, 2.4);
+                        EliteKit.burst(m, ParticleTypes.CLOUD, m.position().add(0, 1.2, 0), 24, 2.0);
+                        EliteKit.ring(m, bubble, m.position(), 4.5);
+                        EliteKit.radius(m, m.position(), 4.5, e -> {
+                            if (EliteKit.hurt(m, e, 7)) EliteKit.knock(m, e, 1.2, 0.35);
+                        });
+                    }
                 }));
+        SKILL_GAP.put("abyssal_diving_bell_automaton", 40);
 
         def("basalt_rift_marauder", 115, 0.27, 0.75, 32, 3.4, false,
                 act(1, "left jab", 0, 0, 0, 14, cone(6, 7, 3.0, 45, NONE)),
