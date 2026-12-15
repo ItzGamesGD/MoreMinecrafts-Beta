@@ -63,6 +63,8 @@ public final class RiftWeaverRitual {
         public static final int SPIN_END = 60, ALIGN_END = 90, PILLAR_BEAMS = 100, REMAKE_START = 110;
         /** Columns are scanned from this far above the portal down to this far below it. */
         public static final int SCAN_UP = 72, SCAN_DOWN = 24;
+        /** A living Ender Dragon this close to the altar blocks the ritual (the vanilla fight area is 192 blocks). */
+        public static final double DRAGON_CHECK_RADIUS = 256.0;
         /** Share of the remade end stone surface that becomes crying obsidian (the rest becomes obsidian). */
         public static final double CRYING_SHARE = 0.3;
         public static final int RESTORE_PER_TICK = 4000;
@@ -134,7 +136,9 @@ public final class RiftWeaverRitual {
             }
         }
         if (side == null) return Result.NOT_HERE;
-        if (!level.getEntities(net.minecraft.world.entity.EntityTypes.ENDER_DRAGON, LivingEntity::isAlive).isEmpty()) return Result.DRAGON_ALIVE;
+        // A living Ender Dragon over this island (the whole End fight area) blocks the ritual.
+        if (!level.getEntities(net.minecraft.world.entity.EntityTypes.ENDER_DRAGON, new AABB(centre).inflate(Tuning.DRAGON_CHECK_RADIUS),
+                LivingEntity::isAlive).isEmpty()) return Result.DRAGON_ALIVE;
         RiftArenaData data = data(level);
         if (data.phase != RiftArenaData.IDLE) return Result.BUSY;
         if (data.hasCenter && data.eyes != 0 && !data.center().equals(centre)) return Result.BUSY;

@@ -61,7 +61,9 @@ public final class RiftWeaverRitualGameTests {
         ctx.runAfterDelay(2, () -> {
             ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(5, 0, 0)), R) == RiftWeaverRitual.Result.NOT_HERE,
                     "an eye off the portal rim is refused");
-            ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(3, 0, 0)), R) == RiftWeaverRitual.Result.PLACED, "eye 1");
+            var first = RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(3, 0, 0)), R);
+            ctx.assertTrue(first == RiftWeaverRitual.Result.PLACED, "eye 1: " + first + ", phase " + RiftWeaverRitual.data(level).phase()
+                    + ", eyes " + RiftWeaverRitual.data(level).eyes());
             ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(3, 0, 0)), R) == RiftWeaverRitual.Result.OCCUPIED,
                     "a socket takes one eye");
             ctx.assertTrue(RiftWeaverRitual.placeEye(level, ctx.absolutePos(C.offset(-3, 0, 0)), R) == RiftWeaverRitual.Result.PLACED, "eye 2");
