@@ -3440,13 +3440,14 @@
    "id": "xpq.grw.throwable_pickaxe",
    "tab": "growth",
    "tier": "MID_LATE",
-   "status": "VERIFY",
+   "status": "NOW",
    "rewardRawXp": 700,
    "target": 100,
    "tracker": {
-    "kind": "pending"
+    "kind": "counter",
+    "key": "thrown_pickaxe_blocks"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch4",
    "branch": "growth",
    "layer": "ADDED",

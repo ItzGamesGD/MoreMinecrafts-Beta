@@ -53,6 +53,7 @@ public final class ModRegistries {
         EquipmentAttachments.initialize();
         AccessoryEquipmentRuntime.initialize();
         EquipmentRuntime.initialize();
+        dev.itzgamesgd.moreminecrafts.equipment.ThrownPickaxeRuntime.initialize();
         ContractObjectives.initialize();
         dev.itzgamesgd.moreminecrafts.bounty.ContractLootIntegration.initialize();
         dev.itzgamesgd.moreminecrafts.equipment.MobCaptureRuntime.initialize();

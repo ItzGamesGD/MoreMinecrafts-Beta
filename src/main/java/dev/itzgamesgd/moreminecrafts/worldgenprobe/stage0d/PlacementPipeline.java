@@ -22,6 +22,15 @@ public final class PlacementPipeline {
     public static final int BODY_R = 38, ENVELOPE_R = 66;
     public enum Measure { BOX32, DISK32 }
 
+    /**
+     * Rule set of a run. {@link #LEGACY} is the Stage 0-D/0-E rule set (every unresolved group blocks spacing neighbours, 75% roll) and is what every probe uses.
+     * @param neverChamberGroupsDoNotBlock an unresolved group that can never become a chamber ({@link Group#neverChamber}) does not block neighbours
+     * @param rollChance chance of the single roll per accepted candidate
+     */
+    public record Policy(boolean neverChamberGroupsDoNotBlock, double rollChance) {
+        public static final Policy LEGACY = new Policy(false, 0.75);
+    }
+
     /** Axis-aligned occupied area of another structure: {minX, minZ, maxX, maxZ}, inclusive. */
     public interface Env {
         /** Occupied boxes of other structures that intersect the square around (cx,cz) of half-size r. */
@@ -59,7 +68,9 @@ public final class PlacementPipeline {
     }
 
     /** universe = [minX,minZ,maxX,maxZ) of observed own areas; a candidate within SPACING of its border has unobserved neighbours. */
-    public static Result run(Resolution r, long seed, Measure m, int[] universe, Env env) {
+    public static Result run(Resolution r, long seed, Measure m, int[] universe, Env env) { return run(r, seed, m, universe, env, Policy.LEGACY); }
+
+    public static Result run(Resolution r, long seed, Measure m, int[] universe, Env env, Policy policy) {
         Result R = new Result();
         List<Cand> eligible = new ArrayList<>();
         for (Chamber ch : r.chambers.values()) {
@@ -97,6 +108,7 @@ public final class PlacementPipeline {
             // unobserved neighbourhood: a candidate whose 256 radius leaves the observed universe depends on candidates we never saw
             if (universe != null && (c.cx - ChamberCore.SPACING < universe[0] || c.cz - ChamberCore.SPACING < universe[1] || c.cx + ChamberCore.SPACING >= universe[2] || c.cz + ChamberCore.SPACING >= universe[3])) { blocked = true; if (!c.reason.equals("PATH_UNKNOWN")) c.reason = "UNOBSERVED_NEIGHBOURHOOD"; }
             for (Group g : r.groups) {
+                if (policy.neverChamberGroupsDoNotBlock() && g.neverChamber) continue;
                 double dx = Math.max(0, Math.max(g.minX - c.cx, c.cx - g.maxX)), dz = Math.max(0, Math.max(g.minZ - c.cz, c.cz - g.maxZ));
                 if (dx * dx + dz * dz < (double) ChamberCore.SPACING * ChamberCore.SPACING) { blocked = true; if (c.reason.isEmpty()) c.reason = "UNRESOLVED_GROUP_NEARBY"; break; }
             }
@@ -121,7 +133,7 @@ public final class PlacementPipeline {
         for (Cand c : live) {
             String s = st.get(c.ch.id);
             if (!s.equals("ACCEPTED")) { if (!R.status.containsKey(c.ch.id)) R.status.put(c.ch.id, s); continue; }
-            if (!ChamberCore.rollWin(seed, c.ch.id)) { R.status.put(c.ch.id, "ROLL_FAILED"); R.inc("roll_failed"); continue; }
+            if (!ChamberCore.rollWin(seed, c.ch.id, policy.rollChance())) { R.status.put(c.ch.id, "ROLL_FAILED"); R.inc("roll_failed"); continue; }
             R.inc("roll_won");
             String why = env.preflight(c.ch, m, c.cx, c.cz, c.floorY);
             if (why != null) { R.status.put(c.ch.id, "ROLL_WON_PREFLIGHT_FAILED"); R.reason.put(c.ch.id, why); R.inc("preflight_failed"); continue; }

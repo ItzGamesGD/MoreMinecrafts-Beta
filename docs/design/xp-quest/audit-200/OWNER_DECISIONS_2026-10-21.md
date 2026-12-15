@@ -1140,3 +1140,69 @@ Implement and register chapter by chapter (1–2, 3, 4, 5, 6, 7); chapters 5 to 
 
 
 
+
+## Z16. Pending-tracker completion: owner delegation, VERIFY promotion and tracker definitions (2026-12-09 to 2026-12-13)
+
+**Authority:** owner decisions in the quest-registration session (2026-12-09 to 2026-12-13). The owner put every pending-tracker quest in scope, delegated all tracker and technical choices to the agent ("기술적인 부분은 전부 네가 결정"), and answered the open questions on 2026-12-11. Implemented and registered in PRs #359, #361, #362, #363, #365, #366 and #368 (merged to `main` at `9de9efd1`). Live validation is pending for every quest below.
+
+### Owner decisions
+
+1. **VERIFY promotion (2026-12-11).** A VERIFY quest moves to NOW and registers once an automated test proves its mechanic. This supersedes, for the quests listed here, the earlier "stay VERIFY" pins, including section W's "Chapter 7 is entirely VERIFY until ST-05 is verified" and the monument pins on `xpq.boss.monument_clear` / `xpq.boss.monuments_3`. Live validation remains a separate, pending step.
+2. **`xpq.eqp.accessory_all`: 12 distinct accessory types.** The quest completes after any 12 distinct accessory types have ever been held or equipped (19 accessory definitions exist; "all" is read as the original 12-type count, not every definition).
+3. **`xpq.min.ore_types_5` and `xpq.eqp.first_book_option`: condition left to the agent.** Definitions are under "Tracker definitions" below.
+4. **Scope:** registration is the goal; quests are result content and must not alter gameplay. Only a genuinely important design issue goes back to the owner.
+
+### Tracker definitions chosen under the delegation
+
+All evidence is per player, recorded once where noted, and never revoked. Rewards, layers, chapter budgets and the 288-quest ledger are unchanged.
+
+| Quest | Evidence (tracker) | Notes |
+|---|---|---|
+| `xpq.min.all_wood` | `stat_mined_distinct`, 11 log/stem types | target 11 as catalogued (the draft text says 12) |
+| `xpq.eqp.first_t2_core`, `xpq.eqp.t2_cores_3` | `set.t2_cores_obtained`: each T2 core first held in the direct inventory | completes Z12 "next task" (C4) |
+| `xpq.eqp.t2_plus15`, `xpq.eqp.t2_plus20` | `t2_enhance_reached_15/20`: T2 weapon reaches the milestone | extends the Z15 T1 pattern |
+| `xpq.eqp.accessory_full` | `max_accessories_equipped` at 5 | same evidence as accessories_3 |
+| `xpq.eqp.accessory_all` | `set.accessories_obtained`, 12 distinct types held or equipped | owner decision 2 |
+| `xpq.min.ore_types_5` | `knowledge_seen` `ore_types_mined` (K1), target 5 | reuses K1 as the draft (E5) states |
+| `xpq.eqp.first_book_option` | `book_options_applied`: one successful Book Option apply | agent definition (owner decision 3) |
+| `xpq.alc.potion_types_5`, `splash_potion`, `enhanced_pair` | `potion_types_brewed` (K), `splash_types_3`, `set.potion_enhanced_pairs` | existing brewing evidence |
+| `xpq.frm.trades_30` | vanilla `traded_with_villager` statistic | |
+| `xpq.exp.structures_5` | `set.structure_types_entered` | |
+| `xpq.grw.first_tree_node` | `t2_enchant_tree_purchases` | |
+| `xpq.frm.tame_two` | `set.tamed` wolf and cat | draft F4 |
+| `xpq.exp.cave_biomes_2` | `cave_biomes_visited`: lush caves and dripstone caves | draft E1 |
+| `xpq.frm.composite_foods`, `xpq.cft.sleeping_bag`, `xpq.cft.mm_blocks` | crafted-item statistics | released from the Q1B source block by a real result-slot craft test; mm_blocks counts the 4 existing MM metal blocks |
+| `xpq.cmb.long_shot_25`, `xpq.cmb.mace_smash_10` | `kills_long_shot`, `kills_mace_smash` | existing combat evidence |
+| `xpq.min.adamantium_debris` | `natural_mined.moreminecrafts:adamantium_debris` | verified-natural ore only |
+| `xpq.frm.first_capture`, `xpq.frm.capture_10` | `set.mobs_captured`: distinct mob types captured with the capture tool | |
+| `xpq.cmb.elemental_100` | `kills_t2_weapon`: hostile kills with a T2 weapon (arrows included) | |
+| `xpq.cmb.gauntlet_50` | `kills_gauntlet`: hostile melee kills with a gauntlet or void rift gauntlet | |
+| `xpq.grw.t2_research_5` | `research_tier` T2, target 5 | parent C4 is now registered (Z15 hold lifted) |
+| `xpq.boss.omen_raids_3` | `omen_raid_wins`, target 3 | |
+| `xpq.grw.wall_jump_50`, `fall_roll_20`, `climbing_100` | successful wall jumps; consumed fall rolls; climbing height in mm (divisor 1000) | VERIFY to NOW |
+| `xpq.min.vein_500`, `xpq.min.lumberjack_200` | extra blocks broken by the Vein Mining / Lumberjack chain | VERIFY to NOW |
+| `xpq.frm.villager_discount_20` | trades whose price the Villager Trading research discount lowered | VERIFY to NOW |
+| `xpq.frm.soil_study_harvest` | mature crops harvested while holding Soil Study | VERIFY to NOW |
+| `xpq.alc.shock_10` | distinct creatures that received Shock from the player or their projectile | VERIFY to NOW |
+| `xpq.eqp.custom_enchant_5`, `custom_enchant_all` | distinct MoreMinecrafts enchantments ever held (gear or books), 11 in total | VERIFY to NOW |
+| `xpq.min.drill_1000`, `xpq.alc.injector`, `xpq.cft.portable_furnace` | fuelled drill blocks; potions injected; items smelted in the portable furnace | |
+| `xpq.frm.auto_farm`, `xpq.fsh.fish_trap` | harvests / catches credited to the player who placed the block (owner stored on the block entity) | |
+| `xpq.bld.beacon_1`, `xpq.bld.beacon_4` | vanilla advancements `nether/create_beacon`, `nether/create_full_beacon` | draft P3 / P3b |
+| `xpq.boss.wither_trial` | Wither killed within 5 minutes (6,000 ticks) of spawning | provisional timer of section W |
+| `xpq.boss.twin_simultaneous` | each boss killed while the other lives in the same dimension; the pair within 10 minutes | draft B1 |
+| `xpq.boss.monument_clear`, `monuments_3` | `set.monuments_cleared` | VERIFY to NOW |
+| `xpq.boss.monument_10min` | clear within 10 minutes of the player's first fight inside that monument | draft B3; first-fight time is kept in memory |
+| `xpq.exp.parachute_landing` | deploy in the air, land 60+ blocks lower with no damage | VERIFY to NOW |
+| `xpq.fsh.giant_catch` | a fish at least 90% of its species' maximum length | VERIFY to NOW |
+| `xpq.exp.sleeping_bag_biomes` | nights slept through in a sleeping bag, one per distinct biome | VERIFY to NOW |
+| `xpq.exp.biomes_all_overworld` | `biomes_visited` over the 66-biome 26.3 roster (all vanilla biomes except `the_void`) | VERIFY to NOW; **target set to 66** so progress shows the denominator |
+| `xpq.frm.harvest_1000`, `harvest_5000` | `crops_harvested` (mature crop breaks) | released from the Q1B source block by a real break test |
+| `xpq.exp.sail_20k` | boat distance statistic | registered; the canary test now checks the quests that stay unregistered |
+| Chapter 7 (all ten `xpq.boss.arena_*` and `xpq.boss.immortal_gladiator`) | arena attempt events: entry, wave clears 1/3/5, successful run (Immortal Gladiator, completed runs, deathless, within 30 minutes, solo) and an ominous vault opened inside an arena site | VERIFY to NOW (owner decision 1); 30 minutes is section W's provisional figure |
+
+### Still unregistered (no achievable path)
+
+- `xpq.grw.throwable_pickaxe`: the throwing pickaxe exists only as a research entry; no thrown-pickaxe gameplay is implemented.
+- `xpq.eqp.all_t2_cores`: the Burning Heart and Heart of Currents have no acquisition source.
+
+Each registers as soon as its feature or source exists. Result on `main`: **286 of 288 registered**.
