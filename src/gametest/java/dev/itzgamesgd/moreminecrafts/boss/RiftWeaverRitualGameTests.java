@@ -18,6 +18,8 @@ public final class RiftWeaverRitualGameTests {
     private static final int SCAN_UP = 4;
     private static final BlockPos C = new BlockPos(4, 2, 4);
     private static final BlockPos PILLAR = new BlockPos(6, 2, 6);
+    /** A remade surface block that the test swaps during the fight, as a player would. */
+    private static final BlockPos SWAPPED = new BlockPos(5, 1, 6);
 
     /** End stone floor at y=1, bedrock centre and rim sockets with an open portal ring at y=2, a 3-high obsidian pillar. */
     private static void podium(GameTestHelper ctx) {
@@ -101,6 +103,11 @@ public final class RiftWeaverRitualGameTests {
             List<CryingObsidianRiftWeaver> found = level.getEntitiesOfClass(CryingObsidianRiftWeaver.class,
                     new AABB(ctx.absolutePos(C)).inflate(12.0), CryingObsidianRiftWeaver::isAlive);
             ctx.assertTrue(found.size() == 1, "the Rift-Weaver appears over the altar, found " + found.size());
+            var remade = level.getBlockState(ctx.absolutePos(SWAPPED));
+            ctx.assertTrue(remade.is(RiftWeaverRitual.surfaceReplacement(ctx.absolutePos(SWAPPED)).getBlock()),
+                    "the swap target is remade: " + remade);
+            // A player swaps one remade block for the other kind during the fight.
+            ctx.setBlock(SWAPPED, remade.is(Blocks.OBSIDIAN) ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN);
             boss[0] = found.get(0);
             boss[0].kill(level);
         });
@@ -108,6 +115,10 @@ public final class RiftWeaverRitualGameTests {
             ctx.assertTrue(RiftWeaverRitual.data(level).phase() == RiftArenaData.IDLE, "restored and idle again");
             ctx.assertTrue(level.getBlockState(ctx.absolutePos(new BlockPos(2, 1, 3))).is(Blocks.END_STONE), "the surface is end stone again");
             ctx.assertTrue(level.getBlockState(ctx.absolutePos(PILLAR.above(1))).is(Blocks.OBSIDIAN), "the pillar is obsidian again");
+            var swapped = level.getBlockState(ctx.absolutePos(SWAPPED));
+            ctx.assertTrue(!swapped.is(Blocks.END_STONE)
+                            && !swapped.is(RiftWeaverRitual.surfaceReplacement(ctx.absolutePos(SWAPPED)).getBlock()),
+                    "the block a player swapped during the fight is left as the player put it: " + swapped);
             ctx.assertTrue(portalBlocks(ctx) == portal0, "the return portal opens again: " + portalBlocks(ctx) + "/" + portal0
                     + " (" + ringBlocks(ctx) + ")");
             ctx.assertTrue(displays(ctx, RiftArenaDisplay.ROLE_RING).isEmpty() && displays(ctx, RiftArenaDisplay.ROLE_DECOR).isEmpty(),
