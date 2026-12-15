@@ -45,6 +45,16 @@ public final class RiftWeaverRitualGameTests {
         return b + "centre " + d.center() + " vs " + ctx.absolutePos(C) + ", remade " + d.endStone.size();
     }
 
+    /** Distinct blocks in the portal ring, for a failure message. */
+    private static String ringBlocks(GameTestHelper ctx) {
+        java.util.Set<String> seen = new java.util.TreeSet<>();
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+            if (dx * dx + dz * dz <= 6 && (dx != 0 || dz != 0))
+                seen.add(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+                        ctx.getLevel().getBlockState(ctx.absolutePos(C.offset(dx, 0, dz))).getBlock()).getPath());
+        return String.join(",", seen);
+    }
+
     private static int portalBlocks(GameTestHelper ctx) {
         int n = 0;
         for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
@@ -98,7 +108,8 @@ public final class RiftWeaverRitualGameTests {
             ctx.assertTrue(RiftWeaverRitual.data(level).phase() == RiftArenaData.IDLE, "restored and idle again");
             ctx.assertTrue(level.getBlockState(ctx.absolutePos(new BlockPos(2, 1, 3))).is(Blocks.END_STONE), "the surface is end stone again");
             ctx.assertTrue(level.getBlockState(ctx.absolutePos(PILLAR.above(1))).is(Blocks.OBSIDIAN), "the pillar is obsidian again");
-            ctx.assertTrue(portalBlocks(ctx) == portal0, "the return portal opens again");
+            ctx.assertTrue(portalBlocks(ctx) == portal0, "the return portal opens again: " + portalBlocks(ctx) + "/" + portal0
+                    + " (" + ringBlocks(ctx) + ")");
             ctx.assertTrue(displays(ctx, RiftArenaDisplay.ROLE_RING).isEmpty() && displays(ctx, RiftArenaDisplay.ROLE_DECOR).isEmpty(),
                     "the rings are gone");
             ctx.succeed();

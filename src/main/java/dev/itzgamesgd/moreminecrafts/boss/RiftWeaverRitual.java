@@ -375,7 +375,9 @@ public final class RiftWeaverRitual {
         if (budget < 0) return;
         budget = restore(level, data.obsidian, budget, s -> s.is(Blocks.CRYING_OBSIDIAN), Blocks.OBSIDIAN.defaultBlockState());
         if (budget < 0) return;
-        if (restore(level, data.portal, Integer.MAX_VALUE, BlockState::isAir, Blocks.END_PORTAL.defaultBlockState()) < 0) return;
+        // The portal comes back where its hole is still open: air, or water or lava that ran into it.
+        if (restore(level, data.portal, Integer.MAX_VALUE, s -> s.isAir() || s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock,
+                Blocks.END_PORTAL.defaultBlockState()) < 0) return;
         BlockPos c = data.center();
         List<RiftArenaDisplay> all = level.getEntitiesOfClass(RiftArenaDisplay.class, new AABB(c).inflate(8.0), RiftArenaDisplay::isAlive);
         for (RiftArenaDisplay d : all) d.discard();
