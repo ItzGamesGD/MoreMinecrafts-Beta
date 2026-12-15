@@ -282,6 +282,8 @@ public final class RiftWeaverRitual {
 
     private static boolean passThrough(BlockState s) {
         if (s.isAir() || s.is(Blocks.BEDROCK) || s.is(Blocks.END_PORTAL)) return true;
+        // Water or lava lying on the island does not hide the surface under it.
+        if (s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) return true;
         // The podium torches, the dragon egg, the pillar cages and their fire do not stop a column scan.
         return PASS_THROUGH_IDS.contains(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath());
     }

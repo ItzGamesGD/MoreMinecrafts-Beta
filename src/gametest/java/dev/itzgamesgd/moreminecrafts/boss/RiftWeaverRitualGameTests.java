@@ -34,6 +34,17 @@ public final class RiftWeaverRitualGameTests {
                 d -> d.isAlive() && d.role() == role);
     }
 
+    /** The blocks from the scan start down to {@code floor}, for a failure message. */
+    private static String column(GameTestHelper ctx, BlockPos floor) {
+        StringBuilder b = new StringBuilder();
+        for (int y = C.getY() + SCAN_UP; y >= floor.getY(); y--) {
+            var st = ctx.getLevel().getBlockState(ctx.absolutePos(new BlockPos(floor.getX(), y, floor.getZ())));
+            b.append(y).append('=').append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath()).append(' ');
+        }
+        RiftArenaData d = RiftWeaverRitual.data(ctx.getLevel());
+        return b + "centre " + d.center() + " vs " + ctx.absolutePos(C) + ", remade " + d.endStone.size();
+    }
+
     private static int portalBlocks(GameTestHelper ctx) {
         int n = 0;
         for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
@@ -69,7 +80,8 @@ public final class RiftWeaverRitualGameTests {
         ctx.runAfterDelay(fight, () -> {
             ctx.assertTrue(RiftWeaverRitual.data(level).phase() == RiftArenaData.FIGHT, "the remake finished and the fight began");
             var floor = level.getBlockState(ctx.absolutePos(new BlockPos(2, 1, 3)));
-            ctx.assertTrue(floor.is(Blocks.OBSIDIAN) || floor.is(Blocks.CRYING_OBSIDIAN), "the island surface is remade: " + floor);
+            ctx.assertTrue(floor.is(Blocks.OBSIDIAN) || floor.is(Blocks.CRYING_OBSIDIAN), "the island surface is remade: " + floor
+                    + " (column above: " + column(ctx, new BlockPos(2, 1, 3)) + ")");
             ctx.assertTrue(level.getBlockState(ctx.absolutePos(PILLAR.above(1))).is(Blocks.CRYING_OBSIDIAN), "the pillar is remade");
             ctx.assertTrue(level.getBlockState(ctx.absolutePos(new BlockPos(0, 1, 0))).is(Blocks.END_STONE),
                     "a column outside the remake radius is untouched");

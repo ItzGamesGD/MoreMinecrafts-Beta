@@ -12,11 +12,13 @@ import net.minecraft.world.phys.Vec3;
 
 /** Owner 2026-12-15: per-segment hitboxes on the sea dragon's body, every segment takes the same damage. */
 public final class SeaDragonSegmentGameTests {
-    /** Stone floor and water over x 0..length-1, z 0..7, y 1..6. */
+    /** A closed glass tank (stone floor, glass walls and lid) with water over x 1..length-2, z 1..7, y 1..6. */
     private static void water(GameTestHelper ctx, int length) {
-        for (int x = 0; x < length; x++) for (int z = 0; z < 8; z++) {
+        for (int x = 0; x < length; x++) for (int z = 0; z <= 8; z++) {
             ctx.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
-            for (int y = 1; y <= 6; y++) ctx.setBlock(new BlockPos(x, y, z), Blocks.WATER);
+            ctx.setBlock(new BlockPos(x, 7, z), Blocks.GLASS);
+            boolean wall = x == 0 || x == length - 1 || z == 0 || z == 8;
+            for (int y = 1; y <= 6; y++) ctx.setBlock(new BlockPos(x, y, z), wall ? Blocks.GLASS : Blocks.WATER);
         }
     }
 
@@ -28,7 +30,7 @@ public final class SeaDragonSegmentGameTests {
 
     @GameTest(maxTicks = 40)
     public void everySegmentPassesTheSameDamageToTheDragon(GameTestHelper ctx) {
-        water(ctx, 8);
+        water(ctx, 9);
         ServerLevel level = ctx.getLevel();
         PrismarineSeaDragon direct = dragon(ctx, new BlockPos(2, 1, 2));
         PrismarineSeaDragon viaHead = dragon(ctx, new BlockPos(5, 1, 2));
@@ -64,7 +66,7 @@ public final class SeaDragonSegmentGameTests {
 
     @GameTest(maxTicks = 120)
     public void theBodyStretchesBehindTheHeadWhileSwimming(GameTestHelper ctx) {
-        water(ctx, 24);
+        water(ctx, 25);
         PrismarineSeaDragon d = dragon(ctx, new BlockPos(3, 1, 4));
         Vec3 start = d.position();
         Vec3 goal = Vec3.atCenterOf(ctx.absolutePos(new BlockPos(21, 2, 4)));
