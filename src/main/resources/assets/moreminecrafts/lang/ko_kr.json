@@ -1316,5 +1316,9 @@
   "moreminecrafts.rift_eye.started": "균열이 열립니다...",
   "tag.item.minecraft.logs": "원목",
   "tag.item.minecraft.planks": "판자",
-  "tag.item.minecraft.wool": "양털"
+  "tag.item.minecraft.wool": "양털",
+  "item.moreminecrafts.flame_axe": "화염 도끼",
+  "item.moreminecrafts.thunder_gods_axe": "뇌신의 도끼",
+  "item.moreminecrafts.holy_sword_solaris": "성검 · 솔라리스",
+  "moreminecrafts.t3.cooldown": "재사용 대기: %s초"
 }

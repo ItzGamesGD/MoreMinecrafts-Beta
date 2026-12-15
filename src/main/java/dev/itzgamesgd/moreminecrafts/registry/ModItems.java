@@ -145,6 +145,27 @@ public final class ModItems {
     public static final Item DARK_ENERGY_STAFF = Registry.register(BuiltInRegistries.ITEM, DARK_ENERGY_STAFF_KEY,
             new DarkEnergyStaffItem(new Item.Properties().durability(420).setId(DARK_ENERGY_STAFF_KEY)));
 
+    // T3 Special weapons (design docs/design/T3_WEAPONS_DESIGN_2026-12-13.md). Obtainable only from /mmt3 and the
+    // creative tab until their recipes and boss materials are decided. Attack numbers are PROVISIONAL (see each Tuning).
+    public static final Item FLAME_AXE = register(dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem(new Item.Properties().stacksTo(1)
+                    .tool(ToolMaterial.NETHERITE, net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem.Tuning.ATTACK_SPEED_BASELINE, 5.0F)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item THUNDER_GODS_AXE = register(dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem(new Item.Properties().stacksTo(1)
+                    .tool(ToolMaterial.NETHERITE, net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem.Tuning.ATTACK_SPEED_BASELINE, 5.0F)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item HOLY_SWORD_SOLARIS = register(dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem(new Item.Properties().stacksTo(1)
+                    .sword(ToolMaterial.NETHERITE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem.Tuning.ATTACK_SPEED_BASELINE)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+
     public static final Item MOB_CAPTURE_TOOL = register("mob_capture_tool", key -> new Item(new Item.Properties().durability(30).setId(key)));
     public static final Item CAPTURED_MOB_EGG = register("captured_mob_egg", key -> new CapturedMobEggItem(new Item.Properties().stacksTo(1).setId(key)));
     public static final Item PARACHUTE = register("parachute", key -> new ParachuteItem(new Item.Properties().stacksTo(16).setId(key)));
@@ -300,6 +321,9 @@ public final class ModItems {
             entries.accept(EARTH_MACE);
             entries.accept(LIGHTNING_SWORD);
             entries.accept(DARK_ENERGY_STAFF);
+            entries.accept(FLAME_AXE);
+            entries.accept(THUNDER_GODS_AXE);
+            entries.accept(HOLY_SWORD_SOLARIS);
             DAGGERS.values().forEach(entries::accept);
             GREATSWORDS.values().forEach(entries::accept);
             entries.accept(GAUNTLET);

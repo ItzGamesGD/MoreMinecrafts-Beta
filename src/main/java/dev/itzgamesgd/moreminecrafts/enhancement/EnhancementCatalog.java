@@ -13,13 +13,22 @@ import java.util.Optional;
 /** Explicit item/category/profile associations. Custom IDs avoid a ModItems initialization cycle. */
 public final class EnhancementCatalog {
     private static final Map<Item, EnhancementDefinition> VANILLA = createVanillaDefinitions();
-    private static final Map<Identifier, EnhancementDefinition> CUSTOM = Map.of(
-            ModIds.id("flame_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD),
-            ModIds.id("flowing_water_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD),
-            ModIds.id("wind_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD),
-            ModIds.id("wind_archers_bow"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.RANGED),
-            ModIds.id("earth_mace"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.MACE),
-            ModIds.id("lightning_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD)
+    private static final Map<Identifier, EnhancementDefinition> CUSTOM = Map.ofEntries(
+            Map.entry(ModIds.id("flame_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD)),
+            Map.entry(ModIds.id("flowing_water_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD)),
+            Map.entry(ModIds.id("wind_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD)),
+            Map.entry(ModIds.id("wind_archers_bow"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.RANGED)),
+            Map.entry(ModIds.id("earth_mace"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.MACE)),
+            Map.entry(ModIds.id("lightning_sword"), definition(EnhancementCategory.ELEMENTAL, EnhancementProfile.SWORD)),
+            // T3 Special [LOCKED]: excluded from ordinary Enhancement (+20); listed explicitly so the anvil refuses them.
+            // A separate T3 growth axis stays "REVIEW BEFORE IMPLEMENTATION" (CONTENT_AUTHORITY_INDEX).
+            Map.entry(ModIds.id("thanatos_mace"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.MACE)),
+            Map.entry(ModIds.id("poseidon_spear"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.SPEAR)),
+            Map.entry(ModIds.id("flame_axe"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.AXE)),
+            Map.entry(ModIds.id("thunder_gods_axe"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.AXE)),
+            Map.entry(ModIds.id("holy_sword_solaris"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.SWORD)),
+            Map.entry(ModIds.id("moonlit_afterglow"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.SWORD)),
+            Map.entry(ModIds.id("frozen_sword"), definition(EnhancementCategory.SPECIAL, EnhancementProfile.SWORD))
     );
 
     private EnhancementCatalog() {}

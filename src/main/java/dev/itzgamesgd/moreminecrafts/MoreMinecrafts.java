@@ -43,6 +43,7 @@ public final class MoreMinecrafts implements ModInitializer {
         SkeletonKingCommand.initialize();
         SkeletonKingLifecycle.initialize();
         LiveTestCommand.initialize();
+        dev.itzgamesgd.moreminecrafts.special.t3.T3Weapons.initialize();
         LOGGER.info("MoreMinecrafts common initialization complete.");
     }
 }
