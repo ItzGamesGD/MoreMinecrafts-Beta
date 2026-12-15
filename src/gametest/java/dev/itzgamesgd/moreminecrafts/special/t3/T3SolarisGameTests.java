@@ -2,6 +2,7 @@ package dev.itzgamesgd.moreminecrafts.special.t3;
 
 import dev.itzgamesgd.moreminecrafts.registry.ModItems;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.zombie.Husk;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /** 성검 · 솔라리스 (design §2.5): 빛의 강타 & 낙하 가호, 일점, 성역 & 심판; plus the no-player-count-scaling rule. */
@@ -114,6 +116,11 @@ public final class T3SolarisGameTests {
         IronGolem splash = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 5.8, 4.0);
         ServerPlayer friend = T3TestSupport.player(ctx, null, 4.0, 2.5, 0.0F);
         float friendHp = friend.getHealth();
+        // the test area has a barrier roof; open it over the impact so the meteor falls to the floor as in the open world
+        for (int x = 2; x <= 7; x++) for (int z = 2; z <= 6; z++) for (int y = 2; y <= 1 + (int) SolarisItem.Tuning.METEOR_SPAWN_HEIGHT; y++) {
+            BlockPos pos = new BlockPos(x, y, z);
+            if (ctx.getBlockState(pos).is(Blocks.BARRIER)) ctx.setBlock(pos, Blocks.AIR);
+        }
         SolarisItem.meteorAt(p, direct.position());
         ctx.runAfterDelay(SolarisItem.Tuning.METEOR_FALL_TICKS + 2, () -> {
             ctx.assertTrue(Math.abs(direct.getMaxHealth() - direct.getHealth() - SolarisItem.Tuning.METEOR_DIRECT_DAMAGE) < 0.01F,

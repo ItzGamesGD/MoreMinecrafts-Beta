@@ -116,9 +116,10 @@ public final class T3FlameAxeGameTests {
     public void flameAxe_firePillars_atMostFiveRandomEnemiesWithinTen(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.FLAME_AXE, 4.0, 4.0, 0.0F);
-        double[][] spots = {{1, 1}, {4, 1}, {7, 1}, {1, 4}, {7, 4}, {1, 7}, {4, 7}};
+        // iron golems are 1.4 wide: keep them off the area edge, or they take suffocation damage from the enclosure
+        double[][] spots = {{1.5, 1.5}, {4, 1.5}, {6.5, 1.5}, {1.5, 4}, {6.5, 4}, {1.5, 6.5}, {4, 6.5}};
         List<IronGolem> golems = new java.util.ArrayList<>();
-        for (double[] s : spots) golems.add(T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, s[0] + 0.5, s[1] + 0.5));
+        for (double[] s : spots) golems.add(T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, s[0], s[1]));
         ctx.runAfterDelay(2, () -> {
             ctx.assertTrue(FlameAxeItem.pillarTargets(p).size() == FlameAxeItem.Tuning.PILLAR_MAX_TARGETS, "five of seven picked");
             ctx.assertTrue(axe().forceSkill(p, p.getMainHandItem(), T3Skill.F, null), "F erupts");

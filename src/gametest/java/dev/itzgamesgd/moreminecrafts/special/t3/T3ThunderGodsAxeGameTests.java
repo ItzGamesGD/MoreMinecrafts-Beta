@@ -55,7 +55,7 @@ public final class T3ThunderGodsAxeGameTests {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.THUNDER_GODS_AXE, 0.5, 3.5, -90.0F); // facing +x
         IronGolem ahead = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 6.5, 3.5); // wave 2 centre lane (distance 6)
-        IronGolem behind = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 0.5, 7.0);
+        IronGolem beside = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 1.0, 6.7); // level with the caster, 3.2 to the side (inside the area edge)
         ItemStack stack = p.getMainHandItem();
         ctx.assertFalse(axe().releaseCharge(p, stack, ThunderGodsAxeItem.Tuning.STRIKE_FULL_CHARGE - 1), "under-charged release refused");
         ctx.assertTrue(axe().strikeAbility().remainingTicks(p) == 0, "no cooldown from a short charge");
@@ -66,7 +66,7 @@ public final class T3ThunderGodsAxeGameTests {
             float lost = ahead.getMaxHealth() - ahead.getHealth();
             ctx.assertTrue(Math.abs(lost - ThunderGodsAxeItem.Tuning.STRIKE_DAMAGE) < 0.01F,
                     "the target ahead is struck exactly once across all waves: " + lost);
-            ctx.assertTrue(behind.getHealth() == behind.getMaxHealth(), "the fan does not reach behind the caster");
+            ctx.assertTrue(beside.getHealth() == beside.getMaxHealth(), "the fan does not reach beside the caster");
             ctx.succeed();
         });
     }
