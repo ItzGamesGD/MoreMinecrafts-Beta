@@ -27,7 +27,7 @@ Any agent whose task touches one of these items must say so in its report immedi
 | Diving-Bell Automaton 3rd skill, coral_crested_harpooner skills | Under brainstorm. |
 | Korean names of Rift-Weaver and Ferryman | Missing (English text in ko_kr). |
 | Boss bestiary | Created (owner 2026-12-09): 10 bosses leave the ordinary bestiary (66 -> 59 types). Boss quests and XP rewards are not defined yet; only the `boss` tracker key exists. Sky Wyvern stays ordinary; Warden is not listed. |
-| `타나토스의 철퇴` (T3) | Design approved 2026-12-13 ([T3 design](design/T3_WEAPONS_DESIGN_2026-12-13.md)); not implemented. Per T3 Structure Option 2 the old rule "do not hard-lock T3 recipes around boss drops" no longer applies to T3 (T4 stays deferred). Signature-material boss is `soul_lantern_ferryman` (owner 2026-12-13, kept). Material name, quantity and drop rate are not decided. |
+| `타나토스의 철퇴` (T3) | Design approved 2026-12-13 ([T3 design](design/T3_WEAPONS_DESIGN_2026-12-13.md)); not implemented. Per T3 Structure Option 2 the old rule "do not hard-lock T3 recipes around boss drops" no longer applies to T3 (T4 stays deferred). Signature-material boss is `soul_lantern_ferryman` (owner 2026-12-13, kept); it drops the required material at **100%** (owner 2026-12-14). Material name and quantity are not decided. |
 
 ## Mob expansion Phase 1–2 records — owner decisions 2026-12-09 (DESIGN ONLY)
 
@@ -38,7 +38,7 @@ Phase 1–2 mob decisions and deferrals are recorded in [MOB_EXPANSION_PHASE1_2_
 > **CURRENT AUTHORITY for T3 Special 7 weapons design.** Read [T3 Special 무기 7종 설계서](design/T3_WEAPONS_DESIGN_2026-12-13.md). This section is **design authority**, not implementation, numeric balance freeze, or live-test acceptance.
 
 - Covers all seven LOCKED T3 Special weapons: Thanatos Mace, Poseidon Spear, Flame Axe, Thunder God's Axe, Holy Sword Solaris, Moonlit Afterglow, and Frozen Sword (including Frozen Sword's future T4 promotion brainstorming directions).
-- Adopts `left-click passive + right-click + F-key` (plus `Shift+Jump` on Moonlit Afterglow) input structure for T3+ weapons, and **Structure Option 2** (boss signature material crafting dependency with balanced boss difficulty) as an owner-approved exception for T3. Multiplayer player-count scaling bonuses remain prohibited.
+- Adopts `left-click passive + right-click + F-key` (plus `Shift+Jump` on Moonlit Afterglow) input structure for T3 weapons only (T4 weapons keep their own locked controls, e.g. 천궁 left-click mode cycle and right-click draw/fire), and **Structure Option 2** (boss signature material crafting dependency with balanced boss difficulty) as an owner-approved exception for T3. Multiplayer player-count scaling bonuses remain prohibited.
 
 ## Latest T2 material, recipe, and acquisition authority — 2026-10-27 (OWNER APPROVED, DESIGN ONLY)
 
