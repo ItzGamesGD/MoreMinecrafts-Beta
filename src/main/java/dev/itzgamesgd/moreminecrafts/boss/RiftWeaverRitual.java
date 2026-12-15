@@ -136,8 +136,9 @@ public final class RiftWeaverRitual {
             }
         }
         if (side == null) return Result.NOT_HERE;
-        // A living Ender Dragon over this island (the whole End fight area) blocks the ritual.
-        if (!level.getEntities(net.minecraft.world.entity.EntityTypes.ENDER_DRAGON, new AABB(centre).inflate(Tuning.DRAGON_CHECK_RADIUS),
+        // A living Ender Dragon over this island (the whole End fight area) blocks the ritual. Only the End has the
+        // dragon fight; GameTests run elsewhere next to other tests' dragons.
+        if (level.dimension() == Level.END && !level.getEntities(net.minecraft.world.entity.EntityTypes.ENDER_DRAGON, new AABB(centre).inflate(Tuning.DRAGON_CHECK_RADIUS),
                 LivingEntity::isAlive).isEmpty()) return Result.DRAGON_ALIVE;
         RiftArenaData data = data(level);
         if (data.phase != RiftArenaData.IDLE) return Result.BUSY;
