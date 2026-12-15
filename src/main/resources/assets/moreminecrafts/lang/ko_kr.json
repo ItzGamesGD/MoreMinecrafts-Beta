@@ -1302,5 +1302,8 @@
   "entity.moreminecrafts.rift_weaver_arm": "Rift-Weaver Arm",
   "entity.moreminecrafts.soul_lantern_ferryman": "Soul-Lantern Ferryman",
   "entity.moreminecrafts.ferryman_skull": "Soul Skull",
-  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "프리즈머린 해룡"
+  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "프리즈머린 해룡",
+  "tag.item.minecraft.logs": "원목",
+  "tag.item.minecraft.planks": "판자",
+  "tag.item.minecraft.wool": "양털"
 }

@@ -1207,8 +1207,8 @@ public final class ProgressionTreeCanvas {
                         research.nextCost().rawXp(), ProgressionClientApi.availableXp())
                         .withStyle(enoughXp ? ChatFormatting.GREEN : ChatFormatting.RED), maxWidth);
                 for (var cost : research.nextCost().materials()) {
-                    Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(cost.itemId()));
-                    if (item == null || item == Items.AIR) continue;
+                    ItemStack icon = dev.itzgamesgd.moreminecrafts.progression.ResearchMaterials.icon(cost.itemId());
+                    if (icon.isEmpty()) continue;
                     int held = ProgressionClientApi.materialCount(cost.itemId());
                     String materialKey = cost.compressedUnits() > 0
                             ? "moreminecrafts.ui.tooltip.material_compressed_row" : "moreminecrafts.ui.tooltip.material_row";
@@ -1217,7 +1217,7 @@ public final class ProgressionTreeCanvas {
                                     cost.count(), cost.compressedUnits(), held)
                             : Component.translatable(materialKey, ProgressionClientApi.materialName(cost.itemId()), cost.count(), held);
                     String label = rowLabel.getString();
-                    lines.add(new ProgressionMaterialTooltipComponent(new ItemStack(item), Component.literal(label)
+                    lines.add(new ProgressionMaterialTooltipComponent(icon, Component.literal(label)
                             .withStyle(cost.compressedUnits() > 0 ? ChatFormatting.WHITE
                                     : held >= cost.count() ? ChatFormatting.GREEN : ChatFormatting.RED)));
                 }

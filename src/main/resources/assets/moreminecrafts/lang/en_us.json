@@ -1378,5 +1378,8 @@
   "entity.moreminecrafts.rift_weaver_arm": "Rift-Weaver Arm",
   "entity.moreminecrafts.soul_lantern_ferryman": "Soul-Lantern Ferryman",
   "entity.moreminecrafts.ferryman_skull": "Soul Skull",
-  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "Prismarine Sea Dragon"
+  "entity.moreminecrafts.hydrothermal_prismarine_sea_dragon": "Prismarine Sea Dragon",
+  "tag.item.minecraft.logs": "Logs",
+  "tag.item.minecraft.planks": "Planks",
+  "tag.item.minecraft.wool": "Wool"
 }

@@ -92,7 +92,8 @@ public final class FishingChallenges {
         if (notify) ServerPlayNetworking.send(player, new FishingChallengePayload(false, 0, 1, 0, false, 1, 0));
     }
 
-    private static void awardIfPermitted(ServerPlayer player, Challenge challenge) {
+    /** Package-private so the catch-to-quest game test can run the real award path without the timing minigame. */
+    static void awardIfPermitted(ServerPlayer player, Challenge challenge) {
         List<FishSpecies> speciesRolls = new ArrayList<>(2);
         speciesRolls.add(challenge.species());
         int multiCatchLevel = dev.itzgamesgd.moreminecrafts.progression.T1Operations.enchantments(challenge.rod())
