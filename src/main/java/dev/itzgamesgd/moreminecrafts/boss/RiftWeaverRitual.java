@@ -293,7 +293,8 @@ public final class RiftWeaverRitual {
         return PASS_THROUGH_IDS.contains(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath());
     }
 
-    private static BlockState surfaceReplacement(BlockPos p) {
+    /** The block the remake puts on an end stone surface block; fixed per position, so the restore can tell it apart. */
+    static BlockState surfaceReplacement(BlockPos p) {
         long h = p.asLong() * 0x9E3779B97F4A7C15L;
         h ^= h >>> 29;
         double u = (h & 0xFFFFL) / 65536.0;
@@ -370,13 +371,15 @@ public final class RiftWeaverRitual {
 
     private static void tickRestoring(ServerLevel level, RiftArenaData data) {
         int budget = Tuning.RESTORE_PER_TICK;
-        budget = restore(level, data.endStone, budget, s -> s.is(Blocks.OBSIDIAN) || s.is(Blocks.CRYING_OBSIDIAN),
+        // Only where the block the remake put there is still there: a player's obsidian <-> crying obsidian swap during
+        // the fight stays as the player left it.
+        budget = restore(level, data.endStone, budget, (p, s) -> s.is(surfaceReplacement(p).getBlock()),
                 Blocks.END_STONE.defaultBlockState());
         if (budget < 0) return;
-        budget = restore(level, data.obsidian, budget, s -> s.is(Blocks.CRYING_OBSIDIAN), Blocks.OBSIDIAN.defaultBlockState());
+        budget = restore(level, data.obsidian, budget, (p, s) -> s.is(Blocks.CRYING_OBSIDIAN), Blocks.OBSIDIAN.defaultBlockState());
         if (budget < 0) return;
         // The portal comes back where its hole is still open: air, or water or lava that ran into it.
-        if (restore(level, data.portal, Integer.MAX_VALUE, s -> s.isAir() || s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock,
+        if (restore(level, data.portal, Integer.MAX_VALUE, (p, s) -> s.isAir() || s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock,
                 Blocks.END_PORTAL.defaultBlockState()) < 0) return;
         BlockPos c = data.center();
         List<RiftArenaDisplay> all = level.getEntitiesOfClass(RiftArenaDisplay.class, new AABB(c).inflate(8.0), RiftArenaDisplay::isAlive);
@@ -389,16 +392,16 @@ public final class RiftWeaverRitual {
     }
 
     /**
-     * Puts back up to {@code budget} recorded blocks, last first, only where the remade block is still there. Returns the
+     * Puts back up to {@code budget} recorded blocks, last first, only where the block the remake put there is still there. Returns the
      * budget left, or -1 when the list is not finished this tick (budget spent or an unloaded chunk).
      */
-    private static int restore(ServerLevel level, List<Long> list, int budget, java.util.function.Predicate<BlockState> stillRemade,
+    private static int restore(ServerLevel level, List<Long> list, int budget, java.util.function.BiPredicate<BlockPos, BlockState> stillRemade,
                                BlockState original) {
         while (!list.isEmpty()) {
             if (budget <= 0) return -1;
             BlockPos p = BlockPos.of(list.get(list.size() - 1));
             if (!level.isLoaded(p)) return -1;
-            if (stillRemade.test(level.getBlockState(p))) level.setBlock(p, original, Block.UPDATE_CLIENTS);
+            if (stillRemade.test(p, level.getBlockState(p))) level.setBlock(p, original, Block.UPDATE_CLIENTS);
             list.remove(list.size() - 1);
             budget--;
         }
