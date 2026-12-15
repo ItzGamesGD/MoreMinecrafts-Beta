@@ -39,10 +39,14 @@ public final class ThrownPickaxeGameTests {
     }
 
     private static ServerPlayer thrower(GameTestHelper ctx) {
+        return thrower(ctx, new BlockPos(1, 2, 1), new ItemStack(Items.IRON_PICKAXE));
+    }
+
+    private static ServerPlayer thrower(GameTestHelper ctx, BlockPos at, ItemStack tool) {
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
-        Vec3 feet = Vec3.atBottomCenterOf(ctx.absolutePos(new BlockPos(1, 2, 1)));
+        Vec3 feet = Vec3.atBottomCenterOf(ctx.absolutePos(at));
         player.setPos(feet.x, feet.y, feet.z);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+        player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         return player;
     }
 
@@ -67,6 +71,9 @@ public final class ThrownPickaxeGameTests {
         ctx.assertTrue(player.getMainHandItem().isEmpty() && stored(player).is(Items.IRON_PICKAXE) && pickaxes(player) == 0,
                 "while it flies the single tool exists only in the server-held slot");
         ctx.assertTrue(!ThrownPickaxeRuntime.throwFromHand(player), "only one pickaxe can be in the air");
+        ctx.assertTrue(ThrownPickaxeRuntime.displayShown(player), "the spinning pickaxe stays visible after it joins the world");
+        ThrownPickaxeRuntime.advance(player);
+        ctx.assertTrue(ThrownPickaxeRuntime.displayShown(player), "the spinning pickaxe is still shown in flight");
 
         for (int i = 0; i < 200 && ThrownPickaxeRuntime.advance(player); i++) { }
         ctx.assertTrue(!ThrownPickaxeRuntime.flying(player), "the flight ends");
@@ -76,6 +83,36 @@ public final class ThrownPickaxeGameTests {
         XpQuestTracking.reconcile(player);
         ctx.assertTrue(KnowledgeRuntime.state(player).questProgress(QUEST) == vein.length, QUEST + " shows the mined blocks");
         ctx.assertTrue(pickaxes(player) == 1 && stored(player).isEmpty(), "the pickaxe comes back exactly once");
+        ctx.succeed();
+    }
+
+    @GameTest
+    public void veinMiningOnTheThrownPickaxeStaysWithinTheSixteenBlockLimit(GameTestHelper ctx) {
+        int placed = 0;
+        for (int x = 4; x <= 6; x++) for (int y = 1; y <= 3; y++) for (int z = 1; z <= 3; z++) {
+            ctx.setBlock(new BlockPos(x, y, z), Blocks.IRON_ORE);
+            placed++;
+        }
+        ItemStack tool = new ItemStack(Items.DIAMOND_PICKAXE);
+        tool.enchant(ctx.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(dev.itzgamesgd.moreminecrafts.enchantment.ModEnchantments.VEIN_MINING), 1);
+        ServerPlayer player = thrower(ctx, new BlockPos(1, 2, 2), tool);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        research(player);
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(ctx.absolutePos(new BlockPos(4, 2, 2))));
+
+        ctx.assertTrue(ThrownPickaxeRuntime.throwFromHand(player), "the enchanted pickaxe is thrown");
+        for (int i = 0; i < 200 && ThrownPickaxeRuntime.advance(player); i++) { }
+        int left = 0;
+        for (int x = 4; x <= 6; x++) for (int y = 1; y <= 3; y++) for (int z = 1; z <= 3; z++)
+            if (ctx.getBlockState(new BlockPos(x, y, z)).is(Blocks.IRON_ORE)) left++;
+        int counted = QuestRules.counter(KnowledgeRuntime.state(player), ThrownPickaxeRuntime.BLOCKS_COUNTER);
+        ctx.assertTrue(placed - left == ThrownPickaxeRuntime.VEIN_LIMIT,
+                "Vein Mining does not chain past the throw's limit, mined " + (placed - left));
+        ctx.assertTrue(counted == ThrownPickaxeRuntime.VEIN_LIMIT, "the count matches the blocks really removed, got " + counted);
+        ctx.assertTrue(QuestRules.counter(KnowledgeRuntime.state(player),
+                dev.itzgamesgd.moreminecrafts.enchantment.EnchantmentRuntime.VEIN_EXTRA_BLOCKS) == 0,
+                "the enchantment's own chain did not run");
         ctx.succeed();
     }
 
