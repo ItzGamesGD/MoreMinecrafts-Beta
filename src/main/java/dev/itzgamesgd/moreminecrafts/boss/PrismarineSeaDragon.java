@@ -125,6 +125,8 @@ public final class PrismarineSeaDragon extends BoneBoss {
     private Vec3 aim = new Vec3(0, 0, 1);
     private final List<Vec3> pillars = new ArrayList<>();
     private final Set<UUID> hitOnce = new HashSet<>();
+    /** Server-side body hitboxes (owner 2026-12-15: per-segment hitboxes, equal damage on every segment). */
+    private final SeaDragonBody body = new SeaDragonBody(this);
     private SeaDragonOrb orb;
 
     public PrismarineSeaDragon(EntityType<? extends PrismarineSeaDragon> type, Level level) {
@@ -171,6 +173,31 @@ public final class PrismarineSeaDragon extends BoneBoss {
             case ROAR -> false;
             default -> true;
         };
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level() instanceof ServerLevel level) {
+            if (isAlive()) body.tick(level);
+            else body.removeAll();
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        body.removeAll();
+        super.remove(reason);
+    }
+
+    /** The body hitboxes, head to tail (server side). */
+    public List<SeaDragonSegment> bodySegments() {
+        return List.copyOf(body.segments());
+    }
+
+    /** How far the body is stretched along the swum path (0 coiled, 1 fully stretched); mirrors the renderer. */
+    public float bodyStretch() {
+        return body.swim();
     }
 
     /** Head centre (the entity position is the head; the body trails behind it on the client). */

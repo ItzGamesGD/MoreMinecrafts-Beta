@@ -61,6 +61,10 @@ public final class BoneMobs {
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.RiftArenaDisplay> RIFT_ARENA_DISPLAY = register("rift_arena_display",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.RiftArenaDisplay>of(dev.itzgamesgd.moreminecrafts.boss.RiftArenaDisplay::new, MobCategory.MISC)
                     .sized(0.0F, 0.0F).clientTrackingRange(16).updateInterval(1).noSave().noSummon().noLootTable());
+    /** Never-saved invisible hitboxes along the sea dragon's body (owner 2026-12-15). */
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegment> SEA_DRAGON_SEGMENT = register("sea_dragon_segment",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegment>of(dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegment::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).clientTrackingRange(16).updateInterval(1).noSave().noSummon().noLootTable());
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb> SEA_DRAGON_ORB = register("sea_dragon_orb",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb>of(dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb::new, MobCategory.MISC)
                     .sized(1.2F, 1.2F).clientTrackingRange(8).updateInterval(1).noSave().noSummon().noLootTable());
