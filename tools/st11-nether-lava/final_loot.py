@@ -44,20 +44,20 @@ def _table(name, pools):
     return {'type': 'minecraft:chest', 'random_sequence': ID + name, 'pools': pools}
 
 
-def _book(enchantment, lo, hi):
-    """An enchanted book holding one enchantment at a level in lo..hi. Built on minecraft:enchanted_book directly:
-    explicit enchantment so the GameTest can bound what the book holds."""
-    return _item('minecraft:enchanted_book', 1, 1, [{'type': 'minecraft:set_enchantments', 'enchantments': {
-        'minecraft:' + enchantment: {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}}])
+def _book(options):
+    """A plain book that enchant_randomly turns into an enchanted book, as vanilla 26.x writes it (ancient_city
+    swift_sneak book). options: one enchantment id or a list of ids. (set_enchantments on minecraft:enchanted_book
+    left the book out of almost every roll in the 2026-12-16 GameTest.)"""
+    return _item('minecraft:book', 1, 1, [{'type': 'minecraft:enchant_randomly', 'options': options}])
 
 
-# scriptorium shelf books (PROVISIONAL list): one of these per roll, levels 1..3
+# scriptorium shelf books (PROVISIONAL list): one of these per roll, random level
 LIBRARY_BOOKS = ['protection', 'fire_protection', 'feather_falling', 'unbreaking', 'efficiency', 'sharpness', 'power']
 
 
 def _theme_pool(name, lo, hi, chance):
     if name == 'enchanted_book':     # lo..hi rolls, each one book from the library list
-        p = {'rolls': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}, 'entries': [_book(e, 1, 3) for e in LIBRARY_BOOKS]}
+        p = {'rolls': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}, 'entries': [_book(['minecraft:' + e for e in LIBRARY_BOOKS])]}
         if chance < 1.0:
             p['condition'] = {'type': 'minecraft:random_chance', 'chance': chance}
         return p
@@ -72,7 +72,7 @@ def tables():
         _pool(_item('minecraft:blaze_rod', 1, 3), 0.5),
         _pool(_item('minecraft:quartz', 8, 16)),
         _pool(_item('minecraft:potion', 1, 1, [{'type': 'minecraft:set_potion', 'id': 'minecraft:fire_resistance'}]), 0.25),
-        _pool(_book('fire_protection', 1, 4), 0.15),
+        _pool(_book('minecraft:fire_protection'), 0.15),
         _pool(_item('moreminecrafts:enhancement_stone', 1, 2), 0.40),
     ])
     out['main_common'] = _table('main_common', [

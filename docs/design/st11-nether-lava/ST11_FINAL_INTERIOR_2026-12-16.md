@@ -39,7 +39,7 @@
 | mid | 블레이즈 막대 | 50% | 1–3 | 확률 잠정 |
 | mid | 네더 석영 | 100% | 8–16 | 확률 잠정 |
 | mid | 화염 저항 물약 | 25% | 1 | 확정 |
-| mid | 화염 보호 마법 부여 책(1–4레벨) | 15% | 1 | 확정 (레벨 범위 잠정) |
+| mid | 화염 보호 마법 부여 책(레벨 무작위) | 15% | 1 | 확정 |
 | mid | enhancement_stone | 40% | 1–2 | 확정 |
 | main_common | enhancement_stone | 100% | 2–4 | 확정 |
 | main_common | 금 블록 | 100% | 1–2 | 확률 잠정 |
@@ -53,7 +53,7 @@
 | main_beacon_harbor (E) | 흑요석 / 리스폰 앵커 | 100% / 20% | 4–8 / 1 | 수량 잠정 |
 | main_penal_galley (G) | 사슬 / 금 주괴 | 100% / 100% | 4–8 / 4–8 | 수량 잠정 |
 | main_barter_exchange (H) | 금 블록(추가) / 금 주괴 | 100% / 100% | 1–2 / 8–16 | 수량 잠정 |
-| main_scriptorium_abbey (I) | 마법 부여 책(보호·화염 보호·가벼운 착지·내구성·효율·날카로움·힘 중 하나, 1–3레벨) / 책 | 100% / 100% | 1–2 / 4–8 | 수량·목록 잠정 |
+| main_scriptorium_abbey (I) | 마법 부여 책(보호·화염 보호·가벼운 착지·내구성·효율·날카로움·힘 중 하나, 레벨 무작위) / 책 | 100% / 100% | 1–2 / 4–8 | 수량·목록 잠정 |
 
 - main_<id>는 main_common을 loot_table 항목으로 한 번 굴리고 테마 풀을 더한다. 곁 상자 2개는 mid라 확률 품목이 구조물마다 주 상자에서 한 번만 굴러간다.
 - 넣지 않은 것: relic_catalyst, 네더라이트 강화 형판, 갑옷 장식 형판, lava_heartstone, burning_heart, ancient_heart, shimmering_soul_glass, rift_core, void_rift_gauntlet.

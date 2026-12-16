@@ -110,17 +110,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:enchanted_book",
+          "name": "minecraft:book",
           "modifier": [
             {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:fire_protection": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 4
-                }
-              }
+              "type": "minecraft:enchant_randomly",
+              "options": "minecraft:fire_protection"
             }
           ]
         }
