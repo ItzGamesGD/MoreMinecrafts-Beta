@@ -90,6 +90,34 @@ public final class SeaDragonSegmentGameTests {
         });
     }
 
+    @GameTest(maxTicks = 40)
+    public void killingSeaDragonThroughSegmentDropsLootOnce(GameTestHelper ctx) {
+        water(ctx, 9);
+        ServerLevel level = ctx.getLevel();
+        PrismarineSeaDragon d = dragon(ctx, new BlockPos(4, 1, 4));
+        ctx.runAfterDelay(3, () -> {
+            List<SeaDragonSegment> segments = d.bodySegments();
+            ctx.assertTrue(segments.size() == SeaDragonBody.LINKS.length, "segments spawned before lethal hit");
+            SeaDragonSegment tail = segments.get(segments.size() - 1);
+            tail.hurtServer(level, level.damageSources().generic(), d.getMaxHealth() * 4.0F);
+            ctx.assertTrue(d.isDeadOrDying(), "lethal hit on tail segment kills the sea dragon");
+        });
+        ctx.runAfterDelay(8, () -> {
+            AABB box = new AABB(ctx.absolutePos(new BlockPos(4, 1, 4))).inflate(12.0);
+            int shells = 0, hearts = 0;
+            for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) {
+                if (item.getItem().is(net.minecraft.world.item.Items.NAUTILUS_SHELL)) shells += item.getItem().getCount();
+                if (item.getItem().is(dev.itzgamesgd.moreminecrafts.registry.ModItems.HEART_OF_CURRENTS)) hearts += item.getItem().getCount();
+            }
+            ctx.assertTrue(shells >= 1 && shells <= 2,
+                    "main body drops nautilus_shell once (1..2), segments drop nothing; got " + shells);
+            ctx.assertTrue(hearts <= 1, "heart_of_currents drops at most once, got " + hearts);
+            ctx.assertTrue(level.getEntitiesOfClass(SeaDragonSegment.class, box, s -> s.dragon() == d && s.isAlive()).isEmpty(),
+                    "all segments are cleaned up on death");
+            ctx.succeed();
+        });
+    }
+
     private static double horizontal(Vec3 a, Vec3 b) {
         return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z));
     }

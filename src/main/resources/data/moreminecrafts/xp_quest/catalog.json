@@ -5077,9 +5077,10 @@
    "rewardRawXp": 3750,
    "target": 5,
    "tracker": {
-    "kind": "pending"
+    "kind": "distinct_set",
+    "key": "set.t2_cores_obtained"
    },
-   "registered": false,
+   "registered": true,
    "chapter": "ch6",
    "branch": "equipment",
    "layer": "ADDED",
