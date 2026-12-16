@@ -63,6 +63,7 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
         // mid and the eight main_<id> tables; main_common is rolled inside every main_<id>, so it is covered there
         ctx.assertTrue(tables.size() == 9, "nine rolled st11 tables in the rules, got " + tables.size());
         ctx.assertTrue(table(server, LOOT_PREFIX + "main_common") != LootTable.EMPTY, "main_common loads from the server registry");
+        StringBuilder chanceFailures = new StringBuilder();
         for (Map.Entry<String, JsonElement> te : tables.entrySet()) {
             String id = te.getKey();
             JsonObject items = te.getValue().getAsJsonObject();
@@ -98,14 +99,23 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
                     ctx.assertTrue(got >= min, id + " " + ie.getKey() + " count " + got + " below " + min + " (seed " + seed + ")");
                 }
             }
+            // every chance item of every table is checked before failing, so one run shows the whole picture
+            StringBuilder rates = new StringBuilder();
+            boolean off = false;
             for (Map.Entry<String, JsonElement> ie : items.entrySet()) {
                 JsonElement chance = ie.getValue().getAsJsonObject().get("chance");
-                if (chance == null || chance.isJsonNull()) continue;
                 double rate = seen.getOrDefault(ie.getKey(), 0) / (double) ROLLS;
-                ctx.assertTrue(Math.abs(rate - chance.getAsDouble()) <= 0.07,
-                        id + " " + ie.getKey() + " shows up " + rate + ", expected about " + chance.getAsDouble());
+                rates.append(' ').append(ie.getKey()).append('=').append(String.format(java.util.Locale.ROOT, "%.3f", rate));
+                if (chance == null || chance.isJsonNull()) continue;
+                rates.append("/~").append(chance.getAsDouble());
+                if (Math.abs(rate - chance.getAsDouble()) > 0.07) {
+                    rates.append('!');
+                    off = true;
+                }
             }
+            if (off) chanceFailures.append(id).append(':').append(rates).append(" | ");
         }
+        ctx.assertTrue(chanceFailures.length() == 0, "st11 chance items off their rate (item=rate/~expected!): " + chanceFailures);
         ctx.succeed();
     }
 
