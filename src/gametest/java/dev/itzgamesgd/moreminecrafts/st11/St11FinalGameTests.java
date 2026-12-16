@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -23,6 +24,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -69,8 +71,16 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
             Map<String, Integer> seen = new HashMap<>();
             for (int i = 0; i < ROLLS; i++) {
                 Map<String, Integer> count = new HashMap<>();
-                for (ItemStack s : t.getRandomItems(params, 7000L + i))
+                for (ItemStack s : t.getRandomItems(params, 7000L + i)) {
                     count.merge(BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), s.getCount(), Integer::sum);
+                    // the item modifiers ran: a book holds its enchantment, a potion its contents
+                    if (s.is(Items.ENCHANTED_BOOK))
+                        ctx.assertTrue(s.has(DataComponents.STORED_ENCHANTMENTS) && !s.get(DataComponents.STORED_ENCHANTMENTS).isEmpty(),
+                                id + " rolled an enchanted book with no enchantment");
+                    if (s.is(Items.POTION))
+                        ctx.assertTrue(s.has(DataComponents.POTION_CONTENTS) && s.get(DataComponents.POTION_CONTENTS).potion().isPresent(),
+                                id + " rolled a potion with no contents");
+                }
                 for (Map.Entry<String, Integer> c : count.entrySet()) {
                     ctx.assertTrue(items.has(c.getKey()), id + " rolled an item outside its rules: " + c.getKey());
                     JsonObject rule = items.getAsJsonObject(c.getKey());

@@ -8,9 +8,9 @@
         {
           "type": "minecraft:item",
           "name": "moreminecrafts:enhancement_stone",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
@@ -27,9 +27,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_block",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -46,9 +46,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:netherite_scrap",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -58,12 +58,10 @@
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.2
-        }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.2
+      }
     },
     {
       "rolls": 1,
@@ -73,12 +71,10 @@
           "name": "minecraft:ancient_debris"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.12
-        }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.12
+      }
     },
     {
       "rolls": 1,
@@ -88,12 +84,10 @@
           "name": "moreminecrafts:blazing_relic_core"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.25
-        }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.25
+      }
     }
   ]
 }

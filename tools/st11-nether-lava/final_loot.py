@@ -26,17 +26,17 @@ THEMES = {
 def _item(name, lo, hi, functions=()):
     fn = list(functions)
     if (lo, hi) != (1, 1):
-        fn.insert(0, {'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}})
+        fn.insert(0, {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}})
     e = {'type': 'minecraft:item', 'name': name}
     if fn:
-        e['functions'] = fn
+        e['modifier'] = fn          # 26.3 loot JSON: "modifier" list of {"type": ...}; legacy "functions" is ignored
     return e
 
 
 def _pool(entry, chance=1.0):
     p = {'rolls': 1, 'entries': [entry]}
     if chance < 1.0:
-        p['conditions'] = [{'condition': 'minecraft:random_chance', 'chance': chance}]
+        p['condition'] = {'type': 'minecraft:random_chance', 'chance': chance}   # 26.3: "condition", legacy "conditions" is ignored
     return p
 
 
@@ -46,8 +46,8 @@ def _table(name, pools):
 
 def _book(enchantment, lo, hi):
     """An enchanted book holding one enchantment at a level in lo..hi. Built on minecraft:enchanted_book directly:
-    enchant_randomly on a plain book stayed a plain book in the 26.x GameTest run (2026-12-16)."""
-    return _item('minecraft:enchanted_book', 1, 1, [{'function': 'minecraft:set_enchantments', 'enchantments': {
+    explicit enchantment so the GameTest can bound what the book holds."""
+    return _item('minecraft:enchanted_book', 1, 1, [{'type': 'minecraft:set_enchantments', 'enchantments': {
         'minecraft:' + enchantment: {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}}])
 
 
@@ -59,7 +59,7 @@ def _theme_pool(name, lo, hi, chance):
     if name == 'enchanted_book':     # lo..hi rolls, each one book from the library list
         p = {'rolls': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}, 'entries': [_book(e, 1, 3) for e in LIBRARY_BOOKS]}
         if chance < 1.0:
-            p['conditions'] = [{'condition': 'minecraft:random_chance', 'chance': chance}]
+            p['condition'] = {'type': 'minecraft:random_chance', 'chance': chance}
         return p
     return _pool(_item(name, lo, hi), chance)
 
@@ -71,7 +71,7 @@ def tables():
         _pool(_item('minecraft:magma_cream', 2, 5), 0.6),
         _pool(_item('minecraft:blaze_rod', 1, 3), 0.5),
         _pool(_item('minecraft:quartz', 8, 16)),
-        _pool(_item('minecraft:potion', 1, 1, [{'function': 'minecraft:set_potion', 'id': 'minecraft:fire_resistance'}]), 0.25),
+        _pool(_item('minecraft:potion', 1, 1, [{'type': 'minecraft:set_potion', 'id': 'minecraft:fire_resistance'}]), 0.25),
         _pool(_book('fire_protection', 1, 4), 0.15),
         _pool(_item('moreminecrafts:enhancement_stone', 1, 2), 0.40),
     ])

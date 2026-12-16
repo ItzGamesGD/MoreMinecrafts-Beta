@@ -58,6 +58,7 @@
 - main_<id>는 main_common을 loot_table 항목으로 한 번 굴리고 테마 풀을 더한다. 곁 상자 2개는 mid라 확률 품목이 구조물마다 주 상자에서 한 번만 굴러간다.
 - 넣지 않은 것: relic_catalyst, 네더라이트 강화 형판, 갑옷 장식 형판, lava_heartstone, burning_heart, ancient_heart, shimmering_soul_glass, rift_core, void_rift_gauntlet.
 - 생성: `python3 -I tools/st11-nether-lava/st11_final.py loot` (final_loot.py가 원본). GameTest 규칙(st11_final/test_rules.json)도 같은 데이터에서 만든다.
+- 26.3 전리품 JSON 형식이다: 항목 수정은 `modifier` 목록의 `{"type": ...}`, 풀 조건은 `condition` 하나. 예전 `functions`/`conditions` 키는 오류 없이 무시되므로(첫 GameTest에서 수량·확률·마법 부여가 모두 빠졌다) 쓰지 않는다.
 
 ## 경비 배치
 
@@ -135,6 +136,6 @@ python3 -I tools/st11-nether-lava/st11_final.py build --check --report build/van
 python3 -I tools/st11-nether-lava/st11_final.py plans --textures build/vanilla/textures                  # 평면도·입체도 (CI)
 ```
 
-- GameTest St11FinalGameTests: st11 테이블(mid와 main_<id> 8개, main_common은 각 main 안에서 함께 굴러감)을 서버 레지스트리에서 불러 고정 시드 600번씩 굴린다(100% 품목은 매번, 확률 품목은 확률 ±0.07, 수량은 범위 안, 규칙 밖 품목 없음). 최종 템플릿 8개: 금고 0, 모든 상자가 불러지는 st11 테이블, 주 상자 1개, 엘리트 수(1, E는 2), 모든 경비 PersistenceRequired.
+- GameTest St11FinalGameTests: st11 테이블(mid와 main_<id> 8개, main_common은 각 main 안에서 함께 굴러감)을 서버 레지스트리에서 불러 고정 시드 600번씩 굴린다(100% 품목은 매번, 확률 품목은 확률 ±0.07, 수량은 범위 안, 규칙 밖 품목 없음, 마법 부여 책과 물약은 내용이 들어 있음). 최종 템플릿 8개: 금고 0, 모든 상자가 불러지는 st11 테이블, 주 상자 1개, 엘리트 수(1, E는 2), 모든 경비 PersistenceRequired.
 - 캡처 워크플로 .github/workflows/st11-final-capture.yml은 이 브랜치 전용이다. PR #383의 st11-variant-capture.yml, st11-void-blueprint.yml과 함께 main 병합 전에 빼야 한다(빼는 건 오너 결정).
 - 캡처 테스트(St11CandidateClientCapture)에 기본값이 기존과 같은 선택 설정 셋을 더했다: 템플릿 묶음(mm.st11.capture.set), 엔티티 배치·고정(mm.st11.capture.entities), 고정 자리(mm.st11.capture.sites).
