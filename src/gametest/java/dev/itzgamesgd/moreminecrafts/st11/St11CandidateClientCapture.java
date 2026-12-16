@@ -23,6 +23,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -36,6 +37,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -48,6 +50,10 @@ import net.minecraft.world.phys.Vec3;
  * {@code tools/st11-nether-lava} on its own site with the authored y 0 on the top lava block. Every view in the
  * candidate manifest is then captured from a spectator camera. Screenshots and {@code manifest.json} go to
  * {@code -Dmm.st11.capture.out}.
+ *
+ * <p>Round 2: {@code -Dmm.st11.capture.reserved=x,z;x,z;...} keeps new sites 288 blocks away from
+ * sites already published (round 1), and a candidate whose manifest entry has a {@code section_view} gets a second, cut
+ * copy on its own site: only the kept half of the template is placed and the cut face is shot head-on.
  */
 public final class St11CandidateClientCapture implements FabricClientGameTest {
     private static final String NS = "moreminecrafts-gametest";
@@ -55,7 +61,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
     /** Candidate sites stay this far apart so no candidate shows up in another's views (Nether fog ends at 96). */
     private static final int SITE_SEPARATION = 288;
 
-    private record Site(int ox, int oz, double score, double footprint, double sky, double margin, double views, int feasible) {}
+    private record Site(int ox, int oz, double score, double footprint, double sky, double margin, double views, int feasible, int biomeSkipped) {}
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -66,6 +72,11 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         String only = System.getProperty("mm.st11.capture.only", "");
         int settle = Integer.getInteger("mm.st11.capture.settle", 120);
         double gamma = Double.parseDouble(System.getProperty("mm.st11.capture.gamma", "1.0"));
+        String reserved = System.getProperty("mm.st11.capture.reserved", "");
+        // optional: biomes in which neither the site origin nor any exterior camera (eye or look point) may sit, so fog
+        // colour stays comparable between capture runs; empty keeps the round-1 behaviour
+        Set<String> excludedBiomes = new java.util.TreeSet<>();
+        for (String b : System.getProperty("mm.st11.capture.exclude_biomes", "").split(",")) if (!b.isBlank()) excludedBiomes.add(b.trim());
 
         Map<String, Object> manifest = new LinkedHashMap<>();
         List<Map<String, Object>> results = new ArrayList<>();
@@ -74,8 +85,10 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         manifest.put("world", "normal world generation, generate-structures=false (no fortress/bastion/mod structures); "
                 + "each candidate placed by this test on a lava-sea site found with ChunkGenerator.getBaseColumn");
         manifest.put("search_radius", radius);
+        manifest.put("excluded_biomes", List.copyOf(excludedBiomes));
         manifest.put("night_vision", false);
         manifest.put("gamma", gamma);
+        manifest.put("reserved_sites", reserved);
         manifest.put("candidates", results);
 
         Properties properties = new Properties();
@@ -107,6 +120,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
             int[] lavaTop = new int[1];
             short[][] map = new short[3][];
             long[] searchMillis = new long[1];
+            java.util.function.BiFunction<Integer, Integer, String>[] biomeAt = new java.util.function.BiFunction[1];
             server.runOnServer(s -> {
                 try (Reader r = s.getResourceManager().openAsReader(Identifier.fromNamespaceAndPath(NS, "st11_candidates/manifest.json"))) {
                     candidates.add("m", JsonParser.parseReader(r));
@@ -119,6 +133,9 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                 short[][] m = scan(nether, radius, lavaTop[0]);
                 map[0] = m[0]; map[1] = m[1]; map[2] = m[2];
                 searchMillis[0] = System.currentTimeMillis() - t0;
+                var resolver = nether.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(nether.getChunkSource().randomState());
+                int by = QuartPos.fromBlock(lavaTop[0] + 8);
+                biomeAt[0] = (x, z) -> resolver.getNoiseBiome(QuartPos.fromBlock(x), by, QuartPos.fromBlock(z)).getRegisteredName();
                 ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
                 player.setGameMode(GameType.SPECTATOR);
             });
@@ -134,11 +151,16 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
             if (m.get("lava_top_world_y").getAsInt() != lavaY) throw new AssertionError("lava top mismatch: generator " + lavaY);
 
             List<int[]> taken = new ArrayList<>();
+            for (String r : reserved.split(";")) {
+                if (r.isBlank()) continue;
+                String[] xz = r.trim().split(",");
+                taken.add(new int[] {Integer.parseInt(xz[0].trim()), Integer.parseInt(xz[1].trim())});
+            }
             for (JsonElement ce : m.getAsJsonArray("candidates")) {
                 JsonObject c = ce.getAsJsonObject();
                 String id = c.get("id").getAsString();
                 if (!only.isEmpty() && !Arrays.asList(only.split(",")).contains(id)) continue;
-                Site site = bestSite(c, map, radius, lavaY, taken);
+                Site site = bestSite(c, map, radius, lavaY, taken, excludedBiomes, biomeAt[0]);
                 if (site == null) throw new AssertionError("no lava-sea site found for " + id + " within radius " + radius);
                 taken.add(new int[] {site.ox, site.oz});
                 Map<String, Object> res = new LinkedHashMap<>();
@@ -150,6 +172,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                 res.put("site_margin_open", round(site.margin));
                 res.put("site_view_lines_clear", round(site.views));
                 res.put("feasible_sites_in_scan", site.feasible);
+                if (!excludedBiomes.isEmpty()) res.put("windows_skipped_for_excluded_biomes", site.biomeSkipped());
                 List<Map<String, Object>> captures = new ArrayList<>();
                 res.put("captures", captures);
                 results.add(res);
@@ -158,12 +181,26 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                 for (JsonElement ve : c.getAsJsonArray("views")) {
                     captures.add(capture(context, server, connection, out, id, ve.getAsJsonObject(), site, lavaY, c, settle, captures.isEmpty()));
                 }
-                // release this site before the next one so the (software-rendered, CPU-shared) server stays responsive
-                server.runOnServer(s -> {
-                    ServerLevel nether = s.getLevel(Level.NETHER);
-                    for (long key : nether.getForceLoadedChunks().toLongArray())
-                        nether.setChunkForced(net.minecraft.world.level.ChunkPos.getX(key), net.minecraft.world.level.ChunkPos.getZ(key), false);
-                });
+                release(server);
+                if (c.has("section_view")) {
+                    // the cut copy: its own site (scored with the section camera as its only view), kept half only
+                    JsonObject sv = c.getAsJsonObject("section_view");
+                    JsonObject cut = c.deepCopy();
+                    JsonArray only1 = new JsonArray();
+                    only1.add(sv);
+                    cut.add("views", only1);
+                    Site site2 = bestSite(cut, map, radius, lavaY, taken, excludedBiomes, biomeAt[0]);
+                    if (site2 == null) throw new AssertionError("no lava-sea site found for the cut copy of " + id + " within radius " + radius);
+                    taken.add(new int[] {site2.ox, site2.oz});
+                    Map<String, Object> sec = new LinkedHashMap<>();
+                    sec.put("site_origin_world", List.of(site2.ox, lavaY, site2.oz));
+                    sec.put("site_score", round(site2.score));
+                    sec.put("site_view_lines_clear", round(site2.views));
+                    res.put("section_cut", sec);
+                    server.runOnServer(s -> placeCut(s.getLevel(Level.NETHER), c, sv, site2, lavaY, sec));
+                    captures.add(capture(context, server, connection, out, id, sv, site2, lavaY, c, settle, true));
+                    release(server);
+                }
             }
             manifest.put("client", context.computeOnClient(c -> Map.of("window", c.getWindow().getWidth() + "x" + c.getWindow().getHeight(),
                     "fov", c.options.fov().get(), "render_distance", c.options.renderDistance().get(), "gamma", c.options.gamma().get())));
@@ -202,7 +239,8 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         return new short[][] {clear, lo, hi};
     }
 
-    private static Site bestSite(JsonObject c, short[][] map, int radius, int lavaY, List<int[]> taken) {
+    private static Site bestSite(JsonObject c, short[][] map, int radius, int lavaY, List<int[]> taken,
+            Set<String> excludedBiomes, java.util.function.BiFunction<Integer, Integer, String> biomeAt) {
         int n = 2 * radius / STEP + 1;
         JsonObject hg = c.getAsJsonObject("height_grid");
         int cell = hg.get("cell").getAsInt();
@@ -255,16 +293,33 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         int feasible = distinct.size();
         Site best = null;
         ranked.removeIf(r -> r[6] > 0);
-        for (int k = 0; k < Math.min(600, ranked.size()); k++) {
+        int evaluated = 0, skipped = 0;
+        for (int k = 0; k < ranked.size() && evaluated < 600; k++) {
             double[] r = ranked.get(k);
+            if (!excludedBiomes.isEmpty() && !biomesOk(c, excludedBiomes, biomeAt, (int) r[1], (int) r[2])) { skipped++; continue; }
+            evaluated++;
             double views = viewScore(c, map, radius, lavaY, (int) r[1], (int) r[2]);
             double score = r[3] * 0.40 + r[5] * 0.20 + r[4] * 0.15 + views * 0.25;
             if (best == null || score > best.score + 1e-9
                     || (Math.abs(score - best.score) < 1e-9 && Math.hypot(r[1], r[2]) < Math.hypot(best.ox, best.oz))) {
-                best = new Site((int) r[1], (int) r[2], score, r[3], r[5], r[4], views, feasible);
+                best = new Site((int) r[1], (int) r[2], score, r[3], r[5], r[4], views, feasible, 0);
             }
         }
-        return best;
+        return best == null ? null : new Site(best.ox, best.oz, best.score, best.footprint, best.sky, best.margin, best.views, best.feasible, skipped);
+    }
+
+    /** The site origin and every exterior camera (eye and look point) lie outside the excluded biomes. */
+    private static boolean biomesOk(JsonObject c, Set<String> excluded, java.util.function.BiFunction<Integer, Integer, String> biomeAt, int ox, int oz) {
+        if (excluded.contains(biomeAt.apply(ox, oz))) return false;
+        for (JsonElement ve : c.getAsJsonArray("views")) {
+            JsonObject v = ve.getAsJsonObject();
+            if (v.get("kind").getAsString().equals("interior")) continue;
+            for (String k : new String[] {"eye", "look"}) {
+                double[] p = vec(v.getAsJsonArray(k));
+                if (excluded.contains(biomeAt.apply(ox + (int) Math.floor(p[0]), oz + (int) Math.floor(p[2])))) return false;
+            }
+        }
+        return true;
     }
 
     /** Fraction of exterior view lines (eye to look target, outside the template footprint) that stay in open air. */
@@ -291,6 +346,63 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
             }
         }
         return total == 0 ? 1 : clearPts / (double) total;
+    }
+
+    /** Release this site's forced chunks before the next one so the (software-rendered, CPU-shared) server stays responsive. */
+    private static void release(TestDedicatedServerContext server) {
+        server.runOnServer(s -> {
+            ServerLevel nether = s.getLevel(Level.NETHER);
+            for (long key : nether.getForceLoadedChunks().toLongArray())
+                nether.setChunkForced(net.minecraft.world.level.ChunkPos.getX(key), net.minecraft.world.level.ChunkPos.getZ(key), false);
+        });
+    }
+
+    /**
+     * Places only the kept half of the template (a placement bounding box ending on the cut plane). Template lava on the
+     * cut plane becomes orange stained glass and template air below the lava top on the plane becomes glass, so neither
+     * the candidate's own lava nor the sea runs across the cut face while it is shot.
+     */
+    private static void placeCut(ServerLevel level, JsonObject c, JsonObject sv, Site site, int lavaY, Map<String, Object> res) {
+        String id = c.get("id").getAsString();
+        StructureTemplate template = level.getStructureTemplateManager()
+                .get(Identifier.fromNamespaceAndPath(NS, "st11_candidates/" + id))
+                .orElseThrow(() -> new AssertionError("missing template st11_candidates/" + id));
+        JsonArray o = c.getAsJsonArray("origin_in_template");
+        BlockPos pos = new BlockPos(site.ox - o.get(0).getAsInt(), lavaY - o.get(1).getAsInt(), site.oz - o.get(2).getAsInt());
+        var size = template.getSize();
+        for (int cx = (pos.getX() >> 4) - 1; cx <= (pos.getX() + size.getX()) >> 4; cx++)
+            for (int cz = (pos.getZ() >> 4) - 1; cz <= (pos.getZ() + size.getZ()) >> 4; cz++) {
+                level.getChunk(cx, cz);
+                level.setChunkForced(cx, cz, true);
+            }
+        String axis = sv.get("axis").getAsString();
+        boolean plus = sv.get("keep").getAsString().equals("+");
+        int plane = (axis.equals("x") ? site.ox : site.oz) + sv.get("at").getAsInt();
+        int x0 = pos.getX(), x1 = pos.getX() + size.getX() - 1, z0 = pos.getZ(), z1 = pos.getZ() + size.getZ() - 1;
+        if (axis.equals("x")) { if (plus) x0 = plane; else x1 = plane; } else { if (plus) z0 = plane; else z1 = plane; }
+        BoundingBox keep = new BoundingBox(x0, pos.getY(), z0, x1, pos.getY() + size.getY() - 1, z1);
+        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true)
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setBoundingBox(keep);
+        boolean placed = template.placeInWorld(level, pos, pos, settings, level.getRandom(), Block.UPDATE_CLIENTS);
+        if (!placed) throw new AssertionError("cut placement returned false for " + id);
+        int lavaSealed = 0, airSealed = 0;
+        for (var info : template.filterBlocks(pos, settings, Blocks.LAVA)) {
+            BlockPos p = info.pos();
+            if ((axis.equals("x") ? p.getX() : p.getZ()) != plane) continue;
+            level.setBlock(p, BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("orange_stained_glass")).defaultBlockState(), Block.UPDATE_CLIENTS);
+            lavaSealed++;
+        }
+        for (var info : template.filterBlocks(pos, settings, Blocks.AIR)) {
+            BlockPos p = info.pos();
+            if ((axis.equals("x") ? p.getX() : p.getZ()) != plane || p.getY() > lavaY) continue;
+            level.setBlock(p, Blocks.GLASS.defaultBlockState(), Block.UPDATE_CLIENTS);
+            airSealed++;
+        }
+        res.put("template_pos_world", List.of(pos.getX(), pos.getY(), pos.getZ()));
+        res.put("kept_box_world", List.of(x0, pos.getY(), z0, x1, pos.getY() + size.getY() - 1, z1));
+        res.put("cut_plane", axis + "=" + plane + " (world), kept side " + (plus ? "+" : "-"));
+        res.put("cut_face_lava_to_orange_glass", lavaSealed);
+        res.put("cut_face_dry_cells_to_glass", airSealed);
     }
 
     private static void place(ServerLevel level, JsonObject c, Site site, int lavaY, Map<String, Object> res) {

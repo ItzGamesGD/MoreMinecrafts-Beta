@@ -1,6 +1,7 @@
 name: ST-11 Nether Lava Candidates Capture
-# Design-round evidence only: places the five ST-11 candidate templates on Nether lava-sea sites in a test world and
-# captures every manifest view. Nothing here registers a structure in worldgen.
+# Design-round evidence only: places the ST-11 candidate templates (A-E round 1, F-J round 2) on Nether lava-sea sites
+# in a test world and captures every manifest view (and, for F-J, a cut copy for the section shot). Nothing here
+# registers a structure in worldgen.
 on:
   workflow_dispatch:
     inputs:
@@ -8,14 +9,23 @@ on:
         description: World seed
         default: '1101'
       only:
-        description: Comma-separated candidate ids (empty = all five)
+        description: Comma-separated candidate ids (empty = all ten)
+        default: ''
+      reserved:
+        description: 'Sites new ones keep 288 blocks clear of, "x,z;x,z" (round 2 used the five round-1 origins)'
+        default: ''
+      radius:
+        description: Lava-sea search radius in blocks
+        default: '1536'
+      exclude_biomes:
+        description: 'Biomes no site origin or exterior camera may sit in, comma-separated (round 2 used minecraft:soul_sand_valley,minecraft:warped_forest)'
         default: ''
 permissions:
   contents: read
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -32,6 +42,10 @@ jobs:
         env:
           SEED: ${{ inputs.seed }}
           ONLY: ${{ inputs.only }}
+          ST11_RESERVED: ${{ inputs.reserved }}
+          ST11_RADIUS: ${{ inputs.radius }}
+          ST11_EXCLUDE_BIOMES: ${{ inputs.exclude_biomes }}
+          ST11_TIMEOUT: '10800'
         run: bash tools/st11-nether-lava/capture.sh "$SEED" "$ONLY"
       - uses: actions/upload-artifact@v4
         if: always()
