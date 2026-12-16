@@ -53,7 +53,16 @@ public final class VfxCues {
         TOMB_AWAKENING, TOMB_ATTACK_WARNING, TOMB_SAND_BURST, TOMB_STATUE_CIRCLE, TOMB_STATUE_CIRCLE_GLYPHS, TOMB_STATUE_RISE,
         TOMB_WAVE_RING, TOMB_WAVE_DEBRIS,
         // Immortal Gladiator
-        GLADIATOR_CHARGE_LINE, GLADIATOR_AURA
+        GLADIATOR_CHARGE_LINE, GLADIATOR_AURA,
+        // T3 Flame Axe (화염 도끼, design §2.3)
+        T3_FLAME_AXE_GROUND_SPLIT, T3_FLAME_AXE_CHARGE, T3_FLAME_AXE_WAVE_FRONT, T3_FLAME_AXE_WAVE_EMBERS,
+        T3_FLAME_AXE_PILLAR_TELEGRAPH, T3_FLAME_AXE_PILLAR,
+        // T3 Thunder God's Axe (뇌신의 도끼, design §2.4)
+        T3_THUNDER_CHAIN, T3_THUNDER_CHARGE, T3_THUNDER_STRIKE_FRONT, T3_THUNDER_STRIKE_BOLT,
+        T3_THUNDER_BURST_CAST, T3_THUNDER_BURST_BOLT,
+        // T3 Holy Sword Solaris (성검 · 솔라리스, design §2.5)
+        T3_SOLARIS_LIGHT_PILLAR, T3_SOLARIS_ONE_POINT_TELEGRAPH, T3_SOLARIS_ONE_POINT_SWORD, T3_SOLARIS_ONE_POINT_IMPACT,
+        T3_SOLARIS_SUN, T3_SOLARIS_SANCTUARY, T3_SOLARIS_METEOR, T3_SOLARIS_METEOR_IMPACT
     }
 
     /**
@@ -116,8 +125,16 @@ public final class VfxCues {
             case DRAGON_PILLAR -> ParticleTypes.BUBBLE_COLUMN_UP;
             case DRAGON_BREATH -> TIDE_BRIGHT;
             case DRAGON_ORB_SPIKE -> TIDE_BRIGHT;
+            case T3_FLAME_AXE_WAVE_FRONT, T3_FLAME_AXE_PILLAR -> ParticleTypes.FLAME;
+            case T3_THUNDER_CHAIN, T3_THUNDER_STRIKE_BOLT, T3_THUNDER_BURST_BOLT -> ParticleTypes.ELECTRIC_SPARK;
+            case T3_SOLARIS_ONE_POINT_SWORD -> SOLAR_GOLD;
+            case T3_SOLARIS_METEOR -> ParticleTypes.LAVA;
             default -> TIDE_PALE; // aim lines
         };
+        if (cue.name().startsWith("T3_")) {
+            t3Line(level, cue, particle, from, d, len, radius, progress);
+            return;
+        }
         int points = Math.max(2, (int) Math.ceil(len * 2.0));
         for (int i = 0; i <= points; i++) {
             Vec3 p = from.add(d.scale((double) i / points));
@@ -161,7 +178,90 @@ public final class VfxCues {
                 sphere(level, TIDE_BRIGHT, at, size, 40);
                 level.sendParticles(ParticleTypes.BUBBLE, at.x, at.y, at.z, 30, size * 0.5, size * 0.5, size * 0.5, 0.2);
             }
-            default -> { } // cues drawn through emit() carry their own placeholder
+            default -> {
+                if (cue.name().startsWith("T3_")) t3(level, cue, at, size, progress);
+                // other cues drawn through emit() carry their own placeholder
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ T3 weapon placeholders (test-only shapes)
+
+    private static final ParticleOptions SOLAR_GOLD = new DustParticleOptions(0xFFD54A, 1.4F);
+    private static final ParticleOptions SOLAR_PALE = new DustParticleOptions(0xFFF4C0, 1.0F);
+    private static final ParticleOptions EMBER_RED = new DustParticleOptions(0xFF5A1E, 1.2F);
+    private static final ParticleOptions STORM_BLUE = new DustParticleOptions(0x9AD8FF, 1.1F);
+
+    private static void t3(ServerLevel level, Cue cue, Vec3 at, double size, double progress) {
+        switch (cue) {
+            case T3_FLAME_AXE_GROUND_SPLIT -> {
+                ring(level, EMBER_RED, at, size, Math.max(16, (int) (size * 8)));
+                for (int i = 0; i < 6; i++) { // lava cracks radiating out
+                    double a = i * Math.PI / 3.0 + 0.3;
+                    for (double r = 0.5; r <= size; r += 0.5)
+                        level.sendParticles(ParticleTypes.LAVA, at.x + Math.cos(a) * r, at.y + 0.1, at.z + Math.sin(a) * r, 1, 0.05, 0.0, 0.05, 0.0);
+                }
+                level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.3, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+            }
+            case T3_FLAME_AXE_CHARGE -> level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 1.0, at.z,
+                    1 + (int) (progress * 5), 0.4, 0.5, 0.4, 0.01);
+            case T3_FLAME_AXE_WAVE_EMBERS -> level.sendParticles(ParticleTypes.SMALL_FLAME, at.x, at.y + 0.1, at.z,
+                    3, size * 0.6, 0.05, size * 0.6, 0.005);
+            case T3_FLAME_AXE_PILLAR_TELEGRAPH -> {
+                ring(level, EMBER_RED, at, size * Math.max(0.2, progress), 14);
+                level.sendParticles(ParticleTypes.SMOKE, at.x, at.y + 0.1, at.z, 2, size * 0.4, 0.0, size * 0.4, 0.01);
+            }
+            case T3_THUNDER_CHARGE -> level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z,
+                    1 + (int) (progress * 6), 0.5, 0.6, 0.5, 0.05);
+            case T3_THUNDER_STRIKE_FRONT -> ring(level, STORM_BLUE, at, size, Math.max(12, (int) (size * 4)));
+            case T3_THUNDER_BURST_CAST -> {
+                ring(level, STORM_BLUE, at, size, 48);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z, 35, 0.7, 0.8, 0.7, 0.12);
+                level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, 2, 0.3, 0.3, 0.3, 0.0);
+            }
+            case T3_SOLARIS_LIGHT_PILLAR -> {
+                ring(level, SOLAR_GOLD, at, size, 18);
+                for (double y = 0; y < 4.0; y += 0.25)
+                    level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + y, at.z, 1, 0.15, 0.0, 0.15, 0.0);
+            }
+            case T3_SOLARIS_ONE_POINT_TELEGRAPH -> {
+                level.sendParticles(ParticleTypes.WAX_ON, at.x, at.y, at.z, 4 + (int) (progress * 10), 0.7, 0.2, 0.7, 0.02);
+                ring(level, SOLAR_PALE, at.add(0, -5, 0), size, 12);
+            }
+            case T3_SOLARIS_ONE_POINT_IMPACT -> {
+                sphere(level, SOLAR_GOLD, at, size, 20);
+                level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 16, 0.4, 0.6, 0.4, 0.15);
+            }
+            case T3_SOLARIS_SUN -> {
+                double r = 0.4 + progress * 2.6;
+                sphere(level, SOLAR_GOLD, at, r, 24);
+                level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 5, r * 0.5, r * 0.5, r * 0.5, 0.01);
+            }
+            case T3_SOLARIS_SANCTUARY -> {
+                ring(level, SOLAR_GOLD, at, size, Math.max(24, (int) (size * 3)));
+                ring(level, SOLAR_PALE, at, size * 0.5, 24);
+            }
+            case T3_SOLARIS_METEOR_IMPACT -> {
+                level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 3, 0.4, 0.2, 0.4, 0.0);
+                ring(level, SOLAR_GOLD, at, size, 16);
+            }
+            default -> { }
+        }
+    }
+
+    private static void t3Line(ServerLevel level, Cue cue, ParticleOptions particle, Vec3 from, Vec3 d, double len,
+                               double radius, double progress) {
+        int points = Math.max(2, (int) Math.ceil(len * 2.0));
+        double spread = cue == Cue.T3_FLAME_AXE_PILLAR ? radius * 0.5 : cue == Cue.T3_FLAME_AXE_WAVE_FRONT ? 0.2 : 0.05;
+        for (int i = 0; i <= points; i++) {
+            Vec3 p = from.add(d.scale((double) i / points));
+            level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
+            if (cue == Cue.T3_FLAME_AXE_WAVE_FRONT)
+                level.sendParticles(ParticleTypes.FLAME, p.x, p.y + 0.8, p.z, 1, 0.1, 0.4, 0.1, 0.02);
+        }
+        if (cue == Cue.T3_THUNDER_STRIKE_BOLT || cue == Cue.T3_THUNDER_BURST_BOLT) {
+            Vec3 end = from.add(d);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, end.x, end.y + 0.5, end.z, 12, 0.3, 0.35, 0.3, 0.08);
         }
     }
 

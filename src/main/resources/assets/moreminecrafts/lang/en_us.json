@@ -1392,5 +1392,9 @@
   "moreminecrafts.rift_eye.started": "The rift opens...",
   "tag.item.minecraft.logs": "Logs",
   "tag.item.minecraft.planks": "Planks",
-  "tag.item.minecraft.wool": "Wool"
+  "tag.item.minecraft.wool": "Wool",
+  "item.moreminecrafts.flame_axe": "Flame Axe",
+  "item.moreminecrafts.thunder_gods_axe": "Thunder God's Axe",
+  "item.moreminecrafts.holy_sword_solaris": "Holy Sword Solaris",
+  "moreminecrafts.t3.cooldown": "Cooldown: %s s"
 }
