@@ -180,7 +180,7 @@ public final class BossVfxEntity extends Entity {
     public boolean isPushable() { return false; }
 
     @Override
-    public PushReaction getPistonPushReaction() { return PushReaction.IGNORE; }
+    public PushReaction getPistonPushReaction() { return PushReaction.IMMOVEABLE; }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) { return false; }
