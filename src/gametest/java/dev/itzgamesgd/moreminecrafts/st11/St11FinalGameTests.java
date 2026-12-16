@@ -69,9 +69,13 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
             LootTable t = table(server, id);
             ctx.assertTrue(t != LootTable.EMPTY, id + " loads from the server registry");
             Map<String, Integer> seen = new HashMap<>();
+            // spread seeds: RandomSource.create on consecutive longs gives correlated first draws (the book pool's
+            // 15% chance showed up 0.3% with seeds 7000..7599), so each roll takes a seed from one SplittableRandom
+            java.util.SplittableRandom seeds = new java.util.SplittableRandom(7000L);
             for (int i = 0; i < ROLLS; i++) {
+                long seed = seeds.nextLong();
                 Map<String, Integer> count = new HashMap<>();
-                for (ItemStack s : t.getRandomItems(params, 7000L + i)) {
+                for (ItemStack s : t.getRandomItems(params, seed)) {
                     count.merge(BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), s.getCount(), Integer::sum);
                     // the item modifiers ran: a book holds its enchantment, a potion its contents
                     if (s.is(Items.ENCHANTED_BOOK))
@@ -91,7 +95,7 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
                 for (Map.Entry<String, JsonElement> ie : items.entrySet()) {
                     int min = ie.getValue().getAsJsonObject().get("min").getAsInt();
                     int got = count.getOrDefault(ie.getKey(), 0);
-                    ctx.assertTrue(got >= min, id + " " + ie.getKey() + " count " + got + " below " + min + " (seed " + (7000L + i) + ")");
+                    ctx.assertTrue(got >= min, id + " " + ie.getKey() + " count " + got + " below " + min + " (seed " + seed + ")");
                 }
             }
             for (Map.Entry<String, JsonElement> ie : items.entrySet()) {
