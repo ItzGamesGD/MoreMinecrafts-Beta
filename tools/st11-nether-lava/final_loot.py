@@ -19,7 +19,7 @@ THEMES = {
     'beacon_harbor': [('minecraft:obsidian', 4, 8, 1.0), ('minecraft:respawn_anchor', 1, 1, 0.20)],
     'penal_galley': [('minecraft:iron_chain', 4, 8, 1.0), ('minecraft:gold_ingot', 4, 8, 1.0)],
     'barter_exchange': [('minecraft:gold_block', 1, 2, 1.0), ('minecraft:gold_ingot', 8, 16, 1.0)],
-    'scriptorium_abbey': [('enchanted_book', 1, 2, 1.0), ('minecraft:book', 4, 8, 1.0)],
+    'scriptorium_abbey': [('minecraft:experience_bottle', 8, 16, 1.0), ('minecraft:book', 4, 8, 1.0)],
 }
 
 
@@ -44,23 +44,11 @@ def _table(name, pools):
     return {'type': 'minecraft:chest', 'random_sequence': ID + name, 'pools': pools}
 
 
-def _book(options):
-    """A plain book that enchant_randomly turns into an enchanted book, as vanilla 26.x writes it (ancient_city
-    swift_sneak book). options: one enchantment id or a list of ids. (set_enchantments on minecraft:enchanted_book
-    left the book out of almost every roll in the 2026-12-16 GameTest.)"""
-    return _item('minecraft:book', 1, 1, [{'type': 'minecraft:enchant_randomly', 'options': options}])
-
-
-# scriptorium shelf books (PROVISIONAL list): one of these per roll, random level
-LIBRARY_BOOKS = ['protection', 'fire_protection', 'feather_falling', 'unbreaking', 'efficiency', 'sharpness', 'power']
+# Enchanted books were replaced by experience bottles (owner decision 2026-12-17): the mod's T1 progression
+# (T1LootMixin -> T1Supply.filterLoot) removes 99.5% of loot enchanted books, so st11 books would almost never show.
 
 
 def _theme_pool(name, lo, hi, chance):
-    if name == 'enchanted_book':     # lo..hi rolls, each one book from the library list
-        p = {'rolls': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}, 'entries': [_book(['minecraft:' + e for e in LIBRARY_BOOKS])]}
-        if chance < 1.0:
-            p['condition'] = {'type': 'minecraft:random_chance', 'chance': chance}
-        return p
     return _pool(_item(name, lo, hi), chance)
 
 
@@ -72,7 +60,7 @@ def tables():
         _pool(_item('minecraft:blaze_rod', 1, 3), 0.5),
         _pool(_item('minecraft:quartz', 8, 16)),
         _pool(_item('minecraft:potion', 1, 1, [{'type': 'minecraft:set_potion', 'id': 'minecraft:fire_resistance'}]), 0.25),
-        _pool(_book('minecraft:fire_protection'), 0.15),
+        _pool(_item('minecraft:experience_bottle', 4, 8), 0.15),
         _pool(_item('moreminecrafts:enhancement_stone', 1, 2), 0.40),
     ])
     out['main_common'] = _table('main_common', [
@@ -93,13 +81,13 @@ def tables():
 # expected item rules for the GameTest (always / chance / count range), derived from the same data
 def expectations():
     exp = {'mid': [('minecraft:gold_ingot', 4, 12, 1.0), ('minecraft:magma_cream', 2, 5, 0.6), ('minecraft:blaze_rod', 1, 3, 0.5),
-                   ('minecraft:quartz', 8, 16, 1.0), ('minecraft:potion', 1, 1, 0.25), ('minecraft:enchanted_book', 1, 1, 0.15),
+                   ('minecraft:quartz', 8, 16, 1.0), ('minecraft:potion', 1, 1, 0.25), ('minecraft:experience_bottle', 4, 8, 0.15),
                    ('moreminecrafts:enhancement_stone', 1, 2, 0.40)]}
     common = [('moreminecrafts:enhancement_stone', 2, 4, 1.0), ('minecraft:gold_block', 1, 2, 1.0),
               ('minecraft:netherite_scrap', 1, 2, 0.20), ('minecraft:ancient_debris', 1, 1, 0.12),
               ('moreminecrafts:blazing_relic_core', 1, 1, 0.25)]
     for key, theme in THEMES.items():
-        exp['main_' + key] = common + [('minecraft:enchanted_book' if n == 'enchanted_book' else n, lo, hi, ch) for (n, lo, hi, ch) in theme]
+        exp['main_' + key] = common + list(theme)
     return exp
 
 
@@ -118,11 +106,4 @@ def expectation_rules():
         out[ID + table] = {n: {'min': v['lo'], 'max': v['hi'],
                                'chance': v['pools'][0] if len(v['pools']) == 1 and v['pools'][0] < 1.0 else None}
                            for n, v in sorted(items.items())}
-        # The mod's T1 progression (T1LootMixin -> T1Supply.filterLoot) removes rolled enchanted books from every
-        # loot table except T1Balance.NATURAL_ENCHANTED_KEEP_CHANCE (0.5%) of single-enchantment books, so in game an
-        # st11 book almost never reaches the chest. The rules follow production; whether st11 books are exempt or
-        # replaced is an open owner question (ST11_FINAL_INTERIOR_2026-12-16.md).
-        book = out[ID + table].get('minecraft:enchanted_book')
-        if book:
-            book.update(min=0, chance=None, filtered_by='T1Supply.filterLoot')
     return out

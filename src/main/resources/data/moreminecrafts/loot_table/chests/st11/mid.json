@@ -110,11 +110,15 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "minecraft:experience_bottle",
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": "minecraft:fire_protection"
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
             }
           ]
         }
