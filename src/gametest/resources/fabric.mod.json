@@ -197,7 +197,8 @@
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.BoneMobClientCapture",
-      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceClientCapture"
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceClientCapture",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3ClientInGameTest"
     ]
   },
   "mixins": [

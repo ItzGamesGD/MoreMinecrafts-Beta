@@ -1,0 +1,57 @@
+name: T3 client in-game test
+
+# Real-client in-game test of the implemented T3 weapons: every skill is started by real input (mouse, F, jump, Shift)
+# on a dedicated server, checked server- and client-side, and captured as screenshots plus one video clip per weapon.
+on:
+  push:
+    paths:
+      - ".github/workflows/t3-client-ingame.yml"
+      - "scripts/t3-client-ingame/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/special/t3/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/vfx/**"
+      - "src/client/java/dev/itzgamesgd/moreminecrafts/client/t3/**"
+      - "src/gametest/java/dev/itzgamesgd/moreminecrafts/special/t3/T3ClientInGameTest.java"
+  pull_request:
+    paths:
+      - ".github/workflows/t3-client-ingame.yml"
+      - "scripts/t3-client-ingame/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/special/t3/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/vfx/**"
+      - "src/client/java/dev/itzgamesgd/moreminecrafts/client/t3/**"
+      - "src/gametest/java/dev/itzgamesgd/moreminecrafts/special/t3/T3ClientInGameTest.java"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t3-client-ingame-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  t3-client-ingame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install virtual display, software renderer and recorder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 ffmpeg
+      - name: Run the T3 in-game test with screenshots and video
+        run: bash scripts/t3-client-ingame/capture.sh
+      - name: Upload screenshots, videos and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t3-client-ingame-${{ github.run_id }}
+          path: t3-client-results/
+          if-no-files-found: error
+          retention-days: 14

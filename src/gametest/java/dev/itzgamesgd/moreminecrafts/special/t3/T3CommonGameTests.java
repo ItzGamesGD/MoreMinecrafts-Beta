@@ -163,4 +163,54 @@ public final class T3CommonGameTests {
             ctx.succeed();
         });
     }
+
+    /**
+     * Owner 2026-12-16 (design §1.4): PvP-attackable players are enemies; with PvP off, in creative, or in the caster's
+     * team without friendly fire they are not. Real (non-mock) players with their own names, because the vanilla mock
+     * player is always creative and every mock player shares one name (so one team would hold them all).
+     */
+    @GameTest(padding = 32)
+    public void t3_enemies_includePvpPlayersOnly(GameTestHelper ctx) {
+        var level = ctx.getLevel();
+        var server = level.getServer();
+        var board = level.getScoreboard();
+        var rules = level.getGameRules();
+        var pvp = net.minecraft.world.level.gamerules.GameRules.PVP;
+        boolean pvpBefore = rules.get(pvp);
+        String suffix = Long.toString(level.getGameTime() % 100000);
+        ServerPlayer caster = realPlayer(ctx, "t3c" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 1.5);
+        ServerPlayer rival = realPlayer(ctx, "t3r" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 2.5);
+        ServerPlayer builder = realPlayer(ctx, "t3b" + suffix, net.minecraft.world.level.GameType.CREATIVE, 3.5);
+        ServerPlayer mate = realPlayer(ctx, "t3m" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 4.5);
+        var team = board.addPlayerTeam("t3_pvp_" + suffix);
+        team.setAllowFriendlyFire(false);
+        board.addPlayerToTeam(caster.getScoreboardName(), team);
+        board.addPlayerToTeam(mate.getScoreboardName(), team);
+        try {
+            rules.set(pvp, true, server);
+            ctx.assertTrue(T3Combat.isEnemy(caster, rival), "a PvP-attackable player is an enemy");
+            ctx.assertFalse(T3Combat.isEnemy(caster, builder), "a creative player is not an enemy");
+            ctx.assertFalse(T3Combat.isEnemy(caster, mate), "a team mate without friendly fire is not an enemy");
+            ctx.assertTrue(T3Combat.enemiesNear(caster, caster.position(), 8.0).contains(rival), "area skills find the PvP player");
+            rules.set(pvp, false, server);
+            ctx.assertFalse(T3Combat.isEnemy(caster, rival), "with PvP off no player is an enemy");
+        } finally {
+            rules.set(pvp, pvpBefore, server);
+            board.removePlayerTeam(team);
+            for (ServerPlayer p : java.util.List.of(caster, rival, builder, mate)) server.getPlayerList().remove(p);
+        }
+        ctx.succeed();
+    }
+
+    private static ServerPlayer realPlayer(GameTestHelper ctx, String name, net.minecraft.world.level.GameType mode, double x) {
+        var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), name), false);
+        ServerPlayer p = new ServerPlayer(ctx.getLevel().getServer(), ctx.getLevel(), cookie.gameProfile(), cookie.clientInformation());
+        var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        ctx.getLevel().getServer().getPlayerList().placeNewPlayer(connection, p, cookie);
+        p.setGameMode(mode);
+        p.snapTo(ctx.absoluteVec(new net.minecraft.world.phys.Vec3(x, 1.0, x)), 0.0F, 0.0F);
+        return p;
+    }
 }
