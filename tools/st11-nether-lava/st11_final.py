@@ -25,7 +25,8 @@ import st11_lib as lib  # noqa: E402
 import st11_metrics as metrics  # noqa: E402
 import final_kit as K  # noqa: E402
 import final_loot  # noqa: E402
-import importlib  # noqa: E402
+import importlib
+import re  # noqa: E402
 
 ROOT = HERE.parents[1]
 ASSET_DIR = ROOT / 'src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final'
@@ -40,7 +41,22 @@ FINALS = [importlib.import_module(m) for m in FINAL_MODULES]
 CORE_MIN, COVER_MIN, FLOOR_MIN, HEIGHT_MAX = 0.036, 0.5, 200, 70
 
 
+def retire_loose_chests(B):
+    """Chests left over from the candidate build carry no loot table; every chest in a final build must hold an st11
+    table (GameTest), so a leftover becomes a barrel facing the same way (decoration only, empty)."""
+    keep = {tuple(c['pos']) for c in B.chests}
+    moved = []
+    for pos, s in list(B.b.items()):
+        if pos in keep or s == lib.AIR or lib.short(s) not in ('chest', 'trapped_chest'):
+            continue
+        facing = re.search(r'facing=(\w+)', s)
+        B.set(*pos, lib.S('barrel', facing=facing.group(1) if facing else 'up', open='false'))
+        moved.append(list(pos))
+    return moved
+
+
 def export(B, orig_bounds):
+    B.loose_chests = retire_loose_chests(B)
     sealed = B.seal_below_lava('minecraft:blackstone')
     B.connect()
     (x0, y0, z0), (x1, y1, z1) = B.bounds()
@@ -55,6 +71,7 @@ def export(B, orig_bounds):
         'id': B.final_id,
         'title': B.final_title,
         'source_candidate': B.source_cid,
+        'leftover_chests_to_barrels': B.loose_chests,
         'template': 'moreminecrafts-gametest:st11_final/' + B.final_id,
         'size': list(size),
         'origin_in_template': [-x0, -y0, -z0],

@@ -44,10 +44,24 @@ def _table(name, pools):
     return {'type': 'minecraft:chest', 'random_sequence': ID + name, 'pools': pools}
 
 
-def _theme_entry(name, lo, hi):
-    if name == 'enchanted_book':     # a random enchantment on a plain book -> enchanted book
-        return _item('minecraft:book', lo, hi, [{'function': 'minecraft:enchant_randomly'}])
-    return _item(name, lo, hi)
+def _book(enchantment, lo, hi):
+    """An enchanted book holding one enchantment at a level in lo..hi. Built on minecraft:enchanted_book directly:
+    enchant_randomly on a plain book stayed a plain book in the 26.x GameTest run (2026-12-16)."""
+    return _item('minecraft:enchanted_book', 1, 1, [{'function': 'minecraft:set_enchantments', 'enchantments': {
+        'minecraft:' + enchantment: {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}}])
+
+
+# scriptorium shelf books (PROVISIONAL list): one of these per roll, levels 1..3
+LIBRARY_BOOKS = ['protection', 'fire_protection', 'feather_falling', 'unbreaking', 'efficiency', 'sharpness', 'power']
+
+
+def _theme_pool(name, lo, hi, chance):
+    if name == 'enchanted_book':     # lo..hi rolls, each one book from the library list
+        p = {'rolls': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}, 'entries': [_book(e, 1, 3) for e in LIBRARY_BOOKS]}
+        if chance < 1.0:
+            p['conditions'] = [{'condition': 'minecraft:random_chance', 'chance': chance}]
+        return p
+    return _pool(_item(name, lo, hi), chance)
 
 
 def tables():
@@ -58,7 +72,7 @@ def tables():
         _pool(_item('minecraft:blaze_rod', 1, 3), 0.5),
         _pool(_item('minecraft:quartz', 8, 16)),
         _pool(_item('minecraft:potion', 1, 1, [{'function': 'minecraft:set_potion', 'id': 'minecraft:fire_resistance'}]), 0.25),
-        _pool(_item('minecraft:book', 1, 1, [{'function': 'minecraft:enchant_randomly', 'options': 'minecraft:fire_protection'}]), 0.15),
+        _pool(_book('fire_protection', 1, 4), 0.15),
         _pool(_item('moreminecrafts:enhancement_stone', 1, 2), 0.40),
     ])
     out['main_common'] = _table('main_common', [
@@ -71,7 +85,7 @@ def tables():
     for key, theme in THEMES.items():
         name = 'main_' + key
         pools = [_pool({'type': 'minecraft:loot_table', 'value': ID + 'main_common'})]
-        pools += [_pool(_theme_entry(n, lo, hi), ch) for (n, lo, hi, ch) in theme]
+        pools += [_theme_pool(n, lo, hi, ch) for (n, lo, hi, ch) in theme]
         out[name] = _table(name, pools)
     return out
 

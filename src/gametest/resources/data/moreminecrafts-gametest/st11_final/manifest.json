@@ -13,6 +13,7 @@
    "id": "st11_basalt_hamlet",
    "title": "현무암 기둥 군락 (최종)",
    "source_candidate": "d_basalt_hamlet",
+   "leftover_chests_to_barrels": [],
    "template": "moreminecrafts-gametest:st11_final/st11_basalt_hamlet",
    "size": [
     91,
@@ -779,6 +780,7 @@
    "id": "st11_penal_galley",
    "title": "사슬에 묶인 형벌 갤리선 (최종)",
    "source_candidate": "g_penal_galley",
+   "leftover_chests_to_barrels": [],
    "template": "moreminecrafts-gametest:st11_final/st11_penal_galley",
    "size": [
     115,
@@ -1554,6 +1556,7 @@
    "id": "st11_ossuary",
    "title": "거신의 유골 (최종)",
    "source_candidate": "b_ossuary",
+   "leftover_chests_to_barrels": [],
    "template": "moreminecrafts-gametest:st11_final/st11_ossuary",
    "size": [
     60,
@@ -2280,6 +2283,7 @@
    "id": "st11_chainhold",
    "title": "사슬 현수 성채 (최종)",
    "source_candidate": "a_chainhold",
+   "leftover_chests_to_barrels": [],
    "template": "moreminecrafts-gametest:st11_final/st11_chainhold",
    "size": [
     71,
@@ -2933,6 +2937,18 @@
    "id": "st11_beacon_harbor",
    "title": "흑요석 등대 항구 (최종)",
    "source_candidate": "e_beacon_harbor",
+   "leftover_chests_to_barrels": [
+    [
+     -27,
+     3,
+     22
+    ],
+    [
+     15,
+     3,
+     -20
+    ]
+   ],
    "template": "moreminecrafts-gametest:st11_final/st11_beacon_harbor",
    "size": [
     105,
@@ -3432,7 +3448,7 @@
      96
     ]
    },
-   "sha256": "e9b5a970ef6fff97c49f70a6ea12afa3c794e2a004537b0e3077e09303d87b3c",
+   "sha256": "64a0409ff2241d1d023da259d96e0a485e91a6fdec86cdae4e187d165fb27c2f",
    "checks": {
     "walk": {
      "start_cell": [
@@ -3700,6 +3716,13 @@
    "id": "st11_forgeworks",
    "title": "대장간 도시, 평지형 (최종)",
    "source_candidate": "c_forgeworks_level",
+   "leftover_chests_to_barrels": [
+    [
+     28,
+     27,
+     -13
+    ]
+   ],
    "template": "moreminecrafts-gametest:st11_final/st11_forgeworks",
    "size": [
     82,
@@ -4103,7 +4126,7 @@
      74
     ]
    },
-   "sha256": "13875e7e7f1a2b5fbd31628cb089cd64d0262fcd7f45347e55b9413d254abd70",
+   "sha256": "a03ae5ad0f9833bd3be508ec38efef382dc61a44517ca757a3b57fcf0dda42f7",
    "checks": {
     "walk": {
      "start_cell": [
@@ -4325,6 +4348,7 @@
    "id": "st11_barter_exchange",
    "title": "피글린 물물교환 계량소, 적벽돌 (최종)",
    "source_candidate": "h_barter_exchange_p2",
+   "leftover_chests_to_barrels": [],
    "template": "moreminecrafts-gametest:st11_final/st11_barter_exchange",
    "size": [
     59,
@@ -4987,6 +5011,7 @@
    "id": "st11_scriptorium_abbey",
    "title": "필사 수도원, 적벽돌 (최종)",
    "source_candidate": "i_scriptorium_abbey_p2",
+   "leftover_chests_to_barrels": [],
    "template": "moreminecrafts-gametest:st11_final/st11_scriptorium_abbey",
    "size": [
     51,
