@@ -27,6 +27,6 @@ abstract class T3PlayerAttackMixin {
     @Inject(method = "attack", at = @At("RETURN"))
     private void moreminecrafts$t3SwingEnd(Entity entity, CallbackInfo ci) {
         Player self = (Player) (Object) this;
-        if (!self.level().isClientSide()) T3AttackContext.end(self);
+        if (!self.level().isClientSide()) T3AttackContext.end(self, entity);
     }
 }

@@ -58,9 +58,9 @@ final class T3TestSupport {
         p.setSprinting(false);
     }
 
-    /** Pretend the player last swung {@code ticksAgo} ticks ago. */
-    static void lastSwing(ServerPlayer p, long ticksAgo) {
-        T3AttackContext.setLastSwing(p, p.level().getGameTime() - ticksAgo);
+    /** Pretend the player last hit a mob {@code ticksAgo} ticks ago. */
+    static void lastMobHit(ServerPlayer p, long ticksAgo) {
+        T3AttackContext.setLastMobHit(p, p.level().getGameTime() - ticksAgo);
     }
 
     static float lost(Mob m, float before) {

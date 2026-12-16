@@ -37,7 +37,7 @@ public final class T3ThunderGodsAxeGameTests {
     }
 
     @GameTest(maxTicks = 40)
-    public void thunderAxe_chainLightning_noChainOnAnUnchargedSwing(GameTestHelper ctx) {
+    public void thunderAxe_chainLightning_chainsOnAnUnchargedSwingToo(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.THUNDER_GODS_AXE, 1.5, 0.3, 0.0F);
         Husk a = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 1.5, 1.5);
@@ -45,7 +45,7 @@ public final class T3ThunderGodsAxeGameTests {
         float hb = b.getHealth();
         p.attack(a); // the mock player's attack timer is empty: a spam click
         ctx.runAfterDelay(8, () -> {
-            ctx.assertTrue(b.getHealth() == hb, "no chain without a full-strength swing");
+            ctx.assertTrue(b.getHealth() < hb, "design §2.4 chains on every hit, also a partial-strength one");
             ctx.succeed();
         });
     }

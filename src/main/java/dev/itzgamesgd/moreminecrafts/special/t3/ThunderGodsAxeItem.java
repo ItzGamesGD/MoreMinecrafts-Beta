@@ -42,7 +42,6 @@ public final class ThunderGodsAxeItem extends T3WeaponItem {
         public static final float CHAIN_DAMAGE = 3.0F;           // Paper chain-lightning damage 3.0
         public static final double CHAIN_FALLOFF = 0.75;         // Paper chain-lightning damage-falloff 0.75
         public static final int CHAIN_STEP_TICKS = 2;            // Paper chain timer period 2 ticks
-        public static final boolean CHAIN_NEEDS_FULL_STRENGTH = true; // PROVISIONAL (설계서 수치 없음): spam clicks do not chain
 
         public static final int STRIKE_FULL_CHARGE = 20;         // Paper thunder-god-strike full-charge-ticks 20
         public static final int STRIKE_COOLDOWN = 240;           // Paper thunder-god-strike cooldown-ticks 240
@@ -90,8 +89,8 @@ public final class ThunderGodsAxeItem extends T3WeaponItem {
 
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (attacker instanceof ServerPlayer player
-                && (!Tuning.CHAIN_NEEDS_FULL_STRENGTH || T3AttackContext.current().fullStrength())) {
+        // 설계서 §2.4: chains on every hit ("타격 시"), whatever the swing's strength.
+        if (attacker instanceof ServerPlayer player) {
             chainLightning(player, target);
         }
         super.hurtEnemy(stack, target, attacker);

@@ -96,7 +96,7 @@ public final class FlameAxeItem extends T3WeaponItem {
 
     /** Whether a swing may split the ground: a jump-critical after {@link Tuning#GROUND_SPLIT_IDLE_TICKS} without hits. */
     public static boolean groundSplitCondition(T3AttackContext.Swing swing) {
-        return swing.jumpCritical() && swing.ticksSincePreviousSwing() >= Tuning.GROUND_SPLIT_IDLE_TICKS;
+        return swing.jumpCritical() && swing.ticksSinceLastMobHit() >= Tuning.GROUND_SPLIT_IDLE_TICKS;
     }
 
     @Override
@@ -226,6 +226,8 @@ public final class FlameAxeItem extends T3WeaponItem {
                 e.igniteForSeconds(Tuning.PILLAR_FIRE_SECONDS);
                 e.push(0, Tuning.PILLAR_LAUNCH, 0);
                 e.needsSync = true;
+                // needsSync reaches only clients tracking e; a hit player's own client needs the motion packet itself.
+                if (e instanceof ServerPlayer hitPlayer) hitPlayer.connection.send(new ClientboundSetEntityMotionPacket(hitPlayer));
             }
         }
         VfxCues.playLine(level, VfxCues.Cue.T3_FLAME_AXE_PILLAR, base, base.add(0, Tuning.PILLAR_HEIGHT, 0), r, 1.0);
