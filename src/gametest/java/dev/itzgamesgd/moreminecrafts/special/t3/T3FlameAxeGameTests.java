@@ -10,10 +10,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.zombie.Husk;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 
 /** 화염 도끼 (design §2.3): 지각 분쇄, 화염 파도, 분출하는 불기둥. */
 public final class T3FlameAxeGameTests {
@@ -27,7 +29,7 @@ public final class T3FlameAxeGameTests {
         Husk bystander = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.5, 3.5);
         float hp = bystander.getHealth();
         T3TestSupport.jumpCrit(p);
-        T3TestSupport.lastSwing(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
+        T3TestSupport.lastMobHit(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
         p.attack(target);
         ctx.assertTrue(T3TestSupport.lost(bystander, hp) >= FlameAxeItem.Tuning.GROUND_SPLIT_DAMAGE - 3.0F,
                 "the ground split hurts an enemy next to the hit: " + T3TestSupport.lost(bystander, hp));
@@ -45,9 +47,44 @@ public final class T3FlameAxeGameTests {
         Husk bystander = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.5, 3.5);
         float hp = bystander.getHealth();
         T3TestSupport.jumpCrit(p);
-        T3TestSupport.lastSwing(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS - 20);
+        T3TestSupport.lastMobHit(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS - 20);
         p.attack(target);
         ctx.assertTrue(bystander.getHealth() == hp, "no split: something was hit 9 s ago");
+        ctx.assertTrue(axe().groundSplitAbility().remainingTicks(p) == 0, "no cooldown starts");
+        ctx.succeed();
+    }
+
+    @GameTest
+    public void flameAxe_groundSplit_armorStandHitDoesNotResetTheIdleTimer(GameTestHelper ctx) {
+        T3TestSupport.floor(ctx);
+        ServerPlayer p = T3TestSupport.player(ctx, ModItems.FLAME_AXE, 2.5, 1.5, 0.0F);
+        Husk target = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 2.5, 3.0);
+        Husk bystander = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.5, 3.5);
+        ArmorStand stand = ctx.spawn(EntityTypes.ARMOR_STAND, new Vec3(6.5, 1.0, 0.5));
+        float hp = bystander.getHealth();
+        T3TestSupport.lastMobHit(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
+        T3TestSupport.fullSwing(p); // grounded: no jump-critical, so no split from this swing
+        p.attack(stand);
+        T3TestSupport.jumpCrit(p);
+        p.attack(target);
+        ctx.assertTrue(T3TestSupport.lost(bystander, hp) > 0.0F, "hitting an armor stand is not hitting a mob: the split still fires");
+        ctx.succeed();
+    }
+
+    @GameTest
+    public void flameAxe_groundSplit_mobHitResetsTheIdleTimer(GameTestHelper ctx) {
+        T3TestSupport.floor(ctx);
+        ServerPlayer p = T3TestSupport.player(ctx, ModItems.FLAME_AXE, 2.5, 1.5, 0.0F);
+        Husk first = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 0.5, 6.5);
+        Husk target = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 2.5, 3.0);
+        Husk bystander = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.5, 3.5);
+        float hp = bystander.getHealth();
+        T3TestSupport.lastMobHit(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
+        T3TestSupport.fullSwing(p); // grounded hit on a mob
+        p.attack(first);
+        T3TestSupport.jumpCrit(p);
+        p.attack(target);
+        ctx.assertTrue(bystander.getHealth() == hp, "a mob was hit just now: no split");
         ctx.assertTrue(axe().groundSplitAbility().remainingTicks(p) == 0, "no cooldown starts");
         ctx.succeed();
     }
@@ -60,7 +97,7 @@ public final class T3FlameAxeGameTests {
         Husk bystander = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.5, 3.5);
         float hp = bystander.getHealth();
         T3TestSupport.fullSwing(p); // full strength but standing on the ground
-        T3TestSupport.lastSwing(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
+        T3TestSupport.lastMobHit(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
         p.attack(target);
         ctx.assertTrue(bystander.getHealth() == hp, "a grounded hit does not split the ground");
         ctx.assertTrue(axe().groundSplitAbility().remainingTicks(p) == 0, "no cooldown starts");

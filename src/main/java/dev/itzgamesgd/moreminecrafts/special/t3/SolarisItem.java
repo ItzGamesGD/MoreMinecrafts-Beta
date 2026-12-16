@@ -127,7 +127,8 @@ public final class SolarisItem extends T3WeaponItem {
         level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8F, 1.6F);
         int total = Tuning.ONE_POINT_TELEGRAPH + Tuning.ONE_POINT_FALL;
         T3Scheduler.repeat(player, 0, 1, tick -> {
-            if (!target.isAlive()) return false;
+            // Cancel if the target died or left the caster's level (e.g. a portal during the telegraph).
+            if (!target.isAlive() || target.level() != level) return false;
             Vec3 top = target.position().add(0, Tuning.ONE_POINT_DROP_HEIGHT, 0);
             if (tick < Tuning.ONE_POINT_TELEGRAPH) {
                 if (tick % 3 == 0) VfxCues.play(level, VfxCues.Cue.T3_SOLARIS_ONE_POINT_TELEGRAPH, top, Tuning.ONE_POINT_SWORD_SIZE,
