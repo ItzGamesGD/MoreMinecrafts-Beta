@@ -110,6 +110,12 @@
 - 대서고: 같은 책장 줄 여섯이 반복되던 것을 필사대 줄 둘(독서대, 책상, 잉크 화분, 양초, 의자, 깔개), 유품 분류대 줄 하나(꼬리표 고리, 항아리, 저울판, 묶음), 높이를 낮추고 위에 두루마리 선반을 얹은 줄 둘, 원래 책장 줄 하나로 바꿨다. 같은 묶음이 연달아 오지 않는다.
 - 책 승강기 층마다 받이 선반과 당김 손잡이, 랜턴. 중간·위 회랑 서가에 사다리와 그 위 사슬 레일. 접수실(저울판, 꼬리표, 양초, 깨진 항아리), 숙사(깔개, 양초, 세면대, 짐 묶음). 탑 종에서 종실 바닥을 지나 성유물실까지 내려오는 종 줄.
 
+## 열린 질문: 마법 부여 책과 T1 진행 규칙
+
+- 모드의 T1 진행 규칙(T1LootMixin → T1Supply.filterLoot)이 모든 전리품에서 굴러 나온 마법 부여 책을 지운다. 남는 건 한 가지 마법만 붙은 책 중 0.5%(T1Balance.NATURAL_ENCHANTED_KEEP_CHANCE)뿐이다. 그래서 mid의 화염 보호 책(15%)과 I 주 상자의 책(1–2권)은 게임에서 거의 나오지 않는다.
+- 선택지: (1) st11 상자만 이 규칙에서 빼기(src/main Java 변경, 이 PR 밖의 별도 작업), (2) 책 대신 규칙에 걸리지 않는 보상으로 바꾸기(예: 경험치 병. T1에서 마법 부여는 경험치로 사기 때문), (3) 그대로 두기(사실상 책 없음).
+- 오너 결정 전까지 테이블에는 책을 그대로 두고, GameTest 규칙은 게임과 같게 책 0권도 허용하고 확률 검사는 하지 않는다(test_rules.json의 filtered_by).
+
 ## 잠정값 목록
 
 - 핵심 방 기준값(비공기 0.036, 분포 0.5, 바닥 200) — 임시값 유지.
@@ -137,5 +143,5 @@ python3 -I tools/st11-nether-lava/st11_final.py plans --textures build/vanilla/t
 ```
 
 - GameTest St11FinalGameTests: st11 테이블(mid와 main_<id> 8개, main_common은 각 main 안에서 함께 굴러감)을 서버 레지스트리에서 불러 고정 시드 600번씩 굴린다(시드는 SplittableRandom(7000)에서 뽑음)(100% 품목은 매번, 확률 품목은 확률 ±0.07, 수량은 범위 안, 규칙 밖 품목 없음, 마법 부여 책과 물약은 내용이 들어 있음). 최종 템플릿 8개: 금고 0, 모든 상자가 불러지는 st11 테이블, 주 상자 1개, 엘리트 수(1, E는 2), 모든 경비 PersistenceRequired.
-- 캡처 워크플로 .github/workflows/st11-final-capture.yml은 이 브랜치 전용이다. PR #383의 st11-variant-capture.yml, st11-void-blueprint.yml과 함께 main 병합 전에 빼야 한다(빼는 건 오너 결정).
+- 캡처 워크플로 .github/workflows/st11-final-capture.yml과 진단용 st11-vanilla-loot-peek.yml은 이 브랜치 전용이다. PR #383의 st11-variant-capture.yml, st11-void-blueprint.yml과 함께 main 병합 전에 빼야 한다(빼는 건 오너 결정).
 - 캡처 테스트(St11CandidateClientCapture)에 기본값이 기존과 같은 선택 설정 셋을 더했다: 템플릿 묶음(mm.st11.capture.set), 엔티티 배치·고정(mm.st11.capture.entities), 고정 자리(mm.st11.capture.sites).

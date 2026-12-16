@@ -118,4 +118,11 @@ def expectation_rules():
         out[ID + table] = {n: {'min': v['lo'], 'max': v['hi'],
                                'chance': v['pools'][0] if len(v['pools']) == 1 and v['pools'][0] < 1.0 else None}
                            for n, v in sorted(items.items())}
+        # The mod's T1 progression (T1LootMixin -> T1Supply.filterLoot) removes rolled enchanted books from every
+        # loot table except T1Balance.NATURAL_ENCHANTED_KEEP_CHANCE (0.5%) of single-enchantment books, so in game an
+        # st11 book almost never reaches the chest. The rules follow production; whether st11 books are exempt or
+        # replaced is an open owner question (ST11_FINAL_INTERIOR_2026-12-16.md).
+        book = out[ID + table].get('minecraft:enchanted_book')
+        if book:
+            book.update(min=0, chance=None, filtered_by='T1Supply.filterLoot')
     return out
