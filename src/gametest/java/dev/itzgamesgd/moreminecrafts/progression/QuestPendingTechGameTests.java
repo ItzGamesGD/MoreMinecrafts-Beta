@@ -13,9 +13,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Automated gate for the former pending-tracker quests that gained an evidence source:
- * {@code xpq.min.all_wood} (logs and stems mined), {@code xpq.eqp.first_t2_core} and
- * {@code xpq.eqp.t2_cores_3} (distinct T2 cores ever held in the direct inventory).
- * {@code xpq.eqp.all_t2_cores} stays unregistered until the fire and water cores have a source.
+ * {@code xpq.min.all_wood} (logs and stems mined), {@code xpq.eqp.first_t2_core},
+ * {@code xpq.eqp.t2_cores_3}, and {@code xpq.eqp.all_t2_cores} (distinct T2 cores ever held in the direct inventory).
  */
 public final class QuestPendingTechGameTests {
     private static final List<String> WOODS = List.of(
@@ -66,8 +65,10 @@ public final class QuestPendingTechGameTests {
     public void t2CoresRecordFirstHoldingAndNeverRevoke(GameTestHelper ctx) {
         String first = "xpq.eqp.first_t2_core";
         String three = "xpq.eqp.t2_cores_3";
+        String all = "xpq.eqp.all_t2_cores";
         XpQuestTracking.register(spec(first));
         XpQuestTracking.register(spec(three));
+        XpQuestTracking.register(spec(all));
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
         ServerPlayer other = ctx.makeMockServerPlayerInLevel();
 
@@ -93,20 +94,27 @@ public final class QuestPendingTechGameTests {
         XpQuestTracking.reconcile(player);
         ctx.assertTrue(KnowledgeRuntime.state(player).questProgress(three) == 1, "ordinary items do not count");
 
-        // Two more distinct cores complete the three-core quest.
+        // Two more distinct cores complete the three-core quest, while all_t2_cores stays at 3/5.
         for (Item core : List.of(ModItems.EYE_OF_TYPHOON, ModItems.HEART_OF_THUNDER)) {
+            player.getInventory().setItem(3, new ItemStack(core));
+            XpQuestTracking.reconcile(player);
+        }
+        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete(three), three + " completes at three distinct cores");
+        ctx.assertTrue(KnowledgeRuntime.state(player).questProgress(all) == 3
+                && !KnowledgeRuntime.state(player).questComplete(all), all + " incomplete at 3 of 5 cores");
+
+        // Burning Heart (Forgemaster) and Heart of Currents (Sea Dragon) complete all_t2_cores.
+        for (Item core : List.of(ModItems.BURNING_HEART, ModItems.HEART_OF_CURRENTS)) {
             player.getInventory().setItem(3, new ItemStack(core));
             XpQuestTracking.reconcile(player);
         }
         XpQuestTracking.reconcile(other);
         ResearchProgressState done = KnowledgeRuntime.state(player);
-        ctx.assertTrue(done.questComplete(three), three + " completes at three distinct cores");
-        ctx.assertTrue(KnowledgeRuntime.state(other).questProgress(first) == 0, "cores stay isolated per player");
+        ctx.assertTrue(spec(all).registered() && done.questComplete(all), all + " completes at all 5 distinct cores");
+        ctx.assertTrue(KnowledgeRuntime.state(other).questProgress(first) == 0
+                && KnowledgeRuntime.state(other).questProgress(all) == 0, "cores stay isolated per player");
         XpQuestTracking.reconcile(player);
         ctx.assertTrue(KnowledgeRuntime.state(player).equals(done), "reconciliation is idempotent");
-
-        ctx.assertTrue(!spec("xpq.eqp.all_t2_cores").registered(),
-                "all_t2_cores needs fire and water cores that have no source yet");
         ctx.succeed();
     }
 }
