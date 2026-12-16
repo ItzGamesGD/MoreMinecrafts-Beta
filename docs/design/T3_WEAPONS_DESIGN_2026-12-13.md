@@ -43,7 +43,8 @@
 ### 1.5 최종 VFX 방향 (`[OWNER DECISION 2026-12-16]`)
 - **에셋 형식:** T3 최종 VFX 에셋은 **Blockbench 모델**로 받습니다(모델링 AI 도구 결과물 포함). 저장소의 기존 Blockbench 경로(`assets/moreminecrafts/bbmodel`, `scripts/bbmodel-capture/convert.py`)를 씁니다.
 - **보이는 범위:** T3 스킬 VFX는 시전자만이 아니라 **주변의 모든 플레이어에게 보입니다.** 예외: 월야 강하의 밤하늘은 §2.6의 구현 주의대로 시전자 클라이언트 전용으로 유지합니다.
-- 미정(조사 문서 `docs/audits/T3_VFX_PRE_INSERTION_RESEARCH_2026-12-16.md` §5 3–6): SFX 교체 연결점, 화면 연출 허용 여부, 동시 연출 부하 예산, 무기별 색 팔레트.
+- **SFX 교체 연결점 (owner 2026-12-16):** T3 소리도 VFX 큐와 같은 방식으로 최종 소리를 교체할 수 있는 연결점을 둡니다. 스킬 판정과 타이밍은 바꾸지 않습니다.
+- 미정(조사 문서 `docs/audits/T3_VFX_PRE_INSERTION_RESEARCH_2026-12-16.md` §5 4–6): 화면 연출 허용 여부, 동시 연출 부하 예산, 무기별 색 팔레트.
 
 ---
 
