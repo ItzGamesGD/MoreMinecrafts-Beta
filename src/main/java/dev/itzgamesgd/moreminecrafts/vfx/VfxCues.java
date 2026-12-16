@@ -123,7 +123,7 @@ public final class VfxCues {
         Vec3 d = to.subtract(from);
         double len = d.length();
         ParticleOptions particle = switch (cue) {
-            case DRAGON_PILLAR -> TIDE_BRIGHT;
+            case DRAGON_PILLAR -> ParticleTypes.BUBBLE_COLUMN_UP;
             case DRAGON_BREATH -> TIDE_BRIGHT;
             case DRAGON_ORB_SPIKE -> TIDE_BRIGHT;
             case T3_FLAME_AXE_WAVE_FRONT, T3_FLAME_AXE_PILLAR -> ParticleTypes.FLAME;
