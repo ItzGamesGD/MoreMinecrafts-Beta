@@ -86,6 +86,8 @@ public final class MoreMinecraftsClient implements ClientModInitializer {
                             && payload.speciesOrdinal() < FishSpecies.values().length
                             ? FishSpecies.values()[payload.speciesOrdinal()] : null;
                 }));
+        ClientPlayNetworking.registerGlobalReceiver(dev.itzgamesgd.moreminecrafts.network.MoonlitNightSkyPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> dev.itzgamesgd.moreminecrafts.client.t3.MoonlitNightSkyClient.apply(payload.durationTicks())));
         ClientPlayNetworking.registerGlobalReceiver(ProgressionSnapshotPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> ProgressionClientApi.replace(payload.revision(), payload.values())));
         ClientPlayNetworking.registerGlobalReceiver(ProgressionDeltaPayload.TYPE, (payload, context) ->

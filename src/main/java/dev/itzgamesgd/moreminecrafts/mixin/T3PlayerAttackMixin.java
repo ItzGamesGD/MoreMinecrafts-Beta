@@ -21,7 +21,7 @@ abstract class T3PlayerAttackMixin {
         Player self = (Player) (Object) this;
         if (self.level().isClientSide()) return;
         boolean full = this.getAttackStrengthScale(0.5F) > 0.9F;
-        T3AttackContext.begin(self, full, full && this.canCriticalAttack(entity));
+        T3AttackContext.begin(self, full, full && this.canCriticalAttack(entity), entity);
     }
 
     @Inject(method = "attack", at = @At("RETURN"))

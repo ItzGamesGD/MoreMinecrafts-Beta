@@ -91,6 +91,8 @@
       "dev.itzgamesgd.moreminecrafts.special.t3.T3FlameAxeGameTests",
       "dev.itzgamesgd.moreminecrafts.special.t3.T3ThunderGodsAxeGameTests",
       "dev.itzgamesgd.moreminecrafts.special.t3.T3SolarisGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3ThanatosGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3MoonlitGameTests",
       "dev.itzgamesgd.moreminecrafts.special.elemental.EarthMaceSmashRegressionGameTests",
       "dev.itzgamesgd.moreminecrafts.fishing.FisheriesStudyGameTests",
       "dev.itzgamesgd.moreminecrafts.fishing.FishingCatchQuestGameTests",

@@ -23,18 +23,22 @@ public final class ModNetworking {
         PayloadTypeRegistry.serverboundPlay().register(QuestClaimRequestPayload.TYPE, QuestClaimRequestPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ContractActionPayload.TYPE, ContractActionPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(FishingChallengePayload.TYPE, FishingChallengePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(MoonlitNightSkyPayload.TYPE, MoonlitNightSkyPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ProgressionSnapshotPayload.TYPE, ProgressionSnapshotPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ProgressionDeltaPayload.TYPE, ProgressionDeltaPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ProgressionActionResultPayload.TYPE, ProgressionActionResultPayload.CODEC);
         dev.itzgamesgd.moreminecrafts.progression.ProgressionSyncRuntime.initialize();
         ServerPlayNetworking.registerGlobalReceiver(T1AirJumpPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> {
+                    // A T3 weapon's jump input (Moonlit Afterglow Shift+Jump / re-jump) is handled first; any other jump as before.
+                    if (dev.itzgamesgd.moreminecrafts.special.t3.T3Input.onJump(context.player())) return;
                     if (!dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryRuntime.onJump(context.player())
                             && !dev.itzgamesgd.moreminecrafts.progression.ResearchMovementRuntime.onJump(context.player()))
                         EnchantmentRuntime.handleJump(context.player());
                 }));
         ServerPlayNetworking.registerGlobalReceiver(MovementJumpPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> {
+                    if (dev.itzgamesgd.moreminecrafts.special.t3.T3Input.onJump(context.player())) return;
                     if (!dev.itzgamesgd.moreminecrafts.progression.ResearchMovementRuntime.onJump(context.player()))
                         EnchantmentRuntime.handleJump(context.player());
                 }));

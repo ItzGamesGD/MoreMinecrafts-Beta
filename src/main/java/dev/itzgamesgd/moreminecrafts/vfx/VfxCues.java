@@ -63,7 +63,15 @@ public final class VfxCues {
         T3_THUNDER_BURST_CAST, T3_THUNDER_BURST_BOLT,
         // T3 Holy Sword Solaris (성검 · 솔라리스, design §2.5)
         T3_SOLARIS_LIGHT_PILLAR, T3_SOLARIS_ONE_POINT_TELEGRAPH, T3_SOLARIS_ONE_POINT_SWORD, T3_SOLARIS_ONE_POINT_IMPACT,
-        T3_SOLARIS_SUN, T3_SOLARIS_SANCTUARY, T3_SOLARIS_METEOR, T3_SOLARIS_METEOR_IMPACT
+        T3_SOLARIS_SUN, T3_SOLARIS_SANCTUARY, T3_SOLARIS_METEOR, T3_SOLARIS_METEOR_IMPACT,
+        // T3 Thanatos Mace (타나토스의 철퇴, design §2.1)
+        T3_THANATOS_SOUL_RIFT, T3_THANATOS_MORTAL_MARK, T3_THANATOS_MORTAL_SWORD, T3_THANATOS_MORTAL_IMPACT,
+        T3_THANATOS_OPPRESSION, T3_THANATOS_EMPOWER, T3_THANATOS_JUDGMENT_CHARGE, T3_THANATOS_JUDGMENT_IMPACT,
+        T3_THANATOS_SENTENCE_FIELD, T3_THANATOS_SENTENCE_MACE, T3_THANATOS_SENTENCE_IMPACT,
+        // T3 Moonlit Afterglow (월야잔광, design §2.6)
+        T3_MOONLIT_AFTERGLOW_SLASH, T3_MOONLIT_STEP, T3_MOONLIT_DESCENT_RISE, T3_MOONLIT_DESCENT_DIVE,
+        T3_MOONLIT_DESCENT_LANDING, T3_MOONLIT_DESCENT_SLASH, T3_MOONLIT_BOOMERANG, T3_MOONLIT_BOOMERANG_HIT,
+        T3_MOONLIT_BOOMERANG_ABSORB
     }
 
     /**
@@ -130,6 +138,9 @@ public final class VfxCues {
             case T3_THUNDER_CHAIN, T3_THUNDER_STRIKE_BOLT, T3_THUNDER_BURST_BOLT -> ParticleTypes.ELECTRIC_SPARK;
             case T3_SOLARIS_ONE_POINT_SWORD -> SOLAR_GOLD;
             case T3_SOLARIS_METEOR -> ParticleTypes.LAVA;
+            case T3_THANATOS_MORTAL_SWORD, T3_THANATOS_SENTENCE_MACE -> ParticleTypes.SOUL_FIRE_FLAME;
+            case T3_MOONLIT_AFTERGLOW_SLASH, T3_MOONLIT_DESCENT_SLASH, T3_MOONLIT_BOOMERANG -> MOON_SILVER;
+            case T3_MOONLIT_STEP, T3_MOONLIT_DESCENT_DIVE -> ParticleTypes.END_ROD;
             default -> TIDE_PALE; // aim lines
         };
         if (cue.name().startsWith("T3_")) {
@@ -192,6 +203,10 @@ public final class VfxCues {
     private static final ParticleOptions SOLAR_PALE = new DustParticleOptions(0xFFF4C0, 1.0F);
     private static final ParticleOptions EMBER_RED = new DustParticleOptions(0xFF5A1E, 1.2F);
     private static final ParticleOptions STORM_BLUE = new DustParticleOptions(0x9AD8FF, 1.1F);
+    private static final ParticleOptions SOUL_TEAL = new DustParticleOptions(0x3FD9D0, 1.2F);
+    private static final ParticleOptions SOUL_DARK = new DustParticleOptions(0x2A2440, 1.4F);
+    private static final ParticleOptions MOON_SILVER = new DustParticleOptions(0xDDE8FF, 1.1F);
+    private static final ParticleOptions MOON_BLUE = new DustParticleOptions(0x8FA8FF, 1.3F);
 
     private static void t3(ServerLevel level, Cue cue, Vec3 at, double size, double progress) {
         switch (cue) {
@@ -246,6 +261,52 @@ public final class VfxCues {
                 level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 3, 0.4, 0.2, 0.4, 0.0);
                 ring(level, SOLAR_GOLD, at, size, 16);
             }
+            case T3_THANATOS_SOUL_RIFT -> {
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y, at.z, 6, size * 0.4, 0.3, size * 0.4, 0.01);
+                level.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y, at.z, 3, size * 0.3, 0.3, size * 0.3, 0.02);
+            }
+            case T3_THANATOS_MORTAL_MARK -> {
+                ring(level, SOUL_TEAL, at, 0.35 + size * 0.3, 8);
+                level.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 1 + (int) (progress * 3), 0.1, 0.1, 0.1, 0.0);
+            }
+            case T3_THANATOS_MORTAL_IMPACT -> {
+                level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y, at.z, 18, 0.3, 0.4, 0.3, 0.04);
+                level.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 8, 0.3, 0.4, 0.3, 0.05);
+            }
+            case T3_THANATOS_OPPRESSION -> {
+                ring(level, SOUL_DARK, at, size, Math.max(20, (int) (size * 6)));
+                level.sendParticles(ParticleTypes.TRIAL_OMEN, at.x, at.y + 3.0, at.z, 35, size * 0.5, 1.0, size * 0.5, 0.04);
+            }
+            case T3_THANATOS_EMPOWER -> level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + 1.0, at.z, 20, 0.4, 0.6, 0.4, 0.03);
+            case T3_THANATOS_JUDGMENT_CHARGE -> {
+                ring(level, SOUL_TEAL, at, size * (1.0 - progress * 0.7), 12);
+                level.sendParticles(ParticleTypes.TRIAL_OMEN, at.x, at.y + 1.0, at.z, 4, 0.8, 0.6, 0.8, 0.02);
+            }
+            case T3_THANATOS_JUDGMENT_IMPACT -> {
+                ring(level, SOUL_DARK, at, size, Math.max(32, (int) (size * 6)));
+                ring(level, SOUL_TEAL, at, size * 0.5, 24);
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+                level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 0.2, at.z, 40, size * 0.5, 0.1, size * 0.5, 0.02);
+            }
+            case T3_THANATOS_SENTENCE_FIELD -> {
+                ring(level, SOUL_DARK, at, size, Math.max(20, (int) (size * 6)));
+                level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 0.1, at.z, 4, size * 0.5, 0.05, size * 0.5, 0.01);
+            }
+            case T3_THANATOS_SENTENCE_IMPACT -> {
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+                ring(level, SOUL_TEAL, at, size, Math.max(24, (int) (size * 6)));
+                level.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + 0.5, at.z, 30, size * 0.4, 0.4, size * 0.4, 0.05);
+            }
+            case T3_MOONLIT_DESCENT_RISE -> {
+                ring(level, MOON_BLUE, at, size, 14);
+                level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 3, 0.3, 0.2, 0.3, 0.02);
+            }
+            case T3_MOONLIT_DESCENT_LANDING -> {
+                ring(level, MOON_BLUE, at, size, Math.max(24, (int) (size * 5)));
+                level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.2, at.z, 12, 1.0, 0.1, 1.0, 0.05);
+            }
+            case T3_MOONLIT_BOOMERANG_HIT -> level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+            case T3_MOONLIT_BOOMERANG_ABSORB -> sphere(level, MOON_SILVER, at, size, 10);
             default -> { }
         }
     }
@@ -259,6 +320,10 @@ public final class VfxCues {
             level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
             if (cue == Cue.T3_FLAME_AXE_WAVE_FRONT)
                 level.sendParticles(ParticleTypes.FLAME, p.x, p.y + 0.8, p.z, 1, 0.1, 0.4, 0.1, 0.02);
+        }
+        if (cue == Cue.T3_THANATOS_SENTENCE_MACE) { // the giant mace head at the falling end
+            Vec3 end = from.add(d);
+            sphere(level, SOUL_DARK, end, radius, 24);
         }
         if (cue == Cue.T3_THUNDER_STRIKE_BOLT || cue == Cue.T3_THUNDER_BURST_BOLT) {
             Vec3 end = from.add(d);

@@ -6,6 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Facts about the melee swing being processed, captured at the start of {@code Player.attack} (by
@@ -23,12 +24,22 @@ public final class T3AttackContext {
      * @param fullStrength attack-strength scale above 0.9 (vanilla's full-strength rule)
      * @param ticksSinceLastMobHit ticks since this player's previous melee hit on a mob (design §2.3 "10초 이내 타격한 몹")
      */
-    public record Swing(boolean fullStrength, boolean jumpCritical, long ticksSinceLastMobHit) {}
+    public record Swing(boolean fullStrength, boolean jumpCritical, long ticksSinceLastMobHit, @Nullable Entity target) {
+        /**
+         * True when {@code hit} is the entity this swing was aimed at (or the parent of the dragon part it hit), false
+         * for the extra targets of a sweep, which vanilla also passes through the item's {@code hurtEnemy}.
+         */
+        public boolean isMainTarget(Entity hit) {
+            if (target == null) return false;
+            if (target == hit) return true;
+            return target instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragonPart part && part.parentMob == hit;
+        }
+    }
 
-    public static void begin(Player player, boolean fullStrength, boolean jumpCritical) {
+    public static void begin(Player player, boolean fullStrength, boolean jumpCritical, Entity target) {
         long now = player.level().getGameTime();
         Long last = LAST_MOB_HIT.get(player.getUUID());
-        CURRENT.set(new Swing(fullStrength, jumpCritical, last == null ? Long.MAX_VALUE : now - last));
+        CURRENT.set(new Swing(fullStrength, jumpCritical, last == null ? Long.MAX_VALUE : now - last, target));
     }
 
     /**
@@ -50,7 +61,7 @@ public final class T3AttackContext {
     /** The swing in progress, or a non-critical, partial swing when called outside {@code Player.attack}. */
     public static Swing current() {
         Swing s = CURRENT.get();
-        return s != null ? s : new Swing(false, false, 0L);
+        return s != null ? s : new Swing(false, false, 0L, null);
     }
 
     /** Test seam: pretend the player's last mob hit was at {@code gameTime}. */

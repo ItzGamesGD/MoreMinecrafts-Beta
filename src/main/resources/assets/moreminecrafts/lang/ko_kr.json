@@ -1320,5 +1320,7 @@
   "item.moreminecrafts.flame_axe": "화염 도끼",
   "item.moreminecrafts.thunder_gods_axe": "뇌신의 도끼",
   "item.moreminecrafts.holy_sword_solaris": "성검 · 솔라리스",
+  "item.moreminecrafts.thanatos_mace": "타나토스의 철퇴",
+  "item.moreminecrafts.moonlit_afterglow": "월야잔광",
   "moreminecrafts.t3.cooldown": "재사용 대기: %s초"
 }
