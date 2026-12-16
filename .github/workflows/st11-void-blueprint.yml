@@ -1,0 +1,103 @@
+name: ST-11 Void Capture and Blueprints
+# Design-round evidence only (review PR #383, not for merge). Owner request 2026-12-16: see the level forgeworks and
+# the chosen H/I palettes as designed, with no fog or terrain (End void capture) and as tool blueprints (iso,
+# south elevation, floor plans) with vanilla textures, plus the vanilla block-state check the review sandbox could
+# not run. Nothing here registers a structure in worldgen.
+on:
+  push:
+    branches: [claude/st11-candidates-round2-20261216]
+    paths:
+      - '.github/workflows/st11-void-blueprint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  IDS: c_forgeworks_level,h_barter_exchange_p2,i_scriptorium_abbey_p2
+jobs:
+  void-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software graphics
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Committed templates match the generator
+        run: python3 -I tools/st11-nether-lava/st11_candidates.py build --no-preview --check
+      - name: Capture in the End void
+        env:
+          ST11_VOID: 'true'
+          ST11_TIMEOUT: '10800'
+        run: bash tools/st11-nether-lava/capture.sh 1101 "$IDS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-void-captures
+          path: build/st11-nether-lava/captures/
+          if-no-files-found: error
+          retention-days: 30
+  blueprints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - run: sudo apt-get update && sudo apt-get install -y python3-pil
+      - name: Vanilla textures and block report
+        run: python3 -I tools/st11-nether-lava/fetch_vanilla.py "$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)" build/vanilla
+      - name: Block-state check (all fifteen) and blueprints for the chosen three
+        run: |
+          python3 -I tools/st11-nether-lava/st11_candidates.py build --no-preview --report build/vanilla/reports/blocks.json
+          for id in ${IDS//,/ }; do
+            python3 -I tools/st11-nether-lava/st11_candidates.py build --only "$id" --preview-textures build/vanilla/textures
+            python3 -I tools/st11-nether-lava/st11_candidates.py plans --only "$id" --textures build/vanilla/textures
+          done
+          python3 -I tools/st11-nether-lava/st11_candidates.py build --no-preview --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: st11-blueprints
+          path: |
+            docs/design/st11-nether-lava/previews/
+            docs/design/st11-nether-lava/plans/
+            src/gametest/resources/data/moreminecrafts-gametest/st11_candidates/manifest.json
+          if-no-files-found: error
+          retention-days: 30
+  # The review session cannot download Actions artifacts, so the results are committed into the PR branch.
+  publish:
+    needs: [void-capture, blueprints]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: st11-void-captures, path: build/st11-void}
+      - uses: actions/download-artifact@v4
+        with: {name: st11-blueprints, path: build/st11-blueprints}
+      - name: Publish
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          python3 -I tools/st11-nether-lava/publish_captures.py build/st11-void --dest captures-void
+          b=build/st11-blueprints
+          ls -R $b | head -50
+          src=$(find $b -type d -name previews -path '*st11-nether-lava*' | head -1)
+          cp -v $src/*.png docs/design/st11-nether-lava/previews/
+          src=$(find $b -type d -name plans -path '*st11-nether-lava*' | head -1)
+          cp -v $src/*.png docs/design/st11-nether-lava/plans/
+          cp -v $(find $b -name manifest.json | head -1) src/gametest/resources/data/moreminecrafts-gametest/st11_candidates/manifest.json
+          python3 -I tools/st11-nether-lava/st11_candidates.py build --no-preview --check
+      - name: Commit to the review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/design/st11-nether-lava src/gametest/resources/data/moreminecrafts-gametest/st11_candidates/manifest.json
+          git commit -m "Publish ST-11 void captures and blueprints (run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}

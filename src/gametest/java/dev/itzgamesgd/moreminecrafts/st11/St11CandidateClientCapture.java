@@ -25,10 +25,13 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerCon
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.NoiseColumn;
@@ -73,6 +76,10 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         int settle = Integer.getInteger("mm.st11.capture.settle", 120);
         double gamma = Double.parseDouble(System.getProperty("mm.st11.capture.gamma", "1.0"));
         String reserved = System.getProperty("mm.st11.capture.reserved", "");
+        // optional void mode (owner request 2026-12-16): each candidate in the End's outer void on a barrier-held lava
+        // sheet, night vision on, so the design is seen with no terrain, fog or biome colour around it
+        boolean voidMode = Boolean.getBoolean("mm.st11.capture.void");
+        int voidY = Integer.getInteger("mm.st11.capture.void_y", 100);
         // optional: biomes in which neither the site origin nor any exterior camera (eye or look point) may sit, so fog
         // colour stays comparable between capture runs; empty keeps the round-1 behaviour
         Set<String> excludedBiomes = new java.util.TreeSet<>();
@@ -98,7 +105,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         properties.setProperty("generate-structures", "false");
         properties.setProperty("spawn-protection", "0");
         properties.setProperty("spawn-monsters", "false");
-        properties.setProperty("view-distance", "8");
+        properties.setProperty("view-distance", voidMode ? "12" : "8");
         properties.setProperty("simulation-distance", "4");
         properties.setProperty("max-tick-time", "-1");
         try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
@@ -130,7 +137,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                 ServerLevel nether = s.getLevel(Level.NETHER);
                 long t0 = System.currentTimeMillis();
                 lavaTop[0] = nether.getChunkSource().getGenerator().getSeaLevel() - 1;
-                short[][] m = scan(nether, radius, lavaTop[0]);
+                short[][] m = scan(nether, voidMode ? STEP : radius, lavaTop[0]);
                 map[0] = m[0]; map[1] = m[1]; map[2] = m[2];
                 searchMillis[0] = System.currentTimeMillis() - t0;
                 var resolver = nether.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(nether.getChunkSource().randomState());
@@ -156,7 +163,39 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                 String[] xz = r.trim().split(",");
                 taken.add(new int[] {Integer.parseInt(xz[0].trim()), Integer.parseInt(xz[1].trim())});
             }
-            for (JsonElement ce : m.getAsJsonArray("candidates")) {
+            if (voidMode) {
+                manifest.put("world", "The End, outer void between the main island and the outer islands (no terrain in any shot); "
+                        + "each candidate on a lava sheet at y " + voidY + " held by invisible barrier blocks, so the lava line sits where "
+                        + "the design puts it; render distance 12");
+                manifest.put("night_vision", true);
+                manifest.put("search_radius", 0);
+                manifest.put("lava_top_world_y", voidY);
+                context.runOnClient(c -> c.options.renderDistance().set(12));
+                int k = 0;
+                for (JsonElement ce : m.getAsJsonArray("candidates")) {
+                    JsonObject c = ce.getAsJsonObject();
+                    String id = c.get("id").getAsString();
+                    if (!only.isEmpty() && !Arrays.asList(only.split(",")).contains(id)) continue;
+                    double ang = Math.toRadians(40.0 * k++);
+                    Site site = new Site((int) Math.round(760 * Math.cos(ang)), (int) Math.round(760 * Math.sin(ang)), 1, 1, 1, 1, 1, 0, 0);
+                    Map<String, Object> res = new LinkedHashMap<>();
+                    res.put("id", id);
+                    res.put("site_origin_world", List.of(site.ox, voidY, site.oz));
+                    List<Map<String, Object>> captures = new ArrayList<>();
+                    res.put("captures", captures);
+                    results.add(res);
+                    server.runOnServer(s -> {
+                        ServerLevel end = s.getLevel(Level.END);
+                        voidBed(end, c, site, voidY, res);
+                        place(end, c, site, voidY, res);
+                    });
+                    for (JsonElement ve : c.getAsJsonArray("views")) {
+                        captures.add(capture(context, server, connection, out, id, ve.getAsJsonObject(), site, voidY, c, settle, captures.isEmpty(), Level.END));
+                    }
+                    release(server, Level.END);
+                }
+            }
+            for (JsonElement ce : voidMode ? new JsonArray() : m.getAsJsonArray("candidates")) {
                 JsonObject c = ce.getAsJsonObject();
                 String id = c.get("id").getAsString();
                 if (!only.isEmpty() && !Arrays.asList(only.split(",")).contains(id)) continue;
@@ -179,9 +218,9 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
 
                 server.runOnServer(s -> place(s.getLevel(Level.NETHER), c, site, lavaY, res));
                 for (JsonElement ve : c.getAsJsonArray("views")) {
-                    captures.add(capture(context, server, connection, out, id, ve.getAsJsonObject(), site, lavaY, c, settle, captures.isEmpty()));
+                    captures.add(capture(context, server, connection, out, id, ve.getAsJsonObject(), site, lavaY, c, settle, captures.isEmpty(), Level.NETHER));
                 }
-                release(server);
+                release(server, Level.NETHER);
                 if (c.has("section_view")) {
                     // the cut copy: its own site (scored with the section camera as its only view), kept half only
                     JsonObject sv = c.getAsJsonObject("section_view");
@@ -198,8 +237,8 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                     sec.put("site_view_lines_clear", round(site2.views));
                     res.put("section_cut", sec);
                     server.runOnServer(s -> placeCut(s.getLevel(Level.NETHER), c, sv, site2, lavaY, sec));
-                    captures.add(capture(context, server, connection, out, id, sv, site2, lavaY, c, settle, true));
-                    release(server);
+                    captures.add(capture(context, server, connection, out, id, sv, site2, lavaY, c, settle, true, Level.NETHER));
+                    release(server, Level.NETHER);
                 }
             }
             manifest.put("client", context.computeOnClient(c -> Map.of("window", c.getWindow().getWidth() + "x" + c.getWindow().getHeight(),
@@ -349,9 +388,9 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
     }
 
     /** Release this site's forced chunks before the next one so the (software-rendered, CPU-shared) server stays responsive. */
-    private static void release(TestDedicatedServerContext server) {
+    private static void release(TestDedicatedServerContext server, ResourceKey<Level> dim) {
         server.runOnServer(s -> {
-            ServerLevel nether = s.getLevel(Level.NETHER);
+            ServerLevel nether = s.getLevel(dim);
             for (long key : nether.getForceLoadedChunks().toLongArray())
                 nether.setChunkForced(net.minecraft.world.level.ChunkPos.getX(key), net.minecraft.world.level.ChunkPos.getZ(key), false);
         });
@@ -403,6 +442,34 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         res.put("cut_plane", axis + "=" + plane + " (world), kept side " + (plus ? "+" : "-"));
         res.put("cut_face_lava_to_orange_glass", lavaSealed);
         res.put("cut_face_dry_cells_to_glass", airSealed);
+    }
+
+    /**
+     * Void mode: a lava sheet at lavaY over the candidate's bounds plus a 14-block margin, held up by barrier blocks from
+     * one row under the template down, with a barrier rim so the sheet cannot run off. The template is placed over it
+     * afterwards and overwrites its own cells, as on a real lava sea.
+     */
+    private static void voidBed(ServerLevel level, JsonObject c, Site site, int lavaY, Map<String, Object> res) {
+        int margin = 14;
+        JsonArray b = c.getAsJsonArray("authored_bounds");
+        int x0 = site.ox + b.get(0).getAsJsonArray().get(0).getAsInt() - margin, x1 = site.ox + b.get(1).getAsJsonArray().get(0).getAsInt() + margin;
+        int z0 = site.oz + b.get(0).getAsJsonArray().get(2).getAsInt() - margin, z1 = site.oz + b.get(1).getAsJsonArray().get(2).getAsInt() + margin;
+        int y0 = lavaY - c.getAsJsonArray("origin_in_template").get(1).getAsInt() - 1;
+        for (int cx = (x0 >> 4) - 1; cx <= (x1 >> 4) + 1; cx++)
+            for (int cz = (z0 >> 4) - 1; cz <= (z1 >> 4) + 1; cz++) {
+                level.getChunk(cx, cz);
+                level.setChunkForced(cx, cz, true);
+            }
+        BlockState barrier = Blocks.BARRIER.defaultBlockState(), lava = Blocks.LAVA.defaultBlockState();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++) {
+                for (int y = y0; y < lavaY; y++) level.setBlock(p.set(x, y, z), barrier, Block.UPDATE_CLIENTS);
+                boolean rim = x == x0 || x == x1 || z == z0 || z == z1;
+                level.setBlock(p.set(x, lavaY, z), rim ? barrier : lava, Block.UPDATE_CLIENTS);
+            }
+        res.put("void_bed_box_world", List.of(x0, y0, z0, x1, lavaY, z1));
+        res.put("void_bed_margin", margin);
     }
 
     private static void place(ServerLevel level, JsonObject c, Site site, int lavaY, Map<String, Object> res) {
@@ -466,7 +533,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
     }
 
     private static Map<String, Object> capture(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection,
-            Path out, String id, JsonObject v, Site site, int lavaY, JsonObject c, int settle, boolean first) {
+            Path out, String id, JsonObject v, Site site, int lavaY, JsonObject c, int settle, boolean first, ResourceKey<Level> dim) {
         long t0 = System.currentTimeMillis();
         double[] e = vec(v.getAsJsonArray("eye")), l = vec(v.getAsJsonArray("look"));
         double x = site.ox + e[0] + 0.5, y = lavaY + e[1], z = site.oz + e[2] + 0.5;
@@ -482,10 +549,14 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         cap.put("yaw", yaw);
         cap.put("pitch", pitch);
         cap.put("distance_to_look", round(Math.sqrt(sq(tx - x) + sq(ty - y - 1.62) + sq(tz - z))));
-        server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().teleportTo(s.getLevel(Level.NETHER), x, y, z, Set.of(), yaw, pitch, true));
+        server.runOnServer(s -> {
+            ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
+            p.teleportTo(s.getLevel(dim), x, y, z, Set.of(), yaw, pitch, true);
+            if (dim == Level.END) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, MobEffectInstance.INFINITE_DURATION, 0, false, false));
+        });
         boolean reached = true;
         try {
-            context.waitFor(cl -> cl.level != null && cl.level.dimension() == Level.NETHER && cl.player.position().distanceTo(new Vec3(x, y, z)) < 0.6, 1200);
+            context.waitFor(cl -> cl.level != null && cl.level.dimension() == dim && cl.player.position().distanceTo(new Vec3(x, y, z)) < 0.6, 1200);
         } catch (RuntimeException | AssertionError ex) {
             reached = false;
         }
