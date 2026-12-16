@@ -9,6 +9,15 @@
     "moreminecrafts:cloud_wraith",
     "moreminecrafts:fallen_sentinel",
     "moreminecrafts:gilded_mummy",
-    "moreminecrafts:lesser_wither_skeleton"
+    "moreminecrafts:lesser_wither_skeleton",
+    "moreminecrafts:basalt_colossus_golem",
+    "moreminecrafts:abyssal_crab_juggernaut",
+    "moreminecrafts:magma_wyrm_guard",
+    "moreminecrafts:crimson_pyre_executioner",
+    "moreminecrafts:abyssal_trident_guard",
+    "moreminecrafts:magma_core_siege_golem",
+    "moreminecrafts:crimson_nether_golem",
+    "moreminecrafts:abyssal_diving_bell_automaton",
+    "moreminecrafts:basalt_rift_marauder"
   ]
 }
