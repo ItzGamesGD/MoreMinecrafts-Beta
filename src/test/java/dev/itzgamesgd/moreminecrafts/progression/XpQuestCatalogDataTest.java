@@ -332,12 +332,11 @@ final class XpQuestCatalogDataTest {
         quests.set(verify, withStatus(q, "VERIFY", true));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("registered while VERIFY")));
 
+        // No pending-tracker quest is left in the catalog (288/288 registered), so synthesize one to prove the rule.
         quests = new ArrayList<>(CATALOG.quests());
-        int pending = -1;
-        for (int i = 0; i < quests.size(); i++)
-            if (quests.get(i).status().equals("NOW") && !quests.get(i).tracker().evaluable()) { pending = i; break; }
+        int pending = indexOf(quests, "NOW");
         q = quests.get(pending);
-        quests.set(pending, copy(q, q.rewardRawXp(), true, q.parents(), q.chapter()));
+        quests.set(pending, withTracker(q, new XpQuestCatalogData.Tracker("pending", null, List.of(), 1, null), true));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("without an implemented tracker")));
 
         quests = new ArrayList<>(CATALOG.quests());
@@ -357,6 +356,7 @@ final class XpQuestCatalogDataTest {
                 List.of(quests.get(c2).id()), quests.get(c1).chapter()));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("later chapter")));
         assertTrue(XpQuestCatalogData.validate(CATALOG).isEmpty());
+        assertEquals(288, CATALOG.quests().stream().filter(XpQuestCatalogData.Spec::registered).count());
     }
 
     private static XpQuestCatalogData.Spec copy(XpQuestCatalogData.Spec q, int reward, boolean registered,
@@ -366,6 +366,10 @@ final class XpQuestCatalogDataTest {
     }
     private static XpQuestCatalogData.Spec withStatus(XpQuestCatalogData.Spec q, String status, boolean registered) {
         return new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), status, q.rewardRawXp(), q.target(), q.tracker(),
+                registered, q.chapter(), q.branch(), q.layer(), q.parents(), q.itemRewards());
+    }
+    private static XpQuestCatalogData.Spec withTracker(XpQuestCatalogData.Spec q, XpQuestCatalogData.Tracker tracker, boolean registered) {
+        return new XpQuestCatalogData.Spec(q.id(), q.tab(), q.tier(), q.status(), q.rewardRawXp(), q.target(), tracker,
                 registered, q.chapter(), q.branch(), q.layer(), q.parents(), q.itemRewards());
     }
     private static XpQuestCatalogData.Spec withId(XpQuestCatalogData.Spec q, String id) {
@@ -397,7 +401,7 @@ final class XpQuestCatalogDataTest {
             "xpq.exp.elytra_25k", "xpq.exp.walk_50k", "xpq.grw.spent_10k");
     /** Former pending-tracker quests registered once QuestPendingTechGameTests covers their evidence source. */
     static final java.util.Set<String> PENDING_TECH_REGISTERED = java.util.Set.of(
-            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3", "xpq.eqp.accessory_full",
+            "xpq.min.all_wood", "xpq.eqp.first_t2_core", "xpq.eqp.t2_cores_3", "xpq.eqp.all_t2_cores", "xpq.eqp.accessory_full",
             "xpq.eqp.t2_plus15", "xpq.eqp.t2_plus20", "xpq.frm.composite_foods", "xpq.cft.sleeping_bag",
             "xpq.cft.mm_blocks", "xpq.alc.potion_types_5", "xpq.alc.splash_potion", "xpq.alc.enhanced_pair",
             "xpq.frm.trades_30", "xpq.exp.structures_5", "xpq.grw.first_tree_node", "xpq.frm.tame_two",
