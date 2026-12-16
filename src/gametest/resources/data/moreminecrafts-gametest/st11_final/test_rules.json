@@ -1,0 +1,350 @@
+{
+  "note": "written by st11_final.py loot from final_loot.py; read by St11FinalGameTests",
+  "elites_expected": {
+    "st11_basalt_hamlet": 1,
+    "st11_penal_galley": 1,
+    "st11_ossuary": 1,
+    "st11_chainhold": 1,
+    "st11_beacon_harbor": 2,
+    "st11_forgeworks": 1,
+    "st11_barter_exchange": 1,
+    "st11_scriptorium_abbey": 1
+  },
+  "elite_ids": [
+    "moreminecrafts:basalt_colossus_golem",
+    "moreminecrafts:crimson_nether_golem",
+    "moreminecrafts:crimson_pyre_executioner",
+    "moreminecrafts:magma_core_siege_golem",
+    "moreminecrafts:magma_wyrm_guard"
+  ],
+  "tables": {
+    "moreminecrafts:chests/st11/mid": {
+      "minecraft:blaze_rod": {
+        "min": 0,
+        "max": 3,
+        "chance": 0.5
+      },
+      "minecraft:enchanted_book": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.15
+      },
+      "minecraft:gold_ingot": {
+        "min": 4,
+        "max": 12,
+        "chance": null
+      },
+      "minecraft:magma_cream": {
+        "min": 0,
+        "max": 5,
+        "chance": 0.6
+      },
+      "minecraft:potion": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "minecraft:quartz": {
+        "min": 8,
+        "max": 16,
+        "chance": null
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.4
+      }
+    },
+    "moreminecrafts:chests/st11/main_chainhold": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:gilded_blackstone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:iron_chain": {
+        "min": 4,
+        "max": 8,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_ossuary": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:bone_block": {
+        "min": 3,
+        "max": 6,
+        "chance": null
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "minecraft:wither_skeleton_skull": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.05
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_forgeworks": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:gold_ingot": {
+        "min": 4,
+        "max": 8,
+        "chance": null
+      },
+      "minecraft:iron_ingot": {
+        "min": 6,
+        "max": 12,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_basalt_hamlet": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "minecraft:saddle": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.4
+      },
+      "minecraft:warped_fungus_on_a_stick": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.3
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_beacon_harbor": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "minecraft:obsidian": {
+        "min": 4,
+        "max": 8,
+        "chance": null
+      },
+      "minecraft:respawn_anchor": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.2
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_penal_galley": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:gold_ingot": {
+        "min": 4,
+        "max": 8,
+        "chance": null
+      },
+      "minecraft:iron_chain": {
+        "min": 4,
+        "max": 8,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_barter_exchange": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:gold_block": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      },
+      "minecraft:gold_ingot": {
+        "min": 8,
+        "max": 16,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    },
+    "moreminecrafts:chests/st11/main_scriptorium_abbey": {
+      "minecraft:ancient_debris": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.12
+      },
+      "minecraft:book": {
+        "min": 4,
+        "max": 8,
+        "chance": null
+      },
+      "minecraft:enchanted_book": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:gold_block": {
+        "min": 1,
+        "max": 2,
+        "chance": null
+      },
+      "minecraft:netherite_scrap": {
+        "min": 0,
+        "max": 2,
+        "chance": 0.2
+      },
+      "moreminecrafts:blazing_relic_core": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.25
+      },
+      "moreminecrafts:enhancement_stone": {
+        "min": 2,
+        "max": 4,
+        "chance": null
+      }
+    }
+  }
+}

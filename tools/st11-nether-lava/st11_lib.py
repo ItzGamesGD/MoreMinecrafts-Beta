@@ -311,6 +311,14 @@ def _s(text):
 def _payload(kind, value):
     if kind == 3:
         return struct.pack('>i', value)
+    if kind == 1:
+        return struct.pack('>b', value)
+    if kind == 4:
+        return struct.pack('>q', value)
+    if kind == 5:
+        return struct.pack('>f', value)
+    if kind == 6:
+        return struct.pack('>d', value)
     if kind == 8:
         return _s(value)
     if kind == 10:
@@ -324,8 +332,11 @@ def _payload(kind, value):
     raise ValueError(kind)
 
 
-def template_bytes(cells, size):
-    """cells: {(x, y, z) template-frame: state}. Air entries are written (they carve lava/terrain on placement)."""
+def template_bytes(cells, size, block_nbt=None, entities=None):
+    """cells: {(x, y, z) template-frame: state}. Air entries are written (they carve lava/terrain on placement).
+    block_nbt: optional {(x, y, z): {key: (tag type, value)}} merged into that block entity's nbt (e.g. a chest's
+    LootTable). entities: optional list of (pos (x, y, z) doubles, block_pos (x, y, z), nbt {key: (type, value)}).
+    Both default to none, which writes exactly the bytes the candidates always had."""
     palette, lookup, blocks = [], {}, []
     for pos in sorted(cells, key=lambda p: (p[1], p[2], p[0])):
         name, props = parse_state(cells[pos])
@@ -338,10 +349,12 @@ def template_bytes(cells, size):
             palette.append(tag)
         entry = {'pos': (9, (3, list(pos))), 'state': (3, lookup[key])}
         if name.split(':', 1)[1] in BLOCK_ENTITIES:
-            entry['nbt'] = (10, {'id': (8, name)})
+            entry['nbt'] = (10, dict({'id': (8, name)}, **((block_nbt or {}).get(pos) or {})))
         blocks.append(entry)
     root = {'DataVersion': (3, DATA_VERSION), 'size': (9, (3, list(size))), 'palette': (9, (10, palette)),
-            'blocks': (9, (10, blocks)), 'entities': (9, (0, []))}
+            'blocks': (9, (10, blocks)),
+            'entities': (9, (10, [{'pos': (9, (6, list(p))), 'blockPos': (9, (3, list(bp))), 'nbt': (10, nbt)}
+                                  for (p, bp, nbt) in entities]) if entities else (0, []))}
     raw = b'\x0a' + _s('') + _payload(10, root)
     data = bytearray(gzip.compress(raw, compresslevel=9, mtime=0))
     data[9] = 3

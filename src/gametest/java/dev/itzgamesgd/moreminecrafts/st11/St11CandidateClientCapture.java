@@ -41,7 +41,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.Vec3;
@@ -63,6 +65,13 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
     private static final int STEP = 8;
     /** Candidate sites stay this far apart so no candidate shows up in another's views (Nether fog ends at 96). */
     private static final int SITE_SEPARATION = 288;
+    /**
+     * Which template set to capture: "st11_candidates" (default) or "st11_final" (the furnished finals). Both sets keep
+     * their manifest at {@code <set>/manifest.json} and their templates under {@code structure/<set>/}.
+     */
+    private static String set = "st11_candidates";
+    /** Place the template's entities (the finals' guards), frozen with NoAI so the shots stay comparable. */
+    private static boolean withEntities = false;
 
     private record Site(int ox, int oz, double score, double footprint, double sky, double margin, double views, int feasible, int biomeSkipped) {}
 
@@ -76,6 +85,16 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         int settle = Integer.getInteger("mm.st11.capture.settle", 120);
         double gamma = Double.parseDouble(System.getProperty("mm.st11.capture.gamma", "1.0"));
         String reserved = System.getProperty("mm.st11.capture.reserved", "");
+        set = System.getProperty("mm.st11.capture.set", "st11_candidates");
+        withEntities = Boolean.getBoolean("mm.st11.capture.entities");
+        // optional fixed sites, "id=x,z;id=x,z": a final goes on the exact site its original was captured on
+        Map<String, int[]> fixedSites = new LinkedHashMap<>();
+        for (String f : System.getProperty("mm.st11.capture.sites", "").split(";")) {
+            if (f.isBlank()) continue;
+            String[] kv = f.trim().split("=");
+            String[] xz = kv[1].split(",");
+            fixedSites.put(kv[0].trim(), new int[] {Integer.parseInt(xz[0].trim()), Integer.parseInt(xz[1].trim())});
+        }
         // optional void mode (owner request 2026-12-16): each candidate in the End's outer void on a barrier-held lava
         // sheet, night vision on, so the design is seen with no terrain, fog or biome colour around it
         boolean voidMode = Boolean.getBoolean("mm.st11.capture.void");
@@ -96,6 +115,8 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
         manifest.put("night_vision", false);
         manifest.put("gamma", gamma);
         manifest.put("reserved_sites", reserved);
+        manifest.put("template_set", set);
+        manifest.put("template_entities_placed", withEntities);
         manifest.put("candidates", results);
 
         Properties properties = new Properties();
@@ -129,7 +150,7 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
             long[] searchMillis = new long[1];
             java.util.function.BiFunction<Integer, Integer, String>[] biomeAt = new java.util.function.BiFunction[1];
             server.runOnServer(s -> {
-                try (Reader r = s.getResourceManager().openAsReader(Identifier.fromNamespaceAndPath(NS, "st11_candidates/manifest.json"))) {
+                try (Reader r = s.getResourceManager().openAsReader(Identifier.fromNamespaceAndPath(NS, set + "/manifest.json"))) {
                     candidates.add("m", JsonParser.parseReader(r));
                 } catch (java.io.IOException ex) {
                     throw new AssertionError("ST-11 candidate manifest missing", ex);
@@ -199,7 +220,9 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                 JsonObject c = ce.getAsJsonObject();
                 String id = c.get("id").getAsString();
                 if (!only.isEmpty() && !Arrays.asList(only.split(",")).contains(id)) continue;
-                Site site = bestSite(c, map, radius, lavaY, taken, excludedBiomes, biomeAt[0]);
+                Site site = fixedSites.containsKey(id)
+                        ? new Site(fixedSites.get(id)[0], fixedSites.get(id)[1], 1, 1, 1, 1, 1, 0, 0)
+                        : bestSite(c, map, radius, lavaY, taken, excludedBiomes, biomeAt[0]);
                 if (site == null) throw new AssertionError("no lava-sea site found for " + id + " within radius " + radius);
                 taken.add(new int[] {site.ox, site.oz});
                 Map<String, Object> res = new LinkedHashMap<>();
@@ -404,8 +427,8 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
     private static void placeCut(ServerLevel level, JsonObject c, JsonObject sv, Site site, int lavaY, Map<String, Object> res) {
         String id = c.get("id").getAsString();
         StructureTemplate template = level.getStructureTemplateManager()
-                .get(Identifier.fromNamespaceAndPath(NS, "st11_candidates/" + id))
-                .orElseThrow(() -> new AssertionError("missing template st11_candidates/" + id));
+                .get(Identifier.fromNamespaceAndPath(NS, set + "/" + id))
+                .orElseThrow(() -> new AssertionError("missing template " + set + "/" + id));
         JsonArray o = c.getAsJsonArray("origin_in_template");
         BlockPos pos = new BlockPos(site.ox - o.get(0).getAsInt(), lavaY - o.get(1).getAsInt(), site.oz - o.get(2).getAsInt());
         var size = template.getSize();
@@ -475,8 +498,8 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
     private static void place(ServerLevel level, JsonObject c, Site site, int lavaY, Map<String, Object> res) {
         String id = c.get("id").getAsString();
         StructureTemplate template = level.getStructureTemplateManager()
-                .get(Identifier.fromNamespaceAndPath(NS, "st11_candidates/" + id))
-                .orElseThrow(() -> new AssertionError("missing template st11_candidates/" + id));
+                .get(Identifier.fromNamespaceAndPath(NS, set + "/" + id))
+                .orElseThrow(() -> new AssertionError("missing template " + set + "/" + id));
         JsonArray o = c.getAsJsonArray("origin_in_template");
         BlockPos pos = new BlockPos(site.ox - o.get(0).getAsInt(), lavaY - o.get(1).getAsInt(), site.oz - o.get(2).getAsInt());
         var size = template.getSize();
@@ -507,10 +530,19 @@ public final class St11CandidateClientCapture implements FabricClientGameTest {
                     if (!level.getBlockState(new BlockPos(x, y, z)).isAir()) intruding++;
                 }
             }
-        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true)
+        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(!withEntities).setKnownShape(true)
                 .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
         boolean placed = template.placeInWorld(level, pos, pos, settings, level.getRandom(), Block.UPDATE_CLIENTS);
         if (!placed) throw new AssertionError("template placement returned false for " + id);
+        if (withEntities) {
+            int frozen = 0;
+            for (Mob mob : level.getEntitiesOfClass(Mob.class, new AABB(pos.getX(), pos.getY(), pos.getZ(),
+                    pos.getX() + size.getX(), pos.getY() + size.getY(), pos.getZ() + size.getZ()))) {
+                mob.setNoAi(true);
+                frozen++;
+            }
+            res.put("template_mobs_placed", frozen);
+        }
         Map<String, Integer> containers = new LinkedHashMap<>();
         for (Block block : List.of(Blocks.VAULT, Blocks.CHEST, Blocks.BARREL)) {
             int found = 0;

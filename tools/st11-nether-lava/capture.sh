@@ -4,7 +4,8 @@
 # Optional environment: ST11_RESERVED="x,z;x,z" (published sites new ones keep clear of), ST11_RADIUS (search radius),
 # ST11_EXCLUDE_BIOMES="minecraft:a,minecraft:b" (no site origin or exterior camera in these biomes),
 # ST11_OUT (output folder), ST11_TIMEOUT (seconds for the client run), ST11_VOID=true (End void on a barrier-held lava
-# sheet with night vision instead of a Nether lava-sea site).
+# sheet with night vision instead of a Nether lava-sea site), ST11_SET=st11_final (capture the furnished finals instead of the
+# candidates), ST11_ENTITIES=true (place template entities, frozen), ST11_SITES="id=x,z;id=x,z" (fixed sites).
 set -euo pipefail
 seed="${1:-1101}"
 only="${2:-}"
@@ -25,7 +26,7 @@ export LIBGL_ALWAYS_SOFTWARE=1
 # forcing the llvmpipe loader name there leaves GLX without visuals.
 if ls /usr/lib/*/dri/llvmpipe_dri.so >/dev/null 2>&1; then export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe; fi
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$(mktemp -d)}"
-export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Xmx6G -Dmm.st11.capture=true -Dmm.st11.capture.seed=$seed -Dmm.st11.capture.only=$only -Dmm.st11.capture.out=$out -Dmm.st11.capture.reserved=${ST11_RESERVED:-} -Dmm.st11.capture.radius=${ST11_RADIUS:-1536} -Dmm.st11.capture.exclude_biomes=${ST11_EXCLUDE_BIOMES:-} -Dmm.st11.capture.void=${ST11_VOID:-false}"
+export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Xmx6G -Dmm.st11.capture=true -Dmm.st11.capture.seed=$seed -Dmm.st11.capture.only=$only -Dmm.st11.capture.out=$out -Dmm.st11.capture.reserved=${ST11_RESERVED:-} -Dmm.st11.capture.radius=${ST11_RADIUS:-1536} -Dmm.st11.capture.exclude_biomes=${ST11_EXCLUDE_BIOMES:-} -Dmm.st11.capture.void=${ST11_VOID:-false} -Dmm.st11.capture.set=${ST11_SET:-st11_candidates} -Dmm.st11.capture.entities=${ST11_ENTITIES:-false} -Dmm.st11.capture.sites=${ST11_SITES:-}"
 icd=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit 2>/dev/null || true)
 if [[ -n "$icd" ]]; then export VK_ICD_FILENAMES="$icd"; fi
 export ST11_TIMEOUT="${ST11_TIMEOUT:-5400}" ST11_LOG="$out/client.log"
