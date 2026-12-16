@@ -236,9 +236,9 @@ public final class SoulLanternFerryman extends BoneBoss {
     // ------------------------------------------------------------------ skills
 
     private void scytheTick(ServerLevel level, int tick) {
-        if (tick == 8) {
-            BossVfxEntity.spawn(level, "ferryman_soul_scythe_arc", "slash", position().add(0, 1.0, 0),
-                    getYRot(), 1.0F, 10);
+        if (tick == 7) {
+            BossVfxEntity.spawn(level, "ferryman_soul_scythe_arc", "slash", position().add(0, 1.3, 0),
+                    getYRot(), 1.0F, 13).fade(2, 4);
         }
         if (tick != 12) return;
         Vec3 chest = position().add(0, 1.4, 0);
@@ -268,7 +268,8 @@ public final class SoulLanternFerryman extends BoneBoss {
         spin += 0.12F;
         if (tick == 0) {
             Vec3 c = position().add(0, 2.6, 0).subtract(facing.scale(1.0));
-            BossVfxEntity.spawn(level, "ferryman_magic_circle", "spin_cw", c, getYRot(), 90.0F, 1.2F, 1.2F, 38, 1.2F)
+            BossVfxEntity.spawn(level, "ferryman_magic_circle", "spin_cw", c, getYRot(), 90.0F, 1.25F, 1.25F, 48, 1.25F)
+                    .fade(6, 12)
                     .track(() -> isAlive() ? position().add(0, 2.6, 0).subtract(facing.scale(1.0)) : null);
         }
         if (tick < 34 && tick % 4 == 0) {
@@ -281,12 +282,20 @@ public final class SoulLanternFerryman extends BoneBoss {
             int n = (tick - 6) / spawnEvery;
             skulls.add(FerrymanSkull.spawn(level, this, circlePoint(spin + n * 2 * Math.PI / Tuning.SKULL_COUNT, 1.6)));
         }
+        LivingEntity target = getTarget();
         int n = 0;
         for (FerrymanSkull s : skulls) {
-            if (!s.launched()) s.holdAt(circlePoint(spin + (n++) * 2 * Math.PI / Tuning.SKULL_COUNT, 1.6));
+            if (!s.launched()) {
+                Vec3 pt = circlePoint(spin + (n++) * 2 * Math.PI / Tuning.SKULL_COUNT, 1.6);
+                float aimYaw = getYRot();
+                if (target != null) {
+                    Vec3 d = target.getBoundingBox().getCenter().subtract(pt);
+                    aimYaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+                }
+                s.holdAt(pt, aimYaw);
+            }
         }
         if (tick == 34) {
-            LivingEntity target = getTarget();
             for (FerrymanSkull s : skulls) if (!s.launched() && target != null) s.launch(target);
             playSound(SoundEvents.WITHER_SHOOT, 1.2F, 1.4F);
         }
@@ -297,7 +306,7 @@ public final class SoulLanternFerryman extends BoneBoss {
         if (tick == 0) {
             playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.5F, 0.8F);
             BossVfxEntity.spawn(level, "ferryman_magic_circle", "spin_ccw", c.add(0, 0.04, 0),
-                    0.0F, 0.0F, 0.65F, 1.85F, 38, 1.0F);
+                    0.0F, 0.0F, 0.65F, 1.85F, 44, 1.0F).fade(6, 10);
         }
         if (tick < 30 && tick % 4 == 0) {
             level.sendParticles(ModParticles.SOUL_RING_GLYPH, c.x, c.y + 0.4, c.z, 4, 1.2, 0.2, 1.2, 0.02);
@@ -314,7 +323,7 @@ public final class SoulLanternFerryman extends BoneBoss {
             if (getTarget() != null) sk.setTarget(getTarget());
             level.addFreshEntity(sk);
             minions.add(sk.getUUID());
-            BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_CYAN, sk.position().add(0, 4.5, 0), sk.position(), 0.28F, 10);
+            BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_CYAN, sk.position().add(0, 5.0, 0), sk.position(), 0.32F, 12);
             level.sendParticles(ModParticles.SOUL_PILLAR_WISP, sk.getX(), sk.getY() + 1.2, sk.getZ(), 14, 0.35, 0.9, 0.35, 0.04);
             level.sendParticles(ModParticles.SOUL_RING_GLYPH, sk.getX(), sk.getY() + 0.3, sk.getZ(), 6, 0.4, 0.1, 0.4, 0.02);
         }
@@ -331,7 +340,7 @@ public final class SoulLanternFerryman extends BoneBoss {
                 float scale = 0.85F + k * 1.05F;
                 float speed = 1.0F + k * 0.45F;
                 BossVfxEntity.spawn(level, "ferryman_magic_circle", clip, c.add(0, 0.04 + k * 0.025, 0),
-                        0.0F, 0.0F, scale, scale, ringsEnd - tick + 4, speed);
+                        0.0F, 0.0F, scale, scale, ringsEnd - tick + 10, speed).fade(6, 10);
             }
             if (tick % 4 == 0) {
                 level.sendParticles(ModParticles.SOUL_EMBER, c.x, c.y + 0.6, c.z, 8, 2.5, 0.5, 2.5, 0.04);
@@ -353,7 +362,7 @@ public final class SoulLanternFerryman extends BoneBoss {
             double gy = groundY(level, p.add(0, 1.0, 0));
             lasers.add(new double[]{p.x, gy, p.z, tickCount + Tuning.LASER_WARNING});
             BossVfxEntity.spawn(level, "ferryman_laser_warning_ring", "flash", new Vec3(p.x, gy + 0.04, p.z),
-                    0.0F, 0.95F, Tuning.LASER_WARNING + 2);
+                    0.0F, 0.95F, Tuning.LASER_WARNING + 6).fade(1, 4);
         }
     }
 
@@ -366,7 +375,7 @@ public final class SoulLanternFerryman extends BoneBoss {
                 // Warning handled by 3D ferryman_laser_warning_ring.
             } else if (tickCount < fire + 4) {
                 if (tickCount == fire) {
-                    BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_CYAN, base.add(0, 16.0, 0), base, 0.45F, 7);
+                    BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_CYAN, base.add(0, 18.0, 0), base, 0.48F, 12);
                     level.sendParticles(ModParticles.SOUL_RING_GLYPH, base.x, base.y + 0.3, base.z, 10, 0.6, 0.1, 0.6, 0.04);
                     level.sendParticles(ModParticles.SOUL_EMBER, base.x, base.y + 0.8, base.z, 14, 0.5, 0.6, 0.5, 0.08);
                     playSound(SoundEvents.BEACON_DEACTIVATE, 0.8F, 2.0F);
@@ -387,8 +396,9 @@ public final class SoulLanternFerryman extends BoneBoss {
         if (tick < omen) {
             if (tick == 0) {
                 playSound(SoundEvents.EVOKER_PREPARE_WOLOLO, 1.5F, 0.6F);
+                // Keep omen circle alive through the drop until impact (seamless transition).
                 BossVfxEntity.spawn(level, "ferryman_omen_gauge_circle", "fill", coreCentre.add(0, 0.04, 0),
-                        0.0F, 0.95F, omen + 4);
+                        0.0F, 0.95F, omen + Tuning.CORE_LOCK_TICKS + 4).fade(5, 6);
             }
             if (tick % 4 == 0) {
                 level.sendParticles(ModParticles.SOUL_EMBER, coreCentre.x, coreCentre.y + 0.4, coreCentre.z, 5, 1.2, 0.2, 1.2, 0.03);
@@ -400,12 +410,13 @@ public final class SoulLanternFerryman extends BoneBoss {
                     && coreTarget.position().subtract(coreCentre).multiply(1, 0, 1).length() <= Tuning.CORE_RADIUS) {
                 lockPos = coreTarget.position();
                 playSound(SoundEvents.ANVIL_LAND, 2.0F, 0.5F);
+                float shackleScale = Math.max(1.3F, coreTarget.getBbWidth() * 1.25F);
                 BossVfxEntity.spawn(level, "ferryman_chain_shackle", "lock", lockPos.add(0, 0.04, 0),
-                        0.0F, 1.15F, Tuning.CORE_LOCK_TICKS + 4);
+                        0.0F, shackleScale, Tuning.CORE_LOCK_TICKS + 5).fade(3, 5);
             }
-            BossVfxEntity.spawn(level, "ferryman_soul_core", "charge", coreCentre.add(0, 12.0, 0),
-                    0.0F, 0.85F, Tuning.CORE_LOCK_TICKS + 2)
-                    .moveLinear(coreCentre.add(0, 12.0, 0), coreCentre.add(0, 0.5, 0));
+            BossVfxEntity.spawn(level, "ferryman_soul_core", "charge", coreCentre.add(0, 11.0, 0),
+                    0.0F, 0.9F, Tuning.CORE_LOCK_TICKS + 3).fade(4, 3)
+                    .moveAccelerate(coreCentre.add(0, 11.0, 0), coreCentre.add(0, 0.6, 0));
         }
         int fall = tick - omen;
         if (lockPos != null && coreTarget != null && coreTarget.isAlive() && fall < Tuning.CORE_LOCK_TICKS) {
@@ -414,7 +425,8 @@ public final class SoulLanternFerryman extends BoneBoss {
             coreTarget.needsSync = true;
         }
         if (fall < Tuning.CORE_LOCK_TICKS) {
-            double y = coreCentre.y + 12.0 * (1.0 - fall / (double) Tuning.CORE_LOCK_TICKS);
+            double raw = fall / (double) Tuning.CORE_LOCK_TICKS;
+            double y = coreCentre.y + 11.0 * (1.0 - raw * raw);
             level.sendParticles(ModParticles.SOUL_EMBER, coreCentre.x, y, coreCentre.z, 8, 0.6, 0.6, 0.6, 0.05);
             level.sendParticles(ModParticles.SOUL_PILLAR_WISP, coreCentre.x, y, coreCentre.z, 4, 0.4, 0.5, 0.4, 0.03);
         } else if (fall == Tuning.CORE_LOCK_TICKS) {

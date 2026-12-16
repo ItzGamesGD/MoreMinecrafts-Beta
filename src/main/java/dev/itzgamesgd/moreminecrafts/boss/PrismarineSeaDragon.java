@@ -90,7 +90,7 @@ public final class PrismarineSeaDragon extends BoneBoss {
         heading = bodyHeading(); // start from where the body faces now (e.g. after a /tp with a rotation)
         if (level() instanceof ServerLevel level && submerged()) {
             BossVfxEntity.spawn(level, "sea_dragon_sonar_ring", "pulse", position().add(0, 1.8, 0),
-                    getYRot(), 90.0F, 1.3F, 1.8F, 22, 1.0F);
+                    getYRot(), 90.0F, 1.1F, 1.9F, 26, 1.0F).fade(5, 8);
         }
     }
 
@@ -117,17 +117,18 @@ public final class PrismarineSeaDragon extends BoneBoss {
             boolean sub = submerged();
             setNoGravity(sub && !isDeadOrDying());
             if (sub && !isDeadOrDying()) {
-                if (!emerged && tickCount >= 20) {
+                if (!emerged && tickCount >= 16) {
                     emerged = true;
                     Vec3 floor = new Vec3(getX(), Math.max(level.getMinY() + 1, getY() - 2.5), getZ());
-                    BossVfxEntity.spawn(level, "sea_dragon_whirlpool_disc", "swirl", floor, 0.0F, 1.25F, 120);
+                    BossVfxEntity.spawn(level, "sea_dragon_whirlpool_disc", "swirl", floor, 0.0F, 1.25F, 120).fade(12, 16);
                     for (int i = 0; i < 3; i++) {
                         double a = i * Math.PI * 2.0 / 3.0;
                         BossVfxEntity.spawn(level, "sea_dragon_hydrothermal_vent", "erupt",
-                                floor.add(Math.cos(a) * 4.5, 0.0, Math.sin(a) * 4.5), (float) Math.toDegrees(a), 1.0F, 120);
+                                floor.add(Math.cos(a) * 4.5, 0.0, Math.sin(a) * 4.5), (float) Math.toDegrees(a), 1.0F, 120)
+                                .fade(12, 16);
                     }
                     BossVfxEntity.spawn(level, "sea_dragon_sonar_ring", "pulse", position().add(0, 1.8, 0),
-                            getYRot(), 0.0F, 1.4F, 2.0F, 30, 1.0F);
+                            getYRot(), 0.0F, 1.3F, 2.0F, 32, 1.0F).fade(6, 10);
                 }
                 double speedSq = getDeltaMovement().lengthSqr();
                 if (speedSq > 0.002 && tickCount % 2 == 0) {

@@ -52,8 +52,11 @@ public final class FerrymanSkull extends Mob {
         return s;
     }
 
-    void holdAt(Vec3 at) {
+    void holdAt(Vec3 at, float yaw) {
         hold = at;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
     }
 
     void launch(LivingEntity target) {

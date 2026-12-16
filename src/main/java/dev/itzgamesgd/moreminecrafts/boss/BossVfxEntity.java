@@ -45,12 +45,17 @@ public final class BossVfxEntity extends Entity {
             SynchedEntityData.defineId(BossVfxEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> CLIP_START_TICK =
             SynchedEntityData.defineId(BossVfxEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FADE_IN =
+            SynchedEntityData.defineId(BossVfxEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FADE_OUT =
+            SynchedEntityData.defineId(BossVfxEntity.class, EntityDataSerializers.INT);
 
     private int age;
     private int lifetime = 20;
     @Nullable private Supplier<Vec3> tracker;
     @Nullable private Vec3 lerpFrom;
     @Nullable private Vec3 lerpTo;
+    private boolean easeInMove;
     @Nullable private String nextClip;
     private int switchClipAt = -1;
 
@@ -64,6 +69,7 @@ public final class BossVfxEntity extends Entity {
                                       int lifetime, float speed) {
         BossVfxEntity e = new BossVfxEntity(BoneMobs.BOSS_VFX, level);
         e.setPos(pos.x, pos.y, pos.z);
+        e.setOldPosAndRot();
         e.lifetime = Math.max(1, lifetime);
         e.entityData.set(MODEL, model);
         e.entityData.set(CLIP, clip);
@@ -74,6 +80,10 @@ public final class BossVfxEntity extends Entity {
         e.entityData.set(SPEED, speed);
         e.entityData.set(LIFETIME, e.lifetime);
         e.entityData.set(CLIP_START_TICK, 0);
+        int defIn = Math.min(5, Math.max(1, e.lifetime / 5));
+        int defOut = Math.min(7, Math.max(1, e.lifetime / 4));
+        e.entityData.set(FADE_IN, defIn);
+        e.entityData.set(FADE_OUT, defOut);
         level.addFreshEntity(e);
         return e;
     }
@@ -93,7 +103,15 @@ public final class BossVfxEntity extends Entity {
         float pitch = (float) -Math.toDegrees(Math.atan2(d.y, horiz));
         BossVfxEntity e = spawn(level, beamModel, "", from, yaw, pitch, radius, radius, lifetime, 1.0F);
         e.entityData.set(BEAM_LENGTH, (float) Math.max(0.2, len));
+        e.entityData.set(FADE_IN, Math.min(2, Math.max(1, lifetime / 4)));
+        e.entityData.set(FADE_OUT, Math.min(4, Math.max(1, lifetime / 3)));
         return e;
+    }
+
+    public BossVfxEntity fade(int inTicks, int outTicks) {
+        entityData.set(FADE_IN, Math.max(0, inTicks));
+        entityData.set(FADE_OUT, Math.max(0, outTicks));
+        return this;
     }
 
     public BossVfxEntity track(Supplier<Vec3> positionSupplier) {
@@ -104,6 +122,15 @@ public final class BossVfxEntity extends Entity {
     public BossVfxEntity moveLinear(Vec3 from, Vec3 to) {
         this.lerpFrom = from;
         this.lerpTo = to;
+        this.easeInMove = false;
+        return this;
+    }
+
+    /** Accelerating drop (quadratic ease-in) for heavy falling objects like the Soul Core. */
+    public BossVfxEntity moveAccelerate(Vec3 from, Vec3 to) {
+        this.lerpFrom = from;
+        this.lerpTo = to;
+        this.easeInMove = true;
         return this;
     }
 
@@ -128,6 +155,8 @@ public final class BossVfxEntity extends Entity {
     public float beamLength() { return entityData.get(BEAM_LENGTH); }
     public int vfxLifetime() { return Math.max(1, entityData.get(LIFETIME)); }
     public int clipStartTick() { return entityData.get(CLIP_START_TICK); }
+    public int fadeInTicks() { return entityData.get(FADE_IN); }
+    public int fadeOutTicks() { return entityData.get(FADE_OUT); }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -141,10 +170,13 @@ public final class BossVfxEntity extends Entity {
         builder.define(BEAM_LENGTH, 0.0F);
         builder.define(LIFETIME, 20);
         builder.define(CLIP_START_TICK, 0);
+        builder.define(FADE_IN, 4);
+        builder.define(FADE_OUT, 6);
     }
 
     @Override
     public void tick() {
+        setOldPosAndRot();
         super.tick();
         if (level().isClientSide()) return;
         age++;
@@ -158,10 +190,15 @@ public final class BossVfxEntity extends Entity {
         }
         if (tracker != null) {
             Vec3 p = tracker.get();
-            if (p != null) setPos(p.x, p.y, p.z);
+            if (p != null) {
+                setDeltaMovement(p.subtract(position()));
+                setPos(p.x, p.y, p.z);
+            }
         } else if (lerpFrom != null && lerpTo != null) {
-            double t = Math.min(1.0, age / (double) lifetime);
+            double raw = Math.min(1.0, age / (double) lifetime);
+            double t = easeInMove ? raw * raw : raw;
             Vec3 p = lerpFrom.lerp(lerpTo, t);
+            setDeltaMovement(p.subtract(position()));
             setPos(p.x, p.y, p.z);
         }
     }

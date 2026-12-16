@@ -381,13 +381,14 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
                     double horiz = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
                     float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
                     float pitch = (float) -Math.toDegrees(Math.atan2(dir.y, horiz));
-                    BossVfxEntity.spawn(level, "rift_weaver_eye_focus_rings", "charge", from, yaw, pitch, 0.55F, 0.55F, 13, 1.2F)
-                            .track(() -> arms[sIdx] != null && arms[sIdx].isAlive() ? fist(sIdx) : null);
+                    BossVfxEntity.spawn(level, "rift_weaver_eye_focus_rings", "charge", from.add(dir.scale(0.6)),
+                            yaw, pitch, 0.55F, 0.55F, 18, 1.2F).fade(3, 5)
+                            .track(() -> arms[sIdx] != null && arms[sIdx].isAlive() ? fist(sIdx).add(dir.scale(0.6)) : null);
                 }
                 if (tick < fire) {
                     if (tick % 2 == 0) line(level, from, end, RIFT_SMALL, 1.2);
                 } else if (tick == fire) {
-                    BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_PURPLE, from, end, 0.35F, 5);
+                    BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_PURPLE, from, end, 0.42F, 11);
                     level.sendParticles(ModParticles.RIFT_SPARK, end.x, end.y, end.z, 18, 0.4, 0.4, 0.4, 0.14);
                     playSound(SoundEvents.BEACON_DEACTIVATE, 2.0F, 1.8F);
                     for (LivingEntity e : along(level, from, end, 0.5)) {
@@ -411,8 +412,8 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
                 double horiz = Math.sqrt(aim.x * aim.x + aim.z * aim.z);
                 float yaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
                 float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, horiz));
-                BossVfxEntity.spawn(level, "rift_weaver_eye_focus_rings", "charge", eye.add(aim.scale(0.8)),
-                        yaw, pitch, 1.0F, 1.0F, 22, 1.0F);
+                BossVfxEntity.spawn(level, "rift_weaver_eye_focus_rings", "charge", eye.add(aim.scale(1.0)),
+                        yaw, pitch, 1.0F, 1.0F, 36, 1.1F).fade(4, 6);
             }
             if (tick % 3 == 0) line(level, eye, beamEnd(level, eye, aim, 30.0), RIFT_SMALL, 1.5);
             return;
@@ -420,7 +421,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         if (tick > 36) return;
         Vec3 end = beamEnd(level, eye, aim, 30.0);
         if (tick == 20) {
-            BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_PURPLE, eye, end, 0.65F, 17);
+            BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_PURPLE, eye, end, 0.68F, 20);
             playSound(SoundEvents.WARDEN_SONIC_BOOM, 1.5F, 1.4F);
         }
         if (tick % 2 == 0) {
