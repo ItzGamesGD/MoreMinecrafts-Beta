@@ -98,14 +98,12 @@ class BossLootResourceTest {
     private static void assertPool(JsonObject pool, String itemId, double expectedChance, int minCount, int maxCount) {
         assertEquals(1, pool.get("rolls").getAsInt(), itemId + " rolls");
         if (expectedChance < 1.0) {
-            JsonArray conditions = pool.getAsJsonArray("conditions");
-            assertNotNull(conditions, itemId + " needs random_chance condition");
-            assertEquals(1, conditions.size());
-            JsonObject cond = conditions.get(0).getAsJsonObject();
-            assertEquals("minecraft:random_chance", cond.get("condition").getAsString());
+            JsonObject cond = pool.getAsJsonObject("condition");
+            assertNotNull(cond, itemId + " needs random_chance condition");
+            assertEquals("minecraft:random_chance", cond.get("type").getAsString());
             assertEquals(expectedChance, cond.get("chance").getAsDouble(), 1.0E-9);
         } else {
-            assertFalse(pool.has("conditions"), itemId + " should have no chance condition");
+            assertFalse(pool.has("condition"), itemId + " should have no chance condition");
         }
         JsonArray entries = pool.getAsJsonArray("entries");
         assertEquals(1, entries.size());
@@ -113,14 +111,14 @@ class BossLootResourceTest {
         assertEquals("minecraft:item", entry.get("type").getAsString());
         assertEquals(itemId, entry.get("name").getAsString());
         if (minCount == 1 && maxCount == 1) {
-            assertFalse(entry.has("functions"), itemId + " needs no count function for x1");
+            assertFalse(entry.has("modifier"), itemId + " needs no count modifier for x1");
         } else {
-            JsonArray functions = entry.getAsJsonArray("functions");
-            assertNotNull(functions, itemId + " needs set_count function");
-            assertEquals(1, functions.size());
-            JsonObject fn = functions.get(0).getAsJsonObject();
-            assertEquals("minecraft:set_count", fn.get("function").getAsString());
-            JsonObject count = fn.getAsJsonObject("count");
+            JsonArray modifiers = entry.getAsJsonArray("modifier");
+            assertNotNull(modifiers, itemId + " needs set_count modifier");
+            assertEquals(1, modifiers.size());
+            JsonObject mod = modifiers.get(0).getAsJsonObject();
+            assertEquals("minecraft:set_count", mod.get("type").getAsString());
+            JsonObject count = mod.getAsJsonObject("count");
             assertEquals("minecraft:uniform", count.get("type").getAsString());
             assertEquals(minCount, count.get("min").getAsInt());
             assertEquals(maxCount, count.get("max").getAsInt());

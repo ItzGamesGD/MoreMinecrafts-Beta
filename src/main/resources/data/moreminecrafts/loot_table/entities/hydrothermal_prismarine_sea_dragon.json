@@ -9,12 +9,10 @@
           "name": "moreminecrafts:heart_of_currents"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.5
-        }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.5
+      }
     },
     {
       "rolls": 1,
@@ -22,9 +20,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:nautilus_shell",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
