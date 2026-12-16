@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
@@ -321,7 +322,7 @@ public final class PiglinForgemaster extends Monster {
             case OVERHEAT -> overheatTick(level);
             case LEAP -> {
                 if (skillTick == hit) {
-                    level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.2, getZ(), 6, 1.4, 0.1, 1.4, 0.0);
+                    VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_LEAP_LANDING, ParticleTypes.EXPLOSION, getX(), getY() + 0.2, getZ(), 6, 1.4, 0.1, 1.4, 0.0);
                     playSound(SoundEvents.GENERIC_EXPLODE.value(), 2.0F, 0.7F);
                 }
             }
@@ -369,8 +370,8 @@ public final class PiglinForgemaster extends Monster {
     private void basicStrike(ServerLevel level, double reach, double arc, double knock, double lift) {
         playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.4F, 1.1F);
         Vec3 front = position().add(facing.scale(2.6));
-        level.sendParticles(ParticleTypes.LAVA, front.x, getY() + 0.3, front.z, 10, 0.8, 0.1, 0.8, 0.0);
-        level.sendParticles(ParticleTypes.EXPLOSION, front.x, getY() + 0.3, front.z, 2, 0.6, 0.1, 0.6, 0.0);
+        VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_STRIKE, ParticleTypes.LAVA, front.x, getY() + 0.3, front.z, 10, 0.8, 0.1, 0.8, 0.0);
+        VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_STRIKE, ParticleTypes.EXPLOSION, front.x, getY() + 0.3, front.z, 2, 0.6, 0.1, 0.6, 0.0);
         for (LivingEntity e : victims(level, reach, arc)) {
             if (e.hurtServer(level, damageSources().mobAttack(this), Tuning.BASIC_DAMAGE)) {
                 e.knockback(knock, -facing.x, -facing.z, damageSources().mobAttack(this), Tuning.BASIC_DAMAGE);
@@ -385,7 +386,7 @@ public final class PiglinForgemaster extends Monster {
             double a = Math.toRadians(i * (Tuning.SLASH_ARC_DEGREES / 8.0));
             Vec3 dir = new Vec3(facing.x * Math.cos(a) - facing.z * Math.sin(a), 0, facing.x * Math.sin(a) + facing.z * Math.cos(a));
             for (double r = 2.0; r <= Tuning.SLASH_REACH; r += 1.0) {
-                level.sendParticles(ParticleTypes.FLAME, getX() + dir.x * r, getY() + 1.0 + (r * 0.05), getZ() + dir.z * r, 1, 0.1, 0.1, 0.1, 0.0);
+                VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_SLASH, ParticleTypes.FLAME, getX() + dir.x * r, getY() + 1.0 + (r * 0.05), getZ() + dir.z * r, 1, 0.1, 0.1, 0.1, 0.0);
             }
         }
         for (LivingEntity e : victims(level, Tuning.SLASH_REACH, Tuning.SLASH_ARC_DEGREES)) {
@@ -414,17 +415,17 @@ public final class PiglinForgemaster extends Monster {
                 double a = Math.toRadians(i * (Tuning.QUAKE_ARC_DEGREES / 6.0));
                 Vec3 dir = new Vec3(facing.x * Math.cos(a) - facing.z * Math.sin(a), 0, facing.x * Math.sin(a) + facing.z * Math.cos(a));
                 double r = 1.5 + (skillTick - hit) * (Tuning.QUAKE_REACH / Math.max(1.0, end - hit));
-                level.sendParticles(ParticleTypes.LAVA, getX() + dir.x * r, getY() + 0.1, getZ() + dir.z * r, 1, 0.1, 0.0, 0.1, 0.0);
+                VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_QUAKE_LINE, ParticleTypes.LAVA, getX() + dir.x * r, getY() + 0.1, getZ() + dir.z * r, 1, 0.1, 0.0, 0.1, 0.0);
             }
-            for (Vec3 p : pillars) level.sendParticles(ParticleTypes.SMOKE, p.x, getY() + 0.1, p.z, 1, 0.3, 0.0, 0.3, 0.0);
+            for (Vec3 p : pillars) VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_QUAKE_TELEGRAPH, ParticleTypes.SMOKE, p.x, getY() + 0.1, p.z, 1, 0.3, 0.0, 0.3, 0.0);
         }
         if (skillTick == end) {
             playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.5F);
             for (Vec3 p : pillars) {
                 for (int h = 0; h < 12; h++) {
-                    level.sendParticles(ParticleTypes.FLAME, p.x, getY() + h * 0.35, p.z, 3, 0.35, 0.05, 0.35, 0.02);
+                    VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_QUAKE_PILLAR, ParticleTypes.FLAME, p.x, getY() + h * 0.35, p.z, 3, 0.35, 0.05, 0.35, 0.02);
                 }
-                level.sendParticles(ParticleTypes.LAVA, p.x, getY() + 0.5, p.z, 4, 0.4, 0.2, 0.4, 0.0);
+                VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_QUAKE_PILLAR, ParticleTypes.LAVA, p.x, getY() + 0.5, p.z, 4, 0.4, 0.2, 0.4, 0.0);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
                         net.minecraft.world.phys.AABB.ofSize(new Vec3(p.x, getY() + 1.0, p.z), Tuning.QUAKE_PILLAR_RADIUS * 2, 4.0, Tuning.QUAKE_PILLAR_RADIUS * 2),
                         t -> t != this && t.isAlive() && !(t instanceof PiglinForgemaster))) {
@@ -447,8 +448,8 @@ public final class PiglinForgemaster extends Monster {
                 double a = Math.toRadians(i * 30.0);
                 Vec3 dir = new Vec3(facing.x * Math.cos(a) - facing.z * Math.sin(a), 0, facing.x * Math.sin(a) + facing.z * Math.cos(a));
                 double r = 1.0 + ((skillTick - hit) % 8) * (Tuning.FURNACE_RADIUS - 1.0) / 8.0;
-                level.sendParticles(ParticleTypes.FLAME, getX() + dir.x * r, chestY - r * 0.12, getZ() + dir.z * r, 3, 0.15, 0.15, 0.15, 0.02);
-                level.sendParticles(ParticleTypes.SMOKE, getX() + dir.x * r, chestY - r * 0.12, getZ() + dir.z * r, 1, 0.1, 0.1, 0.1, 0.0);
+                VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_FURNACE_BREATH, ParticleTypes.FLAME, getX() + dir.x * r, chestY - r * 0.12, getZ() + dir.z * r, 3, 0.15, 0.15, 0.15, 0.02);
+                VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_FURNACE_BREATH, ParticleTypes.SMOKE, getX() + dir.x * r, chestY - r * 0.12, getZ() + dir.z * r, 1, 0.1, 0.1, 0.1, 0.0);
             }
             if ((skillTick - hit) % 4 == 0) {
                 // No damage figure is given for this skill in the authority document: it only ignites (placeholder 0 damage).
@@ -459,8 +460,8 @@ public final class PiglinForgemaster extends Monster {
 
     private void overheatTick(ServerLevel level) {
         if (skillTick % 2 == 0) {
-            level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1.8, getZ(), 2, 0.8, 1.2, 0.8, 0.0);
-            level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.8, getZ(), 3, 0.9, 1.4, 0.9, 0.03);
+            VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_OVERHEAT, ParticleTypes.LAVA, getX(), getY() + 1.8, getZ(), 2, 0.8, 1.2, 0.8, 0.0);
+            VfxCues.emit(level, VfxCues.Cue.FORGEMASTER_OVERHEAT, ParticleTypes.FLAME, getX(), getY() + 1.8, getZ(), 3, 0.9, 1.4, 0.9, 0.03);
         }
     }
 
