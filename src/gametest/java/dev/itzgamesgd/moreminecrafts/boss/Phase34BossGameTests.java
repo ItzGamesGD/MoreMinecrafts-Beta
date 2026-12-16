@@ -194,7 +194,7 @@ public final class Phase34BossGameTests {
         boolean core1 = false, core2 = false, gold1 = false, gold2 = false;
         for (int i = 0; i < trials; i++) {
             int heart = 0, heartstone = 0, core = 0, gold = 0, anc = 0, magma = 0;
-            for (var stack : table.getRandomItems(params, 1000L + i)) {
+            for (var stack : table.getRandomItems(params, 1000L + i * 0x9E3779B97F4A7C15L)) {
                 if (stack.is(ModItems.BURNING_HEART)) heart += stack.getCount();
                 else if (stack.is(ModItems.LAVA_HEARTSTONE)) heartstone += stack.getCount();
                 else if (stack.is(ModItems.BLAZING_RELIC_CORE)) core += stack.getCount();
@@ -247,7 +247,7 @@ public final class Phase34BossGameTests {
         boolean shell1 = false, shell2 = false;
         for (int i = 0; i < trials; i++) {
             int heart = 0, shells = 0;
-            for (var stack : table.getRandomItems(params, 2000L + i)) {
+            for (var stack : table.getRandomItems(params, 2000L + i * 0x9E3779B97F4A7C15L)) {
                 if (stack.is(ModItems.HEART_OF_CURRENTS)) heart += stack.getCount();
                 else if (stack.is(net.minecraft.world.item.Items.NAUTILUS_SHELL)) shells += stack.getCount();
                 else ctx.fail("unexpected sea dragon drop: " + stack);
