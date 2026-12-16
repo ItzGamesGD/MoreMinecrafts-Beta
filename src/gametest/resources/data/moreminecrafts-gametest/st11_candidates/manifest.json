@@ -5407,7 +5407,8 @@
             "approximate": true
           }
         ]
-      }
+      },
+      "block_validation": "PASS"
     },
     {
       "id": "h_barter_exchange_p1",
@@ -5884,7 +5885,8 @@
             "approximate": false
           }
         ]
-      }
+      },
+      "block_validation": "PASS"
     },
     {
       "id": "h_barter_exchange_p2",
@@ -6361,7 +6363,8 @@
             "approximate": false
           }
         ]
-      }
+      },
+      "block_validation": "PASS"
     },
     {
       "id": "i_scriptorium_abbey_p1",
@@ -6862,7 +6865,8 @@
             "approximate": false
           }
         ]
-      }
+      },
+      "block_validation": "PASS"
     },
     {
       "id": "i_scriptorium_abbey_p2",
@@ -7363,7 +7367,8 @@
             "approximate": false
           }
         ]
-      }
+      },
+      "block_validation": "PASS"
     }
   ]
 }
