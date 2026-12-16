@@ -68,3 +68,31 @@ jobs:
           path: build/st11-nether-lava/captures/
           if-no-files-found: error
           retention-days: 30
+  # The capture artifacts are published into the PR branch as JPEGs (same layout as captures-round2), because the
+  # review session cannot download Actions artifacts.
+  publish:
+    needs: capture
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref }}'}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: st11-variant-*
+          path: build/st11-variants
+      - name: Publish JPEGs and contact sheets
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          v=build/st11-variants/st11-variant-
+          python3 -I tools/st11-nether-lava/publish_captures.py ${v}c_forgeworks_level --dest captures-variants \
+            --merge ${v}h_barter_exchange_p1 --merge ${v}h_barter_exchange_p2 \
+            --merge ${v}i_scriptorium_abbey_p1 --merge ${v}i_scriptorium_abbey_p2
+      - name: Commit to the review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/design/st11-nether-lava/captures-variants
+          git commit -m "Publish ST-11 variant captures (run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}
