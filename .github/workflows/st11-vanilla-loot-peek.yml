@@ -1,0 +1,29 @@
+# Branch-only diagnostic: print how vanilla 26.x loot tables write enchanted books and potions
+# (the review sandbox cannot reach Mojang). Remove before merging.
+name: ST-11 Vanilla Loot Peek
+on:
+  push:
+    branches: [claude/project-thread-avvl7e]
+    paths: [.github/workflows/st11-vanilla-loot-peek.yml]
+permissions:
+  contents: read
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: python3 -I tools/st11-nether-lava/fetch_vanilla.py "$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)" build/vanilla
+      - name: Print vanilla tables
+        run: |
+          cd build/vanilla
+          mkdir -p data && cd data && unzip -q -o ../client.jar 'data/minecraft/loot_table/*' || true
+          for f in chests/stronghold_library chests/ancient_city chests/bastion_treasure chests/igloo_chest; do
+            echo "===== $f"; cat data/minecraft/loot_table/$f.json 2>/dev/null | head -c 6000; echo; done
+          echo "===== files with enchant/potion/random_chance"
+          grep -rlE 'enchant|set_potion|potion|random_chance' data/minecraft/loot_table | head -40
+          for f in $(grep -rlE 'set_potion|potion' data/minecraft/loot_table | head -3); do echo "===== $f"; head -c 4000 $f; echo; done
