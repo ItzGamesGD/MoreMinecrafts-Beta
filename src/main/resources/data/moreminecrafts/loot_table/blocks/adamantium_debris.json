@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "moreminecrafts:adamantium_debris",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
           ]
         }

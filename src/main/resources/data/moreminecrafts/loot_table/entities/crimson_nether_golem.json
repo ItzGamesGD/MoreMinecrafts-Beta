@@ -7,10 +7,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:crimson_stem",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 4, "max": 8 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
             }
           ]
         }
@@ -22,17 +26,22 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:nether_wart_block",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 2, "max": 4 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
             }
           ]
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.7 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.7
+      }
     },
     {
       "rolls": 1,
@@ -40,17 +49,22 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:shroomlight",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 1, "max": 2 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.5 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.5
+      }
     },
     {
       "rolls": 1,
@@ -60,9 +74,10 @@
           "name": "moreminecrafts:enhancement_stone"
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.2 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.2
+      }
     },
     {
       "rolls": 1,
@@ -72,9 +87,10 @@
           "name": "moreminecrafts:blazing_relic_core"
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.25 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.25
+      }
     }
   ],
   "random_sequence": "moreminecrafts:entities/crimson_nether_golem"

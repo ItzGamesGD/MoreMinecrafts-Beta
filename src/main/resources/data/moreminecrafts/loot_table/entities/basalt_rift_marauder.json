@@ -7,10 +7,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:magma_cream",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 2, "max": 4 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
             }
           ]
         }
@@ -22,17 +26,22 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:basalt",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 4, "max": 8 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
             }
           ]
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.8 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.8
+      }
     },
     {
       "rolls": 1,
@@ -40,17 +49,22 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:blackstone",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 3, "max": 6 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 6
+              }
             }
           ]
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.65 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.65
+      }
     },
     {
       "rolls": 1,
@@ -60,9 +74,10 @@
           "name": "moreminecrafts:enhancement_stone"
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.35 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.35
+      }
     },
     {
       "rolls": 1,
@@ -72,9 +87,10 @@
           "name": "moreminecrafts:blazing_relic_core"
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.4 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.4
+      }
     }
   ],
   "random_sequence": "moreminecrafts:entities/basalt_rift_marauder"
