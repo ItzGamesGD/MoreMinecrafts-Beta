@@ -58,7 +58,9 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
         MinecraftServer server = level.getServer();
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
         JsonObject tables = rules(server).getAsJsonObject("tables");
-        ctx.assertTrue(tables.size() == 10, "ten st11 tables in the rules, got " + tables.size());
+        // mid and the eight main_<id> tables; main_common is rolled inside every main_<id>, so it is covered there
+        ctx.assertTrue(tables.size() == 9, "nine rolled st11 tables in the rules, got " + tables.size());
+        ctx.assertTrue(table(server, LOOT_PREFIX + "main_common") != LootTable.EMPTY, "main_common loads from the server registry");
         for (Map.Entry<String, JsonElement> te : tables.entrySet()) {
             String id = te.getKey();
             JsonObject items = te.getValue().getAsJsonObject();
@@ -94,7 +96,7 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
     }
 
     /**
-     * Each final template: no vault, every chest points at an st11 table that loads (one main chest), the elite count of
+     * Each final template (26.x palette entries name their block under "id"; older files used "Name"): no vault, every chest points at an st11 table that loads (one main chest), the elite count of
      * the owner decision (one each, the harbor two) and every guard persistent.
      */
     @GameTest(maxTicks = 200)
@@ -114,7 +116,8 @@ public final class St11FinalGameTests implements CustomTestMethodInvoker {
             int vaults = 0, chests = 0, mains = 0;
             for (int i = 0; i < blocks.size(); i++) {
                 CompoundTag b = blocks.getCompoundOrEmpty(i);
-                String name = palette.getCompoundOrEmpty(b.getIntOr("state", 0)).getStringOr("Name", "minecraft:air");
+                String name = palette.getCompoundOrEmpty(b.getIntOr("state", 0)).getStringOr("id", "");
+                if (name.isEmpty()) name = palette.getCompoundOrEmpty(b.getIntOr("state", 0)).getStringOr("Name", "minecraft:air");
                 if (name.equals("minecraft:vault")) vaults++;
                 if (!name.equals("minecraft:chest") && !name.equals("minecraft:trapped_chest")) continue;
                 chests++;

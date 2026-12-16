@@ -134,6 +134,6 @@ python3 -I tools/st11-nether-lava/st11_final.py build --check --report build/van
 python3 -I tools/st11-nether-lava/st11_final.py plans --textures build/vanilla/textures                  # 평면도·입체도 (CI)
 ```
 
-- GameTest St11FinalGameTests: st11 테이블 10개를 서버 레지스트리에서 불러 고정 시드 600번씩 굴린다(100% 품목은 매번, 확률 품목은 확률 ±0.07, 수량은 범위 안, 규칙 밖 품목 없음). 최종 템플릿 8개: 금고 0, 모든 상자가 불러지는 st11 테이블, 주 상자 1개, 엘리트 수(1, E는 2), 모든 경비 PersistenceRequired.
+- GameTest St11FinalGameTests: st11 테이블(mid와 main_<id> 8개, main_common은 각 main 안에서 함께 굴러감)을 서버 레지스트리에서 불러 고정 시드 600번씩 굴린다(100% 품목은 매번, 확률 품목은 확률 ±0.07, 수량은 범위 안, 규칙 밖 품목 없음). 최종 템플릿 8개: 금고 0, 모든 상자가 불러지는 st11 테이블, 주 상자 1개, 엘리트 수(1, E는 2), 모든 경비 PersistenceRequired.
 - 캡처 워크플로 .github/workflows/st11-final-capture.yml은 이 브랜치 전용이다. PR #383의 st11-variant-capture.yml, st11-void-blueprint.yml과 함께 main 병합 전에 빼야 한다(빼는 건 오너 결정).
 - 캡처 테스트(St11CandidateClientCapture)에 기본값이 기존과 같은 선택 설정 셋을 더했다: 템플릿 묶음(mm.st11.capture.set), 엔티티 배치·고정(mm.st11.capture.entities), 고정 자리(mm.st11.capture.sites).
