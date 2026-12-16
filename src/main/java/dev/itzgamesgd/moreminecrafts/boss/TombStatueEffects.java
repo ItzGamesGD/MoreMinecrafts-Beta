@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -36,11 +37,11 @@ final class TombStatueEffects {
         int points = 12;
         for (int i = 0; i < points; i++) {
             double angle = Math.PI * 2.0D * i / points + tick * 0.08D;
-            level.sendParticles(CIRCLE_GOLD, true, true, point.x + Math.cos(angle) * radius, point.y + 0.1D,
+            VfxCues.emit(level, VfxCues.Cue.TOMB_STATUE_CIRCLE, CIRCLE_GOLD, true, true, point.x + Math.cos(angle) * radius, point.y + 0.1D,
                     point.z + Math.sin(angle) * radius, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
         if (tick % 4 == 0)
-            level.sendParticles(ParticleTypes.ENCHANT, point.x, point.y + 0.6D, point.z, 8, radius * 0.5D, 0.3D,
+            VfxCues.emit(level, VfxCues.Cue.TOMB_STATUE_CIRCLE_GLYPHS, ParticleTypes.ENCHANT, point.x, point.y + 0.6D, point.z, 8, radius * 0.5D, 0.3D,
                     radius * 0.5D, 0.2D);
     }
 
@@ -49,7 +50,7 @@ final class TombStatueEffects {
         TombStatueCollider.spawn(level, point, visibleTicks);
         BlockState floor = level.getBlockState(BlockPos.containing(point).below());
         if (floor.isAir()) floor = Blocks.SANDSTONE.defaultBlockState();
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floor), true, true, point.x, point.y + 0.2D,
+        VfxCues.emit(level, VfxCues.Cue.TOMB_STATUE_RISE, new BlockParticleOption(ParticleTypes.BLOCK, floor), true, true, point.x, point.y + 0.2D,
                 point.z, 40, 0.6D, 0.3D, 0.6D, 0.15D);
     }
 
@@ -64,9 +65,9 @@ final class TombStatueEffects {
             double angle = Math.PI * 2.0D * i / points;
             double x = origin.x + Math.cos(angle) * front;
             double z = origin.z + Math.sin(angle) * front;
-            level.sendParticles(WAVE_DUST, true, true, x, origin.y + 0.15D, z, 1, 0.0D, 0.05D, 0.0D, 0.0D);
+            VfxCues.emit(level, VfxCues.Cue.TOMB_WAVE_RING, WAVE_DUST, true, true, x, origin.y + 0.15D, z, 1, 0.0D, 0.05D, 0.0D, 0.0D);
             if (i % 2 == 0)
-                level.sendParticles(debris, true, true, x, origin.y + 0.1D, z, 1, 0.1D, 0.1D, 0.1D, 0.1D);
+                VfxCues.emit(level, VfxCues.Cue.TOMB_WAVE_DEBRIS, debris, true, true, x, origin.y + 0.1D, z, 1, 0.1D, 0.1D, 0.1D, 0.1D);
         }
     }
 }

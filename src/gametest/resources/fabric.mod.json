@@ -31,6 +31,7 @@
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSkillGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegmentGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.RiftWeaverRitualGameTests",
+      "dev.itzgamesgd.moreminecrafts.mob.elite.EliteSkillGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03TerrainGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03WorldgenAndGameplayGameTests",

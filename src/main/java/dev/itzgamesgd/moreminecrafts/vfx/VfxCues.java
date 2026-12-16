@@ -42,6 +42,7 @@ public final class VfxCues {
         // Crying Obsidian Rift-Weaver
         RIFT_GAUGE_STAGE, RIFT_ARM_STRIKE_IMPACT, RIFT_ARM_LASER_AIM, RIFT_ARM_LASER_FIRE, RIFT_ARM_LASER_BEAM,
         RIFT_EYE_CHARGE, RIFT_EYE_AIM, RIFT_EYE_LASER, RIFT_TELEPORT_OUT, RIFT_TELEPORT_IN, RIFT_BLAST_TELEGRAPH, RIFT_BLAST,
+        RIFT_RITUAL_WAVEFRONT, RIFT_RITUAL_SUMMON,
         RIFT_BLINK, RIFT_GRAVITY_CAST, RIFT_GRAVITY_LIFT_START, RIFT_GRAVITY_HOLD, RIFT_WATER_WEAKNESS,
         // Deep Sea Poseidon (locked) and its trident
         POSEIDON_STRIKE, POSEIDON_PULL_SPIN, POSEIDON_PULL_STREAM, POSEIDON_PULL_VICTIM, POSEIDON_CHARGE_TELEGRAPH,
@@ -122,7 +123,7 @@ public final class VfxCues {
         Vec3 d = to.subtract(from);
         double len = d.length();
         ParticleOptions particle = switch (cue) {
-            case DRAGON_PILLAR -> ParticleTypes.BUBBLE_COLUMN_UP;
+            case DRAGON_PILLAR -> TIDE_BRIGHT;
             case DRAGON_BREATH -> TIDE_BRIGHT;
             case DRAGON_ORB_SPIKE -> TIDE_BRIGHT;
             case T3_FLAME_AXE_WAVE_FRONT, T3_FLAME_AXE_PILLAR -> ParticleTypes.FLAME;
@@ -140,6 +141,9 @@ public final class VfxCues {
             Vec3 p = from.add(d.scale((double) i / points));
             double spread = cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH ? radius * 0.5 : 0.0;
             level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
+        }
+        if (cue == Cue.DRAGON_PILLAR) {
+            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, from.x, from.y + len * 0.5, from.z, (int) (len * 3), radius * 0.5, len * 0.5, radius * 0.5, 0.0);
         }
         if (cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH) {
             level.sendParticles(ParticleTypes.BUBBLE, to.x, to.y, to.z, 6, radius * 0.5, radius * 0.5, radius * 0.5, 0.05);

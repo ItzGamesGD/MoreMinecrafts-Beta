@@ -3,6 +3,7 @@ package dev.itzgamesgd.moreminecrafts.boss;
 import com.mojang.math.Transformation;
 import dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs;
 import dev.itzgamesgd.moreminecrafts.registry.ModItems;
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -336,8 +337,8 @@ public final class RiftWeaverRitual {
         for (int i = 0; i < points; i++) {
             double a = 2.0 * Math.PI * i / points;
             double x = data.cx + 0.5 + Math.cos(a) * (r + 0.5), z = data.cz + 0.5 + Math.sin(a) * (r + 0.5);
-            level.sendParticles(RIFT, x, data.cy + 1.0, z, 2, 0.3, 0.4, 0.3, 0.0);
-            level.sendParticles(ParticleTypes.ENCHANT, x, data.cy + 1.5, z, 3, 0.3, 0.6, 0.3, 0.4);
+            VfxCues.emit(level, VfxCues.Cue.RIFT_RITUAL_WAVEFRONT, RIFT, x, data.cy + 1.0, z, 2, 0.3, 0.4, 0.3, 0.0);
+            VfxCues.emit(level, VfxCues.Cue.RIFT_RITUAL_WAVEFRONT, ParticleTypes.ENCHANT, x, data.cy + 1.5, z, 3, 0.3, 0.6, 0.3, 0.4);
         }
         return true;
     }
@@ -354,7 +355,7 @@ public final class RiftWeaverRitual {
             data.boss = boss.getUUID().toString();
         }
         Vec3 at = new Vec3(data.cx + 0.5, data.cy + 6.0, data.cz + 0.5);
-        level.sendParticles(RIFT, at.x, at.y, at.z, 120, 2.0, 3.0, 2.0, 0.0);
+        VfxCues.emit(level, VfxCues.Cue.RIFT_RITUAL_SUMMON, RIFT, at.x, at.y, at.z, 120, 2.0, 3.0, 2.0, 0.0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
         data.changed();
         if (boss == null) bossDied(level, null);
