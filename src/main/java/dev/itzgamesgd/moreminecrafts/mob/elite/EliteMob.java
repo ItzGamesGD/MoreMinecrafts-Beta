@@ -48,6 +48,7 @@ public final class EliteMob extends Monster {
     public EliteMob(EntityType<? extends EliteMob> type, Level level) {
         super(type, level);
         this.def = EliteDefs.get(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath());
+        this.xpReward = EliteRewards.tier(def != null ? def.id() : "").experience;
     }
 
     static AttributeSupplier.Builder attributes(EliteDef def) {
@@ -59,6 +60,9 @@ public final class EliteMob extends Monster {
     }
 
     EliteDef def() { return def; }
+
+    /** Experience dropped per player kill (owner 2026-12-16 tiers: low 5, mid 15, high 30). */
+    public int killExperience() { return xpReward; }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {

@@ -53,6 +53,7 @@
       "dev.itzgamesgd.moreminecrafts.mob.CustomMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.SeaEliteGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.EliteLootGameTests",
+      "dev.itzgamesgd.moreminecrafts.mob.EliteTierRewardGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyNormalMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyMobSpawnGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianGameTests",

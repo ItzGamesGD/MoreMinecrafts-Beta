@@ -51,13 +51,13 @@ public final class EliteLootGameTests {
                         new Drop("minecraft:nautilus_shell", 0.25, 1, 1),
                         new Drop("moreminecrafts:enhancement_stone", 0.35, 1, 1),
                         new Drop("moreminecrafts:tidal_relic_core", 0.4, 1, 1)), false),
-                nether5(NewMobEntities.BASALT_COLOSSUS_GOLEM, "basalt_colossus_golem"),
-                new Table(NewMobEntities.BASALT_RIFT_MARAUDER, "basalt_rift_marauder", List.of(
+                new Table(NewMobEntities.BASALT_COLOSSUS_GOLEM, "basalt_colossus_golem", highTier(nether5()), false),
+                new Table(NewMobEntities.BASALT_RIFT_MARAUDER, "basalt_rift_marauder", highTier(List.of(
                         new Drop("minecraft:magma_cream", 1.0, 2, 4),
                         new Drop("minecraft:basalt", 0.8, 4, 8),
                         new Drop("minecraft:blackstone", 0.65, 3, 6),
                         new Drop("moreminecrafts:enhancement_stone", 0.35, 1, 1),
-                        new Drop("moreminecrafts:blazing_relic_core", 0.4, 1, 1)), false),
+                        new Drop("moreminecrafts:blazing_relic_core", 0.4, 1, 1))), false),
                 new Table(NewMobEntities.CORAL_CRESTED_HARPOONER, "coral_crested_harpooner", List.of(
                         new Drop("minecraft:prismarine_shard", 0.6, 1, 2),
                         new Drop("minecraft:copper_ingot", 0.25, 1, 1),
@@ -72,7 +72,7 @@ public final class EliteLootGameTests {
                 new Table(BoneMobs.FLOATING_JELLYFISH, "floating_jellyfish", List.of(
                         new Drop("minecraft:glow_ink_sac", 0.75, 1, 2),
                         new Drop("minecraft:glowstone_dust", 0.5, 1, 3)), false),
-                nether5(NewMobEntities.MAGMA_CORE_SIEGE_GOLEM, "magma_core_siege_golem"),
+                new Table(NewMobEntities.MAGMA_CORE_SIEGE_GOLEM, "magma_core_siege_golem", highTier(nether5()), false),
                 nether5(NewMobEntities.MAGMA_WYRM_GUARD, "magma_wyrm_guard"),
                 // The executioner also rolls the vanilla piglin table, so items outside its own pools are tolerated.
                 new Table(NewMobEntities.PIGLIN_BASTION_EXECUTIONER, "piglin_bastion_executioner", List.of(
@@ -83,6 +83,14 @@ public final class EliteLootGameTests {
 
     private static Table nether5(EntityType<?> type, String id) {
         return new Table(type, id, nether5(), false);
+    }
+
+    /** Owner 2026-12-16: high-tier elites also drop 3-6 gold ingots every kill and ancient debris 8% of kills. */
+    private static List<Drop> highTier(List<Drop> base) {
+        var all = new java.util.ArrayList<>(base);
+        all.add(new Drop("minecraft:gold_ingot", 1.0, 3, 6));
+        all.add(new Drop("minecraft:ancient_debris", 0.08, 1, 1));
+        return List.copyOf(all);
     }
 
     /** Shared drop list of the four fire elites (golem, executioner, siege golem, wyrm guard). */
