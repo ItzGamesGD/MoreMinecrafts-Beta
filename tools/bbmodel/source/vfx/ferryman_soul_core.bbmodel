@@ -1,0 +1,11015 @@
+{
+	"meta": {
+		"format_version": "4.10",
+		"model_format": "free",
+		"box_uv": false,
+		"earto_category": "entity"
+	},
+	"name": "ferryman_soul_core",
+	"model_identifier": "earto_model",
+	"visible_box": [
+		4,
+		4,
+		2
+	],
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-4.392,
+				-5.2,
+				-12.2
+			],
+			"to": [
+				4.392,
+				-2.3,
+				-10.126
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				-11.163
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						19.6875,
+						8.739856423078184,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						19.6875,
+						3.213858670594278,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						19.6875,
+						9.206141329405721,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						19.6875,
+						3.6801435769218185,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "1d56cc34-8bf4-47c2-8214-a8747d06df35"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.564,
+				-5.2,
+				-10.126
+			],
+			"to": [
+				7.564,
+				-2.3,
+				-7.442
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				-8.784
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						19.6875,
+						10.90702015509289,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						19.6875,
+						0.4004799505355815,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						19.6875,
+						12.019520049464418,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						19.6875,
+						1.5129798449071241,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "6094b440-f0f4-414e-8430-22d75c864664"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.1382,
+				-5.2,
+				-7.442
+			],
+			"to": [
+				10.1382,
+				-2.3,
+				-2.684
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				-5.063
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						19.6875,
+						13.074128925497657,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						19.6875,
+						19.604736811697318,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						19.6875,
+						15.815263188302687,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						19.6875,
+						0.04,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "72e03bd4-860d-4bef-8cfb-a453d8b6c4be"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-12.2,
+				-5.2,
+				-2.684
+			],
+			"to": [
+				12.2,
+				-2.3,
+				2.684
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						19.6875,
+						16.124607632609912,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						19.6875,
+						16.124607632609912,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						19.6875,
+						0.04,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						19.6875,
+						0.04,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "eecd0305-a810-4f6a-8feb-c8bba2835e35"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.1382,
+				-5.2,
+				2.684
+			],
+			"to": [
+				10.1382,
+				-2.3,
+				7.442
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				5.063
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						19.6875,
+						19.604736811697318,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						19.6875,
+						13.074128925497654,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						19.6875,
+						0.04,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						19.6875,
+						15.815263188302692,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "d701d0af-08c7-472f-837c-168975764659"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.564,
+				-5.2,
+				7.442
+			],
+			"to": [
+				7.564,
+				-2.3,
+				10.126
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				8.784
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071112,
+						19.6875,
+						0.4004799505355815,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						19.6875,
+						10.907020155092882,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						19.6875,
+						1.5129798449071241,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						19.6875,
+						12.019520049464424,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "0bd71d10-368a-4eb9-83e5-fd4ace665346"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-4.392,
+				-5.2,
+				10.126
+			],
+			"to": [
+				4.392,
+				-2.3,
+				12.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-3.75,
+				11.163
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						19.6875,
+						3.2138586705942798,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						19.6875,
+						8.739856423078187,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						19.6875,
+						3.6801435769218185,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						19.6875,
+						9.206141329405725,
+						21.499999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "7e50672d-9e9a-454d-8e77-81ea7999a912"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.384,
+				-7.45,
+				-9.4
+			],
+			"to": [
+				3.384,
+				-5.2,
+				-7.802
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				-8.601
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						21.499999999999996,
+						8.739856423078184,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						21.499999999999996,
+						3.213858670594278,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						21.499999999999996,
+						9.206141329405721,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						21.499999999999996,
+						3.6801435769218185,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "86cb1d66-d11f-4e7a-8e89-ecee87b0935a"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.828,
+				-7.45,
+				-7.802
+			],
+			"to": [
+				5.828,
+				-5.2,
+				-5.734
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				-6.768
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						21.499999999999996,
+						10.90702015509289,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						21.499999999999996,
+						0.4004799505355815,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						21.499999999999996,
+						12.019520049464418,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						21.499999999999996,
+						1.5129798449071241,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "16a46710-3b1f-4544-8591-092680ef40c3"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.8114,
+				-7.45,
+				-5.734
+			],
+			"to": [
+				7.8114,
+				-5.2,
+				-2.068
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				-3.901
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						21.499999999999996,
+						13.074128925497657,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						21.499999999999996,
+						19.604736811697318,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						21.499999999999996,
+						15.815263188302687,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						21.499999999999996,
+						0.04,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "6269b2c5-f668-4805-8efc-bd5fc423f266"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-9.4,
+				-7.45,
+				-2.068
+			],
+			"to": [
+				9.4,
+				-5.2,
+				2.068
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						21.499999999999996,
+						16.124607632609912,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						21.499999999999996,
+						16.124607632609912,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						21.499999999999996,
+						0.04,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						21.499999999999996,
+						0.04,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "ab1755a4-4e7c-450f-8e86-0fd4c9b4503d"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.8114,
+				-7.45,
+				2.068
+			],
+			"to": [
+				7.8114,
+				-5.2,
+				5.734
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				3.901
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						21.499999999999996,
+						19.604736811697318,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						21.499999999999996,
+						13.074128925497654,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						21.499999999999996,
+						0.04,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						21.499999999999996,
+						15.815263188302692,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "8672d871-0182-48d8-8e71-85d1bb040ca9"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.828,
+				-7.45,
+				5.734
+			],
+			"to": [
+				5.828,
+				-5.2,
+				7.802
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				6.768
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071112,
+						21.499999999999996,
+						0.4004799505355815,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						21.499999999999996,
+						10.907020155092882,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						21.499999999999996,
+						1.5129798449071241,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						21.499999999999996,
+						12.019520049464424,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "3475e36e-9319-4445-837f-ad1c5cca8630"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.384,
+				-7.45,
+				7.802
+			],
+			"to": [
+				3.384,
+				-5.2,
+				9.4
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-6.325,
+				8.601
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						21.499999999999996,
+						3.2138586705942798,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						21.499999999999996,
+						8.739856423078187,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						21.499999999999996,
+						3.6801435769218185,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						21.499999999999996,
+						9.206141329405725,
+						22.906249999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "da5d45d7-3abb-4374-88aa-4da1b1b6e815"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.36,
+				-9.2,
+				-6
+			],
+			"to": [
+				3.36,
+				-7.45,
+				-3.36
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-8.325,
+				-4.68
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						11.960000000000003,
+						22.906249999999996,
+						9.947350031892114,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						2.472649968107886,
+						22.906249999999996,
+						0.4599999999999974,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						25.3496,
+						8.8224,
+						29.6504,
+						11.04
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.45999999999999414,
+						22.906249999999996,
+						11.960000000000006,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						9.94735003189212,
+						22.906249999999996,
+						2.4726499681078824,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "aedd2710-51be-406d-89c9-ee45050a803e"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6,
+				-9.2,
+				-3.36
+			],
+			"to": [
+				6,
+				-7.45,
+				3.36
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-8.325,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						21.447350031892118,
+						22.906249999999996,
+						13.972649968107882,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						21.447350031892107,
+						22.906249999999996,
+						13.972649968107884,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						23.66,
+						3.1776000000000004,
+						31.34,
+						8.8224
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.972649968107884,
+						22.906249999999996,
+						0.04,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.972649968107882,
+						22.906249999999996,
+						0.04,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "d55ca289-4460-4875-819a-b6f491c31f43"
+		},
+		{
+			"name": "Soul stone · south polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.36,
+				-9.2,
+				3.36
+			],
+			"to": [
+				3.36,
+				-7.45,
+				6
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-8.325,
+				4.68
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2.472649968107886,
+						22.906249999999996,
+						0.4599999999999974,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						11.959999999999992,
+						22.906249999999996,
+						9.947350031892116,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						25.3496,
+						0.96,
+						29.6504,
+						3.1776000000000004
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						9.947350031892123,
+						22.906249999999996,
+						2.4726499681078824,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.45999999999999414,
+						22.906249999999996,
+						11.959999999999997,
+						23.999999999999996
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "ba0e35c3-a4dc-45ad-8531-9f873ab0ed76"
+		},
+		{
+			"name": "Inner inscribed rune rail 1",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				0,
+				-34,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "241d658a-47ae-4a64-8564-f3675875be15"
+		},
+		{
+			"name": "Inner inscribed rune rail 2",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-18.636898,
+				-28.965,
+				34.853749
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "1426674c-44e8-476f-80cf-a534390c2e95"
+		},
+		{
+			"name": "Inner inscribed rune rail 3",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-30.290974,
+				-16.236121,
+				64.422122
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e5cda831-8149-4db8-822f-3b46d7cb0b93"
+		},
+		{
+			"name": "Inner inscribed rune rail 4",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-34,
+				0,
+				90
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "f2cfa673-011e-4148-8c51-fc9668505ed3"
+		},
+		{
+			"name": "Inner inscribed rune rail 5",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-30.290974,
+				16.236121,
+				115.577878
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e80b6805-efa9-4101-8b7a-fac575ae72d8"
+		},
+		{
+			"name": "Inner inscribed rune rail 6",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-18.636898,
+				28.965,
+				145.146251
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "011995a0-2078-4685-880e-2f3af82fa1d1"
+		},
+		{
+			"name": "Inner inscribed rune rail 7",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				0,
+				34,
+				-180
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "4f9a23e6-ec67-496e-85cf-272e5296b0a0"
+		},
+		{
+			"name": "Inner inscribed rune rail 8",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				18.636898,
+				28.965,
+				-145.146251
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "dee1a61c-a319-4f8c-834e-74cd2ad4d456"
+		},
+		{
+			"name": "Inner inscribed rune rail 9",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				30.290974,
+				16.236121,
+				-115.577878
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "62f70fce-cb63-4a95-85dc-9fde2dca8206"
+		},
+		{
+			"name": "Inner inscribed rune rail 10",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				34,
+				0,
+				-90
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "d48815c3-23f8-4733-8158-8010d08c2cbd"
+		},
+		{
+			"name": "Inner inscribed rune rail 11",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				30.290974,
+				-16.236121,
+				-64.422122
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "7b32c74e-9733-4585-8b8b-fd1f23be5c59"
+		},
+		{
+			"name": "Inner inscribed rune rail 12",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.365937,
+				31.925,
+				-0.365
+			],
+			"to": [
+				6.365937,
+				33.875,
+				0.365
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				18.636898,
+				-28.965,
+				-34.853749
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						1,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25.5,
+						13,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0,
+						25,
+						13,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "7ef50580-9d29-4029-8ff4-17004fd37168"
+		},
+		{
+			"name": "Outer inscribed rune rail 1",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-35,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "c73740af-47be-44cf-8696-936de19f88b8"
+		},
+		{
+			"name": "Outer inscribed rune rail 2",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-31.232519,
+				16.665769,
+				25.31123
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "74bf6dae-f0c8-44f8-8dba-0f6263892639"
+		},
+		{
+			"name": "Outer inscribed rune rail 3",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-19.295343,
+				29.78401,
+				54.823262
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "bfdaa023-faec-4e4e-87f3-169a5d2a1dfa"
+		},
+		{
+			"name": "Outer inscribed rune rail 4",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				0,
+				35,
+				90
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "5284f24a-e8cd-45b8-8517-ccce079e0b21"
+		},
+		{
+			"name": "Outer inscribed rune rail 5",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				19.295343,
+				29.78401,
+				125.176738
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "16ab16f3-7fde-4085-82e3-62bc390e4282"
+		},
+		{
+			"name": "Outer inscribed rune rail 6",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				31.232519,
+				16.665769,
+				154.68877
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "297b8a85-eca1-4c8e-8dc2-58d119cb1166"
+		},
+		{
+			"name": "Outer inscribed rune rail 7",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				35,
+				0,
+				-180
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "5435c46c-9f88-4741-8d56-1b700c8fdac8"
+		},
+		{
+			"name": "Outer inscribed rune rail 8",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				31.232519,
+				-16.665769,
+				-154.68877
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e60489d6-3df5-4607-87bd-62dd85d39362"
+		},
+		{
+			"name": "Outer inscribed rune rail 9",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				19.295343,
+				-29.78401,
+				-125.176738
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "0a05c260-162e-42a2-8942-25310337f0b1"
+		},
+		{
+			"name": "Outer inscribed rune rail 10",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				0,
+				-35,
+				-90
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "a11e4954-19c2-49d6-8c77-7f7d50cf0eeb"
+		},
+		{
+			"name": "Outer inscribed rune rail 11",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-19.295343,
+				-29.78401,
+				-54.823262
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "9b484421-1740-447e-8cc2-4f496a3de9d5"
+		},
+		{
+			"name": "Outer inscribed rune rail 12",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.190471,
+				34.88,
+				-0.535
+			],
+			"to": [
+				7.190471,
+				36.96,
+				0.535
+			],
+			"autouv": 0,
+			"color": 1,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				-31.232519,
+				-16.665769,
+				-25.31123
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						25,
+						14,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						25.5,
+						26,
+						29.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13,
+						25,
+						26,
+						30
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e6aca28f-cebd-4730-88c4-7ed695857e11"
+		},
+		{
+			"name": "Carved satellite 1",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-25.454002,
+				27.82,
+				-14.694381
+			],
+			"to": [
+				-21.894002,
+				31.38,
+				-11.134381
+			],
+			"autouv": 0,
+			"color": 2,
+			"origin": [
+				-23.674002,
+				29.6,
+				-12.914381
+			],
+			"rotation": [
+				0,
+				70,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "7b7183fc-1da3-4d27-8ca5-1b2276f061da"
+		},
+		{
+			"name": "Carved satellite 2",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				21.209137,
+				19.219745,
+				15.572128
+			],
+			"to": [
+				24.769137,
+				22.779745,
+				19.132128
+			],
+			"autouv": 0,
+			"color": 2,
+			"origin": [
+				22.989137,
+				20.999745,
+				17.352128
+			],
+			"rotation": [
+				0,
+				-20,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "1a875b15-b158-49d3-80cc-1438b2710c20"
+		},
+		{
+			"name": "Carved satellite 3",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-16.065718,
+				-3.57913,
+				-26.813294
+			],
+			"to": [
+				-12.505718,
+				-0.01913,
+				-23.253294
+			],
+			"autouv": 0,
+			"color": 2,
+			"origin": [
+				-14.285718,
+				-1.79913,
+				-25.033294
+			],
+			"rotation": [
+				0,
+				-110,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "855ecb8c-eb97-47d3-8062-546ad9080077"
+		},
+		{
+			"name": "Carved satellite 4",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				24.268646,
+				-8.547319,
+				-1.014182
+			],
+			"to": [
+				27.828646,
+				-4.987319,
+				2.545818
+			],
+			"autouv": 0,
+			"color": 2,
+			"origin": [
+				26.048646,
+				-6.767319,
+				0.765818
+			],
+			"rotation": [
+				0,
+				160,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						26,
+						15,
+						31,
+						20
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "724c90f2-ea90-4b80-82bc-cd7154ab3ff4"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.31,
+				-2.3,
+				-14.75
+			],
+			"to": [
+				5.31,
+				1.4,
+				-12.2425
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				-13.49625
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						17.375,
+						8.739856423078184,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						17.375,
+						3.213858670594278,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						17.375,
+						9.206141329405721,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						17.375,
+						3.6801435769218185,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "f2fb80f1-3968-497f-8295-622d07d49d27"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-9.145,
+				-2.3,
+				-12.2425
+			],
+			"to": [
+				9.145,
+				1.4,
+				-8.9975
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				-10.62
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						17.375,
+						10.907020155092889,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						17.375,
+						0.4004799505355815,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						17.375,
+						12.019520049464418,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						17.375,
+						1.5129798449071241,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "043ec608-29ba-48d9-88c5-ded6877d6ec9"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-12.25725,
+				-2.3,
+				-8.9975
+			],
+			"to": [
+				12.25725,
+				1.4,
+				-3.245
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				-6.12125
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						17.375,
+						13.074128925497657,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						17.375,
+						19.604736811697318,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						17.375,
+						15.815263188302687,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						17.375,
+						0.04,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "6eef7e21-5d8b-475e-8e6e-18698f95a418"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-14.75,
+				-2.3,
+				-3.245
+			],
+			"to": [
+				14.75,
+				1.4,
+				3.245
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						17.375,
+						16.124607632609912,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						17.375,
+						16.124607632609912,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						17.375,
+						0.04,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						17.375,
+						0.04,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "df345f6c-0931-4708-8ef2-bac52a16c693"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-12.25725,
+				-2.3,
+				3.245
+			],
+			"to": [
+				12.25725,
+				1.4,
+				8.9975
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				6.12125
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						17.375,
+						19.604736811697318,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						17.375,
+						13.074128925497654,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						17.375,
+						0.04,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						17.375,
+						15.815263188302692,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "adaca1a9-e412-4292-8af0-51a48b5c91e8"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-9.145,
+				-2.3,
+				8.9975
+			],
+			"to": [
+				9.145,
+				1.4,
+				12.2425
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				10.62
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071146,
+						17.375,
+						0.40047995053558477,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						17.375,
+						10.907020155092882,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						17.375,
+						1.5129798449071241,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						17.375,
+						12.019520049464424,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "c1ccd2de-4af9-40af-8575-8e626325e96d"
+		},
+		{
+			"name": "Soul stone · lower shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.31,
+				-2.3,
+				12.2425
+			],
+			"to": [
+				5.31,
+				1.4,
+				14.75
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				-0.45,
+				13.49625
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						17.375,
+						3.2138586705942798,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						17.375,
+						8.739856423078187,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						17.375,
+						3.6801435769218185,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						17.375,
+						9.206141329405725,
+						19.6875
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "3fc2a15f-1a34-4404-877a-a36199c8334c"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.318,
+				1.4,
+				-17.55
+			],
+			"to": [
+				6.318,
+				5.65,
+				-14.5665
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				-16.05825
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						14.718749999999998,
+						8.739856423078184,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						14.718749999999998,
+						3.213858670594278,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						14.718749999999998,
+						9.206141329405721,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						14.718749999999998,
+						3.6801435769218185,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "4cf5d340-3126-4cbd-8fbe-8976a0ae852c"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.881,
+				1.4,
+				-14.5665
+			],
+			"to": [
+				10.881,
+				5.65,
+				-10.7055
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				-12.636
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						14.718749999999998,
+						10.90702015509289,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						14.718749999999998,
+						0.4004799505355815,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						14.718749999999998,
+						12.019520049464418,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						14.718749999999998,
+						1.5129798449071241,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "33a427db-310f-4254-8839-c1e7ad0309f0"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-14.58405,
+				1.4,
+				-10.7055
+			],
+			"to": [
+				14.58405,
+				5.65,
+				-3.861
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				-7.28325
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						14.718749999999998,
+						13.074128925497657,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						14.718749999999998,
+						19.604736811697318,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						14.718749999999998,
+						15.815263188302687,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						14.718749999999998,
+						0.04,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "a00cfece-59b4-4d68-8af2-bc7c0d5c1d44"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-17.55,
+				1.4,
+				-3.861
+			],
+			"to": [
+				17.55,
+				5.65,
+				3.861
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						14.718749999999998,
+						16.124607632609912,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						14.718749999999998,
+						16.124607632609912,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						14.718749999999998,
+						0.04,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						14.718749999999998,
+						0.04,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "bb3d99af-85ef-4c81-807d-9cf7a92cbfbd"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-14.58405,
+				1.4,
+				3.861
+			],
+			"to": [
+				14.58405,
+				5.65,
+				10.7055
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				7.28325
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						14.718749999999998,
+						19.604736811697318,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						14.718749999999998,
+						13.074128925497654,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						14.718749999999998,
+						0.04,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						14.718749999999998,
+						15.815263188302692,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "9424c189-ab08-441a-8a65-37862d7554a5"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.881,
+				1.4,
+				10.7055
+			],
+			"to": [
+				10.881,
+				5.65,
+				14.5665
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				12.636
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071112,
+						14.718749999999998,
+						0.4004799505355815,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						14.718749999999998,
+						10.907020155092882,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						14.718749999999998,
+						1.5129798449071241,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						14.718749999999998,
+						12.019520049464424,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "71daab17-9e71-4702-854a-2a0faee3e0d2"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.318,
+				1.4,
+				14.5665
+			],
+			"to": [
+				6.318,
+				5.65,
+				17.55
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				3.525,
+				16.05825
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						14.718749999999998,
+						3.2138586705942798,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						14.718749999999998,
+						8.739856423078187,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						14.718749999999998,
+						3.6801435769218185,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						14.718749999999998,
+						9.206141329405725,
+						17.375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "26f4a53e-276a-4157-8488-3b4454414cde"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.912,
+				5.65,
+				-19.2
+			],
+			"to": [
+				6.912,
+				14.35,
+				-15.936
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				-17.568
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						9.28125,
+						8.739856423078184,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						9.28125,
+						3.213858670594278,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						9.28125,
+						9.206141329405721,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						9.28125,
+						3.6801435769218185,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "7a9ce714-5b1f-4c88-89ad-1e1a750e4b30"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-11.904,
+				5.65,
+				-15.936
+			],
+			"to": [
+				11.904,
+				14.35,
+				-11.712
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				-13.824
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						9.28125,
+						10.907020155092889,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						9.28125,
+						0.4004799505355815,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						9.28125,
+						12.019520049464418,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						9.28125,
+						1.5129798449071241,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "eff47e2a-c2a2-479b-8652-eea7ac747466"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-15.9552,
+				5.65,
+				-11.712
+			],
+			"to": [
+				15.9552,
+				14.35,
+				-4.224
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				-7.968
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						9.28125,
+						13.074128925497657,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						9.28125,
+						19.604736811697318,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						9.28125,
+						15.815263188302687,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						9.28125,
+						0.04,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "a4bd7e5a-2420-41b8-8311-983f14dd1417"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-19.2,
+				5.65,
+				-4.224
+			],
+			"to": [
+				19.2,
+				14.35,
+				4.224
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						9.28125,
+						16.124607632609912,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						9.28125,
+						16.124607632609912,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						9.28125,
+						0.04,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						9.28125,
+						0.04,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "b485a4d5-150d-4488-8269-30e471889faf"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-15.9552,
+				5.65,
+				4.224
+			],
+			"to": [
+				15.9552,
+				14.35,
+				11.712
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				7.968
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						9.28125,
+						19.604736811697318,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						9.28125,
+						13.074128925497654,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						9.28125,
+						0.04,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						9.28125,
+						15.815263188302692,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "bb93dcf5-10d0-4de9-839a-870561881718"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-11.904,
+				5.65,
+				11.712
+			],
+			"to": [
+				11.904,
+				14.35,
+				15.936
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				13.824
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071146,
+						9.28125,
+						0.40047995053558477,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						9.28125,
+						10.907020155092882,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						9.28125,
+						1.5129798449071241,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						9.28125,
+						12.019520049464424,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "857317b3-30c4-4dd1-8243-caebc90b89f8"
+		},
+		{
+			"name": "Soul stone · equator",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.912,
+				5.65,
+				15.936
+			],
+			"to": [
+				6.912,
+				14.35,
+				19.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				10,
+				17.568
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						9.28125,
+						3.2138586705942798,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						9.28125,
+						8.739856423078187,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						9.28125,
+						3.6801435769218185,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						9.28125,
+						9.206141329405725,
+						14.718749999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "b54dbc58-e025-4c63-8c3e-05bdf84ca615"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.318,
+				14.35,
+				-17.55
+			],
+			"to": [
+				6.318,
+				18.6,
+				-14.5665
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				-16.05825
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						6.624999999999998,
+						8.739856423078184,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						6.624999999999998,
+						3.213858670594278,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						6.624999999999998,
+						9.206141329405721,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						6.624999999999998,
+						3.6801435769218185,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "2b4bdb84-bbff-4386-8eb0-e6f2a887acd8"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.881,
+				14.35,
+				-14.5665
+			],
+			"to": [
+				10.881,
+				18.6,
+				-10.7055
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				-12.636
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						6.624999999999998,
+						10.90702015509289,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						6.624999999999998,
+						0.4004799505355815,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						6.624999999999998,
+						12.019520049464418,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						6.624999999999998,
+						1.5129798449071241,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "f2cc8331-b57b-47fb-8fc9-c9ff54656783"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-14.58405,
+				14.35,
+				-10.7055
+			],
+			"to": [
+				14.58405,
+				18.6,
+				-3.861
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				-7.28325
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						6.624999999999998,
+						13.074128925497657,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						6.624999999999998,
+						19.604736811697318,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						6.624999999999998,
+						15.815263188302687,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						6.624999999999998,
+						0.04,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "78539b5f-073a-47dc-8c98-083c2303d2ca"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-17.55,
+				14.35,
+				-3.861
+			],
+			"to": [
+				17.55,
+				18.6,
+				3.861
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						6.624999999999998,
+						16.124607632609912,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						6.624999999999998,
+						16.124607632609912,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						6.624999999999998,
+						0.04,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						6.624999999999998,
+						0.04,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "8cf63f97-2fca-4832-80da-553bcd1135ec"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-14.58405,
+				14.35,
+				3.861
+			],
+			"to": [
+				14.58405,
+				18.6,
+				10.7055
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				7.28325
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						6.624999999999998,
+						19.604736811697318,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						6.624999999999998,
+						13.074128925497654,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						6.624999999999998,
+						0.04,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						6.624999999999998,
+						15.815263188302692,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "1727e0b4-55ac-45e9-82ea-fb2e16fd3df5"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.881,
+				14.35,
+				10.7055
+			],
+			"to": [
+				10.881,
+				18.6,
+				14.5665
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				12.636
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071112,
+						6.624999999999998,
+						0.4004799505355815,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						6.624999999999998,
+						10.907020155092882,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						6.624999999999998,
+						1.5129798449071241,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						6.624999999999998,
+						12.019520049464424,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "472d1c6b-8f47-4710-8116-66e9c6debd56"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6.318,
+				14.35,
+				14.5665
+			],
+			"to": [
+				6.318,
+				18.6,
+				17.55
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				16.475,
+				16.05825
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						6.624999999999998,
+						3.2138586705942798,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						6.624999999999998,
+						8.739856423078187,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						6.624999999999998,
+						3.6801435769218185,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						6.624999999999998,
+						9.206141329405725,
+						9.28125
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e2cdce58-b653-4169-8eec-de5b5702057a"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.31,
+				18.6,
+				-14.75
+			],
+			"to": [
+				5.31,
+				22.3,
+				-12.2425
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				-13.49625
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						4.312499999999999,
+						8.739856423078184,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						4.312499999999999,
+						3.213858670594278,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						4.312499999999999,
+						9.206141329405721,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						4.312499999999999,
+						3.6801435769218185,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "1d3e851e-45a8-4c01-85db-c5a777ad29a8"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-9.145,
+				18.6,
+				-12.2425
+			],
+			"to": [
+				9.145,
+				22.3,
+				-8.9975
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				-10.62
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						4.312499999999999,
+						10.907020155092889,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						4.312499999999999,
+						0.4004799505355815,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						4.312499999999999,
+						12.019520049464418,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						4.312499999999999,
+						1.5129798449071241,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "31d6b6d4-a2c7-4648-8116-43a739fae7ee"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-12.25725,
+				18.6,
+				-8.9975
+			],
+			"to": [
+				12.25725,
+				22.3,
+				-3.245
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				-6.12125
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						4.312499999999999,
+						13.074128925497657,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						4.312499999999999,
+						19.604736811697318,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						4.312499999999999,
+						15.815263188302687,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						4.312499999999999,
+						0.04,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "d16495d6-f2c0-49be-887a-e995145bcaa2"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-14.75,
+				18.6,
+				-3.245
+			],
+			"to": [
+				14.75,
+				22.3,
+				3.245
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						4.312499999999999,
+						16.124607632609912,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						4.312499999999999,
+						16.124607632609912,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						4.312499999999999,
+						0.04,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						4.312499999999999,
+						0.04,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "f5b9554b-ac24-430d-801e-7506816fc7f5"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-12.25725,
+				18.6,
+				3.245
+			],
+			"to": [
+				12.25725,
+				22.3,
+				8.9975
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				6.12125
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						4.312499999999999,
+						19.604736811697318,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						4.312499999999999,
+						13.074128925497654,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						4.312499999999999,
+						0.04,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						4.312499999999999,
+						15.815263188302692,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "3dbb50c3-f8da-432d-8f87-655ca008baf5"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-9.145,
+				18.6,
+				8.9975
+			],
+			"to": [
+				9.145,
+				22.3,
+				12.2425
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				10.62
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071146,
+						4.312499999999999,
+						0.40047995053558477,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						4.312499999999999,
+						10.907020155092882,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						4.312499999999999,
+						1.5129798449071241,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						4.312499999999999,
+						12.019520049464424,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "cddd59db-6c98-499e-856d-f1d2c6450ac5"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.31,
+				18.6,
+				12.2425
+			],
+			"to": [
+				5.31,
+				22.3,
+				14.75
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				20.45,
+				13.49625
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						4.312499999999999,
+						3.2138586705942798,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						4.312499999999999,
+						8.739856423078187,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						4.312499999999999,
+						3.6801435769218185,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						4.312499999999999,
+						9.206141329405725,
+						6.624999999999998
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "f648ee42-4e3e-4e43-88a0-e9251e7c3130"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-4.392,
+				22.3,
+				-12.2
+			],
+			"to": [
+				4.392,
+				25.2,
+				-10.126
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				-11.163
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						2.5,
+						8.739856423078184,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						2.5,
+						3.213858670594278,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						2.5,
+						9.206141329405721,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						2.5,
+						3.6801435769218185,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "9c625f6c-90ad-4c25-8cf7-62bda1f61443"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.564,
+				22.3,
+				-10.126
+			],
+			"to": [
+				7.564,
+				25.2,
+				-7.442
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				-8.784
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						2.5,
+						10.90702015509289,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						2.5,
+						0.4004799505355815,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						2.5,
+						12.019520049464418,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						2.5,
+						1.5129798449071241,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "b4bfa14b-24c9-4da0-86a0-70757ee68447"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.1382,
+				22.3,
+				-7.442
+			],
+			"to": [
+				10.1382,
+				25.2,
+				-2.684
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				-5.063
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						2.5,
+						13.074128925497657,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						2.5,
+						19.604736811697318,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						2.5,
+						15.815263188302687,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						2.5,
+						0.04,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "40f525d4-ff2e-416c-8c69-75c3e064e468"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-12.2,
+				22.3,
+				-2.684
+			],
+			"to": [
+				12.2,
+				25.2,
+				2.684
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						2.5,
+						16.124607632609912,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						2.5,
+						16.124607632609912,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						2.5,
+						0.04,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						2.5,
+						0.04,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "03c35a75-6396-43e0-83f8-48a49c954d9f"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-10.1382,
+				22.3,
+				2.684
+			],
+			"to": [
+				10.1382,
+				25.2,
+				7.442
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				5.063
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						2.5,
+						19.604736811697318,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						2.5,
+						13.074128925497654,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						2.5,
+						0.04,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						2.5,
+						15.815263188302692,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "25120ec7-5e43-45da-8292-4c684d85799e"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.564,
+				22.3,
+				7.442
+			],
+			"to": [
+				7.564,
+				25.2,
+				10.126
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				8.784
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071112,
+						2.5,
+						0.4004799505355815,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						2.5,
+						10.907020155092882,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						2.5,
+						1.5129798449071241,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						2.5,
+						12.019520049464424,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "98c16dd1-32b4-409e-841d-d0ae5561b698"
+		},
+		{
+			"name": "Soul stone · upper shoulder",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-4.392,
+				22.3,
+				10.126
+			],
+			"to": [
+				4.392,
+				25.2,
+				12.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				23.75,
+				11.163
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						2.5,
+						3.2138586705942798,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						2.5,
+						8.739856423078187,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						2.5,
+						3.6801435769218185,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						2.5,
+						9.206141329405725,
+						4.312499999999999
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "66005103-f7bf-4d47-817d-a537e65dd536"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.384,
+				25.2,
+				-9.4
+			],
+			"to": [
+				3.384,
+				27.45,
+				-7.802
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				-8.601
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.206141329405721,
+						1.09375,
+						8.739856423078184,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						3.6801435769218167,
+						1.09375,
+						3.213858670594278,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						3.2138586705942798,
+						1.09375,
+						9.206141329405721,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						8.739856423078184,
+						1.09375,
+						3.6801435769218185,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "2dab4e3b-8d2d-4e50-8b32-c3f77296593a"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.828,
+				25.2,
+				-7.802
+			],
+			"to": [
+				5.828,
+				27.45,
+				-5.734
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				-6.768
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.019520049464418,
+						1.09375,
+						10.90702015509289,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						1.5129798449071112,
+						1.09375,
+						0.4004799505355815,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.4004799505355815,
+						1.09375,
+						12.019520049464418,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						10.907020155092876,
+						1.09375,
+						1.5129798449071241,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "ba9849cd-4cf6-470d-8963-b0b948686073"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.8114,
+				25.2,
+				-5.734
+			],
+			"to": [
+				7.8114,
+				27.45,
+				-2.068
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				-3.901
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.815263188302682,
+						1.09375,
+						13.074128925497657,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						22.345871074502345,
+						1.09375,
+						19.604736811697318,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.04,
+						1.09375,
+						15.815263188302687,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.074128925497652,
+						1.09375,
+						0.04,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "0a04e02c-afa0-40de-8da2-e5960e94ad73"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-9.4,
+				25.2,
+				-2.068
+			],
+			"to": [
+				9.4,
+				27.45,
+				2.068
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						19.295392367390093,
+						1.09375,
+						16.124607632609912,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						19.295392367390093,
+						1.09375,
+						16.124607632609912,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						16.124607632609912,
+						1.09375,
+						0.04,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						16.124607632609912,
+						1.09375,
+						0.04,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "930bcec5-e650-45e9-88f7-1815774cce12"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7.8114,
+				25.2,
+				2.068
+			],
+			"to": [
+				7.8114,
+				27.45,
+				5.734
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				3.901
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						22.345871074502345,
+						1.09375,
+						19.604736811697318,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						15.815263188302692,
+						1.09375,
+						13.074128925497654,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.074128925497654,
+						1.09375,
+						0.04,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.04,
+						1.09375,
+						15.815263188302692,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "4fb7a740-ac52-478e-8a97-7ac0a00a8876"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-5.828,
+				25.2,
+				5.734
+			],
+			"to": [
+				5.828,
+				27.45,
+				7.802
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				6.768
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.5129798449071112,
+						1.09375,
+						0.4004799505355815,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						12.019520049464424,
+						1.09375,
+						10.907020155092882,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						10.907020155092882,
+						1.09375,
+						1.5129798449071241,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.4004799505355815,
+						1.09375,
+						12.019520049464424,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e7c06d90-16e0-435a-8fb0-642f3f8c79a3"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.384,
+				25.2,
+				7.802
+			],
+			"to": [
+				3.384,
+				27.45,
+				9.4
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				26.325,
+				8.601
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3.6801435769218185,
+						1.09375,
+						3.2138586705942798,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						9.206141329405725,
+						1.09375,
+						8.739856423078187,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						8.739856423078187,
+						1.09375,
+						3.6801435769218185,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						3.2138586705942798,
+						1.09375,
+						9.206141329405725,
+						2.5
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "7018e2da-0496-4613-8509-df840462c590"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.36,
+				27.45,
+				-6
+			],
+			"to": [
+				3.36,
+				29.2,
+				-3.36
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				28.325,
+				-4.68
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						11.960000000000003,
+						0,
+						9.947350031892114,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						2.472649968107886,
+						0,
+						0.4599999999999974,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						25.3496,
+						0.96,
+						29.6504,
+						3.1776000000000004
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						0.45999999999999414,
+						0,
+						11.960000000000006,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						9.94735003189212,
+						0,
+						2.4726499681078824,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "6983b965-e272-4804-8fd9-5cf71b592ab3"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-6,
+				27.45,
+				-3.36
+			],
+			"to": [
+				6,
+				29.2,
+				3.36
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				28.325,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						21.447350031892118,
+						0,
+						13.972649968107882,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						21.447350031892107,
+						0,
+						13.972649968107884,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						23.66,
+						3.1776000000000004,
+						31.34,
+						8.8224
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						13.972649968107884,
+						0,
+						0.04,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						13.972649968107882,
+						0,
+						0.04,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "cb97a322-fd6a-40f1-8840-bc51d7a13136"
+		},
+		{
+			"name": "Soul stone · north polar facet",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-3.36,
+				27.45,
+				3.36
+			],
+			"to": [
+				3.36,
+				29.2,
+				6
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				28.325,
+				4.68
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2.472649968107886,
+						0,
+						0.4599999999999974,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"west": {
+					"uv": [
+						11.959999999999992,
+						0,
+						9.947350031892116,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"up": {
+					"uv": [
+						25.3496,
+						8.8224,
+						29.6504,
+						11.04
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"down": {
+					"uv": [
+						27.1,
+						12.1,
+						31,
+						14
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"south": {
+					"uv": [
+						9.947350031892123,
+						0,
+						2.4726499681078824,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				},
+				"north": {
+					"uv": [
+						0.45999999999999414,
+						0,
+						11.959999999999997,
+						1.09375
+					],
+					"texture": 0,
+					"rotation": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "cb5f2539-33b8-44d0-8d76-7581785c9cbe"
+		}
+	],
+	"outliner": [
+		{
+			"name": "root",
+			"uuid": "d8629a73-b399-445a-8fb0-fbbea8c7dc27",
+			"origin": [
+				0,
+				10,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"export": true,
+			"visibility": true,
+			"children": [
+				"1d56cc34-8bf4-47c2-8214-a8747d06df35",
+				"6094b440-f0f4-414e-8430-22d75c864664",
+				"72e03bd4-860d-4bef-8cfb-a453d8b6c4be",
+				"eecd0305-a810-4f6a-8feb-c8bba2835e35",
+				"d701d0af-08c7-472f-837c-168975764659",
+				"0bd71d10-368a-4eb9-83e5-fd4ace665346",
+				"7e50672d-9e9a-454d-8e77-81ea7999a912",
+				"86cb1d66-d11f-4e7a-8e89-ecee87b0935a",
+				"16a46710-3b1f-4544-8591-092680ef40c3",
+				"6269b2c5-f668-4805-8efc-bd5fc423f266",
+				"ab1755a4-4e7c-450f-8e86-0fd4c9b4503d",
+				"8672d871-0182-48d8-8e71-85d1bb040ca9",
+				"3475e36e-9319-4445-837f-ad1c5cca8630",
+				"da5d45d7-3abb-4374-88aa-4da1b1b6e815",
+				"aedd2710-51be-406d-89c9-ee45050a803e",
+				"d55ca289-4460-4875-819a-b6f491c31f43",
+				"ba0e35c3-a4dc-45ad-8531-9f873ab0ed76",
+				"f2fb80f1-3968-497f-8295-622d07d49d27",
+				"043ec608-29ba-48d9-88c5-ded6877d6ec9",
+				"6eef7e21-5d8b-475e-8e6e-18698f95a418",
+				"df345f6c-0931-4708-8ef2-bac52a16c693",
+				"adaca1a9-e412-4292-8af0-51a48b5c91e8",
+				"c1ccd2de-4af9-40af-8575-8e626325e96d",
+				"3fc2a15f-1a34-4404-877a-a36199c8334c",
+				"4cf5d340-3126-4cbd-8fbe-8976a0ae852c",
+				"33a427db-310f-4254-8839-c1e7ad0309f0",
+				"a00cfece-59b4-4d68-8af2-bc7c0d5c1d44",
+				"bb3d99af-85ef-4c81-807d-9cf7a92cbfbd",
+				"9424c189-ab08-441a-8a65-37862d7554a5",
+				"71daab17-9e71-4702-854a-2a0faee3e0d2",
+				"26f4a53e-276a-4157-8488-3b4454414cde",
+				"7a9ce714-5b1f-4c88-89ad-1e1a750e4b30",
+				"eff47e2a-c2a2-479b-8652-eea7ac747466",
+				"a4bd7e5a-2420-41b8-8311-983f14dd1417",
+				"b485a4d5-150d-4488-8269-30e471889faf",
+				"bb93dcf5-10d0-4de9-839a-870561881718",
+				"857317b3-30c4-4dd1-8243-caebc90b89f8",
+				"b54dbc58-e025-4c63-8c3e-05bdf84ca615",
+				"2b4bdb84-bbff-4386-8eb0-e6f2a887acd8",
+				"f2cc8331-b57b-47fb-8fc9-c9ff54656783",
+				"78539b5f-073a-47dc-8c98-083c2303d2ca",
+				"8cf63f97-2fca-4832-80da-553bcd1135ec",
+				"1727e0b4-55ac-45e9-82ea-fb2e16fd3df5",
+				"472d1c6b-8f47-4710-8116-66e9c6debd56",
+				"e2cdce58-b653-4169-8eec-de5b5702057a",
+				"1d3e851e-45a8-4c01-85db-c5a777ad29a8",
+				"31d6b6d4-a2c7-4648-8116-43a739fae7ee",
+				"d16495d6-f2c0-49be-887a-e995145bcaa2",
+				"f5b9554b-ac24-430d-801e-7506816fc7f5",
+				"3dbb50c3-f8da-432d-8f87-655ca008baf5",
+				"cddd59db-6c98-499e-856d-f1d2c6450ac5",
+				"f648ee42-4e3e-4e43-88a0-e9251e7c3130",
+				"9c625f6c-90ad-4c25-8cf7-62bda1f61443",
+				"b4bfa14b-24c9-4da0-86a0-70757ee68447",
+				"40f525d4-ff2e-416c-8c69-75c3e064e468",
+				"03c35a75-6396-43e0-83f8-48a49c954d9f",
+				"25120ec7-5e43-45da-8292-4c684d85799e",
+				"98c16dd1-32b4-409e-841d-d0ae5561b698",
+				"66005103-f7bf-4d47-817d-a537e65dd536",
+				"2dab4e3b-8d2d-4e50-8b32-c3f77296593a",
+				"ba9849cd-4cf6-470d-8963-b0b948686073",
+				"0a04e02c-afa0-40de-8da2-e5960e94ad73",
+				"930bcec5-e650-45e9-88f7-1815774cce12",
+				"4fb7a740-ac52-478e-8a97-7ac0a00a8876",
+				"e7c06d90-16e0-435a-8fb0-642f3f8c79a3",
+				"7018e2da-0496-4613-8509-df840462c590",
+				"6983b965-e272-4804-8fd9-5cf71b592ab3",
+				"cb97a322-fd6a-40f1-8840-bc51d7a13136",
+				"cb5f2539-33b8-44d0-8d76-7581785c9cbe",
+				{
+					"name": "shell_a",
+					"uuid": "115fde66-0885-4490-8107-25b8b41eb631",
+					"origin": [
+						0,
+						10,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"export": true,
+					"visibility": true,
+					"children": [
+						"241d658a-47ae-4a64-8564-f3675875be15",
+						"1426674c-44e8-476f-80cf-a534390c2e95",
+						"e5cda831-8149-4db8-822f-3b46d7cb0b93",
+						"f2cfa673-011e-4148-8c51-fc9668505ed3",
+						"e80b6805-efa9-4101-8b7a-fac575ae72d8",
+						"011995a0-2078-4685-880e-2f3af82fa1d1",
+						"4f9a23e6-ec67-496e-85cf-272e5296b0a0",
+						"dee1a61c-a319-4f8c-834e-74cd2ad4d456",
+						"62f70fce-cb63-4a95-85dc-9fde2dca8206",
+						"d48815c3-23f8-4733-8158-8010d08c2cbd",
+						"7b32c74e-9733-4585-8b8b-fd1f23be5c59",
+						"7ef50580-9d29-4029-8ff4-17004fd37168"
+					]
+				},
+				{
+					"name": "shell_b",
+					"uuid": "442da746-e560-4ad7-8b98-e720d837fb3c",
+					"origin": [
+						0,
+						10,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"export": true,
+					"visibility": true,
+					"children": [
+						"c73740af-47be-44cf-8696-936de19f88b8",
+						"74bf6dae-f0c8-44f8-8dba-0f6263892639",
+						"bfdaa023-faec-4e4e-87f3-169a5d2a1dfa",
+						"5284f24a-e8cd-45b8-8517-ccce079e0b21",
+						"16ab16f3-7fde-4085-82e3-62bc390e4282",
+						"297b8a85-eca1-4c8e-8dc2-58d119cb1166",
+						"5435c46c-9f88-4741-8d56-1b700c8fdac8",
+						"e60489d6-3df5-4607-87bd-62dd85d39362",
+						"0a05c260-162e-42a2-8942-25310337f0b1",
+						"a11e4954-19c2-49d6-8c77-7f7d50cf0eeb",
+						"9b484421-1740-447e-8cc2-4f496a3de9d5",
+						"e6aca28f-cebd-4730-88c4-7ed695857e11"
+					]
+				},
+				{
+					"name": "satellites",
+					"uuid": "9abb3941-4c5f-4934-812b-4d5bbc0523c9",
+					"origin": [
+						0,
+						10,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"export": true,
+					"visibility": true,
+					"children": [
+						"7b7183fc-1da3-4d27-8ca5-1b2276f061da",
+						"1a875b15-b158-49d3-80cc-1438b2710c20",
+						"855ecb8c-eb97-47d3-8062-546ad9080077",
+						"724c90f2-ea90-4b80-82bc-cd7154ab3ff4"
+					]
+				}
+			]
+		}
+	],
+	"textures": [
+		{
+			"path": "",
+			"name": "texture.png",
+			"folder": "",
+			"namespace": "",
+			"id": "0",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"particle": false,
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"sync_to_project": "",
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"uuid": "38a3c50b-7c1f-4635-8f15-50743eca97c3",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAB90lEQVRIicWVvWrDMBDHPXXxosFYUPAU8GDaDoESKGQoGDJ1MHqDdMjgMfgZunbxmsF+ouKCHyJkCySbS3PoctZZdpO6FP4EK9bdT/ehsyPu54b8WMk0K5q9TDM/VlzchMqbLejSGRfgzRagMC/HB3gn136swrzEOByDjAJGccIYUQ9692MFyz6AN1vsmgMAaHDUHsHoHTfgnj6ATLNdc6AAfkaZZklVo/ei2Yd5GaglMhx3MkXxFEninQNwT1LVIJlmdOnHahyA1ArUMlBLXCZV3Qcw8iNYJeHIRg1ofloANMMYaSMJBsA9vM60QlYAWMp2HLSwkARoLYNBG6yVIh67JJXAyABJj8xv8nlUgGtqTAMXOgj8H2Qk5HzK8BEk7p5ALQDMBn51pU4U7QI6PAYA6J0HKDQAZwb3PgBIqhqMaTFAxvEFGRg2wOvnB5U7mTo0p50AX1fe5t0A3AQPoKSqvwG0+gbAj9WuOYR5iY2EHnGidQI2x+1PAaG+GUWzhyXoVxEYjoTOEvfbCcBJNwCgN0ie2szmvdVFTC0AL6nQeacD6koA9dj5UZRkRhm6DGCTvA7Q824UOfO39xHlckC0WsO1jlZreMZf41VEljaTbkC0Wm+OW3wA4XOkvfMlN7EC+In6I4gsJh2A2+eXEeX+Qxf9NeALiE4qbyI18i0AAAAASUVORK5CYII="
+		},
+		{
+			"path": "",
+			"name": "texture_1.png",
+			"folder": "",
+			"namespace": "",
+			"id": "1",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"particle": false,
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"sync_to_project": "",
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"uuid": "fdeb66cb-741b-4af5-8cd9-9fee90638fe4",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAA7klEQVRIie1VWw7DMAjjqL4el+IqTBoqSkJDSLtKmzR/NQ22gbyIJhARehQ3DQA8aIClunvIvk1VnYhUNRos+RsG5kErCWb2bxHZMJj1B42ExfABt2yHHzCYYeFx2p/WY5njGOCpeYEy2UgASk2ItOisZ3VsSw8ew8agRpeZk9ZlcHLMTt+4nrUbJLN6LeuiOt25mph5SdZy+uhRTQLl0DayxFJVAPUrz/5bfMkAR5Bz8tqrFUQh1HpaXYM4xzcPQa5uuHL57IJ/3uBbwf1z2raC+4X1YUI5h59Ve8JsODxnEoaRslFEXgHNKX/QJl7SagwM2mdRHwAAAABJRU5ErkJggg=="
+		}
+	],
+	"animations": [
+		{
+			"uuid": "a2cdc41d-0793-4ff2-8065-3ab4e7a1ac6a",
+			"name": "charge",
+			"loop": "loop",
+			"length": 1,
+			"override": false,
+			"snapping": 20,
+			"animators": {
+				"115fde66-0885-4490-8107-25b8b41eb631": {
+					"name": "shell_a",
+					"type": "bone",
+					"keyframes": [
+						{
+							"channel": "rotation",
+							"time": 0,
+							"interpolation": "linear",
+							"uuid": "01165e58-2e41-44aa-89f0-4b8ab9666248",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 0,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.01559375,
+							"interpolation": "linear",
+							"uuid": "7772a2f7-ef26-4d34-8c90-ceee7a447fee",
+							"data_points": [
+								{
+									"x": 0.26092529296875,
+									"y": 0.130462646484375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.0311875,
+							"interpolation": "linear",
+							"uuid": "0a14b273-1890-46a6-8ecc-d70024b3c47f",
+							"data_points": [
+								{
+									"x": 1.03271484375,
+									"y": 0.516357421875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.046781249999999996,
+							"interpolation": "linear",
+							"uuid": "304b99ab-280d-419f-88ae-7d4ed483e01f",
+							"data_points": [
+								{
+									"x": 2.29888916015625,
+									"y": 1.149444580078125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.062375,
+							"interpolation": "linear",
+							"uuid": "7cdfea1a-8047-4c30-8a51-b459c92371fc",
+							"data_points": [
+								{
+									"x": 4.04296875,
+									"y": 2.021484375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.07796875,
+							"interpolation": "linear",
+							"uuid": "4eb45f25-b71c-434f-8e46-acbfa3165273",
+							"data_points": [
+								{
+									"x": 6.24847412109375,
+									"y": 3.124237060546875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.09356249999999999,
+							"interpolation": "linear",
+							"uuid": "69f2df54-3fd0-4e7a-889a-420cb883ee10",
+							"data_points": [
+								{
+									"x": 8.89892578125,
+									"y": 4.449462890625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.10915625000000001,
+							"interpolation": "linear",
+							"uuid": "5c8ad09d-1cce-4bc5-8714-b6c3329c2f19",
+							"data_points": [
+								{
+									"x": 11.97784423828125,
+									"y": 5.988922119140625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.12475,
+							"interpolation": "linear",
+							"uuid": "fb9677b5-0874-440d-823d-177c37a47893",
+							"data_points": [
+								{
+									"x": 15.46875,
+									"y": 7.734375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.14034375000000002,
+							"interpolation": "linear",
+							"uuid": "bacba250-becc-45a9-8256-a9e7e771b89a",
+							"data_points": [
+								{
+									"x": 19.35516357421875,
+									"y": 9.677581787109375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.1559375,
+							"interpolation": "linear",
+							"uuid": "3224a3b4-868f-428b-85a9-179b526f437f",
+							"data_points": [
+								{
+									"x": 23.62060546875,
+									"y": 11.810302734375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.17153125,
+							"interpolation": "linear",
+							"uuid": "d5e46bbb-8733-46b6-80cd-c7bd64ecf896",
+							"data_points": [
+								{
+									"x": 28.24859619140625,
+									"y": 14.124298095703125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.18712499999999999,
+							"interpolation": "linear",
+							"uuid": "862bb59f-2f79-44f9-8e6c-866e2a811d35",
+							"data_points": [
+								{
+									"x": 33.22265625,
+									"y": 16.611328125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.20271875,
+							"interpolation": "linear",
+							"uuid": "4bff326a-3da4-44bd-8fc2-065ee01430f6",
+							"data_points": [
+								{
+									"x": 38.52630615234375,
+									"y": 19.263153076171875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.21831250000000002,
+							"interpolation": "linear",
+							"uuid": "e9503a3d-8259-4971-881e-1c339ffabc17",
+							"data_points": [
+								{
+									"x": 44.14306640625,
+									"y": 22.071533203125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.23390625,
+							"interpolation": "linear",
+							"uuid": "e975092a-3189-4ea3-8980-8e4b251cb89e",
+							"data_points": [
+								{
+									"x": 50.05645751953125,
+									"y": 25.028228759765625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.2495,
+							"interpolation": "linear",
+							"uuid": "c508b1b1-5b81-4fdb-8187-835547b53e27",
+							"data_points": [
+								{
+									"x": 56.25,
+									"y": 28.125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.26509375,
+							"interpolation": "linear",
+							"uuid": "62a7f858-7af2-41b6-8b56-559560fca735",
+							"data_points": [
+								{
+									"x": 62.70721435546875,
+									"y": 31.353607177734375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.28068750000000003,
+							"interpolation": "linear",
+							"uuid": "f8e771dc-9b32-4b53-8aec-926b7c455664",
+							"data_points": [
+								{
+									"x": 69.41162109375,
+									"y": 34.705810546875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.29628125000000005,
+							"interpolation": "linear",
+							"uuid": "e7a24045-d9b2-47b9-854d-323728867910",
+							"data_points": [
+								{
+									"x": 76.34674072265625,
+									"y": 38.173370361328125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.311875,
+							"interpolation": "linear",
+							"uuid": "c2ee9bda-0556-4104-8d67-6bb30f2e5b58",
+							"data_points": [
+								{
+									"x": 83.49609375,
+									"y": 41.748046875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.32746875,
+							"interpolation": "linear",
+							"uuid": "3ed1540b-524c-4992-87fa-5dc99fe8962f",
+							"data_points": [
+								{
+									"x": 90.84320068359375,
+									"y": 45.421600341796875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.3430625,
+							"interpolation": "linear",
+							"uuid": "cc764ea7-deec-4018-8d26-67a88332ba42",
+							"data_points": [
+								{
+									"x": 98.37158203125,
+									"y": 49.185791015625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.35865625,
+							"interpolation": "linear",
+							"uuid": "15477f28-31f1-427d-8455-914744ac419b",
+							"data_points": [
+								{
+									"x": 106.06475830078125,
+									"y": 53.032379150390625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.37424999999999997,
+							"interpolation": "linear",
+							"uuid": "09a5e176-cca3-44d2-8da2-e3c66e3b6075",
+							"data_points": [
+								{
+									"x": 113.90625,
+									"y": 56.953125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.4054375,
+							"interpolation": "linear",
+							"uuid": "80fc8a7c-f4ff-461e-8735-76f0a46886ae",
+							"data_points": [
+								{
+									"x": 129.96826171875,
+									"y": 64.984130859375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.43662500000000004,
+							"interpolation": "linear",
+							"uuid": "2ccabc54-4bb8-45cd-888b-aab1f1d230d5",
+							"data_points": [
+								{
+									"x": 146.42578125,
+									"y": 73.212890625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.4678125,
+							"interpolation": "linear",
+							"uuid": "148a0a3d-4f8d-4b03-88fa-930b7378d976",
+							"data_points": [
+								{
+									"x": 163.14697265625,
+									"y": 81.573486328125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.499,
+							"interpolation": "linear",
+							"uuid": "432e732c-be1d-456a-8695-f583e92c9fde",
+							"data_points": [
+								{
+									"x": 180,
+									"y": 90,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5301875,
+							"interpolation": "linear",
+							"uuid": "52aa262f-9095-4920-890b-8fc829cdc487",
+							"data_points": [
+								{
+									"x": 196.85302734375,
+									"y": 98.426513671875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5613750000000001,
+							"interpolation": "linear",
+							"uuid": "3831402a-b149-4ba9-854c-ddb13708d980",
+							"data_points": [
+								{
+									"x": 213.57421875,
+									"y": 106.787109375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5925625000000001,
+							"interpolation": "linear",
+							"uuid": "24ffd02f-b721-4055-82cf-d4829291f9c8",
+							"data_points": [
+								{
+									"x": 230.03173828125,
+									"y": 115.015869140625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.62375,
+							"interpolation": "linear",
+							"uuid": "a134f4cc-f1ac-411f-8553-42c54cc8d47a",
+							"data_points": [
+								{
+									"x": 246.09375,
+									"y": 123.046875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.6393437500000001,
+							"interpolation": "linear",
+							"uuid": "e5b08ce8-24fc-4032-8b1f-f4a4861d9f69",
+							"data_points": [
+								{
+									"x": 253.93524169921875,
+									"y": 126.96762084960938,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.6549375,
+							"interpolation": "linear",
+							"uuid": "ee2f0c7f-0df7-45fa-8e10-528b79d7343c",
+							"data_points": [
+								{
+									"x": 261.62841796875,
+									"y": 130.814208984375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.67053125,
+							"interpolation": "linear",
+							"uuid": "11f88441-224b-4c7f-82b4-39e5c7796f49",
+							"data_points": [
+								{
+									"x": 269.15679931640625,
+									"y": 134.57839965820312,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.686125,
+							"interpolation": "linear",
+							"uuid": "5a57a113-7412-40f1-856c-b7144c2cb623",
+							"data_points": [
+								{
+									"x": 276.50390625,
+									"y": 138.251953125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.70171875,
+							"interpolation": "linear",
+							"uuid": "4eecec7f-b1c2-4f0a-84e2-f564bbdeb237",
+							"data_points": [
+								{
+									"x": 283.65325927734375,
+									"y": 141.82662963867188,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7173125,
+							"interpolation": "linear",
+							"uuid": "ea0910c7-1d42-41a2-8772-31c81d067b7a",
+							"data_points": [
+								{
+									"x": 290.58837890625,
+									"y": 145.294189453125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7329062499999999,
+							"interpolation": "linear",
+							"uuid": "900b9dc2-940d-4859-8a94-9e101630e915",
+							"data_points": [
+								{
+									"x": 297.29278564453125,
+									"y": 148.64639282226562,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7484999999999999,
+							"interpolation": "linear",
+							"uuid": "740a31d5-2373-4956-8cfa-80f5223a1a00",
+							"data_points": [
+								{
+									"x": 303.75,
+									"y": 151.875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.76409375,
+							"interpolation": "linear",
+							"uuid": "dfc8ea59-98ca-4469-895a-1bb115ba57a6",
+							"data_points": [
+								{
+									"x": 309.94354248046875,
+									"y": 154.97177124023438,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7796874999999999,
+							"interpolation": "linear",
+							"uuid": "f955ee18-b96b-44b1-8f09-52633b766d5b",
+							"data_points": [
+								{
+									"x": 315.85693359375,
+									"y": 157.928466796875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7952812499999999,
+							"interpolation": "linear",
+							"uuid": "e38d8155-254a-40cd-8952-24bde3dfc668",
+							"data_points": [
+								{
+									"x": 321.47369384765625,
+									"y": 160.73684692382812,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.810875,
+							"interpolation": "linear",
+							"uuid": "7a8de121-71f7-4072-8920-3f3ab5aeb1bc",
+							"data_points": [
+								{
+									"x": 326.77734375,
+									"y": 163.388671875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8264687500000001,
+							"interpolation": "linear",
+							"uuid": "15161711-09af-49f0-8fe1-97cae46aad62",
+							"data_points": [
+								{
+									"x": 331.75140380859375,
+									"y": 165.87570190429688,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8420624999999999,
+							"interpolation": "linear",
+							"uuid": "960b7a7c-5fc3-45a0-8166-f14dce4f48bc",
+							"data_points": [
+								{
+									"x": 336.37939453125,
+									"y": 168.189697265625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.85765625,
+							"interpolation": "linear",
+							"uuid": "5a4ec65d-ec05-492f-8e0b-23ec70a43e12",
+							"data_points": [
+								{
+									"x": 340.64483642578125,
+									"y": 170.32241821289062,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8732500000000001,
+							"interpolation": "linear",
+							"uuid": "ab9ea637-744e-45f9-8b93-d3b8706feafa",
+							"data_points": [
+								{
+									"x": 344.53125,
+									"y": 172.265625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8888437500000002,
+							"interpolation": "linear",
+							"uuid": "4fc9ca00-18ce-4e08-81e9-247e9c88de0b",
+							"data_points": [
+								{
+									"x": 348.02215576171875,
+									"y": 174.01107788085938,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9044375,
+							"interpolation": "linear",
+							"uuid": "c0afeabf-4e54-4602-86dd-1a1dc5c4c437",
+							"data_points": [
+								{
+									"x": 351.10107421875,
+									"y": 175.550537109375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9200312500000001,
+							"interpolation": "linear",
+							"uuid": "6c5b3dce-a904-4fc6-83f4-bfe94a64c6f7",
+							"data_points": [
+								{
+									"x": 353.75152587890625,
+									"y": 176.87576293945312,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.935625,
+							"interpolation": "linear",
+							"uuid": "3c17640a-369a-4c4b-81f6-61511c1d3aa0",
+							"data_points": [
+								{
+									"x": 355.95703125,
+									"y": 177.978515625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.95121875,
+							"interpolation": "linear",
+							"uuid": "c8c02e25-e73d-4fea-8339-0d0fecb8c07b",
+							"data_points": [
+								{
+									"x": 357.70111083984375,
+									"y": 178.85055541992188,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9668125000000001,
+							"interpolation": "linear",
+							"uuid": "b2e75026-967c-48df-82e6-7d796edc79a5",
+							"data_points": [
+								{
+									"x": 358.96728515625,
+									"y": 179.483642578125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9824062499999999,
+							"interpolation": "linear",
+							"uuid": "74d08139-b3e5-49e7-844b-a6a9244fbcc8",
+							"data_points": [
+								{
+									"x": 359.73907470703125,
+									"y": 179.86953735351562,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.998,
+							"interpolation": "step",
+							"uuid": "81ae66d5-ef4f-48e1-8d4d-15b91a01196c",
+							"data_points": [
+								{
+									"x": 360,
+									"y": 180,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 1,
+							"interpolation": "linear",
+							"uuid": "57360bf4-b288-4906-87af-02a809a3a83c",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 0,
+									"z": 0
+								}
+							]
+						}
+					]
+				},
+				"442da746-e560-4ad7-8b98-e720d837fb3c": {
+					"name": "shell_b",
+					"type": "bone",
+					"keyframes": [
+						{
+							"channel": "rotation",
+							"time": 0,
+							"interpolation": "linear",
+							"uuid": "51bdf59b-bd4b-4877-85b0-dad6b74b65bc",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 0,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.01559375,
+							"interpolation": "linear",
+							"uuid": "0845b375-1296-4a45-80f6-255c0b96247e",
+							"data_points": [
+								{
+									"x": -0.130462646484375,
+									"y": -0.26092529296875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.0311875,
+							"interpolation": "linear",
+							"uuid": "04670435-2873-4e0b-8706-47c5e16b6e46",
+							"data_points": [
+								{
+									"x": -0.516357421875,
+									"y": -1.03271484375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.046781249999999996,
+							"interpolation": "linear",
+							"uuid": "eafa3eee-c775-4175-87f9-a4e54908311b",
+							"data_points": [
+								{
+									"x": -1.149444580078125,
+									"y": -2.29888916015625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.062375,
+							"interpolation": "linear",
+							"uuid": "451361ee-ff19-4a4c-8e04-56ce36ca27bc",
+							"data_points": [
+								{
+									"x": -2.021484375,
+									"y": -4.04296875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.07796875,
+							"interpolation": "linear",
+							"uuid": "454322b5-79dc-4562-8274-e2cbef463495",
+							"data_points": [
+								{
+									"x": -3.124237060546875,
+									"y": -6.24847412109375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.09356249999999999,
+							"interpolation": "linear",
+							"uuid": "cc98b7ab-ea2f-49c8-80a5-6f9231f3dff8",
+							"data_points": [
+								{
+									"x": -4.449462890625,
+									"y": -8.89892578125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.10915625000000001,
+							"interpolation": "linear",
+							"uuid": "b6346ae3-9277-4e13-8e0b-a2f4294e40e6",
+							"data_points": [
+								{
+									"x": -5.988922119140625,
+									"y": -11.97784423828125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.12475,
+							"interpolation": "linear",
+							"uuid": "57255cdb-f57b-428d-80d8-ddee991df131",
+							"data_points": [
+								{
+									"x": -7.734375,
+									"y": -15.46875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.14034375000000002,
+							"interpolation": "linear",
+							"uuid": "f73e1438-f34b-4e68-81b7-0c5011b4c186",
+							"data_points": [
+								{
+									"x": -9.677581787109375,
+									"y": -19.35516357421875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.1559375,
+							"interpolation": "linear",
+							"uuid": "77526387-c0cd-47b2-851c-47975e610866",
+							"data_points": [
+								{
+									"x": -11.810302734375,
+									"y": -23.62060546875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.17153125,
+							"interpolation": "linear",
+							"uuid": "74f02db6-935f-491f-8df0-a8b6d6895ce4",
+							"data_points": [
+								{
+									"x": -14.124298095703125,
+									"y": -28.24859619140625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.18712499999999999,
+							"interpolation": "linear",
+							"uuid": "84f4ecf0-1761-4ff6-8656-7e40832d8a44",
+							"data_points": [
+								{
+									"x": -16.611328125,
+									"y": -33.22265625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.20271875,
+							"interpolation": "linear",
+							"uuid": "dce64bb7-ea10-4ea3-8074-b410f9c26a57",
+							"data_points": [
+								{
+									"x": -19.263153076171875,
+									"y": -38.52630615234375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.21831250000000002,
+							"interpolation": "linear",
+							"uuid": "d3111219-d749-4e2e-8114-c1d074aad87e",
+							"data_points": [
+								{
+									"x": -22.071533203125,
+									"y": -44.14306640625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.23390625,
+							"interpolation": "linear",
+							"uuid": "975975a5-d774-4b5e-8922-f2ae8524b6ee",
+							"data_points": [
+								{
+									"x": -25.028228759765625,
+									"y": -50.05645751953125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.2495,
+							"interpolation": "linear",
+							"uuid": "653058ff-661b-4a6e-875b-abd6f2a50891",
+							"data_points": [
+								{
+									"x": -28.125,
+									"y": -56.25,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.26509375,
+							"interpolation": "linear",
+							"uuid": "c1167862-7dff-4222-81ea-dbabb8cb652d",
+							"data_points": [
+								{
+									"x": -31.353607177734375,
+									"y": -62.70721435546875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.28068750000000003,
+							"interpolation": "linear",
+							"uuid": "4c599db4-328b-4145-8918-4e292509c075",
+							"data_points": [
+								{
+									"x": -34.705810546875,
+									"y": -69.41162109375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.29628125000000005,
+							"interpolation": "linear",
+							"uuid": "5ccecef5-8ab0-4715-84b5-045b6d38812b",
+							"data_points": [
+								{
+									"x": -38.173370361328125,
+									"y": -76.34674072265625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.311875,
+							"interpolation": "linear",
+							"uuid": "715841bc-b75b-4d8c-8b4f-8692454b67eb",
+							"data_points": [
+								{
+									"x": -41.748046875,
+									"y": -83.49609375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.32746875,
+							"interpolation": "linear",
+							"uuid": "7c4f0d6b-504c-4333-8f65-5d24e0a7cdbc",
+							"data_points": [
+								{
+									"x": -45.421600341796875,
+									"y": -90.84320068359375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.3430625,
+							"interpolation": "linear",
+							"uuid": "046f5578-9bf4-442f-81c6-a3050c9b8a3e",
+							"data_points": [
+								{
+									"x": -49.185791015625,
+									"y": -98.37158203125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.35865625,
+							"interpolation": "linear",
+							"uuid": "632cf9b5-19b4-4bfc-800c-e0a2e577c2d8",
+							"data_points": [
+								{
+									"x": -53.032379150390625,
+									"y": -106.06475830078125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.37424999999999997,
+							"interpolation": "linear",
+							"uuid": "ee46c9cc-aadb-4360-8c9d-1a4ac6ef5a2a",
+							"data_points": [
+								{
+									"x": -56.953125,
+									"y": -113.90625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.4054375,
+							"interpolation": "linear",
+							"uuid": "1668f48d-ca0f-4802-889f-86edd6803506",
+							"data_points": [
+								{
+									"x": -64.984130859375,
+									"y": -129.96826171875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.43662500000000004,
+							"interpolation": "linear",
+							"uuid": "3feddeee-5f28-4ecd-8ca5-98434aeee472",
+							"data_points": [
+								{
+									"x": -73.212890625,
+									"y": -146.42578125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.4678125,
+							"interpolation": "linear",
+							"uuid": "baeeb8d8-ae91-4801-81ab-5f31c9a28c11",
+							"data_points": [
+								{
+									"x": -81.573486328125,
+									"y": -163.14697265625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.499,
+							"interpolation": "linear",
+							"uuid": "4341460a-4863-4428-8702-c7a160d3a86f",
+							"data_points": [
+								{
+									"x": -90,
+									"y": -180,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5301875,
+							"interpolation": "linear",
+							"uuid": "7fc9843c-336b-4611-83a8-e709837b52a1",
+							"data_points": [
+								{
+									"x": -98.426513671875,
+									"y": -196.85302734375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5613750000000001,
+							"interpolation": "linear",
+							"uuid": "9c9abbb0-4f93-4fbd-80f1-c6421925fe4c",
+							"data_points": [
+								{
+									"x": -106.787109375,
+									"y": -213.57421875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5925625000000001,
+							"interpolation": "linear",
+							"uuid": "6e1d0b7a-a371-4091-836b-8e69b51fa65f",
+							"data_points": [
+								{
+									"x": -115.015869140625,
+									"y": -230.03173828125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.62375,
+							"interpolation": "linear",
+							"uuid": "43c40085-58cd-4f1b-8502-7eae0ddb8b81",
+							"data_points": [
+								{
+									"x": -123.046875,
+									"y": -246.09375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.6393437500000001,
+							"interpolation": "linear",
+							"uuid": "b027d485-5360-4e9b-8ca8-0c9bea4db8da",
+							"data_points": [
+								{
+									"x": -126.96762084960938,
+									"y": -253.93524169921875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.6549375,
+							"interpolation": "linear",
+							"uuid": "5115d004-b796-4425-8092-e85121d6a4ea",
+							"data_points": [
+								{
+									"x": -130.814208984375,
+									"y": -261.62841796875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.67053125,
+							"interpolation": "linear",
+							"uuid": "fa326244-291f-4e1b-801d-885e8c83d045",
+							"data_points": [
+								{
+									"x": -134.57839965820312,
+									"y": -269.15679931640625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.686125,
+							"interpolation": "linear",
+							"uuid": "227eeba1-b54d-444a-867e-62b6b39b71ee",
+							"data_points": [
+								{
+									"x": -138.251953125,
+									"y": -276.50390625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.70171875,
+							"interpolation": "linear",
+							"uuid": "ad4bc0fd-e4b1-4534-857d-d6c7e494b73e",
+							"data_points": [
+								{
+									"x": -141.82662963867188,
+									"y": -283.65325927734375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7173125,
+							"interpolation": "linear",
+							"uuid": "9025cfcd-ac61-4a73-8783-5d87c4f0848d",
+							"data_points": [
+								{
+									"x": -145.294189453125,
+									"y": -290.58837890625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7329062499999999,
+							"interpolation": "linear",
+							"uuid": "0bb4e7ef-f24c-47d7-88fc-168c8e2416e1",
+							"data_points": [
+								{
+									"x": -148.64639282226562,
+									"y": -297.29278564453125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7484999999999999,
+							"interpolation": "linear",
+							"uuid": "33e47162-fdd7-4c67-8e0e-4de97ec5f8e1",
+							"data_points": [
+								{
+									"x": -151.875,
+									"y": -303.75,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.76409375,
+							"interpolation": "linear",
+							"uuid": "46917da7-c9a2-4496-8883-5aaa6c3e7026",
+							"data_points": [
+								{
+									"x": -154.97177124023438,
+									"y": -309.94354248046875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7796874999999999,
+							"interpolation": "linear",
+							"uuid": "de1c535f-58b1-4d08-810b-d5bcb658c20e",
+							"data_points": [
+								{
+									"x": -157.928466796875,
+									"y": -315.85693359375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.7952812499999999,
+							"interpolation": "linear",
+							"uuid": "faecf41d-6c07-4824-83ca-264ec4d9ea5d",
+							"data_points": [
+								{
+									"x": -160.73684692382812,
+									"y": -321.47369384765625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.810875,
+							"interpolation": "linear",
+							"uuid": "b8813c37-4909-4188-8546-419c571ef2e2",
+							"data_points": [
+								{
+									"x": -163.388671875,
+									"y": -326.77734375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8264687500000001,
+							"interpolation": "linear",
+							"uuid": "bbc632f4-40f9-4929-870b-a0ef8a698e4f",
+							"data_points": [
+								{
+									"x": -165.87570190429688,
+									"y": -331.75140380859375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8420624999999999,
+							"interpolation": "linear",
+							"uuid": "0dc37541-90a1-4e20-8b7e-590f5b86cc71",
+							"data_points": [
+								{
+									"x": -168.189697265625,
+									"y": -336.37939453125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.85765625,
+							"interpolation": "linear",
+							"uuid": "70b25a20-a885-4105-86b8-3f2478ecec74",
+							"data_points": [
+								{
+									"x": -170.32241821289062,
+									"y": -340.64483642578125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8732500000000001,
+							"interpolation": "linear",
+							"uuid": "4eba402d-eebf-4a45-89c8-1b4e0d444a77",
+							"data_points": [
+								{
+									"x": -172.265625,
+									"y": -344.53125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.8888437500000002,
+							"interpolation": "linear",
+							"uuid": "a6cd4fb3-59be-4d9a-8f9c-58351dbd4ac7",
+							"data_points": [
+								{
+									"x": -174.01107788085938,
+									"y": -348.02215576171875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9044375,
+							"interpolation": "linear",
+							"uuid": "137032e0-1dc2-44c4-8b91-fd220718ef3c",
+							"data_points": [
+								{
+									"x": -175.550537109375,
+									"y": -351.10107421875,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9200312500000001,
+							"interpolation": "linear",
+							"uuid": "674e5ac7-2b94-439d-8527-92829d8f3bbd",
+							"data_points": [
+								{
+									"x": -176.87576293945312,
+									"y": -353.75152587890625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.935625,
+							"interpolation": "linear",
+							"uuid": "6be9aac1-1e29-49ca-82d7-5f255e08cc15",
+							"data_points": [
+								{
+									"x": -177.978515625,
+									"y": -355.95703125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.95121875,
+							"interpolation": "linear",
+							"uuid": "cedd13b8-6534-4f19-83bd-3d1e9fb0d394",
+							"data_points": [
+								{
+									"x": -178.85055541992188,
+									"y": -357.70111083984375,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9668125000000001,
+							"interpolation": "linear",
+							"uuid": "4b8a3d9a-7c8c-4ee2-815b-37a38b266adb",
+							"data_points": [
+								{
+									"x": -179.483642578125,
+									"y": -358.96728515625,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.9824062499999999,
+							"interpolation": "linear",
+							"uuid": "267cc13a-3c65-4038-8bc8-a501a9648758",
+							"data_points": [
+								{
+									"x": -179.86953735351562,
+									"y": -359.73907470703125,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.998,
+							"interpolation": "step",
+							"uuid": "7a2eef24-c6f0-4f1a-8bb8-f571403924b1",
+							"data_points": [
+								{
+									"x": -180,
+									"y": -360,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 1,
+							"interpolation": "linear",
+							"uuid": "2c32c601-ef91-4113-8a15-5f2345d21be0",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 0,
+									"z": 0
+								}
+							]
+						}
+					]
+				},
+				"9abb3941-4c5f-4934-812b-4d5bbc0523c9": {
+					"name": "satellites",
+					"type": "bone",
+					"keyframes": [
+						{
+							"channel": "rotation",
+							"time": 0,
+							"interpolation": "linear",
+							"uuid": "d5f7acda-6845-40f5-820b-c47bb7456de5",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 0,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.125,
+							"interpolation": "linear",
+							"uuid": "20031aca-fba6-4128-8e9a-ed090c1af801",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 90,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.25,
+							"interpolation": "linear",
+							"uuid": "ad69ba6e-db34-4c6d-85d0-bab95e17f03e",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 180,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.375,
+							"interpolation": "linear",
+							"uuid": "7be403b5-7aef-44aa-8d2f-d41a45cc99f4",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 270,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.5,
+							"interpolation": "linear",
+							"uuid": "a593a4f4-6cac-4813-8254-d221a0080c43",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 360,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.625,
+							"interpolation": "linear",
+							"uuid": "9f477b81-45c4-4771-8935-f91c8a3743b5",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 450,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.75,
+							"interpolation": "linear",
+							"uuid": "636586cb-5470-4a84-8a07-4ff97deffd0c",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 540,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 0.875,
+							"interpolation": "linear",
+							"uuid": "7e168345-66b9-4b6e-863b-a2383e768bcb",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 630,
+									"z": 0
+								}
+							]
+						},
+						{
+							"channel": "rotation",
+							"time": 1,
+							"interpolation": "linear",
+							"uuid": "b0930430-c50a-4598-8612-01f72e39279d",
+							"data_points": [
+								{
+									"x": 0,
+									"y": 720,
+									"z": 0
+								}
+							]
+						}
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.registry.ModParticles;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -187,7 +188,9 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         while (stage < 3 && gauge >= Tuning.GAUGE_PER_STAGE * (stage + 1)) {
             stage++;
             Vec3 p = arm.position().add(0, RiftWeaverArm.HANG[arm.side()] * 0.5, 0);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.x, p.y, p.z, 40, 0.5, 1.2, 0.5, 0.1);
+            level.sendParticles(ModParticles.RIFT_SPARK, p.x, p.y, p.z, 28, 0.6, 1.2, 0.6, 0.12);
+            level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, p.x, p.y, p.z, 18, 0.5, 1.0, 0.5, 0.05);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.x, p.y, p.z, 24, 0.5, 1.2, 0.5, 0.1);
             playSound(SoundEvents.GLASS_BREAK, 2.0F, 0.6F);
         }
     }
@@ -205,6 +208,13 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         super.customServerAiStep(level);
         if (skill != STRIKE && skill != ARM_LASERS) {
             for (int side = 0; side < 2; side++) arms[side].place(armHome(side), getYRot());
+        }
+        if (stage > 0 && tickCount % Math.max(3, 12 - stage * 3) == 0) {
+            for (int side = 0; side < 2; side++) {
+                Vec3 p = fist(side);
+                level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, p.x, p.y, p.z, stage, 0.35, 0.4, 0.35, 0.02);
+                if (stage >= 2) level.sendParticles(ModParticles.RIFT_SPARK, p.x, p.y, p.z, stage - 1, 0.3, 0.3, 0.3, 0.04);
+            }
         }
         tickWarps(level);
         tickBlast(level);
@@ -288,6 +298,12 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             teleportTo(barrageHome.x, barrageHome.y, barrageHome.z);
             blastCentre = barrageCentre;
             blastIn = Tuning.BARRAGE_BLAST_DELAY;
+            if (level() instanceof ServerLevel level && blastCentre != null) {
+                BossVfxEntity.spawn(level, "rift_weaver_countdown_ring", "countdown", blastCentre.add(0, 0.05, 0),
+                        0.0F, 0.0F, 1.0F, 0.12F, Tuning.BARRAGE_BLAST_DELAY, 1.0F);
+                BossVfxEntity.spawn(level, "rift_weaver_gravity_sigil", "spin", blastCentre.add(0, 0.02, 0),
+                        0.0F, 1.1F, Tuning.BARRAGE_BLAST_DELAY);
+            }
         }
     }
 
@@ -316,10 +332,17 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         double t = tick < 14 ? Math.max(0, (tick - 4) / 10.0) : Math.max(0, 1.0 - (tick - 14) / 12.0);
         arms[RiftWeaverArm.GAUNTLET].place(home.lerp(reach, t), getYRot());
         arms[RiftWeaverArm.UPPER].place(armHome(RiftWeaverArm.UPPER), getYRot());
+        if (tick >= 4 && tick <= 16 && tick % 2 == 0) {
+            Vec3 f = fist(RiftWeaverArm.GAUNTLET);
+            level.sendParticles(ModParticles.RIFT_SPARK, f.x, f.y, f.z, 3, 0.3, 0.3, 0.3, 0.05);
+            level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, f.x, f.y, f.z, 2, 0.25, 0.25, 0.25, 0.02);
+        }
         if (tick == 14) {
             Vec3 f = fist(RiftWeaverArm.GAUNTLET);
             playSound(SoundEvents.IRON_GOLEM_ATTACK, 2.0F, 0.6F);
-            level.sendParticles(RIFT, f.x, f.y, f.z, 20, 0.6, 0.4, 0.6, 0.0);
+            level.sendParticles(ModParticles.RIFT_SPARK, f.x, f.y, f.z, 24, 0.7, 0.5, 0.7, 0.12);
+            level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, f.x, f.y, f.z, 12, 0.6, 0.4, 0.6, 0.04);
+            ring(level, f, 2.0, ModParticles.GRAVITY_RUNE);
             float dmg = Tuning.STRIKE_DAMAGE * meleeMultiplier();
             for (LivingEntity e : within(level, f, 2.2)) {
                 if (e instanceof RiftWeaverArm) continue;
@@ -349,20 +372,29 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             int fire = 35 + volley * 25;
             if (tick < fire - 10 || tick > fire + 3 || target == null) continue;
             for (int side = 0; side < 2; side++) {
+                final int sIdx = side;
                 Vec3 from = fist(side);
                 Vec3 to = target.getBoundingBox().getCenter();
                 Vec3 dir = to.subtract(from).normalize();
                 Vec3 end = beamEnd(level, from, dir, 28.0);
+                if (tick == fire - 10) {
+                    double horiz = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+                    float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
+                    float pitch = (float) -Math.toDegrees(Math.atan2(dir.y, horiz));
+                    BossVfxEntity.spawn(level, "rift_weaver_eye_focus_rings", "charge", from, yaw, pitch, 0.55F, 0.55F, 13, 1.2F)
+                            .track(() -> arms[sIdx] != null && arms[sIdx].isAlive() ? fist(sIdx) : null);
+                }
                 if (tick < fire) {
-                    if (tick % 2 == 0) line(level, from, end, RIFT_SMALL, 1.0);
+                    if (tick % 2 == 0) line(level, from, end, RIFT_SMALL, 1.2);
                 } else if (tick == fire) {
-                    line(level, from, end, RIFT, 0.35);
+                    BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_PURPLE, from, end, 0.35F, 5);
+                    level.sendParticles(ModParticles.RIFT_SPARK, end.x, end.y, end.z, 18, 0.4, 0.4, 0.4, 0.14);
                     playSound(SoundEvents.BEACON_DEACTIVATE, 2.0F, 1.8F);
                     for (LivingEntity e : along(level, from, end, 0.5)) {
                         if (!(e instanceof RiftWeaverArm)) e.hurtServer(level, damageSources().mobAttack(this), Tuning.ARM_LASER_DAMAGE);
                     }
                 } else {
-                    line(level, from, end, RIFT, 0.5);
+                    level.sendParticles(ModParticles.RIFT_SPARK, end.x, end.y, end.z, 5, 0.3, 0.3, 0.3, 0.08);
                 }
             }
         }
@@ -373,15 +405,27 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         if (tick < 20) {
             LivingEntity target = getTarget();
             if (target != null && tick < 18) aim = target.getBoundingBox().getCenter().subtract(eye).normalize();
-            level.sendParticles(EYE, eye.x, eye.y, eye.z, 3, 0.2, 0.2, 0.2, 0.0);
-            if (tick == 0) playSound(SoundEvents.BEACON_ACTIVATE, 2.0F, 1.6F);
+            level.sendParticles(ModParticles.RIFT_SPARK, eye.x, eye.y, eye.z, 3, 0.3, 0.3, 0.3, 0.04);
+            if (tick == 0) {
+                playSound(SoundEvents.BEACON_ACTIVATE, 2.0F, 1.6F);
+                double horiz = Math.sqrt(aim.x * aim.x + aim.z * aim.z);
+                float yaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
+                float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, horiz));
+                BossVfxEntity.spawn(level, "rift_weaver_eye_focus_rings", "charge", eye.add(aim.scale(0.8)),
+                        yaw, pitch, 1.0F, 1.0F, 22, 1.0F);
+            }
             if (tick % 3 == 0) line(level, eye, beamEnd(level, eye, aim, 30.0), RIFT_SMALL, 1.5);
             return;
         }
         if (tick > 36) return;
         Vec3 end = beamEnd(level, eye, aim, 30.0);
-        line(level, eye, end, EYE, 0.3);
-        if (tick == 20) playSound(SoundEvents.WARDEN_SONIC_BOOM, 1.5F, 1.4F);
+        if (tick == 20) {
+            BossVfxEntity.spawnBeam(level, BossVfxEntity.BEAM_PURPLE, eye, end, 0.65F, 17);
+            playSound(SoundEvents.WARDEN_SONIC_BOOM, 1.5F, 1.4F);
+        }
+        if (tick % 2 == 0) {
+            level.sendParticles(ModParticles.RIFT_SPARK, end.x, end.y, end.z, 8, 0.5, 0.5, 0.5, 0.12);
+        }
         for (LivingEntity e : along(level, eye, end, 0.6)) {
             if (e instanceof RiftWeaverArm || eyeHits.stream().anyMatch(h -> h[0] == e.getId())) continue;
             eyeHits.add(new int[]{e.getId()});
@@ -398,18 +442,28 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             Vec3 to = barrageCentre.add(Math.cos(ang) * r, 0, Math.sin(ang) * r);
             teleportTo(to.x, barrageHome.y, to.z);
             faceToward(barrageCentre);
-            level.sendParticles(ParticleTypes.PORTAL, before.x, before.y + 3.0, before.z, 30, 0.8, 2.5, 0.8, 0.3);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, to.x, barrageHome.y + 3.0, to.z, 30, 0.8, 2.5, 0.8, 0.1);
+            level.sendParticles(ModParticles.GRAVITY_RUNE, before.x, before.y + 3.0, before.z, 14, 0.9, 2.2, 0.9, 0.04);
+            level.sendParticles(ModParticles.RIFT_SPARK, to.x, barrageHome.y + 3.0, to.z, 16, 0.9, 2.2, 0.9, 0.08);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, to.x, barrageHome.y + 3.0, to.z, 18, 0.8, 2.5, 0.8, 0.1);
             playSound(SoundEvents.ENDERMAN_TELEPORT, 1.5F, 0.7F + random.nextFloat() * 0.3F);
         }
     }
 
     private void tickBlast(ServerLevel level) {
         if (blastIn < 0 || blastCentre == null) return;
-        if (blastIn % 4 == 0) ring(level, blastCentre, Tuning.BARRAGE_BLAST_RADIUS * (1.0 - blastIn / (double) Tuning.BARRAGE_BLAST_DELAY), RIFT);
+        if (blastIn % 5 == 0) {
+            level.sendParticles(ModParticles.RIFT_SPARK, blastCentre.x, blastCentre.y + 1.0, blastCentre.z, 6, 1.0, 0.5, 1.0, 0.06);
+        }
         if (blastIn == 0) {
-            level.sendParticles(ParticleTypes.EXPLOSION, blastCentre.x, blastCentre.y + 0.5, blastCentre.z, 3, 1.0, 0.5, 1.0, 0.0);
-            level.sendParticles(RIFT, blastCentre.x, blastCentre.y + 0.5, blastCentre.z, 60, 1.5, 0.8, 1.5, 0.0);
+            for (int i = 0; i < 4; i++) {
+                double a = i * Math.PI * 0.5 + 0.4;
+                Vec3 p = blastCentre.add(Math.cos(a) * 2.1, 0.0, Math.sin(a) * 2.1);
+                BossVfxEntity.spawn(level, "rift_weaver_crack_pillar", "emerge", p, (float) Math.toDegrees(a), 1.0F, 26)
+                        .switchClipAt(18, "shatter");
+            }
+            level.sendParticles(ParticleTypes.EXPLOSION, blastCentre.x, blastCentre.y + 0.8, blastCentre.z, 3, 1.0, 0.5, 1.0, 0.0);
+            level.sendParticles(ModParticles.RIFT_SPARK, blastCentre.x, blastCentre.y + 1.0, blastCentre.z, 45, 1.6, 1.2, 1.6, 0.18);
+            level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, blastCentre.x, blastCentre.y + 1.2, blastCentre.z, 24, 1.4, 0.9, 1.4, 0.06);
             level.playSound(null, blastCentre.x, blastCentre.y, blastCentre.z, SoundEvents.GENERIC_EXPLODE.value(),
                     getSoundSource(), 1.5F, 1.2F);
             for (LivingEntity e : within(level, blastCentre.add(0, 0.5, 0), Tuning.BARRAGE_BLAST_RADIUS)) {
@@ -426,7 +480,9 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             double ang = random.nextDouble() * Math.PI * 2, r = min + random.nextDouble() * (max - min);
             double x = getX() + Math.cos(ang) * r, z = getZ() + Math.sin(ang) * r;
             if (tryStand(level, x, getY() + random.nextInt(5) - 2, z)) {
-                level.sendParticles(ParticleTypes.PORTAL, before.x, before.y + 3.0, before.z, 40, 0.8, 2.5, 0.8, 0.3);
+                level.sendParticles(ModParticles.RIFT_SPARK, before.x, before.y + 3.0, before.z, 22, 0.9, 2.5, 0.9, 0.1);
+                level.sendParticles(ModParticles.GRAVITY_RUNE, getX(), getY() + 3.0, getZ(), 16, 0.9, 2.2, 0.9, 0.05);
+                level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, getX(), getY() + 2.5, getZ(), 10, 0.7, 1.5, 0.7, 0.03);
                 playSound(SoundEvents.ENDERMAN_TELEPORT, 2.0F, 0.6F);
                 return;
             }
@@ -447,8 +503,12 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
 
     private void gravityCastTick(ServerLevel level, int tick) {
         if (tick < 10) {
-            ring(level, position(), 2.0 + tick * 0.8, RIFT);
-            if (tick == 0) playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 2.0F, 0.5F);
+            if (tick == 0) {
+                playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 2.0F, 0.5F);
+                BossVfxEntity.spawn(level, "rift_weaver_gravity_sigil", "spin", position().add(0, 0.05, 0),
+                        0.0F, 3.4F, Tuning.GRAVITY_TICKS + 12);
+            }
+            if (tick % 3 == 0) ring(level, position(), 2.0 + tick * 0.8, ModParticles.GRAVITY_RUNE);
             return;
         }
         if (tick != 10) return;
@@ -461,7 +521,9 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
         picked.sort((a, b) -> Double.compare(a.distanceToSqr(this), b.distanceToSqr(this)));
         for (LivingEntity e : picked.subList(0, Math.min(Tuning.GRAVITY_MAX_TARGETS, picked.size()))) {
             warps.add(new Warp(e, e.getY(), new int[]{0}));
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, e.getX(), e.getY() + 0.5, e.getZ(), 30, 0.4, 0.6, 0.4, 0.05);
+            BossVfxEntity.spawn(level, "rift_weaver_warp_shackle", "bind", e.position(), 0.0F, 1.15F, Tuning.GRAVITY_TICKS)
+                    .track(() -> e.isAlive() ? e.position() : null);
+            level.sendParticles(ModParticles.GRAVITY_RUNE, e.getX(), e.getY() + 0.5, e.getZ(), 18, 0.5, 0.6, 0.5, 0.05);
         }
         playSound(SoundEvents.SHULKER_BULLET_HIT, 2.0F, 0.5F);
     }
@@ -482,7 +544,10 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
             e.setDeltaMovement(e.getDeltaMovement().x * 0.6, vy, e.getDeltaMovement().z * 0.6);
             e.fallDistance = 0;
             e.needsSync = true;
-            if (t % 3 == 0) level.sendParticles(RIFT_SMALL, e.getX(), e.getY() + 0.2, e.getZ(), 4, 0.3, 0.1, 0.3, 0.0);
+            if (t % 4 == 0) {
+                level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, e.getX(), e.getY() + 0.2, e.getZ(), 2, 0.35, 0.15, 0.35, 0.03);
+                level.sendParticles(ModParticles.GRAVITY_RUNE, e.getX(), e.getY() + 0.5, e.getZ(), 2, 0.4, 0.2, 0.4, 0.02);
+            }
             if (t % 20 == 0) e.hurtServer(level, damageSources().mobAttack(this), Tuning.GRAVITY_DAMAGE_PER_SECOND);
         }
     }
@@ -515,7 +580,8 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
                 || isInWater();
         if (water) {
             amount *= Tuning.WATER_MULTIPLIER;
-            level.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 4.0, getZ(), 20, 0.8, 1.5, 0.8, 0.1);
+            level.sendParticles(ModParticles.RIFT_STEAM, getX(), getY() + 4.0, getZ(), 18, 0.8, 1.5, 0.8, 0.08);
+            level.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 4.0, getZ(), 16, 0.8, 1.5, 0.8, 0.1);
         }
         boolean hurt = super.hurtServer(level, source, amount);
         if (hurt && skill == 0 && source.getDirectEntity() instanceof Projectile && random.nextInt(3) == 0) {
@@ -533,6 +599,12 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
     /** The arm pieces fall with the body: their hitboxes go at once and the body model draws them. */
     @Override
     public void die(DamageSource source) {
+        if (level() instanceof ServerLevel level) {
+            BossVfxEntity.spawn(level, "rift_weaver_crack_pillar", "emerge", position(), getYRot(), 1.4F, 40)
+                    .switchClipAt(28, "shatter");
+            level.sendParticles(ModParticles.RIFT_SPARK, getX(), getY() + 3.5, getZ(), 50, 1.4, 2.5, 1.4, 0.15);
+            level.sendParticles(ModParticles.CRYING_OBSIDIAN_DROP, getX(), getY() + 3.5, getZ(), 30, 1.2, 2.0, 1.2, 0.08);
+        }
         super.die(source);
         entityData.set(DETACHED, 0);
         for (RiftWeaverArm arm : arms) if (arm != null && !arm.isRemoved()) arm.discard();

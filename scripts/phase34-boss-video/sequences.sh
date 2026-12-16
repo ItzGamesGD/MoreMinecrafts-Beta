@@ -19,7 +19,7 @@ cam() { # cam x y z target_x target_y target_z
 clear_scene() {
   rcon 'kill @e[type=moreminecrafts:crying_obsidian_rift_weaver]' 'kill @e[type=moreminecrafts:soul_lantern_ferryman]' \
     'kill @e[type=moreminecrafts:hydrothermal_prismarine_sea_dragon]' 'kill @e[type=moreminecrafts:rift_weaver_arm]' \
-    'kill @e[type=moreminecrafts:ferryman_skull]' 'kill @e[type=minecraft:iron_golem]' 'kill @e[type=minecraft:skeleton]' \
+    'kill @e[type=moreminecrafts:ferryman_skull]' 'kill @e[type=moreminecrafts:boss_vfx]' 'kill @e[type=minecraft:iron_golem]' 'kill @e[type=minecraft:skeleton]' \
     'kill @e[type=minecraft:pig]' 'kill @e[type=minecraft:enderman]' 'kill @e[type=minecraft:item]' \
     'kill @e[type=minecraft:experience_orb]'
   sleep 1.5

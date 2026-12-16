@@ -57,6 +57,9 @@ public final class BoneMobs {
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon> HYDROTHERMAL_PRISMARINE_SEA_DRAGON = register("hydrothermal_prismarine_sea_dragon",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon>of(dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon::new, MobCategory.MONSTER)
                     .sized(2.0F, 3.8F).eyeHeight(3.0F).clientTrackingRange(16).notInPeaceful());
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.BossVfxEntity> BOSS_VFX = register("boss_vfx",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.BossVfxEntity>of(dev.itzgamesgd.moreminecrafts.boss.BossVfxEntity::new, MobCategory.MISC)
+                    .sized(0.2F, 0.2F).clientTrackingRange(16).updateInterval(1).noSave().noSummon().noLootTable());
 
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident> POSEIDON_TRIDENT = register("poseidon_trident",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident>of(dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident::new, MobCategory.MISC)

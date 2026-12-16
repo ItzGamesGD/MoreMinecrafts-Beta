@@ -57,6 +57,7 @@ public final class Phase34BossRenderers {
         EntityRendererRegistry.register(BoneMobs.FERRYMAN_SKULL, SkullRenderer::new);
         EntityRendererRegistry.register(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, ctx -> new Procedural<>(ctx,
                 "hydrothermal_prismarine_sea_dragon", 1.0F, 1.2F, List.of(), new DragonBody()));
+        EntityRendererRegistry.register(BoneMobs.BOSS_VFX, BossVfxRenderer::new);
     }
 
     // ------------------------------------------------------------------ procedural animators
@@ -407,21 +408,39 @@ public final class Phase34BossRenderers {
         }
     }
 
-    // ------------------------------------------------------------------ Ferryman skull (placeholder shape)
+    // ------------------------------------------------------------------ Ferryman 3D soul skull
 
     public static final class SkullState extends EntityRenderState {
         boolean hurt;
+        float yaw;
+    }
+
+    static final class SkullModel extends EntityModel<SkullState> {
+        private final net.minecraft.client.animation.KeyframeAnimation fly;
+
+        SkullModel(BoneModelLoader.Loaded loaded, BoneAnimations anims) {
+            super(loaded.root());
+            this.fly = anims.has("fly") ? anims.bake("fly", loaded.root()) : null;
+        }
+
+        @Override
+        public void setupAnim(SkullState state) {
+            super.setupAnim(state);
+            if (fly != null) fly.apply((long) (state.ageInTicks * 50.0F), 1.0F);
+        }
     }
 
     static final class SkullRenderer extends EntityRenderer<FerrymanSkull, SkullState> {
-        private static final Identifier TEXTURE = ModIds.id("textures/entity/soul_lantern_ferryman.png");
-        private final EntityModel<SkullState> model;
+        private static final Identifier MODEL_LOC = ModIds.id("entity_models/vfx/ferryman_soul_skull.json");
+        private static final Identifier TEXTURE = ModIds.id("textures/vfx/ferryman_soul_skull.png");
+        private static final Identifier EMISSIVE = ModIds.id("textures/vfx/ferryman_soul_skull_e.png");
+        private final SkullModel model;
 
         SkullRenderer(EntityRendererProvider.Context ctx) {
             super(ctx);
-            ModelPart.Cube cube = new ModelPart.Cube(0, 0, -3.0F, -3.0F, -3.0F, 6.0F, 6.0F, 6.0F, 0.0F, 0.0F, 0.0F, false, 64, 64,
-                    EnumSet.allOf(Direction.class));
-            model = new EntityModel<>(new ModelPart(List.of(), Map.of("skull", new ModelPart(List.of(cube), Map.of())))) {};
+            this.model = new SkullModel(
+                    BoneModelLoader.load(ctx.getResourceManager(), MODEL_LOC),
+                    BoneAnimations.load(ctx.getResourceManager(), MODEL_LOC));
         }
 
         @Override
@@ -433,16 +452,18 @@ public final class Phase34BossRenderers {
         public void extractRenderState(FerrymanSkull skull, SkullState state, float partialTick) {
             super.extractRenderState(skull, state, partialTick);
             state.hurt = skull.hurtTime > 0;
+            state.yaw = skull.getYRot(partialTick);
         }
 
         @Override
         public void submit(SkullState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
             pose.pushPose();
-            pose.translate(0.0F, 0.25F, 0.0F);
-            pose.rotateDegrees(Axis.YP, state.ageInTicks * 12.0F);
-            pose.rotateDegrees(Axis.XP, state.ageInTicks * 7.0F);
+            pose.rotateDegrees(Axis.YP, 180.0F - state.yaw);
+            pose.scale(-1.1F, -1.1F, 1.1F);
+            pose.translate(0.0F, -1.501F, 0.0F);
             int overlay = OverlayTexture.pack(OverlayTexture.u(0.0F), OverlayTexture.v(state.hurt));
             collector.submitModel(model, state, pose, RenderTypes.entityCutout(TEXTURE), FULL_BRIGHT, overlay, 0);
+            collector.order(1).submitModel(model, state, pose, RenderTypes.eyes(EMISSIVE), FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
             super.submit(state, pose, collector, camera);
         }

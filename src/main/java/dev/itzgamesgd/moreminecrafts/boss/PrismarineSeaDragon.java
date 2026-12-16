@@ -1,7 +1,9 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.registry.ModParticles;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -48,6 +50,7 @@ public final class PrismarineSeaDragon extends BoneBoss {
     private Vec3 swimGoal;
     private Vec3 wanderGoal;
     private int wanderTicks;
+    private boolean emerged;
 
     public PrismarineSeaDragon(EntityType<? extends PrismarineSeaDragon> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE);
@@ -85,6 +88,10 @@ public final class PrismarineSeaDragon extends BoneBoss {
     public void swimTo(Vec3 goal) {
         swimGoal = goal;
         heading = bodyHeading(); // start from where the body faces now (e.g. after a /tp with a rotation)
+        if (level() instanceof ServerLevel level && submerged()) {
+            BossVfxEntity.spawn(level, "sea_dragon_sonar_ring", "pulse", position().add(0, 1.8, 0),
+                    getYRot(), 90.0F, 1.3F, 1.8F, 22, 1.0F);
+        }
     }
 
     private Vec3 bodyHeading() {
@@ -106,7 +113,31 @@ public final class PrismarineSeaDragon extends BoneBoss {
 
     @Override
     public void aiStep() {
-        if (!level().isClientSide()) setNoGravity(submerged() && !isDeadOrDying());
+        if (level() instanceof ServerLevel level) {
+            boolean sub = submerged();
+            setNoGravity(sub && !isDeadOrDying());
+            if (sub && !isDeadOrDying()) {
+                if (!emerged && tickCount >= 20) {
+                    emerged = true;
+                    Vec3 floor = new Vec3(getX(), Math.max(level.getMinY() + 1, getY() - 2.5), getZ());
+                    BossVfxEntity.spawn(level, "sea_dragon_whirlpool_disc", "swirl", floor, 0.0F, 1.25F, 120);
+                    for (int i = 0; i < 3; i++) {
+                        double a = i * Math.PI * 2.0 / 3.0;
+                        BossVfxEntity.spawn(level, "sea_dragon_hydrothermal_vent", "erupt",
+                                floor.add(Math.cos(a) * 4.5, 0.0, Math.sin(a) * 4.5), (float) Math.toDegrees(a), 1.0F, 120);
+                    }
+                    BossVfxEntity.spawn(level, "sea_dragon_sonar_ring", "pulse", position().add(0, 1.8, 0),
+                            getYRot(), 0.0F, 1.4F, 2.0F, 30, 1.0F);
+                }
+                double speedSq = getDeltaMovement().lengthSqr();
+                if (speedSq > 0.002 && tickCount % 2 == 0) {
+                    level.sendParticles(ModParticles.HYDRO_BUBBLE, getX(), getY() + 1.5, getZ(), 5, 1.2, 0.8, 1.2, 0.04);
+                    level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), getY() + 1.2, getZ(), 3, 1.0, 0.6, 1.0, 0.02);
+                } else if (tickCount % 8 == 0) {
+                    level.sendParticles(ModParticles.HYDRO_BUBBLE, getX(), getY() + 1.2, getZ(), 2, 1.5, 0.8, 1.5, 0.02);
+                }
+            }
+        }
         super.aiStep();
     }
 

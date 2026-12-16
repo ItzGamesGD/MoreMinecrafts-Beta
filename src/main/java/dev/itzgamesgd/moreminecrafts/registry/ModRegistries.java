@@ -34,6 +34,7 @@ public final class ModRegistries {
         EnchantmentRuntime.initialize();
         ModBlocks.initialize();
         ModBlockEntities.initialize();
+        ModParticles.initialize();
         ModMenuTypes.initialize();
         AbilityAttachments.initialize();
         ModDataComponents.initialize();

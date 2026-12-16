@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.registry.ModParticles;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Homing soul skull of the Soul-Lantern Ferryman (skill 1). Owner-approved: each skull has 7 health and can be shot
  * down. It waits on the magic circle behind the Ferryman until launched, then homes in on its target and bursts on
- * contact. Rendered as a placeholder cube (owner: test-only low-budget shapes are enough for now). Not saved.
+ * contact. Rendered as the 3D {@code ferryman_soul_skull} model with {@code fly} animation and emissive layer. Not saved.
  */
 public final class FerrymanSkull extends Mob {
     public static final double MAX_HEALTH = 7.0;          // AUTHORITY (owner 2026-12-09)
@@ -46,7 +47,8 @@ public final class FerrymanSkull extends Mob {
         s.hold = at;
         s.setPos(at.x, at.y, at.z);
         level.addFreshEntity(s);
-        level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 0.2, at.z, 6, 0.15, 0.15, 0.15, 0.02);
+        level.sendParticles(ModParticles.SOUL_EMBER, at.x, at.y + 0.2, at.z, 8, 0.2, 0.2, 0.2, 0.04);
+        level.sendParticles(ModParticles.SOUL_RING_GLYPH, at.x, at.y + 0.2, at.z, 2, 0.1, 0.1, 0.1, 0.01);
         return s;
     }
 
@@ -82,7 +84,9 @@ public final class FerrymanSkull extends Mob {
         setDeltaMovement(v);
         setPos(getX() + v.x, getY() + v.y, getZ() + v.z);
         setYRot((float) Math.toDegrees(Math.atan2(-v.x, v.z)));
-        if (flight % 2 == 0) level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.25, getZ(), 1, 0.05, 0.05, 0.05, 0.0);
+        if (flight % 2 == 0) {
+            level.sendParticles(ModParticles.SOUL_EMBER, getX(), getY() + 0.25, getZ(), 2, 0.08, 0.08, 0.08, 0.02);
+        }
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.25),
                 e -> e != this && e != owner && e.isAlive() && !(e instanceof FerrymanSkull))) {
             if (e instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())) continue;
@@ -94,7 +98,8 @@ public final class FerrymanSkull extends Mob {
     }
 
     private void burst(ServerLevel level) {
-        level.sendParticles(ParticleTypes.SOUL, getX(), getY() + 0.25, getZ(), 12, 0.2, 0.2, 0.2, 0.05);
+        level.sendParticles(ModParticles.SOUL_EMBER, getX(), getY() + 0.25, getZ(), 14, 0.25, 0.25, 0.25, 0.08);
+        level.sendParticles(ModParticles.SOUL_RING_GLYPH, getX(), getY() + 0.25, getZ(), 6, 0.2, 0.2, 0.2, 0.04);
         playSound(SoundEvents.SKELETON_HURT, 1.0F, 1.6F);
         discard();
     }
