@@ -72,6 +72,23 @@ public final class T3FlameAxeGameTests {
     }
 
     @GameTest
+    public void flameAxe_groundSplit_playerHitDoesNotResetTheIdleTimer(GameTestHelper ctx) {
+        T3TestSupport.floor(ctx);
+        ServerPlayer p = T3TestSupport.player(ctx, ModItems.FLAME_AXE, 2.5, 1.5, 0.0F);
+        ServerPlayer other = T3TestSupport.player(ctx, null, 6.5, 0.5, 0.0F);
+        Husk target = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 2.5, 3.0);
+        Husk bystander = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.5, 3.5);
+        float hp = bystander.getHealth();
+        T3TestSupport.lastMobHit(p, FlameAxeItem.Tuning.GROUND_SPLIT_IDLE_TICKS + 20);
+        T3TestSupport.fullSwing(p); // grounded hit on a player
+        p.attack(other);
+        T3TestSupport.jumpCrit(p);
+        p.attack(target);
+        ctx.assertTrue(T3TestSupport.lost(bystander, hp) > 0.0F, "a player is not a mob (design §2.3): the split still fires");
+        ctx.succeed();
+    }
+
+    @GameTest
     public void flameAxe_groundSplit_mobHitResetsTheIdleTimer(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.FLAME_AXE, 2.5, 1.5, 0.0F);

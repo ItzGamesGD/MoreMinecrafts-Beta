@@ -4,8 +4,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -33,7 +32,7 @@ public final class T3AttackContext {
     }
 
     /**
-     * Ends the swing. Only a hit that landed on a mob refreshes the idle timer: armor stands, other non-living targets and
+     * Ends the swing. Only a hit that landed on a mob refreshes the idle timer: players, armor stands, other non-mob targets and
      * swings that dealt no hit (blocked by invulnerability, cancelled) leave it as it was.
      */
     public static void end(Player player, Entity target) {
@@ -41,10 +40,9 @@ public final class T3AttackContext {
         if (landedOnMob(player, target)) LAST_MOB_HIT.put(player.getUUID(), player.level().getGameTime());
     }
 
-    /** True when {@code target} is a living, non-armor-stand entity that this player just hurt (this tick). */
+    /** True when {@code target} is a mob (not a player or an armor stand) that this player just hurt (this tick). */
     static boolean landedOnMob(Player player, Entity target) {
-        return target instanceof LivingEntity living
-                && !(living instanceof ArmorStand)
+        return target instanceof Mob living
                 && living.getLastHurtByMob() == player
                 && living.getLastHurtByMobTimestamp() == living.tickCount;
     }
