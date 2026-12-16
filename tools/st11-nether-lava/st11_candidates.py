@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""ST-11 Nether lava-sea structure: DESIGN CANDIDATES A-E (round 1) and F-J (round 2), mock-up templates for visual
+"""ST-11 Nether lava-sea structure: DESIGN CANDIDATES A-E (round 1), F-J (round 2) and owner-requested variants
+(st11_variants: C level, H and I palettes), mock-up templates for visual
 review only.
 
 Nothing here registers worldgen. The templates are installed into the GAMETEST source set only
@@ -35,6 +36,7 @@ import round1_rooms  # noqa: E402
 import cand_a_chainhold, cand_b_ossuary, cand_c_forgeworks, cand_d_basalt_hamlet, cand_e_beacon_harbor  # noqa: E402
 import cand_f_quartz_lift, cand_g_penal_galley, cand_h_barter_exchange, cand_i_scriptorium_abbey  # noqa: E402
 import cand_j_blaze_observatory  # noqa: E402
+import st11_variants  # noqa: E402
 
 ROOT = HERE.parents[1]
 ASSET_DIR = ROOT / 'src/gametest/resources/data/moreminecrafts-gametest/structure/st11_candidates'
@@ -45,7 +47,9 @@ MOCKUP_DIR = ROOT / 'docs/design/st11-nether-lava/mockups'
 PLAN_DIR = ROOT / 'docs/design/st11-nether-lava/plans'
 ROUND1 = [cand_a_chainhold, cand_b_ossuary, cand_c_forgeworks, cand_d_basalt_hamlet, cand_e_beacon_harbor]
 ROUND2 = [cand_f_quartz_lift, cand_g_penal_galley, cand_h_barter_exchange, cand_i_scriptorium_abbey, cand_j_blaze_observatory]
-MODULES = ROUND1 + ROUND2
+# owner-requested variants after round 2 (2026-12-16): C level (no sinking), H and I palettes. See st11_variants.
+VARIANTS = st11_variants.VARIANTS
+MODULES = ROUND1 + ROUND2 + VARIANTS
 # core-room density threshold (provisional, 임시값): CORE_FACTOR x the non-air share of this round-1 room
 CORE_BASELINE = ('c_forgeworks', 'foundry hall')
 CORE_FACTOR = 2.0
@@ -171,7 +175,7 @@ def plans_cmd(a):
         _, w = interior_checks(B, it)
         for p in render_plans(B, it, w, '', a.textures):
             print('wrote', Path(p).relative_to(ROOT))
-        if it['round'] == 2:                                 # the stage-3 plans: interior and core equipment only
+        if it['round'] == 2 and m not in VARIANTS:           # the stage-3 plans: interior and core equipment only
             B3 = m.build(stage=3)
             export(B3)
             it3 = interior(B3)
@@ -224,6 +228,13 @@ def main():
         entries.append(entry)
         print('%-22s size %-15s solid %7d  above-lava %7d  sha %s' % (B.cid, entry['size'], entry['solid_blocks'],
                                                                        entry['solid_blocks_above_lava'], entry['sha256'][:12]))
+    if a.report is None and MANIFEST.exists():
+        # no vanilla report this run: keep an earlier PASS/FAIL for templates whose bytes have not changed
+        prev = {c['id']: c for c in json.loads(MANIFEST.read_text())['candidates']}
+        for e in entries:
+            p = prev.get(e['id'])
+            if p and p.get('sha256') == e['sha256'] and 'block_validation' in p:
+                e['block_validation'] = p['block_validation']
     if not a.only:
         base = next(r['non_air_ratio'] for e in entries if e['id'] == CORE_BASELINE[0]
                     for r in e['interior_checks']['rooms'] if r['name'] == CORE_BASELINE[1])

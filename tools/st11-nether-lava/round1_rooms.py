@@ -27,7 +27,7 @@ def _room(B, name, ko, kind, rect, floor_y, test=None, approximate=False):
 
 def annotate(B):
     """Returns {'rooms': [...], 'floors': [(label, y), ...], 'rewards': {name: (x, y, z)}, 'entrance': (x, y, z)}."""
-    cid = B.cid
+    cid = getattr(B, 'base_cid', B.cid)
     vault = _find(B, 'vault')[0]
     rewards = {'reward_main': vault}
     if cid == 'a_chainhold':

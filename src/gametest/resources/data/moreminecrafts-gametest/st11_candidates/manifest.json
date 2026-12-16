@@ -4970,6 +4970,2400 @@
         "note": "Cut copy at its own site: the west half (x < 0) is not placed; seen head-on from that side"
       },
       "block_validation": "PASS"
+    },
+    {
+      "id": "c_forgeworks_level",
+      "title": "가라앉지 않은 대장간 도시 (The Forgeworks, level)",
+      "template": "moreminecrafts-gametest:st11_candidates/c_forgeworks_level",
+      "size": [
+        82,
+        65,
+        121
+      ],
+      "origin_in_template": [
+        44,
+        12,
+        46
+      ],
+      "authored_bounds": [
+        [
+          -44,
+          -12,
+          -46
+        ],
+        [
+          37,
+          52,
+          74
+        ]
+      ],
+      "height_above_lava": 52,
+      "footprint_xz": [
+        82,
+        121
+      ],
+      "solid_blocks": 33207,
+      "solid_blocks_above_lava": 26274,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "blackstone": 9852,
+        "polished_blackstone": 6455,
+        "polished_blackstone_bricks": 3669,
+        "nether_bricks": 3199,
+        "polished_basalt": 1743,
+        "basalt": 1571,
+        "nether_brick_stairs": 1129,
+        "crimson_planks": 916,
+        "red_nether_bricks": 912,
+        "magma_block": 677,
+        "cracked_nether_bricks": 674,
+        "nether_brick_fence": 609,
+        "chiseled_polished_blackstone": 422,
+        "iron_bars": 183
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -44,
+          -46
+        ],
+        "rows_z": [
+          [
+            -1,
+            4,
+            22,
+            44,
+            44,
+            52,
+            22,
+            40,
+            22,
+            6,
+            4
+          ],
+          [
+            -1,
+            5,
+            30,
+            44,
+            44,
+            52,
+            30,
+            40,
+            30,
+            4,
+            4
+          ],
+          [
+            -1,
+            6,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            3,
+            4
+          ],
+          [
+            -1,
+            4,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            35,
+            35,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            3,
+            6,
+            4,
+            6,
+            3,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            4,
+            5,
+            3,
+            6,
+            4,
+            6,
+            3,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            12,
+            12,
+            4,
+            4,
+            4,
+            4,
+            13,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            12,
+            12,
+            3,
+            19,
+            17,
+            19,
+            13,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            12,
+            12,
+            3,
+            18,
+            21,
+            19,
+            11,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            11,
+            24,
+            3,
+            18,
+            24,
+            20,
+            11,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            4,
+            24,
+            10,
+            19,
+            17,
+            19,
+            3,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            4,
+            4,
+            10,
+            10,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            5,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            5,
+            -1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            13,
+            -1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "cl-01-far-approach",
+          "kind": "far",
+          "eye": [
+            30,
+            12,
+            68
+          ],
+          "look": [
+            0,
+            20,
+            -8
+          ],
+          "note": "Approach from the south-east near the fog limit: smoke stacks, crane and the level south district"
+        },
+        {
+          "name": "cl-02-far-aerial",
+          "kind": "far",
+          "eye": [
+            -48,
+            44,
+            46
+          ],
+          "look": [
+            0,
+            10,
+            -6
+          ],
+          "note": "Elevated view of both halves standing level (~75 blocks)"
+        },
+        {
+          "name": "cl-03-mid-jetty",
+          "kind": "mid",
+          "eye": [
+            -41,
+            5,
+            46
+          ],
+          "look": [
+            -4,
+            10,
+            6
+          ],
+          "note": "Mid-distance from the west jetty"
+        },
+        {
+          "name": "cl-04-route-street",
+          "kind": "route",
+          "eye": [
+            0,
+            5,
+            0
+          ],
+          "look": [
+            0,
+            4,
+            24
+          ],
+          "note": "At the hinge, looking down the level street to the strongroom"
+        },
+        {
+          "name": "cl-05-interior-foundry",
+          "kind": "interior",
+          "eye": [
+            12,
+            4,
+            -21
+          ],
+          "look": [
+            -4,
+            8,
+            -34
+          ],
+          "note": "Foundry hall with the lava crucible"
+        },
+        {
+          "name": "cl-06-interior-strongroom",
+          "kind": "interior",
+          "eye": [
+            0,
+            5,
+            21
+          ],
+          "look": [
+            0,
+            4,
+            31
+          ],
+          "note": "Inside the strongroom, now standing on the deck"
+        }
+      ],
+      "markers": {
+        "reward_main": "strongroom vault (south end, on the deck)",
+        "reward_mid": [
+          0,
+          4,
+          -24
+        ],
+        "entrance": [
+          -41,
+          4,
+          74
+        ]
+      },
+      "sha256": "c2db1e9ca84f21b177d6bd51221c9418ca07bac498aef72d4400e557b0953365",
+      "interior_checks": {
+        "round": 1,
+        "walk": {
+          "start_cell": [
+            -41,
+            4,
+            74
+          ],
+          "visited_cells": 255,
+          "reward_main": {
+            "target": [
+              0,
+              4,
+              33
+            ],
+            "reachable": false,
+            "steps": null
+          },
+          "reward_mid": {
+            "target": [
+              0,
+              4,
+              -24
+            ],
+            "reachable": false,
+            "steps": null
+          }
+        },
+        "rooms": [
+          {
+            "name": "foundry hall",
+            "label_ko": "주조장",
+            "kind": "core",
+            "floor_y": 3,
+            "floor_cells": 927,
+            "volume": 3708,
+            "non_air_ratio": 0.018,
+            "equipment_blocks": 58,
+            "equipment_tile_coverage": 0.248,
+            "top_equipment": {
+              "polished_blackstone_bricks": 24,
+              "blast_furnace": 14,
+              "anvil": 8,
+              "smithing_table": 8,
+              "lava_cauldron": 4
+            },
+            "approximate": false,
+            "meets_core_threshold": false
+          },
+          {
+            "name": "strongroom",
+            "label_ko": "금고실(기울어짐)",
+            "kind": "reward",
+            "floor_y": 3,
+            "floor_cells": 156,
+            "volume": 624,
+            "non_air_ratio": 0.005,
+            "equipment_blocks": 0,
+            "equipment_tile_coverage": 0.0,
+            "top_equipment": {},
+            "approximate": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "h_barter_exchange_p1",
+      "title": "피글린 물물교환 계량소 — 팔레트 1 흑암·금",
+      "template": "moreminecrafts-gametest:st11_candidates/h_barter_exchange_p1",
+      "size": [
+        59,
+        50,
+        58
+      ],
+      "origin_in_template": [
+        29,
+        12,
+        27
+      ],
+      "authored_bounds": [
+        [
+          -29,
+          -12,
+          -27
+        ],
+        [
+          29,
+          37,
+          30
+        ]
+      ],
+      "height_above_lava": 37,
+      "footprint_xz": [
+        59,
+        58
+      ],
+      "solid_blocks": 39831,
+      "solid_blocks_above_lava": 12375,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "blackstone": 18774,
+        "basalt": 8563,
+        "polished_blackstone_bricks": 2866,
+        "crimson_planks": 2698,
+        "magma_block": 2231,
+        "red_nether_bricks": 1647,
+        "red_nether_brick_stairs": 543,
+        "stripped_crimson_stem": 524,
+        "cracked_polished_blackstone_bricks": 429,
+        "iron_bars": 245,
+        "red_nether_brick_slab": 199,
+        "gold_block": 196,
+        "red_nether_brick_wall": 136,
+        "iron_chain": 126
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -29,
+          -27
+        ],
+        "rows_z": [
+          [
+            2,
+            20,
+            27,
+            37,
+            30,
+            22,
+            2,
+            2
+          ],
+          [
+            2,
+            20,
+            26,
+            35,
+            30,
+            22,
+            2,
+            2
+          ],
+          [
+            14,
+            15,
+            14,
+            14,
+            14,
+            15,
+            14,
+            10
+          ],
+          [
+            14,
+            15,
+            14,
+            14,
+            14,
+            15,
+            14,
+            10
+          ],
+          [
+            14,
+            15,
+            15,
+            15,
+            15,
+            15,
+            14,
+            10
+          ],
+          [
+            2,
+            2,
+            -1,
+            11,
+            11,
+            2,
+            2,
+            -1
+          ],
+          [
+            17,
+            19,
+            16,
+            -1,
+            -1,
+            18,
+            19,
+            -1
+          ],
+          [
+            2,
+            2,
+            -1,
+            -1,
+            -1,
+            2,
+            2,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "h1-01-far-approach",
+          "kind": "far",
+          "eye": [
+            30,
+            8,
+            78
+          ],
+          "look": [
+            0,
+            14,
+            -8
+          ],
+          "note": "South-east approach near the fog limit: quay, arcade, terraces and the gold dome"
+        },
+        {
+          "name": "h1-02-far-west",
+          "kind": "far",
+          "eye": [
+            -80,
+            30,
+            -18
+          ],
+          "look": [
+            0,
+            14,
+            -10
+          ],
+          "note": "From the west: stepped terraces, the cargo crane and the dome"
+        },
+        {
+          "name": "h1-03-mid-quay",
+          "kind": "mid",
+          "eye": [
+            -12,
+            3,
+            36
+          ],
+          "look": [
+            0,
+            10,
+            -6
+          ],
+          "note": "Mid distance from the landing stage: arcade, piers and cranes"
+        },
+        {
+          "name": "h1-04-route-arcade",
+          "kind": "route",
+          "eye": [
+            14,
+            3,
+            14
+          ],
+          "look": [
+            -6,
+            6,
+            2
+          ],
+          "note": "On the quay at the arcade: the counters seen through the arches"
+        },
+        {
+          "name": "h1-05-interior-entrance",
+          "kind": "interior",
+          "eye": [
+            12,
+            3,
+            5
+          ],
+          "look": [
+            -8,
+            5,
+            -6
+          ],
+          "note": "Customer strip just inside the arcade: counters, grilles, scales behind"
+        },
+        {
+          "name": "h1-06-interior-core",
+          "kind": "interior",
+          "eye": [
+            -10,
+            3,
+            0
+          ],
+          "look": [
+            8,
+            6,
+            -8
+          ],
+          "note": "Barter hall from the clerks' side: scales, hopper runs, chutes"
+        },
+        {
+          "name": "h1-07-interior-core-upper",
+          "kind": "interior",
+          "eye": [
+            8,
+            9,
+            -11
+          ],
+          "look": [
+            -4,
+            3,
+            0
+          ],
+          "note": "From the clerks' gallery down onto the weighing line"
+        },
+        {
+          "name": "h1-08-interior-storehouse",
+          "kind": "interior",
+          "eye": [
+            10,
+            3,
+            -15
+          ],
+          "look": [
+            -10,
+            3,
+            -24
+          ],
+          "note": "Storehouse: chute bins and crate stacks (mid reward)"
+        },
+        {
+          "name": "h1-09-interior-reward",
+          "kind": "interior",
+          "eye": [
+            0,
+            15,
+            -17
+          ],
+          "look": [
+            0,
+            16,
+            -23
+          ],
+          "note": "Treasury under the gold dome: the vault"
+        }
+      ],
+      "markers": {
+        "entrance": [
+          0,
+          3,
+          17
+        ],
+        "reward_mid": [
+          -12,
+          3,
+          -18
+        ],
+        "reward_main": [
+          0,
+          15,
+          -23
+        ]
+      },
+      "sha256": "e42a68b048140110244d9d920c593d2e47910c6a0ff6dfc63f7eed64836984ff",
+      "interior_checks": {
+        "round": 2,
+        "walk": {
+          "start_cell": [
+            0,
+            3,
+            17
+          ],
+          "visited_cells": 2035,
+          "reward_main": {
+            "target": [
+              0,
+              15,
+              -23
+            ],
+            "reachable": true,
+            "steps": 105
+          },
+          "reward_mid": {
+            "target": [
+              -12,
+              3,
+              -18
+            ],
+            "reachable": true,
+            "steps": 45
+          }
+        },
+        "rooms": [
+          {
+            "name": "barter hall",
+            "label_ko": "계량 홀",
+            "kind": "core",
+            "floor_y": 2,
+            "floor_cells": 573,
+            "volume": 2292,
+            "non_air_ratio": 0.098,
+            "equipment_blocks": 168,
+            "equipment_tile_coverage": 0.571,
+            "top_equipment": {
+              "hopper": 44,
+              "stripped_crimson_stem": 29,
+              "iron_bars": 19,
+              "iron_block": 18,
+              "iron_chain": 12,
+              "red_nether_bricks": 12
+            },
+            "approximate": false,
+            "meets_core_threshold": true
+          },
+          {
+            "name": "clerks gallery",
+            "label_ko": "서기 회랑",
+            "kind": "route",
+            "floor_y": 8,
+            "floor_cells": 135,
+            "volume": 540,
+            "non_air_ratio": 0.0,
+            "equipment_blocks": 0,
+            "equipment_tile_coverage": 0.0,
+            "top_equipment": {},
+            "approximate": false
+          },
+          {
+            "name": "storehouse",
+            "label_ko": "창고",
+            "kind": "reward",
+            "floor_y": 2,
+            "floor_cells": 372,
+            "volume": 1488,
+            "non_air_ratio": 0.087,
+            "equipment_blocks": 56,
+            "equipment_tile_coverage": 0.364,
+            "top_equipment": {
+              "crimson_shelf": 48,
+              "cauldron": 3,
+              "crimson_trapdoor": 2,
+              "iron_chain": 2,
+              "iron_block": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "clerks' office",
+            "label_ko": "서기실",
+            "kind": "room",
+            "floor_y": 8,
+            "floor_cells": 368,
+            "volume": 1472,
+            "non_air_ratio": 0.046,
+            "equipment_blocks": 56,
+            "equipment_tile_coverage": 0.295,
+            "top_equipment": {
+              "chiseled_bookshelf": 40,
+              "red_nether_bricks": 12,
+              "lectern": 4
+            },
+            "approximate": false
+          },
+          {
+            "name": "counting house",
+            "label_ko": "계수실",
+            "kind": "room",
+            "floor_y": 14,
+            "floor_cells": 237,
+            "volume": 948,
+            "non_air_ratio": 0.017,
+            "equipment_blocks": 4,
+            "equipment_tile_coverage": 0.121,
+            "top_equipment": {
+              "lightning_rod": 2,
+              "raw_gold_block": 1,
+              "heavy_weighted_pressure_plate": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "treasury",
+            "label_ko": "금고(돔 아래)",
+            "kind": "reward",
+            "floor_y": 14,
+            "floor_cells": 37,
+            "volume": 148,
+            "non_air_ratio": 0.02,
+            "equipment_blocks": 2,
+            "equipment_tile_coverage": 0.25,
+            "top_equipment": {
+              "raw_gold_block": 2
+            },
+            "approximate": false
+          },
+          {
+            "name": "customs",
+            "label_ko": "세관 검사실",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 140,
+            "volume": 560,
+            "non_air_ratio": 0.02,
+            "equipment_blocks": 7,
+            "equipment_tile_coverage": 0.2,
+            "top_equipment": {
+              "iron_chain": 3,
+              "decorated_pot": 2,
+              "iron_block": 1,
+              "lectern": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "cargo shed",
+            "label_ko": "하역장",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 140,
+            "volume": 560,
+            "non_air_ratio": 0.023,
+            "equipment_blocks": 3,
+            "equipment_tile_coverage": 0.05,
+            "top_equipment": {
+              "iron_chain": 3
+            },
+            "approximate": false
+          },
+          {
+            "name": "quay and landing",
+            "label_ko": "부두·선착장",
+            "kind": "route",
+            "floor_y": 2,
+            "floor_cells": 97,
+            "volume": 388,
+            "non_air_ratio": 0.031,
+            "equipment_blocks": 10,
+            "equipment_tile_coverage": 0.333,
+            "top_equipment": {
+              "red_nether_brick_wall": 8,
+              "gilded_blackstone": 2
+            },
+            "approximate": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "h_barter_exchange_p2",
+      "title": "피글린 물물교환 계량소 — 팔레트 2 적벽돌·흑암",
+      "template": "moreminecrafts-gametest:st11_candidates/h_barter_exchange_p2",
+      "size": [
+        59,
+        50,
+        58
+      ],
+      "origin_in_template": [
+        29,
+        12,
+        27
+      ],
+      "authored_bounds": [
+        [
+          -29,
+          -12,
+          -27
+        ],
+        [
+          29,
+          37,
+          30
+        ]
+      ],
+      "height_above_lava": 37,
+      "footprint_xz": [
+        59,
+        58
+      ],
+      "solid_blocks": 39831,
+      "solid_blocks_above_lava": 12375,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "blackstone": 18774,
+        "basalt": 8563,
+        "red_nether_bricks": 2866,
+        "crimson_planks": 2698,
+        "magma_block": 2231,
+        "polished_blackstone_bricks": 1647,
+        "polished_blackstone_brick_stairs": 543,
+        "stripped_crimson_stem": 524,
+        "nether_bricks": 429,
+        "iron_bars": 245,
+        "polished_blackstone_brick_slab": 199,
+        "gold_block": 196,
+        "polished_blackstone_brick_wall": 136,
+        "iron_chain": 126
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -29,
+          -27
+        ],
+        "rows_z": [
+          [
+            2,
+            20,
+            27,
+            37,
+            30,
+            22,
+            2,
+            2
+          ],
+          [
+            2,
+            20,
+            26,
+            35,
+            30,
+            22,
+            2,
+            2
+          ],
+          [
+            14,
+            15,
+            14,
+            14,
+            14,
+            15,
+            14,
+            10
+          ],
+          [
+            14,
+            15,
+            14,
+            14,
+            14,
+            15,
+            14,
+            10
+          ],
+          [
+            14,
+            15,
+            15,
+            15,
+            15,
+            15,
+            14,
+            10
+          ],
+          [
+            2,
+            2,
+            -1,
+            11,
+            11,
+            2,
+            2,
+            -1
+          ],
+          [
+            17,
+            19,
+            16,
+            -1,
+            -1,
+            18,
+            19,
+            -1
+          ],
+          [
+            2,
+            2,
+            -1,
+            -1,
+            -1,
+            2,
+            2,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "h2-01-far-approach",
+          "kind": "far",
+          "eye": [
+            30,
+            8,
+            78
+          ],
+          "look": [
+            0,
+            14,
+            -8
+          ],
+          "note": "South-east approach near the fog limit: quay, arcade, terraces and the gold dome"
+        },
+        {
+          "name": "h2-02-far-west",
+          "kind": "far",
+          "eye": [
+            -80,
+            30,
+            -18
+          ],
+          "look": [
+            0,
+            14,
+            -10
+          ],
+          "note": "From the west: stepped terraces, the cargo crane and the dome"
+        },
+        {
+          "name": "h2-03-mid-quay",
+          "kind": "mid",
+          "eye": [
+            -12,
+            3,
+            36
+          ],
+          "look": [
+            0,
+            10,
+            -6
+          ],
+          "note": "Mid distance from the landing stage: arcade, piers and cranes"
+        },
+        {
+          "name": "h2-04-route-arcade",
+          "kind": "route",
+          "eye": [
+            14,
+            3,
+            14
+          ],
+          "look": [
+            -6,
+            6,
+            2
+          ],
+          "note": "On the quay at the arcade: the counters seen through the arches"
+        },
+        {
+          "name": "h2-05-interior-entrance",
+          "kind": "interior",
+          "eye": [
+            12,
+            3,
+            5
+          ],
+          "look": [
+            -8,
+            5,
+            -6
+          ],
+          "note": "Customer strip just inside the arcade: counters, grilles, scales behind"
+        },
+        {
+          "name": "h2-06-interior-core",
+          "kind": "interior",
+          "eye": [
+            -10,
+            3,
+            0
+          ],
+          "look": [
+            8,
+            6,
+            -8
+          ],
+          "note": "Barter hall from the clerks' side: scales, hopper runs, chutes"
+        },
+        {
+          "name": "h2-07-interior-core-upper",
+          "kind": "interior",
+          "eye": [
+            8,
+            9,
+            -11
+          ],
+          "look": [
+            -4,
+            3,
+            0
+          ],
+          "note": "From the clerks' gallery down onto the weighing line"
+        },
+        {
+          "name": "h2-08-interior-storehouse",
+          "kind": "interior",
+          "eye": [
+            10,
+            3,
+            -15
+          ],
+          "look": [
+            -10,
+            3,
+            -24
+          ],
+          "note": "Storehouse: chute bins and crate stacks (mid reward)"
+        },
+        {
+          "name": "h2-09-interior-reward",
+          "kind": "interior",
+          "eye": [
+            0,
+            15,
+            -17
+          ],
+          "look": [
+            0,
+            16,
+            -23
+          ],
+          "note": "Treasury under the gold dome: the vault"
+        }
+      ],
+      "markers": {
+        "entrance": [
+          0,
+          3,
+          17
+        ],
+        "reward_mid": [
+          -12,
+          3,
+          -18
+        ],
+        "reward_main": [
+          0,
+          15,
+          -23
+        ]
+      },
+      "sha256": "c98156d9127e6bd97b8f623d251b9ac43ee9d80f39ca54e68eea599adc616f1a",
+      "interior_checks": {
+        "round": 2,
+        "walk": {
+          "start_cell": [
+            0,
+            3,
+            17
+          ],
+          "visited_cells": 2035,
+          "reward_main": {
+            "target": [
+              0,
+              15,
+              -23
+            ],
+            "reachable": true,
+            "steps": 105
+          },
+          "reward_mid": {
+            "target": [
+              -12,
+              3,
+              -18
+            ],
+            "reachable": true,
+            "steps": 45
+          }
+        },
+        "rooms": [
+          {
+            "name": "barter hall",
+            "label_ko": "계량 홀",
+            "kind": "core",
+            "floor_y": 2,
+            "floor_cells": 573,
+            "volume": 2292,
+            "non_air_ratio": 0.098,
+            "equipment_blocks": 168,
+            "equipment_tile_coverage": 0.571,
+            "top_equipment": {
+              "hopper": 44,
+              "stripped_crimson_stem": 29,
+              "iron_bars": 19,
+              "iron_block": 18,
+              "iron_chain": 12,
+              "polished_blackstone_bricks": 12
+            },
+            "approximate": false,
+            "meets_core_threshold": true
+          },
+          {
+            "name": "clerks gallery",
+            "label_ko": "서기 회랑",
+            "kind": "route",
+            "floor_y": 8,
+            "floor_cells": 135,
+            "volume": 540,
+            "non_air_ratio": 0.0,
+            "equipment_blocks": 0,
+            "equipment_tile_coverage": 0.0,
+            "top_equipment": {},
+            "approximate": false
+          },
+          {
+            "name": "storehouse",
+            "label_ko": "창고",
+            "kind": "reward",
+            "floor_y": 2,
+            "floor_cells": 372,
+            "volume": 1488,
+            "non_air_ratio": 0.087,
+            "equipment_blocks": 56,
+            "equipment_tile_coverage": 0.364,
+            "top_equipment": {
+              "crimson_shelf": 48,
+              "cauldron": 3,
+              "crimson_trapdoor": 2,
+              "iron_chain": 2,
+              "iron_block": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "clerks' office",
+            "label_ko": "서기실",
+            "kind": "room",
+            "floor_y": 8,
+            "floor_cells": 368,
+            "volume": 1472,
+            "non_air_ratio": 0.046,
+            "equipment_blocks": 56,
+            "equipment_tile_coverage": 0.295,
+            "top_equipment": {
+              "chiseled_bookshelf": 40,
+              "polished_blackstone_bricks": 12,
+              "lectern": 4
+            },
+            "approximate": false
+          },
+          {
+            "name": "counting house",
+            "label_ko": "계수실",
+            "kind": "room",
+            "floor_y": 14,
+            "floor_cells": 237,
+            "volume": 948,
+            "non_air_ratio": 0.017,
+            "equipment_blocks": 4,
+            "equipment_tile_coverage": 0.121,
+            "top_equipment": {
+              "lightning_rod": 2,
+              "raw_gold_block": 1,
+              "heavy_weighted_pressure_plate": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "treasury",
+            "label_ko": "금고(돔 아래)",
+            "kind": "reward",
+            "floor_y": 14,
+            "floor_cells": 37,
+            "volume": 148,
+            "non_air_ratio": 0.02,
+            "equipment_blocks": 2,
+            "equipment_tile_coverage": 0.25,
+            "top_equipment": {
+              "raw_gold_block": 2
+            },
+            "approximate": false
+          },
+          {
+            "name": "customs",
+            "label_ko": "세관 검사실",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 140,
+            "volume": 560,
+            "non_air_ratio": 0.02,
+            "equipment_blocks": 7,
+            "equipment_tile_coverage": 0.2,
+            "top_equipment": {
+              "iron_chain": 3,
+              "decorated_pot": 2,
+              "iron_block": 1,
+              "lectern": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "cargo shed",
+            "label_ko": "하역장",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 140,
+            "volume": 560,
+            "non_air_ratio": 0.023,
+            "equipment_blocks": 3,
+            "equipment_tile_coverage": 0.05,
+            "top_equipment": {
+              "iron_chain": 3
+            },
+            "approximate": false
+          },
+          {
+            "name": "quay and landing",
+            "label_ko": "부두·선착장",
+            "kind": "route",
+            "floor_y": 2,
+            "floor_cells": 97,
+            "volume": 388,
+            "non_air_ratio": 0.031,
+            "equipment_blocks": 10,
+            "equipment_tile_coverage": 0.333,
+            "top_equipment": {
+              "polished_blackstone_brick_wall": 8,
+              "chiseled_polished_blackstone": 2
+            },
+            "approximate": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "i_scriptorium_abbey_p1",
+      "title": "필사 수도원 — 팔레트 1 흑암·뒤틀린 목재",
+      "template": "moreminecrafts-gametest:st11_candidates/i_scriptorium_abbey_p1",
+      "size": [
+        51,
+        60,
+        57
+      ],
+      "origin_in_template": [
+        29,
+        12,
+        34
+      ],
+      "authored_bounds": [
+        [
+          -29,
+          -12,
+          -34
+        ],
+        [
+          21,
+          47,
+          22
+        ]
+      ],
+      "height_above_lava": 47,
+      "footprint_xz": [
+        51,
+        57
+      ],
+      "solid_blocks": 42527,
+      "solid_blocks_above_lava": 13822,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "blackstone": 19811,
+        "basalt": 8991,
+        "polished_blackstone_bricks": 3006,
+        "warped_planks": 2748,
+        "polished_blackstone": 2452,
+        "magma_block": 2404,
+        "warped_stairs": 1016,
+        "warped_slab": 410,
+        "iron_bars": 376,
+        "soul_soil": 292,
+        "warped_stem": 252,
+        "polished_blackstone_brick_wall": 222,
+        "bookshelf": 146,
+        "chiseled_bookshelf": 119
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -29,
+          -34
+        ],
+        "rows_z": [
+          [
+            22,
+            30,
+            31,
+            23,
+            8,
+            8,
+            8
+          ],
+          [
+            22,
+            30,
+            31,
+            23,
+            3,
+            8,
+            8
+          ],
+          [
+            22,
+            30,
+            31,
+            23,
+            3,
+            8,
+            8
+          ],
+          [
+            47,
+            30,
+            31,
+            23,
+            8,
+            8,
+            8
+          ],
+          [
+            35,
+            30,
+            31,
+            23,
+            18,
+            18,
+            18
+          ],
+          [
+            2,
+            2,
+            2,
+            15,
+            15,
+            15,
+            15
+          ],
+          [
+            -1,
+            -1,
+            7,
+            2,
+            15,
+            7,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            13,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "i1-01-far-approach",
+          "kind": "far",
+          "eye": [
+            36,
+            28,
+            74
+          ],
+          "look": [
+            -6,
+            16,
+            -14
+          ],
+          "note": "South-east approach near the fog limit: bell tower, hall roof, cloister"
+        },
+        {
+          "name": "i1-02-far-west",
+          "kind": "far",
+          "eye": [
+            -82,
+            20,
+            -6
+          ],
+          "look": [
+            -10,
+            16,
+            -16
+          ],
+          "note": "From the west: the buttressed stack hall and the tower spire"
+        },
+        {
+          "name": "i1-03-mid-landing",
+          "kind": "mid",
+          "eye": [
+            16,
+            4,
+            36
+          ],
+          "look": [
+            -4,
+            12,
+            -6
+          ],
+          "note": "Mid distance from the landing: relic crane, south range, tower"
+        },
+        {
+          "name": "i1-04-route-cloister",
+          "kind": "route",
+          "eye": [
+            18,
+            3,
+            -3
+          ],
+          "look": [
+            -2,
+            4,
+            -30
+          ],
+          "note": "In the cloister walk: arcade, soul-soil court and the lava well"
+        },
+        {
+          "name": "i1-05-interior-entrance",
+          "kind": "interior",
+          "eye": [
+            -7,
+            4,
+            -3
+          ],
+          "look": [
+            -18,
+            8,
+            -10
+          ],
+          "note": "Just inside the stack hall from the cloister: sorting tables, stacks, galleries"
+        },
+        {
+          "name": "i1-06-interior-core",
+          "kind": "interior",
+          "eye": [
+            -13,
+            3,
+            -3
+          ],
+          "look": [
+            -13,
+            10,
+            -28
+          ],
+          "note": "Stack hall down the central aisle to the register dais, the book lift on the way"
+        },
+        {
+          "name": "i1-07-interior-core-upper",
+          "kind": "interior",
+          "eye": [
+            -19,
+            16,
+            -4
+          ],
+          "look": [
+            -11,
+            4,
+            -20
+          ],
+          "note": "From the upper gallery down into the three tiers"
+        },
+        {
+          "name": "i1-08-interior-relic-store",
+          "kind": "interior",
+          "eye": [
+            12,
+            3,
+            3
+          ],
+          "look": [
+            16,
+            3,
+            1
+          ],
+          "note": "Relic store (mid reward)"
+        },
+        {
+          "name": "i1-09-interior-reward",
+          "kind": "interior",
+          "eye": [
+            -24,
+            21,
+            -2
+          ],
+          "look": [
+            -24,
+            21,
+            -6
+          ],
+          "note": "Reliquary at the top of the tower: the vault"
+        }
+      ],
+      "markers": {
+        "entrance": [
+          2,
+          3,
+          13
+        ],
+        "reward_mid": [
+          16,
+          3,
+          2
+        ],
+        "reward_main": [
+          -24,
+          21,
+          -6
+        ]
+      },
+      "sha256": "8fa3904f25a19409f6d625f6cf25063554c99521bf3a1b3a88c1876f420eef2d",
+      "interior_checks": {
+        "round": 2,
+        "walk": {
+          "start_cell": [
+            2,
+            3,
+            13
+          ],
+          "visited_cells": 1676,
+          "reward_main": {
+            "target": [
+              -24,
+              21,
+              -6
+            ],
+            "reachable": true,
+            "steps": 104
+          },
+          "reward_mid": {
+            "target": [
+              16,
+              3,
+              2
+            ],
+            "reachable": true,
+            "steps": 22
+          }
+        },
+        "rooms": [
+          {
+            "name": "stack hall",
+            "label_ko": "대서고",
+            "kind": "core",
+            "floor_y": 2,
+            "floor_cells": 512,
+            "volume": 2048,
+            "non_air_ratio": 0.107,
+            "equipment_blocks": 179,
+            "equipment_tile_coverage": 0.621,
+            "top_equipment": {
+              "bookshelf": 72,
+              "chiseled_bookshelf": 41,
+              "polished_blackstone": 14,
+              "polished_blackstone_bricks": 12,
+              "warped_fence": 8,
+              "lectern": 7
+            },
+            "approximate": false,
+            "meets_core_threshold": true
+          },
+          {
+            "name": "middle gallery",
+            "label_ko": "중층 회랑",
+            "kind": "route",
+            "floor_y": 8,
+            "floor_cells": 203,
+            "volume": 812,
+            "non_air_ratio": 0.108,
+            "equipment_blocks": 80,
+            "equipment_tile_coverage": 0.474,
+            "top_equipment": {
+              "bookshelf": 36,
+              "chiseled_bookshelf": 33,
+              "polished_blackstone_bricks": 6,
+              "iron_chain": 4,
+              "polished_blackstone_brick_wall": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "upper gallery",
+            "label_ko": "상층 회랑",
+            "kind": "route",
+            "floor_y": 14,
+            "floor_cells": 215,
+            "volume": 860,
+            "non_air_ratio": 0.09,
+            "equipment_blocks": 76,
+            "equipment_tile_coverage": 0.447,
+            "top_equipment": {
+              "bookshelf": 36,
+              "chiseled_bookshelf": 33,
+              "iron_chain": 6,
+              "polished_blackstone_brick_wall": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "cloister",
+            "label_ko": "회랑(클로이스터)",
+            "kind": "route",
+            "floor_y": 2,
+            "floor_cells": 288,
+            "volume": 1152,
+            "non_air_ratio": 0.0,
+            "equipment_blocks": 0,
+            "equipment_tile_coverage": 0.0,
+            "top_equipment": {},
+            "approximate": false
+          },
+          {
+            "name": "court",
+            "label_ko": "안뜰·용암 우물",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 320,
+            "volume": 1280,
+            "non_air_ratio": 0.018,
+            "equipment_blocks": 23,
+            "equipment_tile_coverage": 0.205,
+            "top_equipment": {
+              "polished_blackstone_brick_wall": 22,
+              "polished_blackstone": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "receiving room",
+            "label_ko": "접수실",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 66,
+            "volume": 264,
+            "non_air_ratio": 0.042,
+            "equipment_blocks": 6,
+            "equipment_tile_coverage": 0.375,
+            "top_equipment": {
+              "ladder": 4,
+              "decorated_pot": 1,
+              "lectern": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "relic store",
+            "label_ko": "유품 보관실",
+            "kind": "reward",
+            "floor_y": 2,
+            "floor_cells": 66,
+            "volume": 264,
+            "non_air_ratio": 0.08,
+            "equipment_blocks": 20,
+            "equipment_tile_coverage": 1.0,
+            "top_equipment": {
+              "chiseled_bookshelf": 10,
+              "decorated_pot": 10
+            },
+            "approximate": false
+          },
+          {
+            "name": "dormitory",
+            "label_ko": "숙사",
+            "kind": "room",
+            "floor_y": 8,
+            "floor_cells": 137,
+            "volume": 548,
+            "non_air_ratio": 0.026,
+            "equipment_blocks": 4,
+            "equipment_tile_coverage": 0.125,
+            "top_equipment": {
+              "black_bed": 4
+            },
+            "approximate": false
+          },
+          {
+            "name": "tower stair",
+            "label_ko": "탑 계단",
+            "kind": "route",
+            "floor_y": 14,
+            "floor_cells": 32,
+            "volume": 128,
+            "non_air_ratio": 0.227,
+            "equipment_blocks": 22,
+            "equipment_tile_coverage": 0.667,
+            "top_equipment": {
+              "polished_blackstone": 21,
+              "chiseled_polished_blackstone": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "reliquary",
+            "label_ko": "성유물실",
+            "kind": "reward",
+            "floor_y": 20,
+            "floor_cells": 27,
+            "volume": 108,
+            "non_air_ratio": 0.111,
+            "equipment_blocks": 5,
+            "equipment_tile_coverage": 0.333,
+            "top_equipment": {
+              "ladder": 3,
+              "lectern": 1,
+              "chiseled_bookshelf": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "landing",
+            "label_ko": "인양 부두",
+            "kind": "route",
+            "floor_y": 2,
+            "floor_cells": 149,
+            "volume": 596,
+            "non_air_ratio": 0.002,
+            "equipment_blocks": 1,
+            "equipment_tile_coverage": 0.048,
+            "top_equipment": {
+              "grindstone": 1
+            },
+            "approximate": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "i_scriptorium_abbey_p2",
+      "title": "필사 수도원 — 팔레트 2 적벽돌·진홍 목재",
+      "template": "moreminecrafts-gametest:st11_candidates/i_scriptorium_abbey_p2",
+      "size": [
+        51,
+        60,
+        57
+      ],
+      "origin_in_template": [
+        29,
+        12,
+        34
+      ],
+      "authored_bounds": [
+        [
+          -29,
+          -12,
+          -34
+        ],
+        [
+          21,
+          47,
+          22
+        ]
+      ],
+      "height_above_lava": 47,
+      "footprint_xz": [
+        51,
+        57
+      ],
+      "solid_blocks": 42527,
+      "solid_blocks_above_lava": 13822,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "blackstone": 19517,
+        "basalt": 8991,
+        "red_nether_bricks": 3006,
+        "crimson_planks": 2748,
+        "nether_bricks": 2452,
+        "magma_block": 2404,
+        "crimson_stairs": 1016,
+        "crimson_slab": 410,
+        "iron_bars": 376,
+        "cracked_nether_bricks": 294,
+        "soul_soil": 292,
+        "crimson_stem": 252,
+        "red_nether_brick_wall": 222,
+        "bookshelf": 146
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -29,
+          -34
+        ],
+        "rows_z": [
+          [
+            22,
+            30,
+            31,
+            23,
+            8,
+            8,
+            8
+          ],
+          [
+            22,
+            30,
+            31,
+            23,
+            3,
+            8,
+            8
+          ],
+          [
+            22,
+            30,
+            31,
+            23,
+            3,
+            8,
+            8
+          ],
+          [
+            47,
+            30,
+            31,
+            23,
+            8,
+            8,
+            8
+          ],
+          [
+            35,
+            30,
+            31,
+            23,
+            18,
+            18,
+            18
+          ],
+          [
+            2,
+            2,
+            2,
+            15,
+            15,
+            15,
+            15
+          ],
+          [
+            -1,
+            -1,
+            7,
+            2,
+            15,
+            7,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            13,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "i2-01-far-approach",
+          "kind": "far",
+          "eye": [
+            36,
+            28,
+            74
+          ],
+          "look": [
+            -6,
+            16,
+            -14
+          ],
+          "note": "South-east approach near the fog limit: bell tower, hall roof, cloister"
+        },
+        {
+          "name": "i2-02-far-west",
+          "kind": "far",
+          "eye": [
+            -82,
+            20,
+            -6
+          ],
+          "look": [
+            -10,
+            16,
+            -16
+          ],
+          "note": "From the west: the buttressed stack hall and the tower spire"
+        },
+        {
+          "name": "i2-03-mid-landing",
+          "kind": "mid",
+          "eye": [
+            16,
+            4,
+            36
+          ],
+          "look": [
+            -4,
+            12,
+            -6
+          ],
+          "note": "Mid distance from the landing: relic crane, south range, tower"
+        },
+        {
+          "name": "i2-04-route-cloister",
+          "kind": "route",
+          "eye": [
+            18,
+            3,
+            -3
+          ],
+          "look": [
+            -2,
+            4,
+            -30
+          ],
+          "note": "In the cloister walk: arcade, soul-soil court and the lava well"
+        },
+        {
+          "name": "i2-05-interior-entrance",
+          "kind": "interior",
+          "eye": [
+            -7,
+            4,
+            -3
+          ],
+          "look": [
+            -18,
+            8,
+            -10
+          ],
+          "note": "Just inside the stack hall from the cloister: sorting tables, stacks, galleries"
+        },
+        {
+          "name": "i2-06-interior-core",
+          "kind": "interior",
+          "eye": [
+            -13,
+            3,
+            -3
+          ],
+          "look": [
+            -13,
+            10,
+            -28
+          ],
+          "note": "Stack hall down the central aisle to the register dais, the book lift on the way"
+        },
+        {
+          "name": "i2-07-interior-core-upper",
+          "kind": "interior",
+          "eye": [
+            -19,
+            16,
+            -4
+          ],
+          "look": [
+            -11,
+            4,
+            -20
+          ],
+          "note": "From the upper gallery down into the three tiers"
+        },
+        {
+          "name": "i2-08-interior-relic-store",
+          "kind": "interior",
+          "eye": [
+            12,
+            3,
+            3
+          ],
+          "look": [
+            16,
+            3,
+            1
+          ],
+          "note": "Relic store (mid reward)"
+        },
+        {
+          "name": "i2-09-interior-reward",
+          "kind": "interior",
+          "eye": [
+            -24,
+            21,
+            -2
+          ],
+          "look": [
+            -24,
+            21,
+            -6
+          ],
+          "note": "Reliquary at the top of the tower: the vault"
+        }
+      ],
+      "markers": {
+        "entrance": [
+          2,
+          3,
+          13
+        ],
+        "reward_mid": [
+          16,
+          3,
+          2
+        ],
+        "reward_main": [
+          -24,
+          21,
+          -6
+        ]
+      },
+      "sha256": "3a4a6059dd514649085e370805fca04a1f95fb7903df20910b9806aca99625b6",
+      "interior_checks": {
+        "round": 2,
+        "walk": {
+          "start_cell": [
+            2,
+            3,
+            13
+          ],
+          "visited_cells": 1676,
+          "reward_main": {
+            "target": [
+              -24,
+              21,
+              -6
+            ],
+            "reachable": true,
+            "steps": 104
+          },
+          "reward_mid": {
+            "target": [
+              16,
+              3,
+              2
+            ],
+            "reachable": true,
+            "steps": 22
+          }
+        },
+        "rooms": [
+          {
+            "name": "stack hall",
+            "label_ko": "대서고",
+            "kind": "core",
+            "floor_y": 2,
+            "floor_cells": 512,
+            "volume": 2048,
+            "non_air_ratio": 0.107,
+            "equipment_blocks": 179,
+            "equipment_tile_coverage": 0.621,
+            "top_equipment": {
+              "bookshelf": 72,
+              "chiseled_bookshelf": 41,
+              "nether_bricks": 14,
+              "red_nether_bricks": 12,
+              "crimson_fence": 8,
+              "lectern": 7
+            },
+            "approximate": false,
+            "meets_core_threshold": true
+          },
+          {
+            "name": "middle gallery",
+            "label_ko": "중층 회랑",
+            "kind": "route",
+            "floor_y": 8,
+            "floor_cells": 203,
+            "volume": 812,
+            "non_air_ratio": 0.108,
+            "equipment_blocks": 80,
+            "equipment_tile_coverage": 0.474,
+            "top_equipment": {
+              "bookshelf": 36,
+              "chiseled_bookshelf": 33,
+              "red_nether_bricks": 6,
+              "iron_chain": 4,
+              "red_nether_brick_wall": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "upper gallery",
+            "label_ko": "상층 회랑",
+            "kind": "route",
+            "floor_y": 14,
+            "floor_cells": 215,
+            "volume": 860,
+            "non_air_ratio": 0.09,
+            "equipment_blocks": 76,
+            "equipment_tile_coverage": 0.447,
+            "top_equipment": {
+              "bookshelf": 36,
+              "chiseled_bookshelf": 33,
+              "iron_chain": 6,
+              "red_nether_brick_wall": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "cloister",
+            "label_ko": "회랑(클로이스터)",
+            "kind": "route",
+            "floor_y": 2,
+            "floor_cells": 288,
+            "volume": 1152,
+            "non_air_ratio": 0.0,
+            "equipment_blocks": 0,
+            "equipment_tile_coverage": 0.0,
+            "top_equipment": {},
+            "approximate": false
+          },
+          {
+            "name": "court",
+            "label_ko": "안뜰·용암 우물",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 320,
+            "volume": 1280,
+            "non_air_ratio": 0.018,
+            "equipment_blocks": 23,
+            "equipment_tile_coverage": 0.205,
+            "top_equipment": {
+              "red_nether_brick_wall": 22,
+              "nether_bricks": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "receiving room",
+            "label_ko": "접수실",
+            "kind": "room",
+            "floor_y": 2,
+            "floor_cells": 66,
+            "volume": 264,
+            "non_air_ratio": 0.042,
+            "equipment_blocks": 6,
+            "equipment_tile_coverage": 0.375,
+            "top_equipment": {
+              "ladder": 4,
+              "decorated_pot": 1,
+              "lectern": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "relic store",
+            "label_ko": "유품 보관실",
+            "kind": "reward",
+            "floor_y": 2,
+            "floor_cells": 66,
+            "volume": 264,
+            "non_air_ratio": 0.08,
+            "equipment_blocks": 20,
+            "equipment_tile_coverage": 1.0,
+            "top_equipment": {
+              "chiseled_bookshelf": 10,
+              "decorated_pot": 10
+            },
+            "approximate": false
+          },
+          {
+            "name": "dormitory",
+            "label_ko": "숙사",
+            "kind": "room",
+            "floor_y": 8,
+            "floor_cells": 137,
+            "volume": 548,
+            "non_air_ratio": 0.026,
+            "equipment_blocks": 4,
+            "equipment_tile_coverage": 0.125,
+            "top_equipment": {
+              "black_bed": 4
+            },
+            "approximate": false
+          },
+          {
+            "name": "tower stair",
+            "label_ko": "탑 계단",
+            "kind": "route",
+            "floor_y": 14,
+            "floor_cells": 32,
+            "volume": 128,
+            "non_air_ratio": 0.227,
+            "equipment_blocks": 22,
+            "equipment_tile_coverage": 0.667,
+            "top_equipment": {
+              "nether_bricks": 21,
+              "chiseled_nether_bricks": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "reliquary",
+            "label_ko": "성유물실",
+            "kind": "reward",
+            "floor_y": 20,
+            "floor_cells": 27,
+            "volume": 108,
+            "non_air_ratio": 0.111,
+            "equipment_blocks": 5,
+            "equipment_tile_coverage": 0.333,
+            "top_equipment": {
+              "ladder": 3,
+              "lectern": 1,
+              "chiseled_bookshelf": 1
+            },
+            "approximate": false
+          },
+          {
+            "name": "landing",
+            "label_ko": "인양 부두",
+            "kind": "route",
+            "floor_y": 2,
+            "floor_cells": 149,
+            "volume": 596,
+            "non_air_ratio": 0.002,
+            "equipment_blocks": 1,
+            "equipment_tile_coverage": 0.048,
+            "top_equipment": {
+              "grindstone": 1
+            },
+            "approximate": false
+          }
+        ]
+      }
     }
   ]
 }
