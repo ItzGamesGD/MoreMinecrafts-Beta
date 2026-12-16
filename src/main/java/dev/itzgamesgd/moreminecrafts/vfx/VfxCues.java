@@ -142,9 +142,6 @@ public final class VfxCues {
             double spread = cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH ? radius * 0.5 : 0.0;
             level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
         }
-        if (cue == Cue.DRAGON_PILLAR) {
-            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, from.x, from.y + len * 0.5, from.z, (int) (len * 3), radius * 0.5, len * 0.5, radius * 0.5, 0.0);
-        }
         if (cue == Cue.DRAGON_PILLAR || cue == Cue.DRAGON_BREATH) {
             level.sendParticles(ParticleTypes.BUBBLE, to.x, to.y, to.z, 6, radius * 0.5, radius * 0.5, radius * 0.5, 0.05);
         }
