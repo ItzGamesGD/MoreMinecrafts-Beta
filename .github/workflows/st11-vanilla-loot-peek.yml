@@ -1,5 +1,6 @@
-# Branch-only diagnostic: print how vanilla 26.x loot tables write enchanted books and potions
-# (the review sandbox cannot reach Mojang). Remove before merging.
+# Branch-only diagnostic: print vanilla 26.x facts the review sandbox cannot reach (Mojang hosts are blocked there).
+# Now: every block id and its allowed properties from the --reports blocks.json, one compact JSON line per block,
+# so the interior generators can be checked locally. Remove before merging to main.
 name: ST-11 Vanilla Loot Peek
 on:
   push:
@@ -18,11 +19,12 @@ jobs:
           distribution: temurin
           java-version: '25'
       - run: python3 -I tools/st11-nether-lava/fetch_vanilla.py "$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)" build/vanilla
-      - name: Print vanilla loot classes (26.x jars ship unobfuscated)
+      - name: Print the block report compactly
         run: |
-          mkdir -p build/peek && cd build/peek
-          unzip -q -o ../vanilla/client.jar 'net/minecraft/world/level/storage/loot/*' 'net/minecraft/world/item/enchantment/EnchantmentHelper*' || true
-          for c in functions/EnchantRandomlyFunction functions/SetEnchantmentsFunction LootTable; do
-            echo "===== $c"; javap -c -p -cp . net/minecraft/world/level/storage/loot/$c.class | head -400; done
-          echo "===== EnchantmentHelper.enchantItem / updateEnchantments"
-          javap -c -p -cp . net/minecraft/world/item/enchantment/EnchantmentHelper.class | grep -n -A60 'updateEnchantments\|static .*enchantItem' | head -200
+          python3 -I - <<'PY'
+          import json
+          rep = json.load(open('build/vanilla/reports/blocks.json'))
+          print('BLOCKS', len(rep))
+          for name in sorted(rep):
+              print('B|' + json.dumps([name, rep[name].get('properties', {})], separators=(',', ':')))
+          PY
