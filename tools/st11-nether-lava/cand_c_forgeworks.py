@@ -23,7 +23,10 @@ def stairs(name, facing, half='bottom'):
     return S(name, facing=facing, half=half, shape='straight', waterlogged='false')
 
 
-def build():
+def build(tilt=True):
+    """tilt=False (owner request 2026-12-16, variant `c_forgeworks_level`): the southern district is set level with the
+    northern deck on its own piers instead of being broken at the hinge and slid into the lava. The default build is
+    unchanged."""
     B = Build('c_forgeworks', '가라앉는 대장간 도시 (The Sinking Forgeworks)')
     nb = mix([(NB, 78), (S('cracked_nether_bricks'), 18), (RNB, 4)], 21)
     blk = mix([(S('blackstone'), 50), (PB, 30), (S('basalt', axis='y'), 20)], 22)
@@ -40,12 +43,16 @@ def build():
 
     # ---------------- tilted district (south half), built flat then rotated about the hinge (z 5, y DECK)
     T = Build('tmp', 'tilted')
-    _deck(T, -36, 36, 6, 42, blk, lavaline, piers=False)
+    _deck(T, -36, 36, 6, 42, blk, lavaline, piers=not tilt)
     _strongroom(T)
     _houses(T, nb)
     # leaning chimney on the tilted part
     _chimney(T, -25, 34, 24, nb, smoke=False)
-    paste_rotated(B, T, pivot=(0, DECK, 5), pitch=15.0, roll=-5.0)
+    if tilt:
+        paste_rotated(B, T, pivot=(0, DECK, 5), pitch=15.0, roll=-5.0)
+    else:
+        for (x, y, z), st in T.b.items():
+            B.set(x, y, z, st)
     # hinge crack bridged by planks
     for x in range(-3, 4):
         B.set(x, DECK, 5, S('crimson_planks'))
@@ -53,7 +60,7 @@ def build():
     for x in (-4, 4):
         B.set(x, DECK + 1, 5, S('crimson_fence'))
     # submerged piers under the tilted slab (broken stubs)
-    for (x, z) in ((-30, 14), (-12, 22), (12, 18), (30, 26), (-24, 36), (20, 40)):
+    for (x, z) in (((-30, 14), (-12, 22), (12, 18), (30, 26), (-24, 36), (20, 40)) if tilt else ()):
         top = -1 - int((z - 5) * 0.12)
         for y in range(FOUND, top + 1):
             B.set(x, y, z, lavaline if y >= -1 else S('blackstone'))

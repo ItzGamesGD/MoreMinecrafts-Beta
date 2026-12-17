@@ -1,0 +1,1398 @@
+{
+  "minecraft": "26.3",
+  "seed": 1101,
+  "world": "normal world generation, generate-structures=false (no fortress/bastion/mod structures); each candidate placed by this test on a lava-sea site found with ChunkGenerator.getBaseColumn",
+  "search_radius": 2048,
+  "excluded_biomes": [
+    "minecraft:soul_sand_valley",
+    "minecraft:warped_forest"
+  ],
+  "night_vision": false,
+  "gamma": 1.0,
+  "reserved_sites": "795,811;276,-603;-596,-490;-979,-492;-1356,-1411",
+  "candidates": [
+    {
+      "id": "f_quartz_lift",
+      "site_origin_world": [
+        -1185,
+        31,
+        -1825
+      ],
+      "site_score": 1.0,
+      "site_footprint_open": 1.0,
+      "site_open_sky_to_top": 1.0,
+      "site_margin_open": 1.0,
+      "site_view_lines_clear": 1.0,
+      "feasible_sites_in_scan": 32,
+      "windows_skipped_for_excluded_biomes": 525,
+      "captures": [
+        {
+          "name": "st11-f-01-far-approach",
+          "kind": "far",
+          "note": "South-east approach near the fog limit: hall, turret, cistern tower, aqueduct going north",
+          "world_feet": [
+            -1150.5,
+            40.0,
+            -1750.5
+          ],
+          "yaw": 159.71744,
+          "pitch": -6.906231,
+          "distance_to_look": 98.798,
+          "chunk_wait_millis": 1604,
+          "total_millis": 22052,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0000_st11-f-01-far-approach.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-01-far-approach.jpg"
+        },
+        {
+          "name": "st11-f-02-far-aqueduct",
+          "kind": "far",
+          "note": "From the east: the arcade of the aqueduct and the lavafall at its broken end",
+          "world_feet": [
+            -1106.5,
+            45.0,
+            -1864.5
+          ],
+          "yaw": 88.5312,
+          "pitch": -2.1138818,
+          "distance_to_look": 78.079,
+          "chunk_wait_millis": 252,
+          "total_millis": 10426,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0001_st11-f-02-far-aqueduct.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-02-far-aqueduct.jpg"
+        },
+        {
+          "name": "st11-f-03-mid-dock",
+          "kind": "mid",
+          "note": "Mid distance from the landing stage: portico, great window, turret",
+          "world_feet": [
+            -1200.5,
+            36.0,
+            -1784.5
+          ],
+          "yaw": -160.01689,
+          "pitch": -11.916089,
+          "distance_to_look": 47.85,
+          "chunk_wait_millis": 75,
+          "total_millis": 11065,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0002_st11-f-03-mid-dock.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-03-mid-dock.jpg"
+        },
+        {
+          "name": "st11-f-04-route-aqueduct",
+          "kind": "route",
+          "note": "On the aqueduct walk looking back at the cistern tower (dead-end lookout branch)",
+          "world_feet": [
+            -1180.5,
+            50.0,
+            -1890.5
+          ],
+          "yaw": 4.969741,
+          "pitch": -7.2573,
+          "distance_to_look": 46.546,
+          "chunk_wait_millis": 83,
+          "total_millis": 10731,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:smooth_quartz",
+          "file": "0003_st11-f-04-route-aqueduct.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-04-route-aqueduct.jpg"
+        },
+        {
+          "name": "st11-f-05-interior-entrance",
+          "kind": "interior",
+          "note": "Just inside the front door: intake pit, bucket chain, treadwheel",
+          "world_feet": [
+            -1184.5,
+            34.0,
+            -1817.5
+          ],
+          "yaw": -180.0,
+          "pitch": -18.021435,
+          "distance_to_look": 15.774,
+          "chunk_wait_millis": 85,
+          "total_millis": 10234,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0004_st11-f-05-interior-entrance.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-05-interior-entrance.jpg"
+        },
+        {
+          "name": "st11-f-06-interior-core",
+          "kind": "interior",
+          "note": "Pump-hall floor overview from the turret door",
+          "world_feet": [
+            -1190.5,
+            34.0,
+            -1817.5
+          ],
+          "yaw": -143.74615,
+          "pitch": -11.782388,
+          "distance_to_look": 19.001,
+          "chunk_wait_millis": 70,
+          "total_millis": 10335,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0005_st11-f-06-interior-core.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-06-interior-core.jpg"
+        },
+        {
+          "name": "st11-f-07-interior-core-upper",
+          "kind": "interior",
+          "note": "From the upper catwalk down onto the pit, the bucket chain and the wheel",
+          "world_feet": [
+            -1192.5,
+            50.0,
+            -1829.5
+          ],
+          "yaw": -59.743565,
+          "pitch": 49.24477,
+          "distance_to_look": 21.28,
+          "chunk_wait_millis": 87,
+          "total_millis": 9885,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0006_st11-f-07-interior-core-upper.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-07-interior-core-upper.jpg"
+        },
+        {
+          "name": "st11-f-08-interior-cistern",
+          "kind": "interior",
+          "note": "Cistern room: skimmer gantry, slag bench, float gauge",
+          "world_feet": [
+            -1178.5,
+            50.0,
+            -1842.5
+          ],
+          "yaw": 108.43495,
+          "pitch": 5.0599885,
+          "distance_to_look": 12.699,
+          "chunk_wait_millis": 74,
+          "total_millis": 8936,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:iron_bars",
+          "file": "0007_st11-f-08-interior-cistern.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-08-interior-cistern.jpg"
+        },
+        {
+          "name": "st11-f-09-interior-reward",
+          "kind": "interior",
+          "note": "Valve-master's room: sluice hand wheel and the vault",
+          "world_feet": [
+            -1179.5,
+            58.0,
+            -1840.5
+          ],
+          "yaw": 122.47119,
+          "pitch": 0.5273114,
+          "distance_to_look": 13.039,
+          "chunk_wait_millis": 64,
+          "total_millis": 8537,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0008_st11-f-09-interior-reward.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-09-interior-reward.jpg"
+        },
+        {
+          "name": "st11-f-10-section-cut",
+          "kind": "section",
+          "note": "Cut copy at its own site: the west half (x < 0) is not placed; seen head-on from that side",
+          "world_feet": [
+            1614.5,
+            51.379999999999995,
+            1245.5
+          ],
+          "yaw": -90.0,
+          "pitch": -0.58463055,
+          "distance_to_look": 49.003,
+          "chunk_wait_millis": 348,
+          "total_millis": 15422,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0009_st11-f-10-section-cut.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift/f-10-section-cut.jpg"
+        }
+      ],
+      "template_pos_world": [
+        -1208,
+        19,
+        -1904
+      ],
+      "biome_at_origin": "minecraft:basalt_deltas",
+      "chunks_generated": 40,
+      "chunk_generation_millis": 2087,
+      "placement_millis": 467,
+      "terrain_blocks_inside_envelope": 81,
+      "terrain_fraction_of_envelope": 0.001,
+      "lava_at_top_fraction_of_occupied_columns": 0.99,
+      "reward_containers_in_world": {
+        "vault": 1,
+        "chest": 1,
+        "barrel": 3
+      },
+      "section_cut": {
+        "site_origin_world": [
+          1663,
+          31,
+          1271
+        ],
+        "site_score": 0.999,
+        "site_view_lines_clear": 1.0,
+        "template_pos_world": [
+          1640,
+          19,
+          1192
+        ],
+        "kept_box_world": [
+          1663,
+          19,
+          1192,
+          1685,
+          75,
+          1298
+        ],
+        "cut_plane": "x=1663 (world), kept side +",
+        "cut_face_lava_to_orange_glass": 69,
+        "cut_face_dry_cells_to_glass": 0
+      },
+      "contact_sheet": "docs/design/st11-nether-lava/captures-round2/f_quartz_lift-sheet.jpg"
+    },
+    {
+      "id": "g_penal_galley",
+      "site_origin_world": [
+        786,
+        31,
+        -1182
+      ],
+      "site_score": 0.976,
+      "site_footprint_open": 1.0,
+      "site_open_sky_to_top": 0.983,
+      "site_margin_open": 0.862,
+      "site_view_lines_clear": 1.0,
+      "feasible_sites_in_scan": 22,
+      "windows_skipped_for_excluded_biomes": 969,
+      "captures": [
+        {
+          "name": "st11-g-01-far-broadside",
+          "kind": "far",
+          "note": "South-west near the fog limit: the whole broadside, oars in the lava, masts",
+          "world_feet": [
+            740.5,
+            40.0,
+            -1111.5
+          ],
+          "yaw": -145.561,
+          "pitch": -1.2688861,
+          "distance_to_look": 84.897,
+          "chunk_wait_millis": 254378,
+          "total_millis": 268154,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": false,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0010_st11-g-01-far-broadside.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-01-far-broadside.jpg"
+        },
+        {
+          "name": "st11-g-02-far-bow",
+          "kind": "far",
+          "note": "From the north-east: the bow, ram, anchor cables and the stern castle behind",
+          "world_feet": [
+            862.5,
+            47.0,
+            -1221.5
+          ],
+          "yaw": 59.534454,
+          "pitch": 3.7132072,
+          "distance_to_look": 79.058,
+          "chunk_wait_millis": 63,
+          "total_millis": 8445,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0011_st11-g-02-far-bow.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-02-far-bow.jpg"
+        },
+        {
+          "name": "st11-g-03-mid-pontoon",
+          "kind": "mid",
+          "note": "Mid distance from the boarding pontoon: gangplank, entry port, oar bank",
+          "world_feet": [
+            802.5,
+            34.0,
+            -1143.5
+          ],
+          "yaw": 157.16635,
+          "pitch": -10.819783,
+          "distance_to_look": 41.977,
+          "chunk_wait_millis": 143,
+          "total_millis": 8912,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0012_st11-g-03-mid-pontoon.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-03-mid-pontoon.jpg"
+        },
+        {
+          "name": "st11-g-04-route-deck",
+          "kind": "route",
+          "note": "On the main deck looking aft at the stern castle (hatch to the oar deck on the right)",
+          "world_feet": [
+            798.5,
+            41.0,
+            -1178.5
+          ],
+          "yaw": 93.57633,
+          "pitch": -5.7938967,
+          "distance_to_look": 48.341,
+          "chunk_wait_millis": 65,
+          "total_millis": 8100,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0013_st11-g-04-route-deck.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-04-route-deck.jpg"
+        },
+        {
+          "name": "st11-g-05-interior-entrance",
+          "kind": "interior",
+          "note": "Foot of the hatch stair on the corsia, looking forward along the oar deck",
+          "world_feet": [
+            774.5,
+            37.0,
+            -1182.5
+          ],
+          "yaw": -87.61406,
+          "pitch": 5.043671,
+          "distance_to_look": 24.114,
+          "chunk_wait_millis": 57,
+          "total_millis": 8231,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:warped_slab",
+          "file": "0014_st11-g-05-interior-entrance.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-05-interior-entrance.jpg"
+        },
+        {
+          "name": "st11-g-06-interior-core",
+          "kind": "interior",
+          "note": "Oar deck overview from the stroke drum platform",
+          "world_feet": [
+            759.5,
+            37.0,
+            -1178.5
+          ],
+          "yaw": -103.62699,
+          "pitch": 3.572568,
+          "distance_to_look": 34.022,
+          "chunk_wait_millis": 65,
+          "total_millis": 8540,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0015_st11-g-06-interior-core.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-06-interior-core.jpg"
+        },
+        {
+          "name": "st11-g-07-interior-core-upper",
+          "kind": "interior",
+          "note": "From the raised gangway down onto the benches, looms and chain line",
+          "world_feet": [
+            792.5,
+            37.0,
+            -1182.5
+          ],
+          "yaw": 51.34019,
+          "pitch": 17.833916,
+          "distance_to_look": 13.453,
+          "chunk_wait_millis": 62,
+          "total_millis": 8070,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:warped_planks",
+          "file": "0016_st11-g-07-interior-core-upper.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-07-interior-core-upper.jpg"
+        },
+        {
+          "name": "st11-g-08-interior-hold",
+          "kind": "interior",
+          "note": "Hold: the aisle between the cells, the confiscation store at the far end",
+          "world_feet": [
+            798.5,
+            29.0,
+            -1181.5
+          ],
+          "yaw": 90.0,
+          "pitch": 0.21485816,
+          "distance_to_look": 32.0,
+          "chunk_wait_millis": 57,
+          "total_millis": 8512,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0017_st11-g-08-interior-hold.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-08-interior-hold.jpg"
+        },
+        {
+          "name": "st11-g-09-interior-reward",
+          "kind": "interior",
+          "note": "Captain's cabin: the vault under the transom windows",
+          "world_feet": [
+            755.5,
+            46.0,
+            -1177.5
+          ],
+          "yaw": 100.30485,
+          "pitch": 5.720568,
+          "distance_to_look": 11.236,
+          "chunk_wait_millis": 67,
+          "total_millis": 7088,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0018_st11-g-09-interior-reward.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-09-interior-reward.jpg"
+        },
+        {
+          "name": "st11-g-10-section-cut",
+          "kind": "section",
+          "note": "Cut copy at its own site: the south half (z > 0) is not placed; seen head-on from that side",
+          "world_feet": [
+            1537.5,
+            49.379999999999995,
+            719.5
+          ],
+          "yaw": -180.0,
+          "pitch": -0.5405102,
+          "distance_to_look": 53.002,
+          "chunk_wait_millis": 233,
+          "total_millis": 14093,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:light_gray_wool",
+          "file": "0019_st11-g-10-section-cut.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/g_penal_galley/g-10-section-cut.jpg"
+        }
+      ],
+      "template_pos_world": [
+        728,
+        25,
+        -1200
+      ],
+      "biome_at_origin": "minecraft:nether_wastes",
+      "chunks_generated": 36,
+      "chunk_generation_millis": 789,
+      "placement_millis": 91,
+      "terrain_blocks_inside_envelope": 5,
+      "terrain_fraction_of_envelope": 0.0,
+      "lava_at_top_fraction_of_occupied_columns": 0.998,
+      "reward_containers_in_world": {
+        "vault": 1,
+        "chest": 2,
+        "barrel": 6
+      },
+      "section_cut": {
+        "site_origin_world": [
+          1538,
+          31,
+          666
+        ],
+        "site_score": 0.98,
+        "site_view_lines_clear": 1.0,
+        "template_pos_world": [
+          1480,
+          25,
+          648
+        ],
+        "kept_box_world": [
+          1480,
+          25,
+          648,
+          1594,
+          71,
+          666
+        ],
+        "cut_plane": "z=666 (world), kept side -",
+        "cut_face_lava_to_orange_glass": 0,
+        "cut_face_dry_cells_to_glass": 220
+      },
+      "contact_sheet": "docs/design/st11-nether-lava/captures-round2/g_penal_galley-sheet.jpg"
+    },
+    {
+      "id": "h_barter_exchange",
+      "site_origin_world": [
+        269,
+        31,
+        627
+      ],
+      "site_score": 0.99,
+      "site_footprint_open": 1.0,
+      "site_open_sky_to_top": 0.982,
+      "site_margin_open": 0.955,
+      "site_view_lines_clear": 1.0,
+      "feasible_sites_in_scan": 39,
+      "windows_skipped_for_excluded_biomes": 602,
+      "captures": [
+        {
+          "name": "st11-h-01-far-approach",
+          "kind": "far",
+          "note": "South-east approach near the fog limit: quay, arcade, terraces and the gold dome",
+          "world_feet": [
+            299.5,
+            39.0,
+            705.5
+          ],
+          "yaw": 160.76933,
+          "pitch": -3.0668535,
+          "distance_to_look": 91.213,
+          "chunk_wait_millis": 1970,
+          "total_millis": 25338,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:resin_bricks",
+          "file": "0000_st11-h-01-far-approach.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-01-far-approach.jpg"
+        },
+        {
+          "name": "st11-h-02-far-west",
+          "kind": "far",
+          "note": "From the west: stepped terraces, the cargo crane and the dome",
+          "world_feet": [
+            189.5,
+            61.0,
+            609.5
+          ],
+          "yaw": -84.289406,
+          "pitch": 12.020906,
+          "distance_to_look": 82.202,
+          "chunk_wait_millis": 234,
+          "total_millis": 10858,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:resin_bricks",
+          "file": "0001_st11-h-02-far-west.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-02-far-west.jpg"
+        },
+        {
+          "name": "st11-h-03-mid-quay",
+          "kind": "mid",
+          "note": "Mid distance from the landing stage: arcade, piers and cranes",
+          "world_feet": [
+            257.5,
+            34.0,
+            663.5
+          ],
+          "yaw": -164.05461,
+          "pitch": -7.66669,
+          "distance_to_look": 44.075,
+          "chunk_wait_millis": 156,
+          "total_millis": 9203,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0002_st11-h-03-mid-quay.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-03-mid-quay.jpg"
+        },
+        {
+          "name": "st11-h-04-route-arcade",
+          "kind": "route",
+          "note": "On the quay at the arcade: the counters seen through the arches",
+          "world_feet": [
+            283.5,
+            34.0,
+            641.5
+          ],
+          "yaw": 120.96375,
+          "pitch": -4.6083255,
+          "distance_to_look": 23.399,
+          "chunk_wait_millis": 70,
+          "total_millis": 10064,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0003_st11-h-04-route-arcade.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-04-route-arcade.jpg"
+        },
+        {
+          "name": "st11-h-05-interior-entrance",
+          "kind": "interior",
+          "note": "Customer strip just inside the arcade: counters, grilles, scales behind",
+          "world_feet": [
+            281.5,
+            34.0,
+            632.5
+          ],
+          "yaw": 118.81079,
+          "pitch": -2.2078593,
+          "distance_to_look": 22.842,
+          "chunk_wait_millis": 75,
+          "total_millis": 9491,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0004_st11-h-05-interior-entrance.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-05-interior-entrance.jpg"
+        },
+        {
+          "name": "st11-h-06-interior-core",
+          "kind": "interior",
+          "note": "Barter hall from the clerks' side: scales, hopper runs, chutes",
+          "world_feet": [
+            259.5,
+            34.0,
+            627.5
+          ],
+          "yaw": -113.96249,
+          "pitch": -5.4519405,
+          "distance_to_look": 19.787,
+          "chunk_wait_millis": 71,
+          "total_millis": 8808,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0005_st11-h-06-interior-core.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-06-interior-core.jpg"
+        },
+        {
+          "name": "st11-h-07-interior-core-upper",
+          "kind": "interior",
+          "note": "From the clerks' gallery down onto the weighing line",
+          "world_feet": [
+            277.5,
+            40.0,
+            616.5
+          ],
+          "yaw": 47.48955,
+          "pitch": 23.623516,
+          "distance_to_look": 17.768,
+          "chunk_wait_millis": 68,
+          "total_millis": 8418,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0006_st11-h-07-interior-core-upper.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-07-interior-core-upper.jpg"
+        },
+        {
+          "name": "st11-h-08-interior-storehouse",
+          "kind": "interior",
+          "note": "Storehouse: chute bins and crate stacks (mid reward)",
+          "world_feet": [
+            279.5,
+            34.0,
+            612.5
+          ],
+          "yaw": 114.227745,
+          "pitch": 2.9234185,
+          "distance_to_look": 21.96,
+          "chunk_wait_millis": 61,
+          "total_millis": 7663,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0007_st11-h-08-interior-storehouse.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-08-interior-storehouse.jpg"
+        },
+        {
+          "name": "st11-h-09-interior-reward",
+          "kind": "interior",
+          "note": "Treasury under the gold dome: the vault",
+          "world_feet": [
+            269.5,
+            46.0,
+            610.5
+          ],
+          "yaw": -180.0,
+          "pitch": 1.1457628,
+          "distance_to_look": 6.001,
+          "chunk_wait_millis": 61,
+          "total_millis": 8031,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0008_st11-h-09-interior-reward.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-09-interior-reward.jpg"
+        },
+        {
+          "name": "st11-h-10-section-cut",
+          "kind": "section",
+          "note": "Cut copy at its own site: the west half (x < 0) is not placed; seen head-on from that side",
+          "world_feet": [
+            -811.5,
+            47.379999999999995,
+            -1419.5
+          ],
+          "yaw": -90.0,
+          "pitch": -0.86805147,
+          "distance_to_look": 33.004,
+          "chunk_wait_millis": 334,
+          "total_millis": 15278,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0009_st11-h-10-section-cut.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange/h-10-section-cut.jpg"
+        }
+      ],
+      "template_pos_world": [
+        240,
+        19,
+        600
+      ],
+      "biome_at_origin": "minecraft:basalt_deltas",
+      "chunks_generated": 30,
+      "chunk_generation_millis": 2454,
+      "placement_millis": 544,
+      "terrain_blocks_inside_envelope": 28,
+      "terrain_fraction_of_envelope": 0.001,
+      "lava_at_top_fraction_of_occupied_columns": 0.987,
+      "reward_containers_in_world": {
+        "vault": 1,
+        "chest": 1,
+        "barrel": 97
+      },
+      "section_cut": {
+        "site_origin_world": [
+          -779,
+          31,
+          -1421
+        ],
+        "site_score": 1.0,
+        "site_view_lines_clear": 1.0,
+        "template_pos_world": [
+          -808,
+          19,
+          -1448
+        ],
+        "kept_box_world": [
+          -779,
+          19,
+          -1448,
+          -750,
+          68,
+          -1391
+        ],
+        "cut_plane": "x=-779 (world), kept side +",
+        "cut_face_lava_to_orange_glass": 0,
+        "cut_face_dry_cells_to_glass": 0
+      },
+      "contact_sheet": "docs/design/st11-nether-lava/captures-round2/h_barter_exchange-sheet.jpg"
+    },
+    {
+      "id": "i_scriptorium_abbey",
+      "site_origin_world": [
+        -283,
+        31,
+        -670
+      ],
+      "site_score": 0.991,
+      "site_footprint_open": 1.0,
+      "site_open_sky_to_top": 1.0,
+      "site_margin_open": 0.941,
+      "site_view_lines_clear": 1.0,
+      "feasible_sites_in_scan": 45,
+      "windows_skipped_for_excluded_biomes": 700,
+      "captures": [
+        {
+          "name": "st11-i-01-far-approach",
+          "kind": "far",
+          "note": "South-east approach near the fog limit: bell tower, hall roof, cloister",
+          "world_feet": [
+            -246.5,
+            59.0,
+            -595.5
+          ],
+          "yaw": 154.48613,
+          "pitch": 7.6632214,
+          "distance_to_look": 98.388,
+          "chunk_wait_millis": 450,
+          "total_millis": 17886,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0010_st11-i-01-far-approach.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-01-far-approach.jpg"
+        },
+        {
+          "name": "st11-i-02-far-west",
+          "kind": "far",
+          "note": "From the west: the buttressed stack hall and the tower spire",
+          "world_feet": [
+            -364.5,
+            51.0,
+            -675.5
+          ],
+          "yaw": -97.907166,
+          "pitch": 4.0289745,
+          "distance_to_look": 72.871,
+          "chunk_wait_millis": 72,
+          "total_millis": 8836,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0011_st11-i-02-far-west.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-02-far-west.jpg"
+        },
+        {
+          "name": "st11-i-03-mid-landing",
+          "kind": "mid",
+          "note": "Mid distance from the landing: relic crane, south range, tower",
+          "world_feet": [
+            -266.5,
+            35.0,
+            -633.5
+          ],
+          "yaw": 154.53665,
+          "pitch": -8.412896,
+          "distance_to_look": 47.025,
+          "chunk_wait_millis": 70,
+          "total_millis": 9244,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:tuff_bricks",
+          "file": "0012_st11-i-03-mid-landing.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-03-mid-landing.jpg"
+        },
+        {
+          "name": "st11-i-04-route-cloister",
+          "kind": "route",
+          "note": "In the cloister walk: arcade, soul-soil court and the lava well",
+          "world_feet": [
+            -264.5,
+            34.0,
+            -672.5
+          ],
+          "yaw": 143.47115,
+          "pitch": 0.20462328,
+          "distance_to_look": 33.601,
+          "chunk_wait_millis": 70,
+          "total_millis": 8216,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0013_st11-i-04-route-cloister.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-04-route-cloister.jpg"
+        },
+        {
+          "name": "st11-i-05-interior-entrance",
+          "kind": "interior",
+          "note": "Just inside the stack hall from the cloister: sorting tables, stacks, galleries",
+          "world_feet": [
+            -289.5,
+            35.0,
+            -672.5
+          ],
+          "yaw": 122.47119,
+          "pitch": -12.455826,
+          "distance_to_look": 13.353,
+          "chunk_wait_millis": 67,
+          "total_millis": 9413,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0014_st11-i-05-interior-entrance.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-05-interior-entrance.jpg"
+        },
+        {
+          "name": "st11-i-06-interior-core",
+          "kind": "interior",
+          "note": "Stack hall down the central aisle to the register dais, the book lift on the way",
+          "world_feet": [
+            -295.5,
+            34.0,
+            -672.5
+          ],
+          "yaw": -180.0,
+          "pitch": -13.23541,
+          "distance_to_look": 25.682,
+          "chunk_wait_millis": 66,
+          "total_millis": 9457,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0015_st11-i-06-interior-core.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-06-interior-core.jpg"
+        },
+        {
+          "name": "st11-i-07-interior-core-upper",
+          "kind": "interior",
+          "note": "From the upper gallery down into the three tiers",
+          "world_feet": [
+            -301.5,
+            47.0,
+            -673.5
+          ],
+          "yaw": -153.43495,
+          "pitch": 36.25745,
+          "distance_to_look": 22.184,
+          "chunk_wait_millis": 69,
+          "total_millis": 8655,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0016_st11-i-07-interior-core-upper.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-07-interior-core-upper.jpg"
+        },
+        {
+          "name": "st11-i-08-interior-relic-store",
+          "kind": "interior",
+          "note": "Relic store (mid reward)",
+          "world_feet": [
+            -270.5,
+            34.0,
+            -666.5
+          ],
+          "yaw": -116.56505,
+          "pitch": 14.059947,
+          "distance_to_look": 4.61,
+          "chunk_wait_millis": 63,
+          "total_millis": 7907,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:chiseled_bookshelf",
+          "file": "0017_st11-i-08-interior-relic-store.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-08-interior-relic-store.jpg"
+        },
+        {
+          "name": "st11-i-09-interior-reward",
+          "kind": "interior",
+          "note": "Reliquary at the top of the tower: the vault",
+          "world_feet": [
+            -306.5,
+            52.0,
+            -671.5
+          ],
+          "yaw": -180.0,
+          "pitch": 15.642246,
+          "distance_to_look": 4.154,
+          "chunk_wait_millis": 66,
+          "total_millis": 8615,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:vault",
+          "file": "0018_st11-i-09-interior-reward.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-09-interior-reward.jpg"
+        },
+        {
+          "name": "st11-i-10-section-cut",
+          "kind": "section",
+          "note": "Cut copy at its own site: the south half (z > -20) is not placed; seen head-on from that side",
+          "world_feet": [
+            -526.5,
+            52.379999999999995,
+            -1696.5
+          ],
+          "yaw": -180.0,
+          "pitch": -0.6986944,
+          "distance_to_look": 41.003,
+          "chunk_wait_millis": 264,
+          "total_millis": 14720,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0019_st11-i-10-section-cut.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey/i-10-section-cut.jpg"
+        }
+      ],
+      "template_pos_world": [
+        -312,
+        19,
+        -704
+      ],
+      "biome_at_origin": "minecraft:crimson_forest",
+      "chunks_generated": 25,
+      "chunk_generation_millis": 503,
+      "placement_millis": 247,
+      "terrain_blocks_inside_envelope": 0,
+      "terrain_fraction_of_envelope": 0.0,
+      "lava_at_top_fraction_of_occupied_columns": 1.0,
+      "reward_containers_in_world": {
+        "vault": 1,
+        "chest": 1,
+        "barrel": 4
+      },
+      "section_cut": {
+        "site_origin_world": [
+          -523,
+          31,
+          -1718
+        ],
+        "site_score": 0.991,
+        "site_view_lines_clear": 1.0,
+        "template_pos_world": [
+          -552,
+          19,
+          -1752
+        ],
+        "kept_box_world": [
+          -552,
+          19,
+          -1752,
+          -502,
+          78,
+          -1738
+        ],
+        "cut_plane": "z=-1738 (world), kept side -",
+        "cut_face_lava_to_orange_glass": 0,
+        "cut_face_dry_cells_to_glass": 0
+      },
+      "contact_sheet": "docs/design/st11-nether-lava/captures-round2/i_scriptorium_abbey-sheet.jpg"
+    },
+    {
+      "id": "j_blaze_observatory",
+      "site_origin_world": [
+        1817,
+        31,
+        1809
+      ],
+      "site_score": 0.988,
+      "site_footprint_open": 1.0,
+      "site_open_sky_to_top": 1.0,
+      "site_margin_open": 0.922,
+      "site_view_lines_clear": 1.0,
+      "feasible_sites_in_scan": 45,
+      "windows_skipped_for_excluded_biomes": 869,
+      "captures": [
+        {
+          "name": "st11-j-01-far-approach",
+          "kind": "far",
+          "note": "South-east approach near the fog limit: copper drum on its legs, vent stack, telescope",
+          "world_feet": [
+            1861.5,
+            41.0,
+            1887.5
+          ],
+          "yaw": 150.57254,
+          "pitch": -6.926936,
+          "distance_to_look": 90.213,
+          "chunk_wait_millis": 227,
+          "total_millis": 26759,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0040_st11-j-01-far-approach.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-01-far-approach.jpg"
+        },
+        {
+          "name": "st11-j-02-far-west",
+          "kind": "far",
+          "note": "From the west: drum, observatory tube, lure cages over the lava",
+          "world_feet": [
+            1733.5,
+            47.0,
+            1803.5
+          ],
+          "yaw": -88.63607,
+          "pitch": -4.6810246,
+          "distance_to_look": 84.305,
+          "chunk_wait_millis": 102,
+          "total_millis": 14201,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0041_st11-j-02-far-west.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-02-far-west.jpg"
+        },
+        {
+          "name": "st11-j-03-mid-dock",
+          "kind": "mid",
+          "note": "Mid distance from the lava: dock, stair leg, lure booms",
+          "world_feet": [
+            1833.5,
+            36.0,
+            1855.5
+          ],
+          "yaw": 159.14554,
+          "pitch": -14.806166,
+          "distance_to_look": 46.488,
+          "chunk_wait_millis": 101,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0042_st11-j-03-mid-dock.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-03-mid-dock.jpg"
+        },
+        {
+          "name": "st11-j-04-route-dock",
+          "kind": "route",
+          "note": "On the dock: the stair-leg door and the drum above",
+          "world_feet": [
+            1821.5,
+            34.0,
+            1839.5
+          ],
+          "yaw": 158.1986,
+          "pitch": -19.811502,
+          "distance_to_look": 11.448,
+          "chunk_wait_millis": 100,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0043_st11-j-04-route-dock.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-04-route-dock.jpg"
+        },
+        {
+          "name": "st11-j-05-interior-entrance",
+          "kind": "interior",
+          "note": "Just inside the drum: the well, hoist, hanging cages, cells",
+          "world_feet": [
+            1817.5,
+            46.0,
+            1820.5
+          ],
+          "yaw": -180.0,
+          "pitch": -6.310597,
+          "distance_to_look": 17.104,
+          "chunk_wait_millis": 100,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0044_st11-j-05-interior-entrance.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-05-interior-entrance.jpg"
+        },
+        {
+          "name": "st11-j-06-interior-core",
+          "kind": "interior",
+          "note": "Containment drum from the floor: cells, hanging cages, catwalk above",
+          "world_feet": [
+            1812.5,
+            46.0,
+            1813.5
+          ],
+          "yaw": -131.98721,
+          "pitch": -12.08287,
+          "distance_to_look": 13.758,
+          "chunk_wait_millis": 99,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:iron_bars",
+          "file": "0045_st11-j-06-interior-core.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-06-interior-core.jpg"
+        },
+        {
+          "name": "st11-j-07-interior-core-upper",
+          "kind": "interior",
+          "note": "From the catwalk down into the well and the cells",
+          "world_feet": [
+            1810.5,
+            54.0,
+            1816.5
+          ],
+          "yaw": -131.98721,
+          "pitch": 36.950985,
+          "distance_to_look": 16.835,
+          "chunk_wait_millis": 99,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0046_st11-j-07-interior-core-upper.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-07-interior-core-upper.jpg"
+        },
+        {
+          "name": "st11-j-08-interior-store",
+          "kind": "interior",
+          "note": "Harvest room towards the specimen store (mid reward)",
+          "world_feet": [
+            1800.5,
+            46.0,
+            1812.5
+          ],
+          "yaw": 163.30075,
+          "pitch": 6.1230764,
+          "distance_to_look": 10.5,
+          "chunk_wait_millis": 100,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0047_st11-j-08-interior-store.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-08-interior-store.jpg"
+        },
+        {
+          "name": "st11-j-09-interior-reward",
+          "kind": "interior",
+          "note": "Observatory: the vault under the telescope",
+          "world_feet": [
+            1819.5,
+            62.0,
+            1796.5
+          ],
+          "yaw": 167.47119,
+          "pitch": 6.9264126,
+          "distance_to_look": 9.287,
+          "chunk_wait_millis": 100,
+          "total_millis": 14199,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:vault",
+          "file": "0048_st11-j-09-interior-reward.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-09-interior-reward.jpg"
+        },
+        {
+          "name": "st11-j-10-section-cut",
+          "kind": "section",
+          "note": "Cut copy at its own site: the west half (x < 0) is not placed; seen head-on from that side",
+          "world_feet": [
+            1077.5,
+            54.379999999999995,
+            1856.5
+          ],
+          "yaw": -90.0,
+          "pitch": -0.6510604,
+          "distance_to_look": 44.003,
+          "chunk_wait_millis": 483,
+          "total_millis": 26590,
+          "position_reached": true,
+          "candidate_chunks_loaded_on_client": true,
+          "all_sections_rendered": true,
+          "client_look_target_block": "minecraft:air",
+          "file": "0049_st11-j-10-section-cut.png",
+          "published": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory/j-10-section-cut.jpg"
+        }
+      ],
+      "template_pos_world": [
+        1792,
+        21,
+        1776
+      ],
+      "biome_at_origin": "minecraft:crimson_forest",
+      "chunks_generated": 30,
+      "chunk_generation_millis": 568,
+      "placement_millis": 77,
+      "terrain_blocks_inside_envelope": 0,
+      "terrain_fraction_of_envelope": 0.0,
+      "lava_at_top_fraction_of_occupied_columns": 1.0,
+      "reward_containers_in_world": {
+        "vault": 1,
+        "chest": 1,
+        "barrel": 0
+      },
+      "section_cut": {
+        "site_origin_world": [
+          1121,
+          31,
+          1857
+        ],
+        "site_score": 0.988,
+        "site_view_lines_clear": 1.0,
+        "template_pos_world": [
+          1096,
+          21,
+          1824
+        ],
+        "kept_box_world": [
+          1121,
+          21,
+          1824,
+          1145,
+          82,
+          1888
+        ],
+        "cut_plane": "x=1121 (world), kept side +",
+        "cut_face_lava_to_orange_glass": 0,
+        "cut_face_dry_cells_to_glass": 0
+      },
+      "contact_sheet": "docs/design/st11-nether-lava/captures-round2/j_blaze_observatory-sheet.jpg"
+    }
+  ],
+  "lava_top_world_y": 31,
+  "lava_scan_millis": 1924,
+  "lava_scan_columns": 263169,
+  "lava_scan_open_lava_columns": 128391,
+  "client": {
+    "window": "1280x720",
+    "gamma": 1.0,
+    "render_distance": 8,
+    "fov": 70
+  },
+  "status": "PASS",
+  "merged_runs": [
+    {
+      "seed": 1101,
+      "search_radius": 2048,
+      "reserved_sites": "795,811;276,-603;-596,-490;-979,-492;-1356,-1411;-1185,-1825;1663,1271;786,-1182;1538,666;1817,1809;1121,1857",
+      "excluded_biomes": [
+        "minecraft:soul_sand_valley",
+        "minecraft:warped_forest"
+      ],
+      "client": {
+        "fov": 70,
+        "render_distance": 8,
+        "gamma": 1.0,
+        "window": "1280x720"
+      },
+      "run": "captures-round2-hi",
+      "candidates": [
+        "h_barter_exchange",
+        "i_scriptorium_abbey"
+      ]
+    }
+  ]
+}

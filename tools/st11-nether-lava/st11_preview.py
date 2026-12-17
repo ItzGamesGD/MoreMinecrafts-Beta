@@ -48,6 +48,8 @@ class Palette:
         n = short(state)
         if n in self.cache:
             return self.cache[n]
+        key = n
+        n = n[len('waxed_'):] if n.startswith('waxed_') else n      # waxed copper shares the unwaxed textures
         base = ALIASES.get(n, n)
         if base == n:
             for suf, rep in SUFFIXES:
@@ -59,8 +61,8 @@ class Palette:
         side = self._avg(base + '_side') or self._avg(base) or top
         if top is None:
             top = side = (128, 128, 128)
-        self.cache[n] = (top, side)
-        return self.cache[n]
+        self.cache[key] = (top, side)
+        return self.cache[key]
 
 
 def _shade(c, f):

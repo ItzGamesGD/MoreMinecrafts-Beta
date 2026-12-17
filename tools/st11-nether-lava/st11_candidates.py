@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""ST-11 Nether lava-sea structure: five DESIGN CANDIDATES (mock-up templates for visual review only).
+"""ST-11 Nether lava-sea structure: DESIGN CANDIDATES A-E (round 1), F-J (round 2) and owner-requested variants
+(st11_variants: C level, H and I palettes), mock-up templates for visual
+review only.
 
 Nothing here registers worldgen. The templates are installed into the GAMETEST source set only
 (src/gametest/resources/data/moreminecrafts-gametest/structure/st11_candidates/), where the opt-in client capture
@@ -11,6 +13,15 @@ St11CandidateClientCapture places them over a real Nether lava sea and takes scr
 --report     vanilla blocks.json (java -DbundlerMainClass=net.minecraft.data.Main -jar server.jar --reports) to
              validate every block id/property; omitted -> not validated (reported as NOT RUN).
 --check      fail if the committed templates/manifest differ from a fresh build.
+
+    python3 -I tools/st11-nether-lava/st11_candidates.py plans --textures DIR [--only f_quartz_lift]
+
+plans        per-floor plans (all ten) and cut sections (F-J, plus their stage-3 plans) as tool renders into
+             docs/design/st11-nether-lava/plans/.
+
+The manifest also records the round-2 interior checks for every candidate: a walking route from the entrance to each
+reward (st11_metrics.walk_check) and per-room density (non-air share and equipment blocks 1-4 above the floor).
+The core-room density threshold is PROVISIONAL (임시값): twice the round-1 C foundry hall's non-air share.
 """
 import argparse, json, sys
 from pathlib import Path
@@ -18,8 +29,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import math  # noqa: E402
 import st11_lib as lib  # noqa: E402
+import st11_metrics as metrics  # noqa: E402
+import round1_rooms  # noqa: E402
 import cand_a_chainhold, cand_b_ossuary, cand_c_forgeworks, cand_d_basalt_hamlet, cand_e_beacon_harbor  # noqa: E402
+import cand_f_quartz_lift, cand_g_penal_galley, cand_h_barter_exchange, cand_i_scriptorium_abbey  # noqa: E402
+import cand_j_blaze_observatory  # noqa: E402
+import st11_variants  # noqa: E402
 
 ROOT = HERE.parents[1]
 ASSET_DIR = ROOT / 'src/gametest/resources/data/moreminecrafts-gametest/structure/st11_candidates'
@@ -27,7 +44,15 @@ MANIFEST = ROOT / 'src/gametest/resources/data/moreminecrafts-gametest/st11_cand
 PREVIEW_DIR = ROOT / 'docs/design/st11-nether-lava/previews'
 # design-review copy of the same template bytes, kept next to the evaluation document
 MOCKUP_DIR = ROOT / 'docs/design/st11-nether-lava/mockups'
-MODULES = [cand_a_chainhold, cand_b_ossuary, cand_c_forgeworks, cand_d_basalt_hamlet, cand_e_beacon_harbor]
+PLAN_DIR = ROOT / 'docs/design/st11-nether-lava/plans'
+ROUND1 = [cand_a_chainhold, cand_b_ossuary, cand_c_forgeworks, cand_d_basalt_hamlet, cand_e_beacon_harbor]
+ROUND2 = [cand_f_quartz_lift, cand_g_penal_galley, cand_h_barter_exchange, cand_i_scriptorium_abbey, cand_j_blaze_observatory]
+# owner-requested variants after round 2 (2026-12-16): C level (no sinking), H and I palettes. See st11_variants.
+VARIANTS = st11_variants.VARIANTS
+MODULES = ROUND1 + ROUND2 + VARIANTS
+# core-room density threshold (provisional, 임시값): CORE_FACTOR x the non-air share of this round-1 room
+CORE_BASELINE = ('c_forgeworks', 'foundry hall')
+CORE_FACTOR = 2.0
 
 
 GRID = 8
@@ -74,6 +99,92 @@ def export(B):
     return data, entry
 
 
+def interior(B):
+    """Rooms (with their floor cells), plan levels, rewards and entrance of an exported Build. Round 2 candidates carry
+    them (st11_kit.reg_room); round 1 candidates are annotated after the fact (round1_rooms, generators untouched)."""
+    if getattr(B, 'rooms', None):
+        rooms = [dict(r, cells=metrics.mask_rect(B.b, *r['rect'], r['floor_y'], r['test'])) for r in B.rooms]
+        rewards = {k: tuple(v) for k, v in sorted(B.markers.items()) if k.startswith('reward')}
+        return {'round': 2, 'rooms': rooms, 'floors': B.floors, 'rewards': rewards, 'entrance': tuple(B.markers['entrance']),
+                'inhabitant': B.inhabitant, 'crop': B.plan_crop}
+    a = round1_rooms.annotate(B)
+    return dict(a, round=1, inhabitant=[], crop=None)
+
+
+def interior_checks(B, it):
+    """Walking route entrance -> rewards and room density, for the manifest. Returns (entry, walk result)."""
+    w = metrics.walk_check(B.b, it['entrance'], it['rewards'])
+    walk = {'start_cell': list(w['start']) if w['start'] else None, 'visited_cells': w['visited']}
+    for g in sorted(it['rewards']):
+        walk[g] = {'target': list(it['rewards'][g]), 'reachable': w[g]['reachable'], 'steps': w[g]['steps']}
+    rooms = metrics.room_metrics(B.b, it['rooms'])
+    return {'round': it['round'], 'walk': walk, 'rooms': rooms}, w
+
+
+def section_view(B):
+    """Head-on camera for the in-game section capture: the template is placed with the removed half left out and the
+    camera stands on the removed side, far enough back (FOV 70 at 16:9) to take in the whole cut face."""
+    s = B.section
+    axis, at, keep = s['axis'], s['at'], s['keep']
+    (x0, y0, z0), (x1, y1, z1) = B.bounds()
+    u0, u1 = (z0, z1) if axis == 'x' else (x0, x1)
+    hu, hy = (u1 - u0 + 1) / 2 + 2, y1 / 2 + 2
+    dist = int(math.ceil(max(hu / math.tan(math.radians(51.2)), hy / math.tan(math.radians(35))) * 1.05)) + 2
+    uc, yc = (u0 + u1) // 2, y1 // 2
+    a_eye = at - dist if keep == '+' else at + dist
+    eye = [a_eye, round(yc - 1.62, 2), uc] if axis == 'x' else [uc, round(yc - 1.62, 2), a_eye]
+    look = [at, yc, uc] if axis == 'x' else [uc, yc, at]
+    letter = B.views[0]['name'].split('-')[0]
+    side = {'x': ('west', 'east'), 'z': ('north', 'south')}[axis][0 if keep == '+' else 1]
+    return {'name': '%s-10-section-cut' % letter, 'kind': 'section', 'axis': axis, 'at': at, 'keep': keep,
+            'eye': eye, 'look': look,
+            'note': 'Cut copy at its own site: the %s half (%s %s %d) is not placed; seen head-on from that side' %
+                    (side, axis, '<' if keep == '+' else '>', at)}
+
+
+def render_plans(B, it, w, tag, textures):
+    import st11_plans
+    info = {'title': B.title, 'rooms': it['rooms'], 'floors': it['floors'],
+            'routes': {g: w[g].get('path') for g in it['rewards']},
+            'markers': dict(entrance=it['entrance'], **it['rewards']), 'inhabitant': it['inhabitant'],
+            'crop': it['crop'][0] if it['crop'] else None, 'crop_note': it['crop'][1] if it['crop'] else None}
+    if it['round'] == 1:
+        bad = [g for g in sorted(it['rewards']) if not w[g]['reachable']]
+        info['note'] = ('1차 후보(사후 주석): 방 경계는 round1_rooms.py로 재구성, 거주자 일과는 1차에서 정하지 않아 표시 없음. '
+                        + ('걷기 검사: %s 도달 불가 — 1차 생성기 결함(2차 문서의 범위 밖 발견 참조), 경로선 없음.'
+                           % ', '.join({'reward_main': '최종 보상', 'reward_mid': '중간 보상'}[g] for g in bad) if bad
+                           else '걷기 검사: 모든 보상 도달.'))
+    elif tag:
+        info['note'] = '3단계 시점(핵심 방 설비까지, 외관·기타 방 골격 전): 내부 동선을 먼저 확정한 단계의 평면'
+    PLAN_DIR.mkdir(parents=True, exist_ok=True)
+    out = [st11_plans.plans(B.b, info, PLAN_DIR / ('%s%s-plans.png' % (B.cid, tag)), textures)]
+    if B.__dict__.get('section'):
+        sct = B.section
+        out.append(st11_plans.section(B.b, info, PLAN_DIR / ('%s%s-section.png' % (B.cid, tag)), textures,
+                                      axis=sct['axis'], at=sct['at'], keep=sct['keep']))
+    return out
+
+
+def plans_cmd(a):
+    for m in MODULES:
+        B = m.build()
+        if a.only and B.cid != a.only:
+            continue
+        export(B)
+        it = interior(B)
+        _, w = interior_checks(B, it)
+        for p in render_plans(B, it, w, '', a.textures):
+            print('wrote', Path(p).relative_to(ROOT))
+        if it['round'] == 2 and m not in VARIANTS:           # the stage-3 plans: interior and core equipment only
+            B3 = m.build(stage=3)
+            export(B3)
+            it3 = interior(B3)
+            _, w3 = interior_checks(B3, it3)
+            print('  stage 3 walk:', {g: (w3[g]['reachable'], w3[g]['steps']) for g in it3['rewards']})
+            for p in render_plans(B3, it3, w3, '-s3', a.textures):
+                print('wrote', Path(p).relative_to(ROOT))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -83,13 +194,21 @@ def main():
     b.add_argument('--preview-textures')
     b.add_argument('--no-preview', action='store_true')
     b.add_argument('--check', action='store_true')
+    pl = sub.add_parser('plans')
+    pl.add_argument('--textures', required=True, help='vanilla assets/minecraft/textures/block folder (colours)')
+    pl.add_argument('--only')
     a = ap.parse_args()
+    if a.cmd == 'plans':
+        return plans_cmd(a)
     entries, errors = [], []
     for m in MODULES:
         B = m.build()
         if a.only and B.cid != a.only:
             continue
         data, entry = export(B)
+        entry['interior_checks'], _ = interior_checks(B, interior(B))
+        if B.__dict__.get('section'):
+            entry['section_view'] = section_view(B)
         if a.report:
             errs = lib.validate_states(set(B.b.values()), a.report)
             errors += ['%s: %s' % (B.cid, e) for e in errs]
@@ -109,9 +228,28 @@ def main():
         entries.append(entry)
         print('%-22s size %-15s solid %7d  above-lava %7d  sha %s' % (B.cid, entry['size'], entry['solid_blocks'],
                                                                        entry['solid_blocks_above_lava'], entry['sha256'][:12]))
+    if a.report is None and MANIFEST.exists():
+        # no vanilla report this run: keep an earlier PASS/FAIL for templates whose bytes have not changed
+        prev = {c['id']: c for c in json.loads(MANIFEST.read_text())['candidates']}
+        for e in entries:
+            p = prev.get(e['id'])
+            if p and p.get('sha256') == e['sha256'] and 'block_validation' in p:
+                e['block_validation'] = p['block_validation']
     if not a.only:
+        base = next(r['non_air_ratio'] for e in entries if e['id'] == CORE_BASELINE[0]
+                    for r in e['interior_checks']['rooms'] if r['name'] == CORE_BASELINE[1])
+        threshold = round(base * CORE_FACTOR, 3)
+        for e in entries:
+            for r in e['interior_checks']['rooms']:
+                if r['kind'] == 'core':
+                    r['meets_core_threshold'] = r['non_air_ratio'] >= threshold
         manifest = {'note': 'ST-11 candidate mock-ups (design review only; no worldgen registration).',
-                    'lava_top_world_y': 31, 'data_version': lib.DATA_VERSION, 'candidates': entries}
+                    'lava_top_world_y': 31, 'data_version': lib.DATA_VERSION,
+                    'core_density_threshold': {
+                        'value': threshold, 'provisional': True,
+                        'basis': '%.1f x non-air share 1-4 blocks above the floor of %s / %s (%.3f); 임시값' % (
+                            CORE_FACTOR, CORE_BASELINE[0], CORE_BASELINE[1], base)},
+                    'candidates': entries}
         text = json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'
         if a.check:
             def strip(d):  # block validation needs the vanilla report; compare everything else
