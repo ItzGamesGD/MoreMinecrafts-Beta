@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import dev.itzgamesgd.moreminecrafts.mob.bone.BoneSkillMonster;
 import java.util.HashSet;
 import java.util.List;
@@ -213,7 +214,7 @@ public final class DeepSeaPoseidon extends BoneSkillMonster {
     private void strike(ServerLevel level, Vec3 chest, double reach, double arc) {
         playSound(SoundEvents.TRIDENT_THROW.value(), 1.4F, 0.8F);
         Vec3 tip = chest.add(facing.scale(2.6));
-        level.sendParticles(ParticleTypes.BUBBLE, tip.x, tip.y, tip.z, 12, 0.5, 0.3, 0.5, 0.05);
+        VfxCues.emit(level, VfxCues.Cue.POSEIDON_STRIKE, ParticleTypes.BUBBLE, tip.x, tip.y, tip.z, 12, 0.5, 0.3, 0.5, 0.05);
         for (LivingEntity e : victims(level, chest, facing, reach, arc, 2.5)) {
             if (e.hurtServer(level, damageSources().mobAttack(this), Tuning.BASIC_DAMAGE)) {
                 e.knockback(0.5, -facing.x, -facing.z, damageSources().mobAttack(this), Tuning.BASIC_DAMAGE);
@@ -233,15 +234,15 @@ public final class DeepSeaPoseidon extends BoneSkillMonster {
             double ang = blade + end * Math.PI;
             for (double r = 0.8; r <= 1.6; r += 0.4) {
                 Vec3 p = hub.add(side.scale(Math.cos(ang) * r)).add(up.scale(Math.sin(ang) * r));
-                level.sendParticles(ParticleTypes.BUBBLE, p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0);
+                VfxCues.emit(level, VfxCues.Cue.POSEIDON_PULL_SPIN, ParticleTypes.BUBBLE, p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0);
             }
         }
         for (int k = 0; k < 6; k++) {
             double ang = random.nextDouble() * Math.PI * 2, rad = 1.0 + random.nextDouble() * 2.5, dist = 3.0 + random.nextDouble() * (Tuning.PULL_REACH - 3.0);
             Vec3 p = hub.add(facing.scale(dist)).add(side.scale(Math.cos(ang) * rad)).add(up.scale(Math.sin(ang) * rad));
             Vec3 v = hub.subtract(p).normalize();
-            level.sendParticles(ParticleTypes.BUBBLE, p.x, p.y, p.z, 0, v.x, v.y, v.z, 0.6);
-            if (k < 2) level.sendParticles(ParticleTypes.DOLPHIN, p.x, p.y, p.z, 1, 0.1, 0.1, 0.1, 0);
+            VfxCues.emit(level, VfxCues.Cue.POSEIDON_PULL_STREAM, ParticleTypes.BUBBLE, p.x, p.y, p.z, 0, v.x, v.y, v.z, 0.6);
+            if (k < 2) VfxCues.emit(level, VfxCues.Cue.POSEIDON_PULL_STREAM, ParticleTypes.DOLPHIN, p.x, p.y, p.z, 1, 0.1, 0.1, 0.1, 0);
         }
         Vec3 into = chest.add(facing.scale(2.2));
         for (LivingEntity e : victims(level, chest, facing, Tuning.PULL_REACH, Tuning.PULL_ARC, 4.0)) {
@@ -251,7 +252,7 @@ public final class DeepSeaPoseidon extends BoneSkillMonster {
             e.needsSync = true;
             if (tick % 3 == 0) {
                 Vec3 p = e.position().add(0, 0.8, 0);
-                level.sendParticles(ParticleTypes.BUBBLE_POP, p.x, p.y, p.z, 2, 0.3, 0.3, 0.3, 0.0);
+                VfxCues.emit(level, VfxCues.Cue.POSEIDON_PULL_VICTIM, ParticleTypes.BUBBLE_POP, p.x, p.y, p.z, 2, 0.3, 0.3, 0.3, 0.0);
             }
         }
     }
@@ -267,8 +268,8 @@ public final class DeepSeaPoseidon extends BoneSkillMonster {
             if (tick % 2 == 0) { // water-current warning line
                 for (double r = 1.0; r <= Tuning.CHARGE_DISTANCE; r += 1.0) {
                     Vec3 p = chest.add(aim.scale(r));
-                    level.sendParticles(ParticleTypes.DOLPHIN, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
-                    if (((int) r + tick / 2) % 3 == 0) level.sendParticles(ParticleTypes.BUBBLE, p.x, p.y, p.z, 1, 0.1, 0.1, 0.1, 0.0);
+                    VfxCues.emit(level, VfxCues.Cue.POSEIDON_CHARGE_TELEGRAPH, ParticleTypes.DOLPHIN, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
+                    if (((int) r + tick / 2) % 3 == 0) VfxCues.emit(level, VfxCues.Cue.POSEIDON_CHARGE_TELEGRAPH, ParticleTypes.BUBBLE, p.x, p.y, p.z, 1, 0.1, 0.1, 0.1, 0.0);
                 }
             }
             if (tick == Tuning.CHARGE_TELEGRAPH_TICKS - 1) playSound(SoundEvents.TRIDENT_RIPTIDE_3.value(), 2.0F, 1.0F);
@@ -277,7 +278,7 @@ public final class DeepSeaPoseidon extends BoneSkillMonster {
         if (tick < dashEnd) {
             double speed = Tuning.CHARGE_DISTANCE / Tuning.CHARGE_DASH_TICKS;
             setDeltaMovement(aim.scale(speed));
-            level.sendParticles(ParticleTypes.BUBBLE, chest.x, chest.y, chest.z, 6, 0.4, 0.4, 0.4, 0.05);
+            VfxCues.emit(level, VfxCues.Cue.POSEIDON_CHARGE_TRAIL, ParticleTypes.BUBBLE, chest.x, chest.y, chest.z, 6, 0.4, 0.4, 0.4, 0.05);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.8),
                     t -> t != this && t.isAlive() && t.getType() != getType())) {
                 if (e instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())) continue;
@@ -304,7 +305,7 @@ public final class DeepSeaPoseidon extends BoneSkillMonster {
         thrown = null;
         playSound(SoundEvents.TRIDENT_RETURN, 2.0F, 1.2F);
         Vec3 hand = tridentHandPosition();
-        if (level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.GLOW, hand.x, hand.y, hand.z, 10, 0.2, 0.3, 0.2, 0.02);
+        if (level() instanceof ServerLevel level) VfxCues.emit(level, VfxCues.Cue.POSEIDON_TRIDENT_CATCH, ParticleTypes.GLOW, hand.x, hand.y, hand.z, 10, 0.2, 0.3, 0.2, 0.02);
     }
 
     private void throwTick(ServerLevel level, Vec3 chest, int tick) {

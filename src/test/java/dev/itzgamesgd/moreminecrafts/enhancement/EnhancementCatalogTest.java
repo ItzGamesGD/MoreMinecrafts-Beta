@@ -57,6 +57,19 @@ class EnhancementCatalogTest {
     }
 
     @Test
+    void allSevenT3SpecialWeaponsAreExplicitlySpecialAndRefused() {
+        // T3 Special [LOCKED]: excluded from ordinary Enhancement; the anvil planner must refuse every level.
+        for (String id : new String[]{"thanatos_mace", "poseidon_spear", "flame_axe", "thunder_gods_axe",
+                "holy_sword_solaris", "moonlit_afterglow", "frozen_sword"}) {
+            var definition = EnhancementCatalog.customDefinition(ModIds.id(id)).orElseThrow(
+                    () -> new AssertionError("T3 weapon not catalogued: " + id));
+            assertEquals(EnhancementCategory.SPECIAL, definition.category(), id);
+            assertFalse(definition.category().enhanceable(), id);
+            assertTrue(EnhancementOperation.plan(definition, 0, Integer.MAX_VALUE).isEmpty(), id);
+        }
+    }
+
+    @Test
     void unsupportedItemsRemainRejected() {
         assertTrue(EnhancementCatalog.definition(Items.SHIELD).isEmpty());
         assertTrue(EnhancementCatalog.definition(Items.DIRT).isEmpty());

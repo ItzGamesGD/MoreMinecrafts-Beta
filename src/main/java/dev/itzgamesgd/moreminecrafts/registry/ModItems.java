@@ -69,15 +69,25 @@ public final class ModItems {
     // Temporary Rift-Weaver reward items (owner 2026-12-09: provisional reward plan, temporary registration).
     // No recipe, drop or use yet; placeholder vanilla textures.
     public static final Item RIFT_CORE = material("rift_core");
+    // Owner 2026-12-14: Rift-Weaver summon catalyst (four are placed on the return portal's sides). Placeholder vanilla
+    // texture; the ritual is RiftWeaverRitual. Recipe uses end rods in place of void_star_shard for now.
+    public static final Item RIFT_EYE = register("rift_eye", key ->
+            new dev.itzgamesgd.moreminecrafts.boss.RiftEyeItem(new Item.Properties().setId(key)));
     public static final Item VOID_RIFT_GAUNTLET = register("void_rift_gauntlet", key -> new Item(new Item.Properties().setId(key).stacksTo(1)));
     public static final Item SHIMMERING_SOUL_GLASS = material("shimmering_soul_glass");
     public static final Item FORGEMASTER_SUMMON_EMBER = register("forgemaster_summon_ember", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
                     dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterEntities.PIGLIN_FORGEMASTER,
                     new Item.Properties().setId(key)));
+    // Owner 2026-12-14: the conch is temporarily taken over by the sea dragon (Deep Sea Poseidon stays registered but
+    // locked). The deep-ocean thermal altar's form and world placement are still being designed, so until then the
+    // conch keeps its existing use rules (8 blocks ahead, refused while one is alive), but only in the ocean (owner
+    // 2026-12-14: the sea dragon is summoned only in the sea, before and after the altar exists).
     public static final Item POSEIDON_SUMMON_CONCH = register("poseidon_summon_conch", key ->
             new dev.itzgamesgd.moreminecrafts.boss.BossSummonItem(
-                    dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.DEEP_SEA_POSEIDON,
+                    dev.itzgamesgd.moreminecrafts.mob.bone.BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON,
+                    dev.itzgamesgd.moreminecrafts.boss.BossSummonItem.OCEAN_ONLY,
+                    "The sea dragon can only be summoned in the ocean.",
                     new Item.Properties().setId(key)));
     private static final ResourceKey<Item> FOUNDATION_PROBE_KEY =
             ResourceKey.create(Registries.ITEM, ModIds.id("foundation_probe"));
@@ -134,6 +144,38 @@ public final class ModItems {
             new ElementalSwordItem(ElementalSwordItem.Element.LIGHTNING, new Item.Properties().sword(ToolMaterial.DIAMOND, 4.0F, -2.2F).component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(LIGHTNING_SWORD_KEY)));
     public static final Item DARK_ENERGY_STAFF = Registry.register(BuiltInRegistries.ITEM, DARK_ENERGY_STAFF_KEY,
             new DarkEnergyStaffItem(new Item.Properties().durability(420).setId(DARK_ENERGY_STAFF_KEY)));
+
+    // T3 Special weapons (design docs/design/T3_WEAPONS_DESIGN_2026-12-13.md). Obtainable only from /mmt3 and the
+    // creative tab until their recipes and boss materials are decided. Attack numbers are PROVISIONAL (see each Tuning).
+    public static final Item FLAME_AXE = register(dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem(new Item.Properties().stacksTo(1)
+                    .tool(ToolMaterial.NETHERITE, net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.FlameAxeItem.Tuning.ATTACK_SPEED_BASELINE, 5.0F)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item THUNDER_GODS_AXE = register(dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem(new Item.Properties().stacksTo(1)
+                    .tool(ToolMaterial.NETHERITE, net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.ThunderGodsAxeItem.Tuning.ATTACK_SPEED_BASELINE, 5.0F)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item HOLY_SWORD_SOLARIS = register(dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem(new Item.Properties().stacksTo(1)
+                    .sword(ToolMaterial.NETHERITE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.SolarisItem.Tuning.ATTACK_SPEED_BASELINE)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item THANATOS_MACE = register(dev.itzgamesgd.moreminecrafts.special.t3.ThanatosMaceItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.ThanatosMaceItem(new Item.Properties().stacksTo(1)
+                    .attributes(MaceItem.createAttributes()).enchantable(15).component(DataComponents.TOOL, MaceItem.createToolProperties())
+                    .component(DataComponents.WEAPON, new Weapon(1))
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item MOONLIT_AFTERGLOW = register(dev.itzgamesgd.moreminecrafts.special.t3.MoonlitAfterglowItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.MoonlitAfterglowItem(new Item.Properties().stacksTo(1)
+                    .sword(ToolMaterial.NETHERITE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.MoonlitAfterglowItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.MoonlitAfterglowItem.Tuning.ATTACK_SPEED_BASELINE)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
 
     public static final Item MOB_CAPTURE_TOOL = register("mob_capture_tool", key -> new Item(new Item.Properties().durability(30).setId(key)));
     public static final Item CAPTURED_MOB_EGG = register("captured_mob_egg", key -> new CapturedMobEggItem(new Item.Properties().stacksTo(1).setId(key)));
@@ -290,6 +332,11 @@ public final class ModItems {
             entries.accept(EARTH_MACE);
             entries.accept(LIGHTNING_SWORD);
             entries.accept(DARK_ENERGY_STAFF);
+            entries.accept(FLAME_AXE);
+            entries.accept(THUNDER_GODS_AXE);
+            entries.accept(HOLY_SWORD_SOLARIS);
+            entries.accept(THANATOS_MACE);
+            entries.accept(MOONLIT_AFTERGLOW);
             DAGGERS.values().forEach(entries::accept);
             GREATSWORDS.values().forEach(entries::accept);
             entries.accept(GAUNTLET);

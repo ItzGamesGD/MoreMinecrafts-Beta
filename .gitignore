@@ -62,3 +62,4 @@ __pycache__/
 
 # Large raw Meshy export (19 MB) used as converter input; keep it local
 /tools/mob-models/armored_leviathan_lamprey/*.bbmodel
+t3-client-results/

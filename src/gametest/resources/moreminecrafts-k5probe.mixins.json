@@ -10,7 +10,8 @@
     "TreeGrowerProbeMixin",
     "K5DeterministicFallenSelectorMixin",
     "K5CooperatingServerPlayerGameModeMixin",
-    "K5CooperatingLevelMixin"
+    "K5CooperatingLevelMixin",
+    "T3TestAttackStrengthAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

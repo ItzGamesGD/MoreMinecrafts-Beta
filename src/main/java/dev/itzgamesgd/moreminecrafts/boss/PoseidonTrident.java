@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -101,8 +102,8 @@ public final class PoseidonTrident extends Entity {
             setPos(position().add(velocity));
         }
         setDeltaMovement(velocity);
-        level.sendParticles(ParticleTypes.GLOW, getX(), getY(), getZ(), 2, 0.05, 0.05, 0.05, 0.0);
-        level.sendParticles(ParticleTypes.BUBBLE, getX(), getY(), getZ(), 1, 0.1, 0.1, 0.1, 0.02);
+        VfxCues.emit(level, VfxCues.Cue.POSEIDON_TRIDENT_TRAIL, ParticleTypes.GLOW, getX(), getY(), getZ(), 2, 0.05, 0.05, 0.05, 0.0);
+        VfxCues.emit(level, VfxCues.Cue.POSEIDON_TRIDENT_TRAIL, ParticleTypes.BUBBLE, getX(), getY(), getZ(), 1, 0.1, 0.1, 0.1, 0.02);
     }
 
     private void flyOut(ServerLevel level, Vec3 from) {

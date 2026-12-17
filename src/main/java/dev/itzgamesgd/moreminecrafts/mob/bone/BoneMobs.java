@@ -57,6 +57,17 @@ public final class BoneMobs {
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon> HYDROTHERMAL_PRISMARINE_SEA_DRAGON = register("hydrothermal_prismarine_sea_dragon",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon>of(dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon::new, MobCategory.MONSTER)
                     .sized(2.0F, 3.8F).eyeHeight(3.0F).clientTrackingRange(16).notInPeaceful());
+    /** Never-saved visuals of the Rift-Weaver summoning ritual (eyes, rings, beams, far decor). */
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.RiftArenaDisplay> RIFT_ARENA_DISPLAY = register("rift_arena_display",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.RiftArenaDisplay>of(dev.itzgamesgd.moreminecrafts.boss.RiftArenaDisplay::new, MobCategory.MISC)
+                    .sized(0.0F, 0.0F).clientTrackingRange(16).updateInterval(1).noSave().noSummon().noLootTable());
+    /** Never-saved invisible hitboxes along the sea dragon's body (owner 2026-12-15). */
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegment> SEA_DRAGON_SEGMENT = register("sea_dragon_segment",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegment>of(dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegment::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).clientTrackingRange(16).updateInterval(1).noSave().noSummon().noLootTable());
+    public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb> SEA_DRAGON_ORB = register("sea_dragon_orb",
+            EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb>of(dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb::new, MobCategory.MISC)
+                    .sized(1.2F, 1.2F).clientTrackingRange(8).updateInterval(1).noSave().noSummon().noLootTable());
 
     public static final EntityType<dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident> POSEIDON_TRIDENT = register("poseidon_trident",
             EntityType.Builder.<dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident>of(dev.itzgamesgd.moreminecrafts.boss.PoseidonTrident::new, MobCategory.MISC)
@@ -76,6 +87,8 @@ public final class BoneMobs {
         FabricDefaultAttributeRegistry.register(SOUL_LANTERN_FERRYMAN, dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman.createAttributes());
         FabricDefaultAttributeRegistry.register(FERRYMAN_SKULL, dev.itzgamesgd.moreminecrafts.boss.FerrymanSkull.createAttributes());
         FabricDefaultAttributeRegistry.register(HYDROTHERMAL_PRISMARINE_SEA_DRAGON, dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon.createAttributes());
+        FabricDefaultAttributeRegistry.register(SEA_DRAGON_ORB, dev.itzgamesgd.moreminecrafts.boss.SeaDragonOrb.createAttributes());
+        dev.itzgamesgd.moreminecrafts.boss.RiftWeaverRitual.initialize();
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> dispatcher.register(
                 Commands.literal("mmmob")
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -95,6 +108,7 @@ public final class BoneMobs {
                                             names.addAll(FloatingJellyfish.SKILLS);
                                             names.addAll(dev.itzgamesgd.moreminecrafts.boss.CryingObsidianRiftWeaver.SKILLS);
                                             names.addAll(dev.itzgamesgd.moreminecrafts.boss.SoulLanternFerryman.SKILLS);
+                                            names.addAll(dev.itzgamesgd.moreminecrafts.boss.PrismarineSeaDragon.SKILLS);
                                             names.forEach(b::suggest);
                                             return b.buildFuture();
                                         })

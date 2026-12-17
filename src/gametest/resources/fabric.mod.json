@@ -28,6 +28,10 @@
     ],
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
+      "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSkillGameTests",
+      "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegmentGameTests",
+      "dev.itzgamesgd.moreminecrafts.boss.RiftWeaverRitualGameTests",
+      "dev.itzgamesgd.moreminecrafts.mob.elite.EliteSkillGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03TerrainGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03WorldgenAndGameplayGameTests",
@@ -47,6 +51,8 @@
       "dev.itzgamesgd.moreminecrafts.progression.KnowledgeAnimalFeedGameTests",
       "dev.itzgamesgd.moreminecrafts.progression.QuestProgressGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.CustomMobGameTests",
+      "dev.itzgamesgd.moreminecrafts.mob.SeaEliteGameTests",
+      "dev.itzgamesgd.moreminecrafts.mob.EliteLootGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyNormalMobGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyMobSpawnGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.TombGuardianGameTests",
@@ -82,6 +88,12 @@
       "dev.itzgamesgd.moreminecrafts.enhancement.T2EquipmentCompatibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.enhancement.T2EquipmentRecipeGameTests",
       "dev.itzgamesgd.moreminecrafts.special.ElementalHitProgressGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3CommonGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3FlameAxeGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3ThunderGodsAxeGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3SolarisGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3ThanatosGameTests",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3MoonlitGameTests",
       "dev.itzgamesgd.moreminecrafts.special.elemental.EarthMaceSmashRegressionGameTests",
       "dev.itzgamesgd.moreminecrafts.fishing.FisheriesStudyGameTests",
       "dev.itzgamesgd.moreminecrafts.fishing.FishingCatchQuestGameTests",
@@ -161,7 +173,9 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestBossExplorationGameTests",
       "dev.itzgamesgd.moreminecrafts.colosseum.QuestArenaGameTests",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03ProbeIsolationGameTests",
-      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests"
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.ResearchStage23BHandlersGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.ResearchStage3HandlersGameTests"
     ],
     "fabric-client-gametest": [
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",
@@ -187,7 +201,8 @@
       "dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterClientCapture",
       "dev.itzgamesgd.moreminecrafts.boss.BoneMobClientCapture",
       "dev.itzgamesgd.moreminecrafts.endpalace.St06SkyPalaceClientCapture",
-      "dev.itzgamesgd.moreminecrafts.st11.St11CandidateClientCapture"
+      "dev.itzgamesgd.moreminecrafts.st11.St11CandidateClientCapture",
+      "dev.itzgamesgd.moreminecrafts.special.t3.T3ClientInGameTest"
     ]
   },
   "mixins": [

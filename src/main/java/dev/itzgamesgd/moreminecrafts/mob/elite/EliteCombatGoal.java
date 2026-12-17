@@ -42,7 +42,12 @@ final class EliteCombatGoal extends Goal {
         }
 
         if (def.ranged()) {
-            if (dist < 2.5 && mob.start(2, false)) return;
+            if (dist < 2.5) {
+                // Close range: alternate the mob's melee basic patterns (ids 2 and, when defined, 3 without cooldown).
+                EliteDef.Action alt = def.action(3);
+                int id = alt != null && !alt.isSkill() ? 2 + (nextPattern++ & 1) : 2;
+                if (mob.start(id, false)) return;
+            }
             if (dist < 6.0) {
                 Vec3 away = mob.position().subtract(t.position()).normalize().scale(6.0).add(mob.position());
                 mob.getNavigation().moveTo(away.x, away.y, away.z, 1.15);

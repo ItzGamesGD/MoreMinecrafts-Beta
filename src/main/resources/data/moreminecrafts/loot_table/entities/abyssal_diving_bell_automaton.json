@@ -7,10 +7,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:copper_ingot",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 3, "max": 6 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 6
+              }
             }
           ]
         }
@@ -22,28 +26,40 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_shard",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": { "type": "minecraft:uniform", "min": 2, "max": 5 }
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
             }
           ]
         }
       ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.75 }
-      ]
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.75
+      }
     },
     {
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "moreminecrafts:enhancement_stone"
+          "name": "moreminecrafts:enhancement_stone",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
-      ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.35 }
       ]
     },
     {
@@ -53,10 +69,30 @@
           "type": "minecraft:item",
           "name": "moreminecrafts:tidal_relic_core"
         }
-      ],
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.4 }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trident",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.25,
+                "max": 0.75
+              }
+            }
+          ]
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.1
+      }
     }
   ],
   "random_sequence": "moreminecrafts:entities/abyssal_diving_bell_automaton"

@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import static dev.itzgamesgd.moreminecrafts.boss.TombGuardianTuning.*;
 
 import dev.itzgamesgd.moreminecrafts.boss.TombGuardianCombat.Attack;
@@ -284,9 +285,9 @@ public class TombGuardian extends Monster {
         setDeltaMovement(0.0D, Math.min(0.0D, getDeltaMovement().y), 0.0D);
         BlockState floor = level.getBlockState(blockPosition().below());
         if (remaining % 4 == 0) {
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floor),
+            VfxCues.emit(level, VfxCues.Cue.TOMB_AWAKENING, new BlockParticleOption(ParticleTypes.BLOCK, floor),
                     getX(), getY() + 0.1D, getZ(), 24, getBbWidth(), 0.2D, getBbWidth(), 0.1D);
-            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.2D, getZ(),
+            VfxCues.emit(level, VfxCues.Cue.TOMB_AWAKENING, ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.2D, getZ(),
                     2, getBbWidth() / 2.0D, 0.1D, getBbWidth() / 2.0D, 0.01D);
         }
         if (remaining % 20 == 0)
@@ -386,7 +387,7 @@ public class TombGuardian extends Monster {
         applyEnrageSpeed();
         if (level() instanceof ServerLevel level) {
             level.playSound(null, getX(), getY(), getZ(), SoundEvents.WARDEN_ANGRY, SoundSource.HOSTILE, 3.0F, 0.5F);
-            level.sendParticles(new DustParticleOptions(0xFF2010, 2.0F), getX(), getEyeY(), getZ(),
+            VfxCues.emit(level, VfxCues.Cue.TOMB_ATTACK_WARNING, new DustParticleOptions(0xFF2010, 2.0F), getX(), getEyeY(), getZ(),
                     30, 0.4D, 0.3D, 0.4D, 0.0D);
             sandBurst(level, 60);
         }
@@ -396,9 +397,9 @@ public class TombGuardian extends Monster {
     private void sandBurst(ServerLevel level, int count) {
         BlockState floor = level.getBlockState(blockPosition().below());
         if (floor.isAir()) floor = net.minecraft.world.level.block.Blocks.SANDSTONE.defaultBlockState();
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floor), getX(), getY() + getBbHeight() * 0.62D, getZ(),
+        VfxCues.emit(level, VfxCues.Cue.TOMB_SAND_BURST, new BlockParticleOption(ParticleTypes.BLOCK, floor), getX(), getY() + getBbHeight() * 0.62D, getZ(),
                 count, getBbWidth() * 0.45D, getBbHeight() * 0.18D, getBbWidth() * 0.45D, 0.12D);
-        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + getBbHeight() * 0.62D, getZ(),
+        VfxCues.emit(level, VfxCues.Cue.TOMB_SAND_BURST, ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + getBbHeight() * 0.62D, getZ(),
                 count / 6, getBbWidth() * 0.4D, getBbHeight() * 0.15D, getBbWidth() * 0.4D, 0.02D);
     }
 

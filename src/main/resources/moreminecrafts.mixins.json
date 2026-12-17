@@ -3,6 +3,7 @@
   "package": "dev.itzgamesgd.moreminecrafts.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "RiftWeaverDragonRespawnMixin",
     "SkyTowerTrialCompletionMixin",
     "SkyArcherFreezeConversionMixin",
     "SkyTowerNaturalSpawnMixin",
@@ -38,6 +39,10 @@
     "St01VillagerMapTradeMixin",
     "St01VillagerTradePlaceholderMixin",
     "MaceItemMixin",
+    "T3SwapHandsMixin",
+    "T3PlayerAttackMixin",
+    "T3FallDamageMixin",
+    "T3IncomingDamageMixin",
     "ExplosiveMaceMixin",
     "LivingEntityMixin",
     "AbstractArrowAccessor",
@@ -150,12 +155,22 @@
     "QuestShockEffectMixin",
     "QuestConduitMixin",
     "QuestCropGrowthMixin",
-    "QuestSweetBerryMixin"
+    "QuestSweetBerryMixin",
+    "ResearchSlimeSplitMixin",
+    "BrewingStandBlockInteractionMixin",
+    "BrewingMenuInteractionMixin",
+    "ResearchEcologyMobMixin",
+    "ResearchSkeletonAimMixin",
+    "LivingEntityAttackAccessor",
+    "ResearchHopperFilterMixin",
+    "ResearchHopperBlockMixin",
+    "ResearchCraftingTableMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
+    "MoonlitNightSkyClientLevelMixin",
     "WraithParticleAlphaInvoker",
     "AbstractContainerScreenAccessor",
     "AccessoryInventoryScreenMixin",
@@ -164,6 +179,12 @@
     "FishingRodItemClientMixin",
     "FishingRodInputClientMixin",
     "T1AnvilScreenFactoryMixin",
-    "ProgressionAdvancementKeyMixin"
+    "ProgressionAdvancementKeyMixin",
+    "MerchantScreenAccessor",
+    "ResearchVillagerStockScreenMixin",
+    "ResearchChestSortScreenMixin",
+    "ResearchHopperFilterScreenMixin",
+    "ResearchBrewingStandScreenMixin",
+    "ResearchCraftingNearbyScreenMixin"
   ]
 }

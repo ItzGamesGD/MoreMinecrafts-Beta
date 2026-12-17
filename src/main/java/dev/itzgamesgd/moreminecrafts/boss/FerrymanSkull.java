@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.boss;
 
+import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,7 +47,7 @@ public final class FerrymanSkull extends Mob {
         s.hold = at;
         s.setPos(at.x, at.y, at.z);
         level.addFreshEntity(s);
-        level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 0.2, at.z, 6, 0.15, 0.15, 0.15, 0.02);
+        VfxCues.emit(level, VfxCues.Cue.FERRYMAN_SKULL_SPAWN, ParticleTypes.SOUL, at.x, at.y + 0.2, at.z, 6, 0.15, 0.15, 0.15, 0.02);
         return s;
     }
 
@@ -82,7 +83,7 @@ public final class FerrymanSkull extends Mob {
         setDeltaMovement(v);
         setPos(getX() + v.x, getY() + v.y, getZ() + v.z);
         setYRot((float) Math.toDegrees(Math.atan2(-v.x, v.z)));
-        if (flight % 2 == 0) level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.25, getZ(), 1, 0.05, 0.05, 0.05, 0.0);
+        if (flight % 2 == 0) VfxCues.emit(level, VfxCues.Cue.FERRYMAN_SKULL_TRAIL, ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.25, getZ(), 1, 0.05, 0.05, 0.05, 0.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.25),
                 e -> e != this && e != owner && e.isAlive() && !(e instanceof FerrymanSkull))) {
             if (e instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())) continue;
@@ -94,7 +95,7 @@ public final class FerrymanSkull extends Mob {
     }
 
     private void burst(ServerLevel level) {
-        level.sendParticles(ParticleTypes.SOUL, getX(), getY() + 0.25, getZ(), 12, 0.2, 0.2, 0.2, 0.05);
+        VfxCues.emit(level, VfxCues.Cue.FERRYMAN_SKULL_BURST, ParticleTypes.SOUL, getX(), getY() + 0.25, getZ(), 12, 0.2, 0.2, 0.2, 0.05);
         playSound(SoundEvents.SKELETON_HURT, 1.0F, 1.6F);
         discard();
     }
