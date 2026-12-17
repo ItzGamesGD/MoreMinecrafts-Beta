@@ -3752,23 +3752,23 @@
     82,
     121
    ],
-   "solid_blocks": 33486,
+   "solid_blocks": 34320,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
-    "blackstone": 9847,
-    "polished_blackstone": 6462,
-    "polished_blackstone_bricks": 3663,
-    "nether_bricks": 3197,
+    "blackstone": 9799,
+    "polished_blackstone": 6467,
+    "polished_blackstone_bricks": 3709,
+    "nether_bricks": 3395,
     "polished_basalt": 1743,
-    "basalt": 1569,
+    "basalt": 1568,
     "nether_brick_stairs": 1129,
-    "crimson_planks": 916,
+    "crimson_planks": 1100,
     "red_nether_bricks": 912,
-    "magma_block": 678,
+    "magma_block": 677,
     "cracked_nether_bricks": 674,
-    "nether_brick_fence": 612,
-    "chiseled_polished_blackstone": 422,
-    "iron_chain": 208
+    "nether_brick_fence": 591,
+    "chiseled_polished_blackstone": 430,
+    "iron_bars": 199
    },
    "height_grid": {
     "cell": 8,
@@ -4079,19 +4079,19 @@
      "note": "Inside the strongroom, now standing on the deck"
     },
     {
-     "name": "fc-07-interior-line",
+     "name": "fc-07-interior-forge",
      "kind": "interior",
      "eye": [
-      -17,
-      6,
-      -20
+      -16,
+      12,
+      -19
      ],
      "look": [
-      10,
-      5,
-      -34
+      6,
+      4,
+      -36
      ],
-     "note": "Foundry process line: intake, hung crucible, channel, moulds, forge"
+     "note": "Foundry: crucible, lava troughs, furnace banks, pours, gallery, rails"
     },
     {
      "name": "fc-08-interior-assay",
@@ -4107,6 +4107,36 @@
       33
      ],
      "note": "Assay room: sample table, scales, ingot shelves, the hoard"
+    },
+    {
+     "name": "fc-09-interior-east",
+     "kind": "interior",
+     "eye": [
+      16,
+      12,
+      -19
+     ],
+     "look": [
+      -6,
+      4,
+      -36
+     ],
+     "note": "Foundry from the east stair: goods yard, branch, banks, ladle, hearth pour"
+    },
+    {
+     "name": "fc-10-interior-pour",
+     "kind": "interior",
+     "eye": [
+      0,
+      6,
+      -19
+     ],
+     "look": [
+      0,
+      6,
+      -40
+     ],
+     "note": "Foundry from the great door: crucible and the hearth pour"
     }
    ],
    "markers": {
@@ -4126,7 +4156,7 @@
      74
     ]
    },
-   "sha256": "a03ae5ad0f9833bd3be508ec38efef382dc61a44517ca757a3b57fcf0dda42f7",
+   "sha256": "6215b9af50b012c7c1dcc9638d0f46945b97d60710698752c483aee973a7e357",
    "checks": {
     "walk": {
      "start_cell": [
@@ -4134,7 +4164,7 @@
       4,
       74
      ],
-     "visited_cells": 5714,
+     "visited_cells": 5712,
      "chests": {
       "main@0,4,33": {
        "reachable": true,
@@ -4160,18 +4190,18 @@
       "label_ko": "주조장",
       "kind": "core",
       "floor_y": 3,
-      "floor_cells": 927,
-      "volume": 3708,
-      "non_air_ratio": 0.047,
-      "equipment_blocks": 158,
-      "equipment_tile_coverage": 0.624,
+      "floor_cells": 899,
+      "volume": 3596,
+      "non_air_ratio": 0.159,
+      "equipment_blocks": 488,
+      "equipment_tile_coverage": 0.809,
       "top_equipment": {
-       "polished_blackstone_bricks": 23,
-       "iron_chain": 21,
-       "crimson_shelf": 21,
-       "iron_trapdoor": 15,
-       "blast_furnace": 13,
-       "smithing_table": 12
+       "nether_bricks": 92,
+       "lava": 84,
+       "polished_blackstone_bricks": 55,
+       "rail": 38,
+       "crimson_shelf": 32,
+       "crimson_planks": 16
       },
       "approximate": false,
       "note": "",
