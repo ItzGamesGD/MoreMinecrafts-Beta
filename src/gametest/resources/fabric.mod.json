@@ -28,6 +28,7 @@
     ],
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
+      "dev.itzgamesgd.moreminecrafts.st11.St11FinalGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03BiomeEligibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03TerrainGameTests",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03WorldgenAndGameplayGameTests",
