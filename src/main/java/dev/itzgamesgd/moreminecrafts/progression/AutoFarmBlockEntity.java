@@ -38,13 +38,37 @@ public final class AutoFarmBlockEntity extends BaseContainerBlockEntity implemen
 
     public void setOwner(java.util.UUID owner) { this.owner = owner; setChanged(); }
     public java.util.UUID owner() { return owner; }
+    private BlockEntityResearchAttribution.State researchAttribution = BlockEntityResearchAttribution.State.empty();
 
     public AutoFarmBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AUTO_FARM, pos, state);
     }
 
+    public BlockEntityResearchAttribution.State researchAttribution() {
+        return researchAttribution;
+    }
+
+    public void recordPlaced(java.util.UUID playerId) {
+        BlockEntityResearchAttribution.State next = researchAttribution.openedBy(playerId);
+        if (!next.equals(researchAttribution)) {
+            researchAttribution = next;
+            setChanged();
+        }
+    }
+
+    public void recordInteracted(java.util.UUID playerId) {
+        BlockEntityResearchAttribution.State next = researchAttribution.interactedBy(playerId);
+        if (!next.equals(researchAttribution)) {
+            researchAttribution = next;
+            setChanged();
+        }
+    }
+
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, AutoFarmBlockEntity farm) {
         if (level.getGameTime() % 20 != 0 || !level.hasNeighborSignal(pos)) return;
+        if (BlockEntityResearchAttribution.resolveLevel(level.getServer(), farm.researchAttribution, "v3.research.24") <= 0) {
+            return;
+        }
         // One operation per tick interval, one crop layer only, never force chunk loading.
         for (int tested = 0; tested < 81; tested++) {
             int index = (farm.cursor++ % 81);
@@ -130,11 +154,13 @@ public final class AutoFarmBlockEntity extends BaseContainerBlockEntity implemen
         super.loadAdditional(input); ContainerHelper.loadAllItems(input, items);
         cursor = Math.floorMod(input.getIntOr("Cursor", 0), 81);
         owner = input.getString("Owner").flatMap(AutoFarmBlockEntity::parseUuid).orElse(null);
+        researchAttribution = BlockEntityResearchAttribution.load(input, "MoreMinecraftsResearchAttribution");
     }
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output); ContainerHelper.saveAllItems(output, items);
         output.putInt("Cursor", cursor);
         if (owner != null) output.putString("Owner", owner.toString());
+        BlockEntityResearchAttribution.save(output, "MoreMinecraftsResearchAttribution", researchAttribution);
     }
 
     static java.util.Optional<java.util.UUID> parseUuid(String value) {

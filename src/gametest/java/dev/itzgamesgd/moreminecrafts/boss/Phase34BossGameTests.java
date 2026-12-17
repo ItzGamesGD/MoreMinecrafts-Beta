@@ -173,4 +173,94 @@ public final class Phase34BossGameTests {
         ctx.assertTrue(new net.minecraft.world.item.ItemStack(ModItems.VOID_RIFT_GAUNTLET).getMaxStackSize() == 1, "gauntlet does not stack");
         ctx.succeed();
     }
+
+    @GameTest(maxTicks = 200)
+    public void piglinForgemasterLootTableRollsAuthorityDrops(GameTestHelper ctx) {
+        ServerLevel level = ctx.getLevel();
+        var key = PiglinForgemasterEntities.PIGLIN_FORGEMASTER.getDefaultLootTable().orElseThrow();
+        ctx.assertTrue(key.identifier().toString().equals("moreminecrafts:entities/piglin_forgemaster"),
+                "forgemaster default loot table key: " + key.identifier());
+        var table = level.getServer().reloadableRegistries().getLootTable(key);
+        PiglinForgemaster boss = ctx.spawn(PiglinForgemasterEntities.PIGLIN_FORGEMASTER, new BlockPos(3, 1, 3));
+        boss.setScripted(true);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, boss)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, boss.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+
+        int trials = 200;
+        int burningHearts = 0, debris = 0;
+        boolean core1 = false, core2 = false, gold1 = false, gold2 = false;
+        for (int i = 0; i < trials; i++) {
+            int heart = 0, heartstone = 0, core = 0, gold = 0, anc = 0, magma = 0;
+            for (var stack : table.getRandomItems(params, 1000L + i * 0x9E3779B97F4A7C15L)) {
+                if (stack.is(ModItems.BURNING_HEART)) heart += stack.getCount();
+                else if (stack.is(ModItems.LAVA_HEARTSTONE)) heartstone += stack.getCount();
+                else if (stack.is(ModItems.BLAZING_RELIC_CORE)) core += stack.getCount();
+                else if (stack.is(net.minecraft.world.item.Items.GOLD_BLOCK)) gold += stack.getCount();
+                else if (stack.is(net.minecraft.world.item.Items.ANCIENT_DEBRIS)) anc += stack.getCount();
+                else if (stack.is(net.minecraft.world.item.Items.MAGMA_CREAM)) magma += stack.getCount();
+                else ctx.fail("unexpected forgemaster drop: " + stack);
+            }
+            ctx.assertTrue(heart == 0 || heart == 1, "burning_heart 0..1, got " + heart);
+            ctx.assertTrue(heartstone == 1, "lava_heartstone always 1, got " + heartstone);
+            ctx.assertTrue(core >= 1 && core <= 2, "blazing_relic_core 1..2, got " + core);
+            ctx.assertTrue(gold >= 1 && gold <= 2, "gold_block 1..2, got " + gold);
+            ctx.assertTrue(anc == 0 || anc == 1, "ancient_debris 0..1, got " + anc);
+            ctx.assertTrue(magma >= 2 && magma <= 4, "magma_cream 2..4, got " + magma);
+            burningHearts += heart;
+            debris += anc;
+            if (core == 1) core1 = true;
+            if (core == 2) core2 = true;
+            if (gold == 1) gold1 = true;
+            if (gold == 2) gold2 = true;
+        }
+        ctx.assertTrue(burningHearts > 0 && burningHearts < trials, "burning_heart is probabilistic (50%), got " + burningHearts + "/" + trials);
+        ctx.assertTrue(debris > 0 && debris < trials, "ancient_debris is probabilistic (15%), got " + debris + "/" + trials);
+        ctx.assertTrue(core1 && core2, "blazing_relic_core rolls both 1 and 2");
+        ctx.assertTrue(gold1 && gold2, "gold_block rolls both 1 and 2");
+        boss.discard();
+        ctx.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void seaDragonLootTableRollsDecidedAndProvisionalDrops(GameTestHelper ctx) {
+        ServerLevel level = ctx.getLevel();
+        var key = BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON.getDefaultLootTable().orElseThrow();
+        ctx.assertTrue(key.identifier().toString().equals("moreminecrafts:entities/hydrothermal_prismarine_sea_dragon"),
+                "sea dragon default loot table key: " + key.identifier());
+        ctx.assertTrue(BoneMobs.SEA_DRAGON_SEGMENT.getDefaultLootTable().isEmpty(), "sea_dragon_segment keeps noLootTable");
+        ctx.assertTrue(BoneMobs.SEA_DRAGON_ORB.getDefaultLootTable().isEmpty(), "sea_dragon_orb keeps noLootTable");
+
+        var table = level.getServer().reloadableRegistries().getLootTable(key);
+        PrismarineSeaDragon dragon = ctx.spawn(BoneMobs.HYDROTHERMAL_PRISMARINE_SEA_DRAGON, new BlockPos(3, 1, 3));
+        dragon.setScripted(true);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, dragon)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, dragon.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+
+        int trials = 200;
+        int hearts = 0;
+        boolean shell1 = false, shell2 = false;
+        for (int i = 0; i < trials; i++) {
+            int heart = 0, shells = 0;
+            for (var stack : table.getRandomItems(params, 2000L + i * 0x9E3779B97F4A7C15L)) {
+                if (stack.is(ModItems.HEART_OF_CURRENTS)) heart += stack.getCount();
+                else if (stack.is(net.minecraft.world.item.Items.NAUTILUS_SHELL)) shells += stack.getCount();
+                else ctx.fail("unexpected sea dragon drop: " + stack);
+            }
+            ctx.assertTrue(heart == 0 || heart == 1, "heart_of_currents 0..1, got " + heart);
+            ctx.assertTrue(shells >= 1 && shells <= 2, "nautilus_shell 1..2, got " + shells);
+            hearts += heart;
+            if (shells == 1) shell1 = true;
+            if (shells == 2) shell2 = true;
+        }
+        ctx.assertTrue(hearts > 0 && hearts < trials, "heart_of_currents is probabilistic (50%), got " + hearts + "/" + trials);
+        ctx.assertTrue(shell1 && shell2, "nautilus_shell rolls both 1 and 2");
+        dragon.discard();
+        ctx.succeed();
+    }
 }

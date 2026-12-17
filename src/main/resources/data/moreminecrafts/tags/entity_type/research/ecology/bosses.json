@@ -1,1 +1,14 @@
-{"replace": false, "values": ["minecraft:ender_dragon", "minecraft:wither"]}
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "moreminecrafts:tomb_guardian",
+    "moreminecrafts:immortal_gladiator",
+    "moreminecrafts:piglin_forgemaster",
+    "moreminecrafts:deep_sea_poseidon",
+    "moreminecrafts:crying_obsidian_rift_weaver",
+    "moreminecrafts:soul_lantern_ferryman",
+    "moreminecrafts:hydrothermal_prismarine_sea_dragon"
+  ]
+}
