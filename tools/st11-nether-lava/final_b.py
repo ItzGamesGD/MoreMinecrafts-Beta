@@ -54,6 +54,7 @@ def build():
     _camp(B, hx)
     _rail(B, hx)
     _guard_post(B, kx)
+    _skull_hoard(B, kx)
     # ---------------- rooms
     K.room(B, 'ribcage camp', '갈비뼈 야영지', 'core', (hx - 7, 8, hx + 17, 23), 2)
     K.room(B, 'skull chamber', '두개골 보물방', 'reward', (kx - 8, -58, kx + 8, -38), 10,
@@ -74,7 +75,7 @@ def build():
     # ---------------- views
     K.rename_views(B, 'fb')
     B.view('fb-07-interior-yard', 'interior', (hx - 1, 4, 9), (hx + 14, 3, 17), 'Camp: dismantling yard, drying racks and stores between the ribs')
-    B.view('fb-08-interior-guardpost', 'interior', (kx, 13, -39), (kx, 11, -50), 'Guard post at the foot of the skull steps, the hoard behind')
+    B.view('fb-08-interior-guardpost', 'interior', (kx + 4, 12, -39), (kx - 1, 11, -51), 'Guard post at the foot of the skull steps, the hoard behind')
     B.mark('reward_main', [kx, 11, -50])
     B.mark('reward_mid', [hx + 9, 3, 16])
     return B, orig
@@ -153,3 +154,26 @@ def _guard_post(B, kx):
     K.put(B, kx + 4, 11, -41, S('bell', attachment='floor', facing='west', powered='false'))
     K.put(B, kx + 5, 11, -42, S('crimson_slab', type='bottom', waterlogged='false'))
     K.put(B, kx + 5, 11, -40, S('lectern', facing='west', has_book='false', powered='false'))
+
+
+def _skull_hoard(B, kx):
+    """Skull chamber: the hoard heaped round the strongbox, bone pedestals with skulls and candles in a ring,
+    soul lamps hung from the vault of the skull."""
+    def skull(rot, wither=True):
+        return S('wither_skeleton_skull' if wither else 'skeleton_skull', powered='false', rotation=str(rot))
+    for (dx, st) in ((-1, S('gold_block')), (1, S('gold_block')), (-2, S('raw_gold_block')), (2, S('raw_gold_block'))):
+        if K.put(B, kx + dx, 11, -51, st):
+            K.put(B, kx + dx, 12, -51, S('candle', candles=str(3 if abs(dx) == 1 else 2), lit='true', waterlogged='false'))
+    for (dx, dz, rot) in ((-6, -49, 4), (6, -49, 12), (-7, -45, 4), (7, -45, 12), (-5, -52, 2), (5, -52, 14)):
+        if K.put(B, kx + dx, 11, dz, S('bone_block', axis='y')):
+            K.put(B, kx + dx, 12, dz, skull(rot, wither=(dx + dz) % 2 == 0))
+    for (dx, dz) in ((-4, -47), (4, -47), (-4, -50), (4, -50)):
+        K.put(B, kx + dx, 11, dz, S('candle', candles='4', lit='true', waterlogged='false')) if 'barrel' in B.get(kx + dx, 10, dz) else \
+            K.put(B, kx + dx, 11, dz, S('decorated_pot', cracked='true', facing='south', waterlogged='false'))
+    K.put(B, kx, 11, -53, skull(0))
+    for (dx, dz) in ((-3, -46), (3, -46), (0, -48)):
+        top = next((y for y in range(14, 24) if B.get(kx + dx, y, dz) not in (None, AIR)), None)
+        if top is not None and all(K.free(B, kx + dx, y, dz) for y in range(14, top)):
+            for y in range(15, top):
+                B.set(kx + dx, y, dz, CHY)
+            B.set(kx + dx, 14, dz, S('soul_lantern', hanging='true', waterlogged='false'))

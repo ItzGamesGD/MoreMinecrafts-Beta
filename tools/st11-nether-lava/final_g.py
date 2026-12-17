@@ -9,8 +9,9 @@ Interior (a convict's voyage: chained -> rowing -> watched -> punished; what the
     overseer's patrol walk: rail posts with soul lanterns, a whip rack and a muster bell at the drum platform.
   * Hold cells: each cell has its own belongings (pot, candle, bowl, rags, a carved bone), the cell doors carry
     shackle hooks; the confiscation store has a ledger desk, tagged shelves and sorted crates.
-  * Chart room: chart table, lodestone, sounding chain and rolled charts; captain's cabin: desk, sea chest, a
-    compass bench and the strongboxes (no vault).
+  * Chart room: chart table, lodestone, sounding chain and rolled charts; captain's cabin: desk with a candle, a
+    rug, a dining table with two chairs, a chart table, a shelf wall, sea chests and lamps on chains, a compass
+    bench and the strongboxes (no vault). The confiscation store's shelf rows carry tagged pots, candles and sacks.
 Rewards: captain's cabin main chest (old vault spot) + 2 side chests; confiscation store 2 mid chests.
 Guards: crimson_pyre_executioner in the punishment room, piglin_bastion_executioner on the corsia,
 wither skeletons chained at the oars.
@@ -73,6 +74,8 @@ def build():
     _rowers(B, stations)
     # ---------------- views
     K.rename_views(B, 'fg')
+    B.views = [v for v in B.views if v['name'] != 'fg-09-interior-reward']
+    B.view('fg-09-interior-reward', 'interior', (-31, G.S3 + 2, -3), (-41, G.S3 + 1, 3), "Captain's cabin: strongboxes, desk, rug, dining table, shelf wall, lamps")
     B.view('fg-10-interior-stations', 'interior', (-6, 6, 0), (6, 5, 6), 'Corsia patrol walk: mixed rowing stations, spare-oar rail')
     B.view('fg-11-interior-store', 'interior', (-20, -1, 0), (-26, -2, 0), 'Confiscation store: ledger desk, tagged shelves, chests')
     B.mark('reward_main', [-42, 15, 3])
@@ -193,6 +196,17 @@ def _hold(B):
         K.put(B, x, HOLD + 1, z, S('barrel', facing='up', open='false'))
     K.put(B, -28, HOLD + 2, -3, S('barrel', facing='up', open='false'))
     K.put(B, -24, HOLD + 3, -1, SOUL)
+    # tagged goods on the shelf rows: pots, candles and seized blades on the barrels and bookshelves
+    for x in range(-27, -21):
+        for z in (-4, 4):
+            k = (x + z) % 4
+            st = (S('decorated_pot', cracked='false', facing='south' if z < 0 else 'north', waterlogged='false'),
+                  S('candle', candles='2', lit='true', waterlogged='false'), S('brown_wool'), None)[k]
+            if st is not None and ('barrel' in B.get(x, HOLD + 1, z) or k != 1):
+                K.put(B, x, HOLD + 2, z, st)
+    for (x, z) in ((-27, -5), (-25, -5), (-23, -5), (-27, 5), (-25, 5), (-23, 5)):
+        K.put(B, x, HOLD + 1, z, (S('brown_wool'), S('iron_chain', axis='x'), S('crimson_planks'))[(x // 2) % 3])
+    K.put(B, -26, HOLD + 3, 2, SOUL)
 
 
 def _stern(B):
@@ -215,6 +229,28 @@ def _stern(B):
     K.put(B, -40, S3 + 3, 6, _shelf('north'))
     K.put(B, -37, S3 + 4, 3, SOUL)
     K.put(B, -41, S3 + 1, 6, S('gold_block'))
+    # the captain's quarters, finished: a rug, a dining table with two chairs, a chart table, a shelf wall,
+    # a sea chest and gold at the bed foot, a lamp over the desk and the table
+    for x in range(-41, -37):
+        for z in range(-1, 2):
+            K.put(B, x, S3 + 1, z, S('red_carpet'))
+    K.put(B, -33, S3 + 1, 4, S('warped_fence'))
+    K.put(B, -33, S3 + 2, 4, S('warped_pressure_plate', powered='false'))
+    K.put(B, -34, S3 + 1, 4, S('warped_stairs', facing='west', half='bottom', shape='straight', waterlogged='false'))
+    K.put(B, -32, S3 + 1, 4, S('warped_stairs', facing='east', half='bottom', shape='straight', waterlogged='false'))
+    K.put(B, -38, S3 + 2, 5, S('candle', candles='3', lit='true', waterlogged='false'))
+    K.put(B, -31, S3 + 1, 6, S('cartography_table'))
+    for x in range(-36, -31):
+        K.put(B, x, S3 + 2, 6, _shelf('north'))
+    K.put(B, -36, S3 + 1, 6, S('barrel', facing='up', open='false'))
+    K.put(B, -39, S3 + 1, -4, S('barrel', facing='west', open='false'))
+    K.put(B, -39, S3 + 1, -5, S('raw_gold_block'))
+    for (x, z) in ((-33, 4), (-39, 1)):
+        top = next((y for y in range(S3 + 4, S3 + 8) if B.get(x, y, z) not in (None, AIR)), None)
+        if top is not None and all(K.free(B, x, y, z) for y in range(S3 + 4, top)):
+            for y in range(S3 + 5, top):
+                B.set(x, y, z, CHY)
+            B.set(x, S3 + 4, z, S('lantern', hanging='true', waterlogged='false'))
 
 
 def _rowers(B, stations):

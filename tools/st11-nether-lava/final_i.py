@@ -9,6 +9,8 @@ Interior (how a record is made: fish out -> receive and tag -> copy -> shelve ->
   * Receiving room and dormitory: tags, scales and a tally on the intake table; bundles, candles and a washstand
     by the cots.
   * Bell rope from the tower bell down through the bell-chamber floor into the reliquary.
+  * Tower reliquary: a relic altar under the west windows (pots, a gilded reliquary block with candles, relic
+    shelves), a red runner to the strongboxes and a lamp by the bell rope.
 Rewards: tower reliquary main chest (old vault spot) + 2 side chests; relic store 2 mid chests.
 Guards: basalt_colossus_golem at the tower door on the upper gallery, wither skeletons in the hall and galleries,
 ember_blaze_hounds on the galleries.
@@ -44,6 +46,7 @@ def build():
     _lift(B)
     _ladders(B)
     _rooms(B)
+    _reliquary(B)
     _bell_rope(B)
     # ---------------- rewards
     K.chest(B, (-24, R + 1, -6), 'south', 'main_scriptorium_abbey', 'main', 'tower reliquary (old vault spot)')
@@ -159,3 +162,20 @@ def _bell_rope(B):
             break
         if cur in (None, AIR) or y == R + 5:
             B.set(x, y, z, CHY)
+
+
+def _reliquary(B):
+    """Tower reliquary: a relic altar under the west windows (pots, a gilded reliquary with candles, relic
+    shelves), a red runner to the strongboxes, a lamp by the bell rope."""
+    for (z, st) in ((-6, S('decorated_pot', cracked='false', facing='east', waterlogged='false')), (-5, S('gold_block')),
+                    (-4, S('decorated_pot', cracked='false', facing='east', waterlogged='false'))):
+        K.put(B, -27, R + 1, z, st)
+    K.put(B, -27, R + 2, -5, S('candle', candles='4', lit='true', waterlogged='false'))
+    for z in (-6, -4):
+        K.put(B, -27, R + 3, z, S('crimson_shelf', facing='east', powered='false', side_chain='unconnected', waterlogged='false'))
+    K.put(B, -27, R + 1, -7, S('gilded_blackstone'))
+    K.put(B, -27, R + 2, -7, S('candle', candles='2', lit='true', waterlogged='false'))
+    for z in range(-5, -1):
+        K.put(B, -26, R + 1, z, S('red_carpet'))
+    K.put(B, -25, R + 1, -1, S('lantern', hanging='false', waterlogged='false'))
+    K.put(B, -27, R + 1, -1, S('raw_gold_block'))
