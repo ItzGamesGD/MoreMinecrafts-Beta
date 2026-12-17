@@ -42,6 +42,7 @@
     "T3SwapHandsMixin",
     "T3PlayerAttackMixin",
     "T3FallDamageMixin",
+    "T3IncomingDamageMixin",
     "ExplosiveMaceMixin",
     "LivingEntityMixin",
     "AbstractArrowAccessor",
@@ -169,6 +170,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "MoonlitNightSkyClientLevelMixin",
     "WraithParticleAlphaInvoker",
     "AbstractContainerScreenAccessor",
     "AccessoryInventoryScreenMixin",

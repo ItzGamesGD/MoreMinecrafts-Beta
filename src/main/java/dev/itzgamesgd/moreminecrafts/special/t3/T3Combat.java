@@ -64,6 +64,9 @@ public final class T3Combat {
     public static boolean hit(ServerPlayer owner, LivingEntity target, float damage) {
         ServerLevel level = owner.level();
         target.setInvulnerableTime(0);
+        // The post-hit window that swallows a second hit is LivingEntity.damageCooldownTime in this version; the line
+        // above alone did not reset it, so a skill hit right after a melee hit only dealt the difference.
+        target.damageCooldownTime = 0;
         return target.hurtServer(level, owner.damageSources().playerAttack(owner), damage);
     }
 

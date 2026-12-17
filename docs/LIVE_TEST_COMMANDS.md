@@ -52,13 +52,17 @@ Used by the ACT-03 / ACT-04 / ACT-05 checklist at the end of [`LIVE_VALIDATION_B
 
 `/locate structure moreminecrafts:st01_pyramid` (and `moreminecrafts:sky_island_*`), `/forceload add`, `/loot give @s loot <table>` (T2 chest accessory pools), `/damage @s <n>` (HP thresholds), `/effect give`, `/gamerule keep_inventory`, `/gamerule natural_health_regeneration` (use tab-completion if the 26.x spelling differs).
 
-## `/mmt3` — T3 Special weapons (batch 1, 2026-12-15)
+## `/mmt3` — T3 Special weapons (batch 1, 2026-12-15; batch 2, 2026-12-16)
 
-Operator only. Batch 1 weapons: `flame_axe`, `thunder_gods_axe`, `holy_sword_solaris`. There is no survival acquisition yet (recipes, signature materials and boss drops are not decided); the weapons are only in this command and the Combat creative tab.
+Operator only. Batch 1 weapons: `flame_axe`, `thunder_gods_axe`, `holy_sword_solaris`. Batch 2 weapons: `thanatos_mace`, `moonlit_afterglow`. There is no survival acquisition yet (recipes, signature materials and boss drops are not decided); the weapons are only in this command and the Combat creative tab.
+
+Automated real-client run: the `T3 client in-game test` workflow (`.github/workflows/t3-client-ingame.yml`, local: `bash scripts/t3-client-ingame/capture.sh`) starts every skill of the five weapons through real input (mouse, F, jump, Shift+Jump), checks the server and client state, and uploads screenshots plus one video clip per weapon. It does not replace the checklist below: feel and visual quality stay LIVE VALIDATION PENDING.
 
 - `/mmt3 give <weapon|all>` - gives the implemented T3 weapons.
-- `/mmt3 skill <weapon> <passive|right|charge|f|special> [x y z]` - puts the weapon in your main hand and runs the skill through the same code the real input reaches once its input condition is met (cooldowns still apply). For `passive` the condition (jump critical, 10 s idle, …) is skipped and the passive effect fires on the enemy nearest the point (default: you). Weapons only accept their own skills: Flame Axe and Thunder God's Axe `passive|charge|f`, Solaris `passive|right|f`.
+- `/mmt3 skill <weapon> <passive|right|charge|f|special> [x y z]` - puts the weapon in your main hand and runs the skill through the same code the real input reaches once its input condition is met (cooldowns still apply). For `passive` the condition (jump critical, 10 s idle, …) is skipped and the passive effect fires on the enemy nearest the point (default: you). Weapons only accept their own skills: Flame Axe and Thunder God's Axe `passive|charge|f`, Solaris `passive|right|f`, Thanatos Mace `passive|right|f` (`passive` = put a Mortal mark on the enemy nearest the point; `right` picks mode 1 or 2 from your marks within 10), Moonlit Afterglow `passive|special|f` (`special` = Shift+Jump: the first call rises, a second call while rising is the re-jump dive).
 - `/mmt3 cooldown reset` - clears your T3 skill cooldowns (other ability cooldowns stay).
 - `/mmt3 state` - per weapon: remaining cooldowns and running skill parts (`*` marks the held weapon).
+
+Batch 2 real inputs: Thanatos' Death's Oppression is a vanilla falling mace smash (fall more than 1.5 blocks and hit); Moonlit Afterglow's 월야 강하 is **Sneak + Jump** with it in the main hand, then **Jump again** while rising to dive where you look (other jumps keep going to research movement, accessories and enchantments). The night sky is shown only on the caster's client; server time does not change.
 
 Real inputs: left-click hits (passives), right-click or hold-and-release right-click (charge), and **F = whatever key is bound to vanilla "Swap Item With Offhand"**; with a T3 weapon in the main hand the server takes that key for the F skill instead of swapping hands. Spawn targets with `/summon minecraft:husk ~ ~ ~5 {NoAI:1b}` or `/summon minecraft:iron_golem ~ ~ ~6 {NoAI:1b}`.

@@ -22,4 +22,14 @@ public final class T3Input {
         weapon.onFKey(player, main);
         return true;
     }
+
+    /**
+     * A jump-key press reported by the client ({@code MovementJumpPayload} / {@code T1AirJumpPayload}). A T3 weapon in the
+     * main hand that has a jump input (Moonlit Afterglow: Shift+Jump, and re-jump while its descent runs) handles it
+     * first. @return true when it was taken (research movement, accessories and enchantments then do not see it).
+     */
+    public static boolean onJump(ServerPlayer player) {
+        if (player.isSpectator()) return false;
+        return player.getMainHandItem().getItem() instanceof MoonlitAfterglowItem moonlit && moonlit.onJump(player, player.getMainHandItem());
+    }
 }

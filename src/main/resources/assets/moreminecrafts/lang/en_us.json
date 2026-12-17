@@ -1396,6 +1396,8 @@
   "item.moreminecrafts.flame_axe": "Flame Axe",
   "item.moreminecrafts.thunder_gods_axe": "Thunder God's Axe",
   "item.moreminecrafts.holy_sword_solaris": "Holy Sword Solaris",
+  "item.moreminecrafts.thanatos_mace": "Thanatos Mace",
+  "item.moreminecrafts.moonlit_afterglow": "Moonlit Afterglow",
   "moreminecrafts.t3.cooldown": "Cooldown: %s s",
   "moreminecrafts.research.auto_farm.locked": "Unlock Auto Farm research first to operate this machine.",
   "moreminecrafts.ui.villager.stock": "Stock: %s / %s",
