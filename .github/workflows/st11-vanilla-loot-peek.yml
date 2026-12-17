@@ -28,3 +28,22 @@ jobs:
           for name in sorted(rep):
               print('B|' + json.dumps([name, rep[name].get('properties', {})], separators=(',', ':')))
           PY
+      - name: Print average colours of the block textures (for local tool renders)
+        run: |
+          sudo apt-get install -y python3-pil >/dev/null 2>&1 || true
+          python3 -I - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          d = Path('build/vanilla/textures')
+          files = sorted(d.rglob('*.png'))
+          print('TEXTURES', len(files), d)
+          for f in files:
+              try:
+                  im = Image.open(f).convert('RGBA'); w, h = im.size; im = im.crop((0, 0, w, min(w, h)))
+                  px = [p for p in im.getdata() if p[3] > 0]
+                  if not px: continue
+                  n = len(px); c = [sum(p[i] for p in px) // n for i in range(3)]
+                  print('T|%s|%d,%d,%d|%.2f' % (f.stem, c[0], c[1], c[2], n / float(im.size[0] * im.size[1])))
+              except Exception as e:
+                  print('T!', f.name, e)
+          PY
