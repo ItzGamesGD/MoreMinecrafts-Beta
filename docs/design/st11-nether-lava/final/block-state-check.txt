@@ -3,7 +3,7 @@ st11_penal_galley        size [115, 47, 44]  chests 5/5 reachable  guards 7 clea
 st11_ossuary             size [60, 56, 165]  chests 5/5 reachable  guards 6 clear=True elites 1  core ribcage camp 0.076/0.76/375/L2  pass=True
 st11_chainhold           size [71, 83, 129]  chests 4/4 reachable  guards 4 clear=True elites 1  core winch hall 0.050/0.63/625/L2  pass=True
 st11_beacon_harbor       size [105, 80, 150] chests 4/4 reachable  guards 4 clear=True elites 2  core customs warehouse 0.077/0.67/432/L2  pass=True
-st11_forgeworks          size [82, 65, 121]  chests 4/4 reachable  guards 3 clear=True elites 1  core foundry hall 0.047/0.62/927/L2  pass=True
+st11_forgeworks          size [82, 65, 121]  chests 4/4 reachable  guards 3 clear=True elites 1  core foundry hall 0.159/0.81/899/L2  pass=True
 st11_barter_exchange     size [59, 50, 58]   chests 5/5 reachable  guards 4 clear=True elites 1  core barter hall 0.098/0.57/573/L2  pass=True
 st11_scriptorium_abbey   size [51, 60, 57]   chests 5/5 reachable  guards 7 clear=True elites 1  core stack hall 0.102/0.58/512/L2  pass=True
 block-state validation: PASS
