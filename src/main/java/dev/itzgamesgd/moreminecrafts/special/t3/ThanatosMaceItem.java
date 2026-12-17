@@ -182,6 +182,9 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
         if (!T3Combat.isEnemy(owner, target)) return false;
         Mark existing = MARKS.get(target.getUUID());
         if (existing != null && existing.live()) return false;
+        // A mark whose task T3Scheduler stopped (caster died, left or changed dimension) never removes itself; drop
+        // every such stale mark here so the map does not keep old players and entities alive.
+        MARKS.values().removeIf(m -> !m.live());
         ServerLevel level = owner.level();
         Mark mark = new Mark(owner, target, level.getGameTime());
         MARKS.put(target.getUUID(), mark);
