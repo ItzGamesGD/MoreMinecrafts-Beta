@@ -47,8 +47,45 @@ xvfb-run -a -s "-screen 0 ${WIDTH}x${HEIGHT}x24 +extension GLX +render -noreset"
 { find build/run -path '*/screenshots/*t3-*.png' -print 2>/dev/null || true; } \
   | while read -r f; do cp "$f" "$OUT/screenshots/"; done
 
-# One clip per weapon from the wall-clock markers the test prints.
 start_ms=$(cat "$OUT/recording-start-ms" 2>/dev/null || echo 0)
+
+# Caption in the top-left corner: weapon and skill name from each T3_CLIENT_LABEL marker until the next caption or
+# the end of the weapon's segment (owner 2026-12-17). The captions are burnt into full.mp4, so the clips carry them too.
+# Needs a font with Hangul glyphs (fonts-noto-cjk in CI); without one the video stays uncaptioned.
+font="${CAPTION_FONT:-$(fc-match -f '%{file}' ':lang=ko' 2>/dev/null || true)}"
+if [[ -s "$OUT/full.mp4" && -n "$font" && -f "$font" ]] && grep -q 'T3_CLIENT_LABEL ' "$OUT/client.log"; then
+  mkdir -p "$OUT/captions"
+  python3 - "$OUT/client.log" "$start_ms" "$OUT/captions" "$font" > "$OUT/captions/filter.txt" <<'PY'
+import re, sys
+log, start, folder, font = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+labels, ends = [], []
+for line in open(log, encoding='utf-8', errors='replace'):
+    m = re.search(r'T3_CLIENT_LABEL (\d+) (.+)$', line)
+    if m:
+        labels.append((int(m.group(1)), m.group(2).strip()))
+    m = re.search(r'T3_CLIENT_SEGMENT_END [a-z_]+ (\d+)', line)
+    if m:
+        ends.append(int(m.group(1)))
+filters = []
+for i, (at, text) in enumerate(labels):
+    stops = [e for e in ends if e > at] + ([labels[i + 1][0]] if i + 1 < len(labels) else [])
+    until = min(stops) if stops else at + 60000
+    path = f'{folder}/{i:02d}.txt'
+    open(path, 'w', encoding='utf-8').write(text)
+    a, b = (at - start) / 1000, (until - start) / 1000
+    filters.append(f"drawtext=fontfile='{font}':textfile='{path}':x=16:y=16:fontsize=30:fontcolor=white"
+                   f":box=1:boxcolor=black@0.55:boxborderw=8:enable='between(t,{a:.2f},{b:.2f})'")
+print(',\n'.join(filters) if filters else 'null')
+PY
+  if ffmpeg -nostdin -loglevel error -y -i "$OUT/full.mp4" -filter_script:v "$OUT/captions/filter.txt" \
+      -c:v libx264 -preset veryfast -pix_fmt yuv420p "$OUT/full-captioned.mp4"; then
+    mv "$OUT/full-captioned.mp4" "$OUT/full.mp4"
+  else
+    echo "captions failed; video left uncaptioned" | tee -a "$OUT/ffmpeg.log"
+  fi
+fi
+
+# One clip per weapon from the wall-clock markers the test prints.
 if [[ -s "$OUT/full.mp4" ]]; then
   { grep -o 'T3_CLIENT_SEGMENT_START [a-z_]* [0-9]*' "$OUT/client.log" || true; } | while read -r _ weapon begin; do
     end=$({ grep -o "T3_CLIENT_SEGMENT_END $weapon [0-9]*" "$OUT/client.log" || true; } | awk '{print $3}' | head -1)
@@ -65,5 +102,6 @@ fi
   grep -E 'T3_CLIENT_(SKILL_OK|DAMAGE_OK|WEAPON_OK|INGAME_COMPLETE|SERVER_CLOCK)' "$OUT/client.log" || true
   echo "screenshots=$(find "$OUT/screenshots" -name '*.png' | wc -l)"
   echo "clips=$(find "$OUT/clips" -name '*.mp4' | wc -l)"
+  echo "captions=$(find "$OUT/captions" -name '*.txt' ! -name filter.txt 2>/dev/null | wc -l)"
 } | tee "$OUT/summary.txt"
 [[ $status -eq 0 ]] && grep -q T3_CLIENT_INGAME_COMPLETE "$OUT/client.log"

@@ -135,7 +135,7 @@ public final class VfxCues {
             case DRAGON_BREATH -> TIDE_BRIGHT;
             case DRAGON_ORB_SPIKE -> TIDE_BRIGHT;
             case T3_FLAME_AXE_WAVE_FRONT, T3_FLAME_AXE_PILLAR -> ParticleTypes.FLAME;
-            case T3_THUNDER_CHAIN, T3_THUNDER_STRIKE_BOLT, T3_THUNDER_BURST_BOLT -> ParticleTypes.ELECTRIC_SPARK;
+            case T3_THUNDER_CHAIN, T3_THUNDER_STRIKE_BOLT, T3_THUNDER_BURST_BOLT -> STORM_YELLOW;
             case T3_SOLARIS_ONE_POINT_SWORD -> SOLAR_GOLD;
             case T3_SOLARIS_METEOR -> ParticleTypes.LAVA;
             case T3_THANATOS_MORTAL_SWORD, T3_THANATOS_SENTENCE_MACE -> ParticleTypes.SOUL_FIRE_FLAME;
@@ -202,7 +202,10 @@ public final class VfxCues {
     private static final ParticleOptions SOLAR_GOLD = new DustParticleOptions(0xFFD54A, 1.4F);
     private static final ParticleOptions SOLAR_PALE = new DustParticleOptions(0xFFF4C0, 1.0F);
     private static final ParticleOptions EMBER_RED = new DustParticleOptions(0xFF5A1E, 1.2F);
-    private static final ParticleOptions STORM_BLUE = new DustParticleOptions(0x9AD8FF, 1.1F);
+    // Thunder God's Axe palette: electric yellow + white (owner 2026-12-16, design §1.5). Lemon yellow, not
+    // Solaris's warm gold, and no blue so it does not read as Moonlit Afterglow.
+    private static final ParticleOptions STORM_YELLOW = new DustParticleOptions(0xFFF23A, 1.1F);
+    private static final ParticleOptions STORM_WHITE = new DustParticleOptions(0xFFFFFF, 0.9F);
     private static final ParticleOptions SOUL_TEAL = new DustParticleOptions(0x3FD9D0, 1.2F);
     private static final ParticleOptions SOUL_DARK = new DustParticleOptions(0x2A2440, 1.4F);
     private static final ParticleOptions MOON_SILVER = new DustParticleOptions(0xDDE8FF, 1.1F);
@@ -227,11 +230,18 @@ public final class VfxCues {
                 ring(level, EMBER_RED, at, size * Math.max(0.2, progress), 14);
                 level.sendParticles(ParticleTypes.SMOKE, at.x, at.y + 0.1, at.z, 2, size * 0.4, 0.0, size * 0.4, 0.01);
             }
-            case T3_THUNDER_CHARGE -> level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z,
-                    1 + (int) (progress * 6), 0.5, 0.6, 0.5, 0.05);
-            case T3_THUNDER_STRIKE_FRONT -> ring(level, STORM_BLUE, at, size, Math.max(12, (int) (size * 4)));
+            case T3_THUNDER_CHARGE -> {
+                level.sendParticles(STORM_YELLOW, at.x, at.y + 1.0, at.z, 1 + (int) (progress * 6), 0.5, 0.6, 0.5, 0.0);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z,
+                        1 + (int) (progress * 3), 0.5, 0.6, 0.5, 0.05);
+            }
+            case T3_THUNDER_STRIKE_FRONT -> {
+                ring(level, STORM_YELLOW, at, size, Math.max(12, (int) (size * 4)));
+                ring(level, STORM_WHITE, at, size * 0.8, Math.max(8, (int) (size * 2)));
+            }
             case T3_THUNDER_BURST_CAST -> {
-                ring(level, STORM_BLUE, at, size, 48);
+                ring(level, STORM_YELLOW, at, size, 48);
+                ring(level, STORM_WHITE, at, size * 0.85, 24);
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z, 35, 0.7, 0.8, 0.7, 0.12);
                 level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, 2, 0.3, 0.3, 0.3, 0.0);
             }

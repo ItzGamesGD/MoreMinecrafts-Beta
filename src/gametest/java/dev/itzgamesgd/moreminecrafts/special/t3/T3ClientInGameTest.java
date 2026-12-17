@@ -69,7 +69,9 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
             });
             context.runOnClient(c -> {
                 if (!c.gui.hud.isHidden()) c.gui.hud.toggle();
-                c.options.setCameraType(CameraType.FIRST_PERSON);
+                // One fixed camera for the whole run (owner 2026-12-17): third person behind the player, so every
+                // weapon is filmed the same way and the Moonlit ground slashes stay visible.
+                c.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             });
             context.waitTicks(40);
 
@@ -86,77 +88,82 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
 
     private void flameAxe(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
         List<Integer> golems = arena(context, server, connection, ModItems.FLAME_AXE, 3);
+        label("화염 도끼", "패시브 지각 분쇄");
         // Passive 지각 분쇄: jump critical with no mob hit in the last 10 s (fresh player).
         jumpCritical(context, golems.getFirst(), server);
         context.waitTicks(4);
         screenshot(context, "flame-axe-passive-ground-split");
         expectCooldown(server, FlameAxeItem.ID, "ground_split", "Flame Axe passive (jump critical)");
+        label("화염 도끼", "우클릭 차징 화염 파도");
         // Right-click charge 화염 파도: hold the use button past full charge, then release.
         face(context, server, golems.get(1));
         context.getInput().holdMouseFor(SDL_RIGHT, 30);
         context.waitTicks(6);
         screenshot(context, "flame-axe-charge-wave");
         expectCooldown(server, FlameAxeItem.ID, "flame_wave", "Flame Axe charged wave");
+        label("화염 도끼", "F 분출하는 불기둥");
         // F 분출하는 불기둥.
-        thirdPerson(context);
         pressF(context);
         context.waitTicks(25);
         screenshot(context, "flame-axe-f-pillars");
         expectCooldown(server, FlameAxeItem.ID, "fire_pillars", "Flame Axe F");
-        firstPerson(context);
         ok("flame_axe");
     }
 
     private void thunderGodsAxe(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
         List<Integer> golems = arena(context, server, connection, ModItems.THUNDER_GODS_AXE, 3);
+        label("뇌신의 도끼", "패시브 체인 라이트닝");
         // Passive chain lightning: one hit damages the other golems too.
         attack(context, server, golems.getFirst());
         context.waitTicks(6);
         screenshot(context, "thunder-passive-chain");
         expectDamaged(server, golems.get(1), "Thunder chain reached a second golem");
+        label("뇌신의 도끼", "우클릭 차징 뇌신격");
         face(context, server, golems.get(1));
         context.getInput().holdMouseFor(SDL_RIGHT, 30);
         context.waitTicks(10);
         screenshot(context, "thunder-charge-strike");
         expectCooldown(server, ThunderGodsAxeItem.ID, "thunder_god_strike", "Thunder charged strike");
-        thirdPerson(context);
+        label("뇌신의 도끼", "F 천뢰폭발");
         pressF(context);
         context.waitTicks(20);
         screenshot(context, "thunder-f-burst");
         expectCooldown(server, ThunderGodsAxeItem.ID, "heavenly_thunder_burst", "Thunder F");
-        firstPerson(context);
         ok("thunder_gods_axe");
     }
 
     private void solaris(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
         List<Integer> golems = arena(context, server, connection, ModItems.HOLY_SWORD_SOLARIS, 3);
+        label("성검 · 솔라리스", "패시브 빛의 강타");
         float before = health(server, golems.getFirst());
         jumpCritical(context, golems.getFirst(), server);
         context.waitTicks(4);
         screenshot(context, "solaris-passive-light-pillar");
         if (health(server, golems.getFirst()) >= before) throw new AssertionError("Solaris jump critical dealt no damage");
+        label("성검 · 솔라리스", "우클릭 일점");
         face(context, server, golems.get(1));
         context.getInput().pressMouse(SDL_RIGHT);
         context.waitTicks(10);
         screenshot(context, "solaris-right-one-point");
         expectCooldown(server, SolarisItem.ID, "one_point", "Solaris right-click 일점");
-        thirdPerson(context);
+        label("성검 · 솔라리스", "F 솔라리스의 성역 & 심판");
         pressF(context);
         context.waitTicks(40);
         screenshot(context, "solaris-f-sanctuary");
         expectCooldown(server, SolarisItem.ID, "sanctuary_judgment", "Solaris F");
-        firstPerson(context);
         ok("holy_sword_solaris");
     }
 
     private void thanatos(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
         List<Integer> golems = arena(context, server, connection, ModItems.THANATOS_MACE, 3);
+        label("타나토스의 철퇴", "우클릭 모드 1 강화");
         // Right-click with no marks: mode 1 (empower).
         face(context, server, golems.getFirst());
         context.getInput().pressMouse(SDL_RIGHT);
         context.waitTicks(5);
         screenshot(context, "thanatos-right-mode1-empower");
         expectCooldown(server, ThanatosMaceItem.ID, "empower", "Thanatos right-click mode 1");
+        label("타나토스의 철퇴", "패시브 Mortal 표식과 영혼 검");
         // Passive Mortal: the hit marks the golem (soul rift), the soul sword falls 5 s later.
         attack(context, server, golems.getFirst());
         context.waitTicks(3);
@@ -168,6 +175,7 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         screenshot(context, "thanatos-passive-mortal-sword");
         context.waitTicks(ThanatosMaceItem.Tuning.MORTAL_FALL + 6);
         if (health(server, golems.getFirst()) >= beforeSword) throw new AssertionError("Mortal sword dealt no damage");
+        label("타나토스의 철퇴", "낙하 스매시 Death's Oppression");
         // Death's Oppression: a falling smash marks every golem around the target.
         smash(context, server, golems.getFirst()); // the middle golem: both neighbours (3 blocks) are inside radius 5
         context.waitTicks(4);
@@ -175,9 +183,9 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         expectCooldown(server, ThanatosMaceItem.ID, "deaths_oppression", "Thanatos falling smash");
         int marks = server.computeOnServer(s -> ThanatosMaceItem.marksNear(player(s), ThanatosMaceItem.Tuning.MARK_COUNT_RADIUS));
         if (marks < ThanatosMaceItem.Tuning.JUDGMENT_MIN_MARKS) throw new AssertionError("Oppression marked only " + marks);
+        label("타나토스의 철퇴", "우클릭 모드 2 최종 판결");
         // Right-click with 3+ marks: mode 2 (final judgment).
         context.waitFor(c -> c.player.onGround());
-        thirdPerson(context);
         context.getInput().pressMouse(SDL_RIGHT);
         context.waitTicks(ThanatosMaceItem.Tuning.JUDGMENT_CHARGE + 4);
         screenshot(context, "thanatos-right-mode2-judgment-air");
@@ -185,6 +193,7 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         context.waitFor(c -> c.player.onGround(), 200);
         context.waitTicks(2);
         screenshot(context, "thanatos-right-mode2-judgment-landing");
+        label("타나토스의 철퇴", "F Death Sentence");
         // F Death Sentence: field, root, debuffs, then the giant mace.
         context.waitTicks(10);
         face(context, server, golems.get(2));
@@ -196,21 +205,20 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         context.waitTicks(6);
         screenshot(context, "thanatos-f-sentence-impact");
         expectCooldown(server, ThanatosMaceItem.ID, "death_sentence", "Thanatos F");
-        firstPerson(context);
         ok("thanatos_mace");
     }
 
     private void moonlit(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
         List<Integer> golems = arena(context, server, connection, ModItems.MOONLIT_AFTERGLOW, 3);
+        label("월야잔광", "패시브 여광 & 잔광");
         float before = health(server, golems.getFirst());
         attack(context, server, golems.getFirst());
-        thirdPerson(context); // the attack-linked step moves the camera into the golem
         context.waitTicks(MoonlitAfterglowItem.Tuning.AFTERGLOW_DELAY);
         screenshot(context, "moonlit-passive-afterglow-slash");
-        firstPerson(context);
         context.waitTicks(4);
         expectCooldown(server, MoonlitAfterglowItem.ID, "afterglow_step", "Moonlit attack-linked step");
         if (health(server, golems.getFirst()) >= before) throw new AssertionError("Moonlit hit dealt no damage");
+        label("월야잔광", "Shift+점프 월야 강하");
         // Shift+Jump 월야 강하: rise, the caster's sky turns to night.
         context.waitFor(c -> c.player.onGround());
         context.getInput().holdKey((Function<Options, KeyMapping>) o -> o.keyShift);
@@ -229,7 +237,6 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         face(context, server, golems.get(1));
         context.getInput().holdKeyFor((Function<Options, KeyMapping>) o -> o.keyJump, 3);
         server.waitFor(s -> MoonlitAfterglowItem.descentPhase(player(s)) != MoonlitAfterglowItem.DescentPhase.RISING, 40);
-        thirdPerson(context);
         context.waitFor(c -> c.player.onGround(), 60);
         context.waitTicks(2);
         screenshot(context, "moonlit-descent-landing");
@@ -241,6 +248,7 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         if (sky > 0.01F) throw new AssertionError("caster sky stayed night after the descent: " + sky);
         long serverDay = server.computeOnServer(s -> s.overworld().getOverworldClockTime());
         System.out.println("T3_CLIENT_SERVER_CLOCK " + serverDay);
+        label("월야잔광", "F 만월의 부메랑 참격");
         // F 만월의 부메랑 참격.
         pressF(context);
         context.waitTicks(10);
@@ -248,7 +256,6 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         context.waitTicks(20);
         screenshot(context, "moonlit-f-boomerang-return");
         expectCooldown(server, MoonlitAfterglowItem.ID, "full_moon_boomerang", "Moonlit F");
-        firstPerson(context);
         ok("moonlit_afterglow");
     }
 
@@ -352,12 +359,12 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         context.getInput().pressKey((Function<Options, KeyMapping>) o -> o.keySwapOffhand);
     }
 
-    private static void thirdPerson(ClientGameTestContext context) {
-        context.runOnClient(c -> c.options.setCameraType(CameraType.THIRD_PERSON_BACK));
-    }
-
-    private static void firstPerson(ClientGameTestContext context) {
-        context.runOnClient(c -> c.options.setCameraType(CameraType.FIRST_PERSON));
+    /**
+     * Wall-clock marker for the caption the workflow burns into the video's top-left corner: weapon and skill name,
+     * shown from this moment until the next caption or the end of the weapon's segment.
+     */
+    private static void label(String weapon, String skill) {
+        System.out.println("T3_CLIENT_LABEL " + System.currentTimeMillis() + " " + weapon + " | " + skill);
     }
 
     private static void expectCooldown(TestDedicatedServerContext server, String weapon, String skill, String what) {

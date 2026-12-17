@@ -44,7 +44,7 @@ jobs:
       - name: Install virtual display, software renderer and recorder
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 ffmpeg
+          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 ffmpeg fonts-noto-cjk fontconfig
       - name: Run the T3 in-game test with screenshots and video
         run: bash scripts/t3-client-ingame/capture.sh
       - name: Upload screenshots, videos and logs
