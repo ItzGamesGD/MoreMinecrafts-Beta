@@ -98,9 +98,49 @@ def build_cube(el, origin_bb):
     }
 
 
+BEZIER_SUBKEYS = 8  # a bezier segment becomes this many straight pieces (keeps the runtime to linear/catmullrom/step)
+
+
+def _bezier_point(p0, p1, p2, p3, u):
+    m = 1 - u
+    return m ** 3 * p0 + 3 * m * m * u * p1 + 3 * m * u * u * p2 + u ** 3 * p3
+
+
+def _bezier_segment(prev, cur, sign):
+    """Blockbench bezier keys store handle offsets per axis; expand the segment prev -> cur into linear sub-keys.
+    Returns [(t, [x, y, z])] strictly between prev and cur. `sign` maps editor axes to ModelPart axes."""
+    t0, t1 = prev["time"], cur["time"]
+    dp, dc = prev["data_points"][0], cur["data_points"][0]
+    out = []
+    for i in range(1, BEZIER_SUBKEYS):
+        u = i / BEZIER_SUBKEYS
+        vals = []
+        for ax, a in enumerate("xyz"):
+            v0, v1 = float(dp[a]), float(dc[a])
+            rt = (prev.get("bezier_right_time") or [0.1, 0.1, 0.1])[ax]
+            rv = (prev.get("bezier_right_value") or [0, 0, 0])[ax]
+            lt = (cur.get("bezier_left_time") or [-0.1, -0.1, -0.1])[ax]
+            lv = (cur.get("bezier_left_value") or [0, 0, 0])[ax]
+            # solve time(u') = t for the curve parameter, then read the value at that parameter
+            tx = t0 + (t1 - t0) * u
+            lo, hi = 0.0, 1.0
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                if _bezier_point(t0, t0 + rt, t1 + lt, t1, mid) < tx:
+                    lo = mid
+                else:
+                    hi = mid
+            vals.append(_bezier_point(v0, v0 + rv, v1 + lv, v1, (lo + hi) / 2))
+        out.append((tx, [sign[0] * vals[0], sign[1] * vals[1], sign[2] * vals[2]]))
+    return out
+
+
 def convert_animations(bb):
-    """Blockbench animations -> {short_name: {length, loop, bones}} in ModelPart convention.
-    rotation (deg) -> (-x, -y, z); position (px) -> (-x, -y, z) added to the part offset; scale stays a multiplier."""
+    """Blockbench animations -> {short_name: {length, loop, bones, markers?}} in ModelPart convention.
+    rotation (deg) -> (-x, -y, z); position (px) -> (-x, -y, z) added to the part offset; scale stays a multiplier.
+    A key is [time, [x, y, z]] (linear, same as before) or [time, [x, y, z], "catmullrom" | "step"]; the interpolation
+    of a key shapes the segment that ENDS at it (vanilla rule). bezier segments are baked into linear sub-keys.
+    Optional `mm_markers` ({"hit": s, "impact": [s], "telegraph": s}) are copied to `markers` (ignored at runtime)."""
     names = {g["uuid"]: g["name"] for g in bb.get("groups", [])}
     out = {}
     for anim in bb.get("animations", []):
@@ -109,20 +149,32 @@ def convert_animations(bb):
         for gid, animator in anim.get("animators", {}).items():
             bone = names.get(gid) or animator.get("name")
             channels = {}
-            for k in sorted(animator.get("keyframes", []), key=lambda k: k["time"]):
-                x, y, z = (float(k["data_points"][0][a]) for a in "xyz")
-                if k["channel"] == "rotation":
-                    v = [-x, -y, z]
-                elif k["channel"] == "position":
-                    v = [-x, -y, z]
-                elif k["channel"] == "scale":
-                    v = [x, y, z]
-                else:
+            keys = sorted(animator.get("keyframes", []), key=lambda k: k["time"])
+            last = {}
+            for k in keys:
+                ch = k["channel"]
+                if ch not in ("rotation", "position", "scale"):
                     continue
-                channels.setdefault(k["channel"], []).append([round(k["time"], 4), [round(c + 0.0, 4) for c in v]])
+                x, y, z = (float(k["data_points"][0][a]) for a in "xyz")
+                sign = (1, 1, 1) if ch == "scale" else (-1, -1, 1)
+                v = [sign[0] * x, sign[1] * y, sign[2] * z]
+                mode = k.get("interpolation", "linear")
+                lst = channels.setdefault(ch, [])
+                if mode == "bezier" and ch in last:
+                    for t, sv in _bezier_segment(last[ch], k, sign):
+                        lst.append([round(t, 4), [round(c + 0.0, 4) for c in sv]])
+                    mode = "linear"
+                entry = [round(k["time"], 4), [round(c + 0.0, 4) for c in v]]
+                if mode in ("catmullrom", "step"):
+                    entry.append(mode)
+                lst.append(entry)
+                last[ch] = k
             if channels:
                 bones[bone] = channels
-        out[short] = {"length": anim["length"], "loop": anim.get("loop", "once"), "bones": bones}
+        clip = {"length": anim["length"], "loop": anim.get("loop", "once"), "bones": bones}
+        if anim.get("mm_markers"):
+            clip["markers"] = anim["mm_markers"]
+        out[short] = clip
     return out
 
 
