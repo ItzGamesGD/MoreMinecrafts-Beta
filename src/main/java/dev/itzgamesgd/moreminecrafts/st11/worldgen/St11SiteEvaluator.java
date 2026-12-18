@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * ST-11 site rule, pure logic (no Minecraft types, so it is unit-tested without a world). Owner decisions 2026-12-19:
@@ -46,6 +47,9 @@ public final class St11SiteEvaluator {
     @FunctionalInterface
     public interface ColumnSampler {
         Column sample(int x, int z);
+
+        /** The column if it is already known without sampling, else null (only memoizing samplers know any). */
+        default Column peek(int x, int z) { return null; }
     }
 
     /**
@@ -115,21 +119,36 @@ public final class St11SiteEvaluator {
                 && (groundZ + b[2]) >> 4 >= chunkZ - REFERENCE_CHUNKS && (groundZ + b[3]) >> 4 <= chunkZ + REFERENCE_CHUNKS;
     }
 
-    /** Evaluates one placement: every occupied cell's centre column, rotated about authored (0, 0, 0). Stops early. */
+    /**
+     * Evaluates one placement: every occupied cell's centre column, rotated about authored (0, 0, 0). Stops early.
+     * Cells whose column the sampler already knows ({@link ColumnSampler#peek}) are checked first, so a placement that
+     * known columns already rule out samples nothing new. The order never changes the outcome: a placement passes when
+     * every cell's ceiling is high enough and enough cells are open lava, whichever cell is looked at first. On a
+     * failure {@code openLava} counts only the cells looked at; on a pass it counts all of them.
+     */
     public static Evaluation evaluate(Shape s, int rotation, int groundX, int groundZ, ColumnSampler sampler) {
         int occupied = s.occupied();
         int maxDry = occupied - minLava(occupied);
         int lava = 0, dry = 0;
         int[][] need = s.need();
-        for (int v = 0; v < need.length; v++) {
-            for (int u = 0; u < need[v].length; u++) {
-                int h = need[v][u];
-                if (h < 0) continue;
-                int ax = s.x0() + u * CELL + CELL / 2, az = s.z0() + v * CELL + CELL / 2;
-                Column c = sampler.sample(groundX + rotX(rotation, ax, az), groundZ + rotZ(rotation, ax, az));
-                if (c.ceilingY() - 1 < LAVA_Y + h + CEILING_CLEARANCE) return new Evaluation(false, false, occupied, lava);
-                if (c.openLava()) lava++;
-                else if (++dry > maxDry) return new Evaluation(false, true, occupied, lava);
+        for (int pass = 0; pass < 2; pass++) {
+            for (int v = 0; v < need.length; v++) {
+                for (int u = 0; u < need[v].length; u++) {
+                    int h = need[v][u];
+                    if (h < 0) continue;
+                    int ax = s.x0() + u * CELL + CELL / 2, az = s.z0() + v * CELL + CELL / 2;
+                    int x = groundX + rotX(rotation, ax, az), z = groundZ + rotZ(rotation, ax, az);
+                    Column c = sampler.peek(x, z);
+                    if (pass == 0) {
+                        if (c == null) continue;           // unknown: sampled in the second pass
+                    } else {
+                        if (c != null) continue;           // already counted in the first pass
+                        c = sampler.sample(x, z);
+                    }
+                    if (c.ceilingY() - 1 < LAVA_Y + h + CEILING_CLEARANCE) return new Evaluation(false, false, occupied, lava);
+                    if (c.openLava()) lava++;
+                    else if (++dry > maxDry) return new Evaluation(false, true, occupied, lava);
+                }
             }
         }
         return new Evaluation(lava * LAVA_DEN >= occupied * LAVA_NUM, true, occupied, lava);
@@ -197,6 +216,63 @@ public final class St11SiteEvaluator {
     /** A per-call memo of column samples (the sampler is pure, so caching never changes a result). */
     public static ColumnSampler cached(ColumnSampler sampler) {
         Map<Long, Column> memo = new HashMap<>();
-        return (x, z) -> memo.computeIfAbsent(((long) x << 32) ^ (z & 0xFFFFFFFFL), k -> sampler.sample(x, z));
+        return new ColumnSampler() {
+            @Override
+            public Column sample(int x, int z) {
+                long key = key(x, z);
+                Column c = memo.get(key);
+                if (c == null) {
+                    c = sampler.sample(x, z);
+                    memo.put(key, c);
+                }
+                return c;
+            }
+
+            @Override
+            public Column peek(int x, int z) {
+                Column c = memo.get(key(x, z));
+                if (c != null) return c;
+                c = sampler.peek(x, z);
+                if (c != null) memo.put(key(x, z), c);
+                return c;
+            }
+        };
     }
+
+    /**
+     * A memo that outlives one call and may be shared between threads (the structures of one start chunk, and
+     * neighbouring start chunks, look at the same columns). Bounded: cleared when it grows past {@code maxEntries}.
+     * Only for a pure sampler (one world's columns); it never changes a result, only how often a column is sampled.
+     */
+    public static final class SharedColumnCache {
+        private final ConcurrentHashMap<Long, Column> map = new ConcurrentHashMap<>();
+        private final int maxEntries;
+
+        public SharedColumnCache(int maxEntries) { this.maxEntries = maxEntries; }
+
+        public ColumnSampler over(ColumnSampler sampler) {
+            return new ColumnSampler() {
+                @Override
+                public Column sample(int x, int z) {
+                    long key = key(x, z);
+                    Column c = map.get(key);
+                    if (c == null) {
+                        c = sampler.sample(x, z);
+                        if (map.size() >= maxEntries) map.clear();
+                        map.put(key, c);
+                    }
+                    return c;
+                }
+
+                @Override
+                public Column peek(int x, int z) { return map.get(key(x, z)); }
+            };
+        }
+
+        public void clear() { map.clear(); }
+
+        public int size() { return map.size(); }
+    }
+
+    static long key(int x, int z) { return ((long) x << 32) ^ (z & 0xFFFFFFFFL); }
 }

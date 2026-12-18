@@ -148,4 +148,51 @@ class St11SiteEvaluatorTest {
         assertEquals(8, site.groundX());
         assertEquals(8, site.groundZ());
     }
+
+    /** Reference rule: every occupied cell, in row order, no early stop, no memo. */
+    private static boolean referencePass(Shape s, int r, int gx, int gz, ColumnSampler world) {
+        int lava = 0;
+        for (int v = 0; v < s.need().length; v++) for (int u = 0; u < s.need()[v].length; u++) {
+            int h = s.need()[v][u];
+            if (h < 0) continue;
+            int ax = s.x0() + u * 8 + 4, az = s.z0() + v * 8 + 4;
+            Column c = world.sample(gx + St11SiteEvaluator.rotX(r, ax, az), gz + St11SiteEvaluator.rotZ(r, ax, az));
+            if (c.ceilingY() - 1 < St11SiteEvaluator.LAVA_Y + h + 2) return false;
+            if (c.openLava()) lava++;
+        }
+        return lava * 10 >= s.occupied() * 7;
+    }
+
+    @Test
+    void knownColumnsFirstAndSharedCacheNeverChangeTheOutcome() {
+        java.util.Random rnd = new java.util.Random(20261219L);
+        int[][] need = new int[7][9];
+        for (int[] row : need) for (int i = 0; i < row.length; i++) row[i] = rnd.nextInt(10) == 0 ? -1 : rnd.nextInt(30);
+        Shape s = new Shape("random", -36, -28, need, -36, 35, -28, 27);
+        for (int trial = 0; trial < 40; trial++) {
+            long salt = rnd.nextLong();
+            int dryPercent = 5 + rnd.nextInt(35);
+            ColumnSampler world = (x, z) -> {
+                long h = (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL) ^ salt;
+                h ^= h >>> 29;
+                return new Column(Math.floorMod(h, 100) >= dryPercent, 40 + (int) Math.floorMod(h >>> 8, 90));
+            };
+            // a memo already holding a random part of the area: evaluate checks those cells first
+            ColumnSampler memo = St11SiteEvaluator.cached(world);
+            for (int i = 0; i < 400; i++) memo.sample(rnd.nextInt(400) - 200, rnd.nextInt(400) - 200);
+            for (int r = 0; r < 4; r++) for (int gx = -64; gx <= 64; gx += 16) for (int gz = -64; gz <= 64; gz += 16) {
+                boolean expected = referencePass(s, r, gx, gz, world);
+                assertEquals(expected, St11SiteEvaluator.evaluate(s, r, gx, gz, world).pass(), "plain " + trial);
+                assertEquals(expected, St11SiteEvaluator.evaluate(s, r, gx, gz, memo).pass(), "memo " + trial);
+            }
+            // a shared cache warmed by other calls gives the same site as no cache
+            St11SiteEvaluator.SharedColumnCache shared = new St11SiteEvaluator.SharedColumnCache(500);
+            ColumnSampler over = shared.over(world);
+            int[] order = {3, 1, 0, 2};
+            for (int i = 0; i < 300; i++) over.sample(rnd.nextInt(600) - 300, rnd.nextInt(600) - 300);
+            int cx = rnd.nextInt(9) - 4, cz = rnd.nextInt(9) - 4;
+            assertEquals(St11SiteEvaluator.find(s, cx, cz, order, world), St11SiteEvaluator.find(s, cx, cz, order, over), "shared " + trial);
+            assertTrue(shared.size() <= 500, "shared cache is bounded");
+        }
+    }
 }

@@ -425,13 +425,30 @@ public final class St11SiteProbe implements ModInitializer {
     static Map<String, Object> timing(MinecraftServer server, RegistryAccess access, NoiseBasedChunkGenerator gen, BiomeSource biomeSource,
             RandomState rs, long seed, List<St11LavaStructure> structures, ServerLevel nether) {
         int side = 2 * CHUNK_HALF;
+        var cache = St11LavaStructure.columnCache(rs);
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("sample", "every " + TIMING_EVERY + "th chunk of seed " + seed + ", sequential, real findValidGenerationPoint");
+        m.put("cold", timingPass(server, access, gen, biomeSource, rs, seed, structures, nether, side, cache, true));
+        m.put("cold_note", "shared column cache cleared before every call: each call samples every column it needs");
+        m.put("in_chunk", timingPass(server, access, gen, biomeSource, rs, seed, structures, nether, side, cache, false));
+        m.put("in_chunk_note", "shared column cache cleared once per chunk, then the eight structures in order: the later calls reuse "
+                + "the columns of the earlier ones, as when vanilla tries several structures of the set in one start chunk");
+        cache.clear();
+        return m;
+    }
+
+    static Map<String, Object> timingPass(MinecraftServer server, RegistryAccess access, NoiseBasedChunkGenerator gen, BiomeSource biomeSource,
+            RandomState rs, long seed, List<St11LavaStructure> structures, ServerLevel nether, int side,
+            St11SiteEvaluator.SharedColumnCache cache, boolean cold) {
         List<Long> all = new ArrayList<>();
         List<Long> perChunk = new ArrayList<>();
         Map<String, List<Long>> per = new LinkedHashMap<>();
         for (int i = 0; i < side * side; i += TIMING_EVERY) {
             ChunkPos cp = new ChunkPos(i % side - CHUNK_HALF, i / side - CHUNK_HALF);
             long chunkSum = 0;
+            cache.clear();
             for (St11LavaStructure st : structures) {
+                if (cold) cache.clear();
                 // as in ChunkGenerator.createStructures: one caching climate sampler per call
                 var climate = rs.createClimateSampler(SamplerContext.builder().enableCaches().build());
                 Structure.GenerationContext ctx = new Structure.GenerationContext(access, gen, biomeSource, climate, rs,
@@ -446,7 +463,6 @@ public final class St11SiteProbe implements ModInitializer {
             perChunk.add(chunkSum);
         }
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("sample", "every " + TIMING_EVERY + "th chunk of seed " + seed + ", sequential, no shared cache");
         m.put("calls", all.size());
         m.put("all_calls_ms", dist(all));
         m.put("all_eight_per_chunk_ms", dist(perChunk));

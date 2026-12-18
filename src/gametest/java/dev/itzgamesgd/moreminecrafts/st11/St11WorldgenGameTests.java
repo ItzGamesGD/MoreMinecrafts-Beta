@@ -48,9 +48,9 @@ public final class St11WorldgenGameTests {
     /** Committed structure set values (PROVISIONAL numbers, see docs/STRUCTURE_AUTHORITY_INDEX.md ST-11 implementation note). */
     record ExpectedSet(String id, int spacing, int separation, int salt, Map<String, Integer> weights) {}
 
-    static final List<ExpectedSet> SETS = List.of(new ExpectedSet("st11_lava_sea", 24, 9, 110311, weights(
-            "st11_basalt_hamlet", 1, "st11_penal_galley", 1, "st11_ossuary", 1, "st11_chainhold", 1,
-            "st11_beacon_harbor", 1, "st11_forgeworks", 1, "st11_barter_exchange", 1, "st11_scriptorium_abbey", 1)));
+    static final List<ExpectedSet> SETS = List.of(new ExpectedSet("st11_lava_sea", 25, 9, 110311, weights(
+            "st11_basalt_hamlet", 16, "st11_penal_galley", 1, "st11_ossuary", 9, "st11_chainhold", 57,
+            "st11_beacon_harbor", 22, "st11_forgeworks", 11, "st11_barter_exchange", 1, "st11_scriptorium_abbey", 1)));
 
     private static Map<String, Integer> weights(Object... kv) {
         Map<String, Integer> out = new LinkedHashMap<>();

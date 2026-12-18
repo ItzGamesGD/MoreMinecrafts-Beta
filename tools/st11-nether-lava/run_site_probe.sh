@@ -36,8 +36,9 @@ print('best single-set plan:', r['single_set_best_plan'])
 for k, v in r['split_sets'].items():
     print('split', k, 'combined', v['combined_shares_same_spacing'], 'score', v['score_same_spacing'])
 print('pick:', r['single_set_pick'])
-t = r['timing']
-print('timing all calls ms', t['all_calls_ms'], ' all eight per chunk ms', t['all_eight_per_chunk_ms'])
-for k, v in t['per_structure_ms'].items():
-    print('   ', k, v)
+for mode in ('cold', 'in_chunk'):
+    t = r['timing'][mode]
+    print('timing', mode, 'all calls ms', t['all_calls_ms'], ' all eight per chunk ms', t['all_eight_per_chunk_ms'])
+    for k, v in t['per_structure_ms'].items():
+        print('   ', k, v)
 PY

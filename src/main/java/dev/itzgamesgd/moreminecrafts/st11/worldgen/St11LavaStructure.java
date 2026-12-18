@@ -4,12 +4,16 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Collections;
+import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -60,9 +64,24 @@ public final class St11LavaStructure extends Structure {
         return Optional.of(new GenerationStub(ground, builder -> addPieces(builder, templates, def, ground, rotation, minY)));
     }
 
+    /**
+     * Column memo shared by all calls for one world's noise ({@code RandomState}): up to eight ST-11 structures are tried
+     * in the same start chunk and they look at the same columns. A column depends only on the world's noise and its
+     * position, so the cache never changes a result (St11SiteEvaluatorTest checks cached and uncached searches agree).
+     * Bounded (about 10 MB) and dropped with the world.
+     */
+    private static final Map<RandomState, St11SiteEvaluator.SharedColumnCache> COLUMN_CACHES =
+            Collections.synchronizedMap(new WeakHashMap<>());
+    static final int COLUMN_CACHE_ENTRIES = 1 << 17;
+
+    public static St11SiteEvaluator.SharedColumnCache columnCache(RandomState randomState) {
+        return COLUMN_CACHES.computeIfAbsent(randomState, k -> new St11SiteEvaluator.SharedColumnCache(COLUMN_CACHE_ENTRIES));
+    }
+
     /** The site this structure takes in the context's start chunk (empty when none passes). Used by the probes too. */
     public Optional<St11SiteEvaluator.Site> site(GenerationContext context) {
-        return site(context, (x, z) -> column(context.chunkGenerator().getBaseColumn(x, z, context.heightAccessor(), context.randomState())));
+        return site(context, columnCache(context.randomState()).over(
+                (x, z) -> column(context.chunkGenerator().getBaseColumn(x, z, context.heightAccessor(), context.randomState()))));
     }
 
     /**
