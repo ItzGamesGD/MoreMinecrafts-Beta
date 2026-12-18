@@ -85,10 +85,10 @@ public final class EliteLootGameTests {
         return new Table(type, id, nether5(), false);
     }
 
-    /** Owner 2026-12-16: high-tier elites also drop 3-6 gold ingots every kill and ancient debris 8% of kills. */
+    /** Owner 2026-12-16/18: high-tier elites also drop 1-2 diamonds on 30% of kills (replacing gold) and ancient debris on 8%. */
     private static List<Drop> highTier(List<Drop> base) {
         var all = new java.util.ArrayList<>(base);
-        all.add(new Drop("minecraft:gold_ingot", 1.0, 3, 6));
+        all.add(new Drop("minecraft:diamond", 0.3, 1, 2));
         all.add(new Drop("minecraft:ancient_debris", 0.08, 1, 1));
         return List.copyOf(all);
     }

@@ -196,9 +196,10 @@
 - **등급(체력과 등장 방식 기준):**
   - **하급:** `abyssal_trident_guard`(75), `crimson_nether_golem`(85), `abyssal_diving_bell_automaton`(95). 추가 보상 없음. 자동인형의 북 옵션 마법책 30%는 그대로.
   - **중급:** `abyssal_crab_juggernaut`(95), `crimson_pyre_executioner`(100), `magma_wyrm_guard`(110). 경험치 15, 북 옵션 마법책 20%.
-  - **상급:** `basalt_rift_marauder`(115, 아레나 전용), `basalt_colossus_golem`(120), `magma_core_siege_golem`(130). 경험치 30, 북 옵션 마법책 40%, `gold_ingot` 3~6개(매번), `ancient_debris` 8%.
+  - **상급:** `basalt_rift_marauder`(115, 아레나 전용), `basalt_colossus_golem`(120), `magma_core_siege_golem`(130). 경험치 30, 북 옵션 마법책 40%, `diamond` 1~2개(30%), `ancient_debris` 8%. (오너 2026-12-18: 네더에서는 금이 흔해서 처음의 `gold_ingot` 3~6개(매번)를 다이아몬드로 바꿈.)
 - **마법책:** 자동인형과 같은 방식(15종 균등, 레벨 가중치 2^(최대−레벨))으로 코드에서 떨군다. T1 전리품 책 공급 필터를 타지 않는다.
-- **가치 상한:** 상급의 금·고대 잔해는 피글린 대장장이(금 블록 1~2, 고대 잔해 15%)보다 낮다.
+- **가치 상한:** 상급의 고대 잔해는 피글린 대장장이(금 블록 1~2, 고대 잔해 15%)보다 낮다. 다이아몬드는 네더에서 나오지 않고 보스 보상에도 없다.
+- **미정 (오너 2026-12-18):** 상급 엘리트마다 고유 보상이 있어야 한다. 무엇을 줄지는 아직 정하지 않았다.
 - **미정:** 보스 경험치는 아직 바닐라 기본값 5라서 중급·상급 엘리트가 보스보다 경험치를 더 준다. 보스 경험치 조정은 정하지 않았다.
 - 일반 몹(`coral_crested_harpooner`, `piglin_bastion_executioner`, `ember_blaze_hound`)은 이 등급 밖이며 경험치 5 그대로다.
 
