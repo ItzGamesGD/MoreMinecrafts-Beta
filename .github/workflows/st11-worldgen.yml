@@ -24,12 +24,17 @@ jobs:
         with: {distribution: temurin, java-version: '25'}
       - uses: gradle/actions/setup-gradle@v4
       - name: Original design-branch templates (for the cell comparison only; not part of the build)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ST11_SOURCE }}
+          path: build/st11-source
+          persist-credentials: false
+          sparse-checkout: src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final
+      - name: Collect the original templates
         run: |
-          git fetch --no-tags --depth=1 origin "$ST11_SOURCE"
           mkdir -p build/st11-original
-          for id in st11_basalt_hamlet st11_penal_galley st11_ossuary st11_chainhold st11_beacon_harbor st11_forgeworks st11_barter_exchange st11_scriptorium_abbey; do
-            git show "$ST11_SOURCE:src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final/$id.nbt" > "build/st11-original/$id.nbt"
-          done
+          cp build/st11-source/src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final/st11_*.nbt build/st11-original/
+          ls build/st11-original
       - name: Generator checks (manifest, tiles = build = original, loot tables)
         run: |
           python3 -I tools/st11-nether-lava/st11_final.py build --check
