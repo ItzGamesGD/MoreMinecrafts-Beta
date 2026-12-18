@@ -125,7 +125,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         public static final float VOLLEY_DAMAGE = 4.0F;              // PROVISIONAL (Paper signature trident-damage 3.0, raised for T3)
         public static final double VOLLEY_SPEED = 1.25;              // PROVISIONAL (Paper signature trident-speed 1.1)
         public static final double VOLLEY_RETURN_SPEED = 1.65;       // PROVISIONAL
-        public static final double VOLLEY_TURN = 0.35;               // PROVISIONAL
+        public static final double VOLLEY_TURN = 0.45;               // PROVISIONAL
         public static final double VOLLEY_HIT_RADIUS = 1.2;          // Paper signature hit-radius 1.2
         public static final int VOLLEY_OUTWARD_TICKS = 6;            // PROVISIONAL: fly radially out briefly before homing
         public static final int VOLLEY_PASS_TICKS = 4;               // PROVISIONAL: brief pass-through before curving for 2nd hit

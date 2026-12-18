@@ -34,16 +34,12 @@ public final class T3PoseidonGameTests {
     }
 
     private static void openAirCorridor(GameTestHelper ctx) {
-        // Clear default GameTest barrier walls/ceiling along +Z and above so thrown spears do not bounce off the cage.
+        // Clear any GameTest barrier walls/ceiling along +Z and above so thrown spears do not bounce off the cage.
         for (int x = 0; x < 8; x++) {
-            for (int y = 1; y <= 10; y++) {
-                BlockPos zWall = new BlockPos(x, y, 8);
-                if (ctx.getBlockState(zWall).is(Blocks.BARRIER)) ctx.setBlock(zWall, Blocks.AIR);
-            }
-            for (int z = 0; z <= 8; z++) {
-                for (int y = 7; y <= 10; y++) {
-                    BlockPos ceil = new BlockPos(x, y, z);
-                    if (ctx.getBlockState(ceil).is(Blocks.BARRIER)) ctx.setBlock(ceil, Blocks.AIR);
+            for (int y = 1; y <= 16; y++) {
+                for (int z = 0; z <= 16; z++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (ctx.getBlockState(pos).is(Blocks.BARRIER)) ctx.setBlock(pos, Blocks.AIR);
                 }
             }
         }

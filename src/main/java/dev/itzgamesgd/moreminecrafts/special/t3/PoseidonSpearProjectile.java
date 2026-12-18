@@ -246,11 +246,21 @@ public final class PoseidonSpearProjectile extends Entity {
         } else if (target != null && volleyPassTicks <= 0) {
             Vec3 aim = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0).subtract(before);
             if (aim.lengthSqr() > 1.0E-6) {
-                Vec3 want = aim.normalize().scale(PoseidonSpearItem.Tuning.VOLLEY_SPEED);
-                velocity = velocity.scale(1.0 - PoseidonSpearItem.Tuning.VOLLEY_TURN)
-                        .add(want.scale(PoseidonSpearItem.Tuning.VOLLEY_TURN));
-                if (velocity.lengthSqr() > 1.0E-6) {
-                    velocity = velocity.normalize().scale(PoseidonSpearItem.Tuning.VOLLEY_SPEED);
+                Vec3 velDir = velocity.lengthSqr() > 1.0E-6 ? velocity.normalize() : aim.normalize();
+                Vec3 wantDir = aim.normalize();
+                Vec3 steered;
+                if (velDir.dot(wantDir) < -0.5) {
+                    // Break 180-degree antiparallel symmetry so linear blending never locks away from the target.
+                    Vec3 side = new Vec3(-velDir.z, 0.0, velDir.x);
+                    if (side.lengthSqr() < 1.0E-6) side = new Vec3(1.0, 0.0, 0.0);
+                    side = side.normalize().scale((volleyIndex % 2 == 0) ? 1.0 : -1.0);
+                    steered = velDir.scale(0.25).add(side.scale(0.65)).add(wantDir.scale(0.25));
+                } else {
+                    steered = velDir.scale(1.0 - PoseidonSpearItem.Tuning.VOLLEY_TURN)
+                            .add(wantDir.scale(PoseidonSpearItem.Tuning.VOLLEY_TURN));
+                }
+                if (steered.lengthSqr() > 1.0E-6) {
+                    velocity = steered.normalize().scale(PoseidonSpearItem.Tuning.VOLLEY_SPEED);
                 }
             }
         }
