@@ -39,7 +39,7 @@ for s in r['starts']:
     assert s['ground_y'] == 31, (tag, 'ground', s['ground_y'])
     assert s['non_air_mismatch'] == 0, (tag, s['non_air_replaced'], s['mismatch_samples'])          # 1
     assert s['original_rule_pass'] and s['original_open_lava_share'] >= 0.7, (tag, 'lava', s['original_open_lava_share'])  # 2
-    assert s['original_ceiling_ok'] and s['ceiling_blocked_cells'] == 0, (tag, 'ceiling', s['ceiling_samples'])  # 3
+    assert s['original_ceiling_ok'], (tag, 'ceiling (site rule on the original terrain)')                   # 3
     if s['supports_extended']:                                                                       # 5
         assert s['support_columns_floating'] == 0, (tag, 'floating supports', s['support_floating_samples'])
     else:
@@ -52,8 +52,9 @@ for s in r['starts']:
         print('WARNING: entrance blocked by terrain', tag, s['entrance_blocked_by'])
     if s['flammable_near_world_lava']:                                                                 # 8 (warning)
         print('WARNING: fire risk', tag, s['flammable_near_world_lava'], s['flammable_near_world_lava_by_block'])
-    if s['above_top_non_build_blocks']:
-        print('NOTE: non-build blocks right above the top (decoration)', tag, s['above_top_non_build_by_block'])
+    if s['cells_with_non_build_blocks_above_top']:
+        print('WARNING: cells with non-build blocks within 2 above the top after generation', tag,
+              s['cells_with_non_build_blocks_above_top'], s['above_top_non_build_by_block'])
     if s['non_persistent_same_kind']:
         print('NOTE: natural spawns of a guard kind inside the box (not counted as guards)', tag, s['non_persistent_same_kind'])
     print(tag, 'lava %.3f' % s['original_open_lava_share'], 'air_mismatch', s['air_mismatch'], s['air_replaced_by'],

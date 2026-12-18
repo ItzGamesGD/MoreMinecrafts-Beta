@@ -99,8 +99,13 @@ public final class St11LavaPiece extends TemplateStructurePiece {
         if (supportMinY != NO_SUPPORT) extendSupports(level, chunkBB);
     }
 
-    /** Continues every support column of this tile down to the lava floor, inside {@code chunkBB} only. */
-    private void extendSupports(WorldGenLevel level, BoundingBox chunkBB) {
+    /**
+     * Continues every support column of this tile down to the lava floor, inside {@code chunkBB} only. Support blocks
+     * already there are passed over, so a column a later feature cut (lava from a basalt delta rim, for example) is
+     * filled again by {@link #repair}.
+     */
+    private int extendSupports(WorldGenLevel level, BoundingBox chunkBB) {
+        int added = 0;
         Rotation rotation = placeSettings.getRotation();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (St11Layout.Support s : St11Layout.supports(template)) {
@@ -111,10 +116,13 @@ public final class St11LavaPiece extends TemplateStructurePiece {
             for (int y = top.getY() - 1; y >= supportMinY; y--) {
                 cursor.set(top.getX(), y, top.getZ());
                 BlockState world = level.getBlockState(cursor);
+                if (world.equals(placed)) continue;
                 if (!world.isAir() && !world.getFluidState().is(FluidTags.LAVA)) break;
                 level.setBlock(cursor, placed, Block.UPDATE_CLIENTS);
+                added++;
             }
         }
+        return added;
     }
 
     /**
@@ -122,7 +130,8 @@ public final class St11LavaPiece extends TemplateStructurePiece {
      * {@link St11LavaStructure#afterPlace}) for the chunks around the one being decorated: a feature of a neighbouring
      * chunk that is decorated after this tile was placed can write into it (ores, basalt deltas, fungi). Cells that
      * still match are left alone, so intact chests keep their loot seed; a replaced block entity gets its template
-     * data back with a loot seed taken from the world seed and position. Entities are never placed here.
+     * data back with a loot seed taken from the world seed and position. Support columns cut by such a feature are
+     * filled again. Entities are never placed here.
      *
      * @return how many cells were put back
      */
@@ -147,6 +156,7 @@ public final class St11LavaPiece extends TemplateStructurePiece {
             }
             fixed++;
         }
+        if (supportMinY != NO_SUPPORT) fixed += extendSupports(level, area);
         return fixed;
     }
 

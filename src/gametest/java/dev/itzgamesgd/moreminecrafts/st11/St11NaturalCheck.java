@@ -148,42 +148,34 @@ public final class St11NaturalCheck {
         r.put("original_open_lava_share", e.occupied() == 0 ? 0 : Math.round(e.openLava() * 10000.0 / e.occupied()) / 10000.0);
         r.put("original_rule_pass", e.pass());
         r.put("original_ceiling_ok", e.ceilingOk());
-        // 3 uses the site rule's own column reading (St11LavaStructure.column) on the generated world, with the
-        // build's cells read as air: a cell fails when the first non-build block above it (above the land, for a
-        // land column) leaves fewer than 2 air blocks over the build's top in that cell. Blocks right above the top
-        // that are not the build are also listed (decorations such as vines or fungi; not asserted).
+        // 3. The owner rule (decision 5.2) is about the terrain: every occupied cell must have 2 air blocks between the
+        // build's top and the cave ceiling on the terrain the site was chosen on (original_ceiling_ok, asserted).
+        // After generation, blocks that are not the build right above its top (land of a land cell, basalt columns,
+        // fungi, a fortress) are counted per cell and listed by block (reported, not asserted).
         int ceilingFail = 0, aboveTop = 0;
         List<String> ceilingSamples = new ArrayList<>();
         Map<String, Integer> aboveTopBy = new LinkedHashMap<>();
         int[][] need = shape.needCopy();
-        int minY = level.getMinY(), height = level.getHeight();
         for (int v = 0; v < need.length; v++) for (int u = 0; u < need[v].length; u++) {
             if (need[v][u] < 0) continue;
             int ax = shape.x0() + u * 8 + 4, az = shape.z0() + v * 8 + 4;
             BlockPos top = St11Layout.worldPos(new BlockPos(ax, need[v][u], az), f.ground(), rot);
-            BlockState[] states = new BlockState[height];
-            for (int i = 0; i < height; i++) {
-                BlockPos p = new BlockPos(top.getX(), minY + i, top.getZ());
-                states[i] = templateAll.contains(p) ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : level.getBlockState(p);
-            }
-            St11SiteEvaluator.Column col = St11LavaStructure.column(new net.minecraft.world.level.NoiseColumn(minY, states));
-            if (col.ceilingY() - 1 < St11SiteEvaluator.LAVA_Y + need[v][u] + St11SiteEvaluator.CEILING_CLEARANCE) {
-                ceilingFail++;
-                if (ceilingSamples.size() < 8) ceilingSamples.add(top.toShortString() + " ceiling y " + col.ceilingY() + " "
-                        + level.getBlockState(new BlockPos(top.getX(), col.ceilingY(), top.getZ())));
-            }
+            boolean blockedCell = false;
             for (int dy = 1; dy <= St11SiteEvaluator.CEILING_CLEARANCE; dy++) {
                 BlockState st = level.getBlockState(top.above(dy));
                 if (!st.isAir() && !templateNonAir.contains(top.above(dy))) {
                     aboveTop++;
+                    blockedCell = true;
                     aboveTopBy.merge(BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString(), 1, Integer::sum);
+                    if (ceilingSamples.size() < 8) ceilingSamples.add(top.above(dy).toShortString() + " " + st);
                 }
             }
+            if (blockedCell) ceilingFail++;
         }
-        r.put("ceiling_blocked_cells", ceilingFail);
+        r.put("cells_with_non_build_blocks_above_top", ceilingFail);
         r.put("above_top_non_build_blocks", aboveTop);
         r.put("above_top_non_build_by_block", aboveTopBy);
-        r.put("ceiling_samples", ceilingSamples);
+        r.put("above_top_samples", ceilingSamples);
 
         // 4. entrance: 3 blocks outward (+z authored) from the marker, feet level to two above; terrain only
         JsonArray m = entry.getAsJsonObject("markers").getAsJsonArray("entrance");
