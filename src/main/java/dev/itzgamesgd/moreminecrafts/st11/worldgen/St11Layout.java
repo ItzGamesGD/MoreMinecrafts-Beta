@@ -155,6 +155,35 @@ public final class St11Layout {
         return result;
     }
 
+    /** A template cell: local position, state as authored, block entity data (null when none). */
+    public record TemplateCell(BlockPos local, BlockState state, CompoundTag nbt) {}
+
+    private static final Map<StructureTemplate, List<TemplateCell>> CELLS = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /** Every cell of a tile template (explicit air included, structure blocks left out), cached per template. */
+    public static List<TemplateCell> cells(StructureTemplate template) {
+        List<TemplateCell> cached = CELLS.get(template);
+        if (cached != null) return cached;
+        CompoundTag tag = template.save(new CompoundTag());
+        ListTag paletteTag = tag.getListOrEmpty("palette");
+        if (paletteTag.isEmpty()) paletteTag = tag.getListOrEmpty("palettes").getListOrEmpty(0);
+        List<BlockState> palette = new ArrayList<>(paletteTag.size());
+        for (int i = 0; i < paletteTag.size(); i++) palette.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK, paletteTag.getCompoundOrEmpty(i)));
+        ListTag blocks = tag.getListOrEmpty("blocks");
+        List<TemplateCell> out = new ArrayList<>(blocks.size());
+        for (int i = 0; i < blocks.size(); i++) {
+            CompoundTag b = blocks.getCompoundOrEmpty(i);
+            ListTag p = b.getListOrEmpty("pos");
+            BlockState state = palette.get(b.getIntOr("state", 0));
+            if (state.is(net.minecraft.world.level.block.Blocks.STRUCTURE_BLOCK)) continue;
+            CompoundTag nbt = b.getCompound("nbt").orElse(null);
+            out.add(new TemplateCell(new BlockPos(p.getIntOr(0, 0), p.getIntOr(1, 0), p.getIntOr(2, 0)), state, nbt));
+        }
+        List<TemplateCell> result = List.copyOf(out);
+        CELLS.put(template, result);
+        return result;
+    }
+
     /** Every block entry of a template's (single) palette, read back through the template's own save format. */
     public static void forEachBlock(StructureTemplate template, java.util.function.BiConsumer<BlockPos, BlockState> action) {
         CompoundTag tag = template.save(new CompoundTag());

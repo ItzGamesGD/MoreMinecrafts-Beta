@@ -52,6 +52,10 @@ for s in r['starts']:
         print('WARNING: entrance blocked by terrain', tag, s['entrance_blocked_by'])
     if s['flammable_near_world_lava']:                                                                 # 8 (warning)
         print('WARNING: fire risk', tag, s['flammable_near_world_lava'], s['flammable_near_world_lava_by_block'])
+    if s['above_top_non_build_blocks']:
+        print('NOTE: non-build blocks right above the top (decoration)', tag, s['above_top_non_build_by_block'])
+    if s['non_persistent_same_kind']:
+        print('NOTE: natural spawns of a guard kind inside the box (not counted as guards)', tag, s['non_persistent_same_kind'])
     print(tag, 'lava %.3f' % s['original_open_lava_share'], 'air_mismatch', s['air_mismatch'], s['air_replaced_by'],
           'supports', {k: s[k] for k in s if k.startswith('support_columns')}, 'complexes', s['nether_complex_overlaps'])
 print('entrance blocked: %d of %d starts' % (blocked, len(r['starts'])))

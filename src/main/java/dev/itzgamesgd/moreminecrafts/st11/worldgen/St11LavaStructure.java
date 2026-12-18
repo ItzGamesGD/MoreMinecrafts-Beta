@@ -11,12 +11,18 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
@@ -115,6 +121,23 @@ public final class St11LavaStructure extends Structure {
         }
         while (y <= 126 && col.getBlock(y).isAir()) y++;
         return new St11SiteEvaluator.Column(open, y);
+    }
+
+    /**
+     * Runs once per decorated chunk the structure reaches, after that chunk's pieces (26.3 {@code
+     * StructureStart.placeInChunk}). Decoration writes reach one chunk around the chunk being decorated, so a neighbour
+     * decorated after this structure was placed can overwrite build cells there; each tile puts its changed cells back in
+     * the 3 x 3 chunks around this one. Chunks next to the structure box but outside it are never decorated through it,
+     * so a feature from there can still reach the outermost cells.
+     */
+    @Override
+    public void afterPlace(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random,
+            BoundingBox chunkBB, ChunkPos chunkPos, PiecesContainer pieces) {
+        BoundingBox around = new BoundingBox(chunkBB.minX() - 16, level.getMinY(), chunkBB.minZ() - 16,
+                chunkBB.maxX() + 16, level.getMaxY(), chunkBB.maxZ() + 16);
+        for (StructurePiece piece : pieces.pieces()) {
+            if (piece instanceof St11LavaPiece tile) tile.repair(level, around);
+        }
     }
 
     public static void addPieces(StructurePiecesBuilder builder, StructureTemplateManager templates, St11Layout.Def def,

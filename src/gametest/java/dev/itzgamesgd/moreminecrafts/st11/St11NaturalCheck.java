@@ -114,8 +114,10 @@ public final class St11NaturalCheck {
         Map<String, Integer> nonAirReplacedBy = new LinkedHashMap<>();
         List<String> samples = new ArrayList<>();
         Set<BlockPos> templateNonAir = new HashSet<>();
+        Set<BlockPos> templateAll = new HashSet<>();
         for (St11WorldgenCheck.Cell c : build.cells()) {
             BlockPos w = St11Layout.worldPos(c.authored(), f.ground(), rot);
+            templateAll.add(w);
             if (!c.state().isAir()) templateNonAir.add(w);
             BlockState expected = c.state().rotate(rot);
             BlockState actual = level.getBlockState(w);
@@ -146,22 +148,41 @@ public final class St11NaturalCheck {
         r.put("original_open_lava_share", e.occupied() == 0 ? 0 : Math.round(e.openLava() * 10000.0 / e.occupied()) / 10000.0);
         r.put("original_rule_pass", e.pass());
         r.put("original_ceiling_ok", e.ceilingOk());
-        int ceilingFail = 0;
+        // 3 uses the site rule's own column reading (St11LavaStructure.column) on the generated world, with the
+        // build's cells read as air: a cell fails when the first non-build block above it (above the land, for a
+        // land column) leaves fewer than 2 air blocks over the build's top in that cell. Blocks right above the top
+        // that are not the build are also listed (decorations such as vines or fungi; not asserted).
+        int ceilingFail = 0, aboveTop = 0;
         List<String> ceilingSamples = new ArrayList<>();
+        Map<String, Integer> aboveTopBy = new LinkedHashMap<>();
         int[][] need = shape.needCopy();
+        int minY = level.getMinY(), height = level.getHeight();
         for (int v = 0; v < need.length; v++) for (int u = 0; u < need[v].length; u++) {
             if (need[v][u] < 0) continue;
             int ax = shape.x0() + u * 8 + 4, az = shape.z0() + v * 8 + 4;
             BlockPos top = St11Layout.worldPos(new BlockPos(ax, need[v][u], az), f.ground(), rot);
+            BlockState[] states = new BlockState[height];
+            for (int i = 0; i < height; i++) {
+                BlockPos p = new BlockPos(top.getX(), minY + i, top.getZ());
+                states[i] = templateAll.contains(p) ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : level.getBlockState(p);
+            }
+            St11SiteEvaluator.Column col = St11LavaStructure.column(new net.minecraft.world.level.NoiseColumn(minY, states));
+            if (col.ceilingY() - 1 < St11SiteEvaluator.LAVA_Y + need[v][u] + St11SiteEvaluator.CEILING_CLEARANCE) {
+                ceilingFail++;
+                if (ceilingSamples.size() < 8) ceilingSamples.add(top.toShortString() + " ceiling y " + col.ceilingY() + " "
+                        + level.getBlockState(new BlockPos(top.getX(), col.ceilingY(), top.getZ())));
+            }
             for (int dy = 1; dy <= St11SiteEvaluator.CEILING_CLEARANCE; dy++) {
-                BlockState s = level.getBlockState(top.above(dy));
-                if (!s.isAir() && !templateNonAir.contains(top.above(dy))) {
-                    ceilingFail++;
-                    if (ceilingSamples.size() < 8) ceilingSamples.add(top.above(dy).toShortString() + " " + s);
+                BlockState st = level.getBlockState(top.above(dy));
+                if (!st.isAir() && !templateNonAir.contains(top.above(dy))) {
+                    aboveTop++;
+                    aboveTopBy.merge(BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString(), 1, Integer::sum);
                 }
             }
         }
         r.put("ceiling_blocked_cells", ceilingFail);
+        r.put("above_top_non_build_blocks", aboveTop);
+        r.put("above_top_non_build_by_block", aboveTopBy);
         r.put("ceiling_samples", ceilingSamples);
 
         // 4. entrance: 3 blocks outward (+z authored) from the marker, feet level to two above; terrain only
@@ -332,12 +353,21 @@ public final class St11NaturalCheck {
         int duplicates = 0;
         BoundingBox b = f.box();
         AABB area = new AABB(b.minX(), b.minY(), b.minZ(), b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1);
+        // the build's guards are persistent (PersistenceRequired); natural spawns of the same kind (striders on the
+        // lava sea) are not, and are listed separately
+        Map<String, Integer> natural = new LinkedHashMap<>();
         for (Entity e : level.getEntitiesOfClass(Entity.class, area, e -> expectedGuards.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString()))) {
+            String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
+            if (e instanceof net.minecraft.world.entity.Mob mob && !mob.isPersistenceRequired()) {
+                natural.merge(type, 1, Integer::sum);
+                continue;
+            }
             if (!ids.add(e.getUUID())) duplicates++;
-            guards.merge(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString(), 1, Integer::sum);
+            guards.merge(type, 1, Integer::sum);
         }
         r.put("guards_expected", expectedGuards);
         r.put("guards_found", guards);
+        r.put("non_persistent_same_kind", natural);
         r.put("guards_match", guards.equals(expectedGuards));
         r.put("guard_duplicates", duplicates);
         return r;

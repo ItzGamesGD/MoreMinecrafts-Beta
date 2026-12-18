@@ -3,7 +3,10 @@ package dev.itzgamesgd.moreminecrafts.st11.worldgen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.StructureManager;
@@ -11,6 +14,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -21,6 +25,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSetting
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.minecraft.world.level.storage.TagValueInput;
 
 /**
  * One ST-11 template tile, placed as authored (like ST-06): {@code knownShape} keeps stair/state shapes at clipped chunk
@@ -110,6 +115,39 @@ public final class St11LavaPiece extends TemplateStructurePiece {
                 level.setBlock(cursor, placed, Block.UPDATE_CLIENTS);
             }
         }
+    }
+
+    /**
+     * Puts back this tile's cells inside {@code area} that no longer hold the placed state. Called (from
+     * {@link St11LavaStructure#afterPlace}) for the chunks around the one being decorated: a feature of a neighbouring
+     * chunk that is decorated after this tile was placed can write into it (ores, basalt deltas, fungi). Cells that
+     * still match are left alone, so intact chests keep their loot seed; a replaced block entity gets its template
+     * data back with a loot seed taken from the world seed and position. Entities are never placed here.
+     *
+     * @return how many cells were put back
+     */
+    public int repair(WorldGenLevel level, BoundingBox area) {
+        if (!boundingBox.intersects(area)) return 0;
+        Rotation rotation = placeSettings.getRotation();
+        BlockPos pivot = placeSettings.getRotationPivot();
+        int fixed = 0;
+        for (St11Layout.TemplateCell c : St11Layout.cells(template)) {
+            BlockPos w = StructureTemplate.transform(c.local(), Mirror.NONE, rotation, pivot).offset(templatePosition);
+            if (!area.isInside(w)) continue;
+            BlockState expected = c.state().mirror(Mirror.NONE).rotate(rotation);
+            if (level.getBlockState(w).equals(expected)) continue;
+            level.setBlock(w, expected, Block.UPDATE_CLIENTS);
+            if (c.nbt() != null) {
+                BlockEntity be = level.getBlockEntity(w);
+                if (be != null) {
+                    CompoundTag nbt = c.nbt().copy();
+                    if (be instanceof RandomizableContainer) nbt.putLong("LootTableSeed", level.getSeed() ^ Mth.getSeed(w));
+                    be.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), nbt));
+                }
+            }
+            fixed++;
+        }
+        return fixed;
     }
 
     public String finalId() { return finalId; }
