@@ -1,0 +1,8 @@
+{
+  "type": "moreminecrafts:st11_lava_structure",
+  "final_id": "st11_ossuary",
+  "biomes": "#minecraft:is_nether",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

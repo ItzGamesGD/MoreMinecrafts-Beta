@@ -1,0 +1,202 @@
+package dev.itzgamesgd.moreminecrafts.st11.worldgen;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * ST-11 site rule, pure logic (no Minecraft types, so it is unit-tested without a world). Owner decisions 2026-12-19:
+ * 5.2 every occupied 8x8 cell needs at least 2 air blocks above the structure's top in that cell, and at least 70% of
+ * the occupied cells must be open lava; 5.5 all four rotations, the one that fits is chosen.
+ *
+ * <p>Rotations are indexed like {@code Rotation.values()}: 0 NONE, 1 CLOCKWISE_90 ((x, z) -> (-z, x)), 2 CLOCKWISE_180
+ * ((x, z) -> (-x, -z)), 3 COUNTERCLOCKWISE_90 ((x, z) -> (z, -x)); this is {@code StructureTemplate.transform} about
+ * authored (0, 0, 0).
+ *
+ * <p>Search (implementation detail, not an owner decision): the ground point starts at the start chunk's centre
+ * (min block + 8) and moves in steps of {@link #OFFSET_STEP} blocks on x and z. A placement is only considered when
+ * its rotated authored footprint stays within {@link #REFERENCE_CHUNKS} chunks of the start chunk, so every chunk the
+ * structure touches lies inside vanilla's structure reference range (26.3 {@code ChunkGenerator.createReferences}
+ * scans starts within 8 chunks). Offsets are tried ring by ring (squared distance), the first ring with any passing
+ * (offset, rotation) wins, and inside it the highest lava share wins; ties keep the first one found (ring order by dx,
+ * then dz, then the caller's rotation order). Nothing depends on anything but the inputs, so the same seed and chunk
+ * give the same site whichever thread asks and whether or not a cache is used.
+ */
+public final class St11SiteEvaluator {
+    private St11SiteEvaluator() {}
+
+    public static final int LAVA_Y = 31;
+    public static final int CELL = 8;
+    /** Air blocks required between the structure's top block and the ceiling, in every occupied cell. */
+    public static final int CEILING_CLEARANCE = 2;
+    /** Open-lava share of the occupied cells: at least 7/10 (integer comparison, so 69.9% fails and 70% passes). */
+    public static final int LAVA_NUM = 7, LAVA_DEN = 10;
+    public static final int OFFSET_STEP = 8;
+    /** Chunks the footprint may reach from the start chunk (vanilla references reach 8; one chunk kept spare). */
+    public static final int REFERENCE_CHUNKS = 7;
+    /** Coarse pre-check: 3x3 samples, 16 blocks apart, around the chunk centre; no open lava in any -> no site. */
+    public static final int COARSE_STEP = 16;
+
+    /** What the world column at (x, z) holds: open lava (y 31 lava, y 32 air) and the first non-air y above y 32. */
+    public record Column(boolean openLava, int ceilingY) {}
+
+    @FunctionalInterface
+    public interface ColumnSampler {
+        Column sample(int x, int z);
+    }
+
+    /**
+     * A structure's footprint: the authored 8x8 height grid (cell value = highest authored non-air y in the cell, at
+     * least 0; -1 = no block) starting at authored (x0, z0), and the authored x/z bounds of the whole build.
+     */
+    public record Shape(String id, int x0, int z0, int[][] need, int minX, int maxX, int minZ, int maxZ) {
+        public Shape {
+            need = copy(need);
+        }
+
+        public int occupied() {
+            int n = 0;
+            for (int[] row : need) for (int v : row) if (v >= 0) n++;
+            return n;
+        }
+
+        public int[][] needCopy() { return copy(need); }
+
+        private static int[][] copy(int[][] in) {
+            int[][] out = new int[in.length][];
+            for (int i = 0; i < in.length; i++) out[i] = in[i].clone();
+            return out;
+        }
+    }
+
+    /** A chosen site: world ground point (y = {@link #LAVA_Y}), rotation index, offset from the chunk centre, lava cells. */
+    public record Site(int groundX, int groundZ, int rotation, int dx, int dz, int occupied, int openLava) {
+        public double lavaShare() { return openLava / (double) occupied; }
+    }
+
+    public record Evaluation(boolean pass, boolean ceilingOk, int occupied, int openLava) {}
+
+    public static int rotX(int rotation, int x, int z) {
+        return switch (rotation) {
+            case 1 -> -z;
+            case 2 -> -x;
+            case 3 -> z;
+            default -> x;
+        };
+    }
+
+    public static int rotZ(int rotation, int x, int z) {
+        return switch (rotation) {
+            case 1 -> x;
+            case 2 -> -z;
+            case 3 -> -x;
+            default -> z;
+        };
+    }
+
+    /** Rotated authored x/z bounds {minX, maxX, minZ, maxZ}. */
+    public static int[] rotatedBounds(Shape s, int rotation) {
+        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
+        for (int x : new int[] {s.minX(), s.maxX()}) for (int z : new int[] {s.minZ(), s.maxZ()}) {
+            int rx = rotX(rotation, x, z), rz = rotZ(rotation, x, z);
+            minX = Math.min(minX, rx); maxX = Math.max(maxX, rx);
+            minZ = Math.min(minZ, rz); maxZ = Math.max(maxZ, rz);
+        }
+        return new int[] {minX, maxX, minZ, maxZ};
+    }
+
+    /** True when the rotated footprint placed at (groundX, groundZ) stays within {@link #REFERENCE_CHUNKS} of the start chunk. */
+    public static boolean withinReference(Shape s, int rotation, int chunkX, int chunkZ, int groundX, int groundZ) {
+        int[] b = rotatedBounds(s, rotation);
+        return (groundX + b[0]) >> 4 >= chunkX - REFERENCE_CHUNKS && (groundX + b[1]) >> 4 <= chunkX + REFERENCE_CHUNKS
+                && (groundZ + b[2]) >> 4 >= chunkZ - REFERENCE_CHUNKS && (groundZ + b[3]) >> 4 <= chunkZ + REFERENCE_CHUNKS;
+    }
+
+    /** Evaluates one placement: every occupied cell's centre column, rotated about authored (0, 0, 0). Stops early. */
+    public static Evaluation evaluate(Shape s, int rotation, int groundX, int groundZ, ColumnSampler sampler) {
+        int occupied = s.occupied();
+        int maxDry = occupied - minLava(occupied);
+        int lava = 0, dry = 0;
+        int[][] need = s.need();
+        for (int v = 0; v < need.length; v++) {
+            for (int u = 0; u < need[v].length; u++) {
+                int h = need[v][u];
+                if (h < 0) continue;
+                int ax = s.x0() + u * CELL + CELL / 2, az = s.z0() + v * CELL + CELL / 2;
+                Column c = sampler.sample(groundX + rotX(rotation, ax, az), groundZ + rotZ(rotation, ax, az));
+                if (c.ceilingY() - 1 < LAVA_Y + h + CEILING_CLEARANCE) return new Evaluation(false, false, occupied, lava);
+                if (c.openLava()) lava++;
+                else if (++dry > maxDry) return new Evaluation(false, true, occupied, lava);
+            }
+        }
+        return new Evaluation(lava * LAVA_DEN >= occupied * LAVA_NUM, true, occupied, lava);
+    }
+
+    /** Smallest open-lava cell count that passes for {@code occupied} cells. */
+    public static int minLava(int occupied) {
+        return (occupied * LAVA_NUM + LAVA_DEN - 1) / LAVA_DEN;
+    }
+
+    /** Offsets (dx, dz) to try, ring by ring; only those inside the reference range for at least one rotation. */
+    public static List<List<int[]>> offsetRings(Shape s, int chunkX, int chunkZ) {
+        int cx = (chunkX << 4) + 8, cz = (chunkZ << 4) + 8;
+        int reach = (REFERENCE_CHUNKS + 1) * 16;
+        Map<Integer, List<int[]>> rings = new HashMap<>();
+        for (int dx = -reach; dx <= reach; dx += OFFSET_STEP) {
+            for (int dz = -reach; dz <= reach; dz += OFFSET_STEP) {
+                boolean any = false;
+                for (int r = 0; r < 4 && !any; r++) any = withinReference(s, r, chunkX, chunkZ, cx + dx, cz + dz);
+                if (any) rings.computeIfAbsent(dx * dx + dz * dz, k -> new ArrayList<>()).add(new int[] {dx, dz});
+            }
+        }
+        List<Integer> keys = new ArrayList<>(rings.keySet());
+        keys.sort(Comparator.naturalOrder());
+        List<List<int[]>> out = new ArrayList<>(keys.size());
+        for (int k : keys) out.add(rings.get(k));
+        return out;
+    }
+
+    /** Coarse pre-check: any open lava among the 3x3 samples around the chunk centre. */
+    public static boolean coarseLava(int chunkX, int chunkZ, ColumnSampler sampler) {
+        int cx = (chunkX << 4) + 8, cz = (chunkZ << 4) + 8;
+        for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+            if (sampler.sample(cx + i * COARSE_STEP, cz + j * COARSE_STEP).openLava()) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Finds the site for one structure in one start chunk. {@code rotationOrder} is a permutation of 0..3 (the caller
+     * shuffles it with the structure's world-gen random). The sampler is wrapped in a cache local to this call.
+     */
+    public static Optional<Site> find(Shape s, int chunkX, int chunkZ, int[] rotationOrder, ColumnSampler sampler) {
+        ColumnSampler cached = cached(sampler);
+        if (!coarseLava(chunkX, chunkZ, cached)) return Optional.empty();
+        int cx = (chunkX << 4) + 8, cz = (chunkZ << 4) + 8;
+        for (List<int[]> ring : offsetRings(s, chunkX, chunkZ)) {
+            Site best = null;
+            for (int[] off : ring) {
+                for (int rotation : rotationOrder) {
+                    int gx = cx + off[0], gz = cz + off[1];
+                    if (!withinReference(s, rotation, chunkX, chunkZ, gx, gz)) continue;
+                    Evaluation e = evaluate(s, rotation, gx, gz, cached);
+                    if (!e.pass()) continue;
+                    if (best == null || (long) e.openLava() * best.occupied() > (long) best.openLava() * e.occupied()) {
+                        best = new Site(gx, gz, rotation, off[0], off[1], e.occupied(), e.openLava());
+                    }
+                }
+            }
+            if (best != null) return Optional.of(best);
+        }
+        return Optional.empty();
+    }
+
+    /** A per-call memo of column samples (the sampler is pure, so caching never changes a result). */
+    public static ColumnSampler cached(ColumnSampler sampler) {
+        Map<Long, Column> memo = new HashMap<>();
+        return (x, z) -> memo.computeIfAbsent(((long) x << 32) ^ (z & 0xFFFFFFFFL), k -> sampler.sample(x, z));
+    }
+}
