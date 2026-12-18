@@ -25,13 +25,11 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /**
  * ST-11 Nether lava-sea placement feasibility probe (gated by {@code -Dmm.st11.lava_probe.out}).
@@ -85,7 +83,7 @@ public final class St11LavaSeaProbe implements ModInitializer {
 
                 for (long seed : SEEDS) {
                     RandomState rs = RandomState.create(access.lookupOrThrow(Registries.NOISE), seed, settings.value());
-                    Climate.Sampler sampler = rs.createClimateSampler(SamplerContext.builder().enableCaches().build());
+                    var biomeResolver = biomeSource.createUncachedResolver(rs);
                     boolean[] openLava = new boolean[n * n];
                     short[] ceilY = new short[n * n];
 
@@ -116,8 +114,8 @@ public final class St11LavaSeaProbe implements ModInitializer {
                         for (int cx = -CHUNK_HALF; cx < CHUNK_HALF; cx++) {
                             int ox = cx * 16 + 8;
                             int oz = cz * 16 + 8;
-                            String biome = biomeSource.getNoiseBiome(
-                                    QuartPos.fromBlock(ox), QuartPos.fromBlock(LAVA_Y + 8), QuartPos.fromBlock(oz), sampler)
+                            String biome = biomeResolver.getNoiseBiome(
+                                    QuartPos.fromBlock(ox), QuartPos.fromBlock(LAVA_Y + 8), QuartPos.fromBlock(oz))
                                     .getRegisteredName();
                             biomeTotalChunks.merge(biome, 1L, Long::sum);
 
