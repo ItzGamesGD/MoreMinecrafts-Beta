@@ -35,20 +35,24 @@ class LootTableSchemaTest {
         assertTrue(offenders.isEmpty(), "pre-26.3 loot keys found:\n" + String.join("\n", offenders));
     }
 
-    /** Pool chances and count ranges of the formerly broken roster tables, as authored before the schema fix. */
+    /**
+     * Pool chances and count ranges of the formerly broken roster tables, as authored before the schema fix, plus the
+     * high-tier diamonds (1-2 at 30%, owner 2026-12-18, replacing gold) and ancient debris (8%, owner 2026-12-16), and
+     * each high elite's own accessory material (30%, owner 2026-12-18).
+     */
     @Test void rosterTablesKeepTheirAuthoredChancesAndCounts() throws Exception {
         Map<String, double[][]> expected = Map.ofEntries(
                 // {chance, min, max} per pool, in pool order
                 Map.entry("abyssal_crab_juggernaut", new double[][] {{1, 3, 6}, {0.75, 1, 3}, {0.25, 1, 1}, {0.35, 1, 1}, {0.4, 1, 1}}),
                 Map.entry("abyssal_diving_bell_automaton", new double[][] {{1, 3, 6}, {0.75, 2, 5}, {1, 1, 2}, {1, 1, 1}, {0.1, 1, 1}}),
                 Map.entry("abyssal_trident_guard", new double[][] {{1, 3, 6}, {0.75, 1, 3}, {0.25, 1, 1}, {0.35, 1, 1}, {0.4, 1, 1}}),
-                Map.entry("basalt_colossus_golem", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.4, 1, 2}, {0.35, 1, 1}, {0.4, 1, 1}}),
-                Map.entry("basalt_rift_marauder", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.65, 3, 6}, {0.35, 1, 1}, {0.4, 1, 1}}),
+                Map.entry("basalt_colossus_golem", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.4, 1, 2}, {0.35, 1, 1}, {0.4, 1, 1}, {0.3, 1, 2}, {0.08, 1, 1}, {0.3, 1, 1}}),
+                Map.entry("basalt_rift_marauder", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.65, 3, 6}, {0.35, 1, 1}, {0.4, 1, 1}, {0.3, 1, 2}, {0.08, 1, 1}, {0.3, 1, 1}}),
                 Map.entry("coral_crested_harpooner", new double[][] {{0.6, 1, 2}, {0.25, 1, 1}, {0.1, 1, 1}}),
                 Map.entry("crimson_nether_golem", new double[][] {{1, 4, 8}, {0.7, 2, 4}, {0.5, 1, 2}, {0.2, 1, 1}, {0.25, 1, 1}}),
                 Map.entry("crimson_pyre_executioner", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.4, 1, 2}, {0.35, 1, 1}, {0.4, 1, 1}}),
                 Map.entry("floating_jellyfish", new double[][] {{0.75, 1, 2}, {0.5, 1, 3}}),
-                Map.entry("magma_core_siege_golem", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.4, 1, 2}, {0.35, 1, 1}, {0.4, 1, 1}}),
+                Map.entry("magma_core_siege_golem", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.4, 1, 2}, {0.35, 1, 1}, {0.4, 1, 1}, {0.3, 1, 2}, {0.08, 1, 1}, {0.3, 1, 1}}),
                 Map.entry("magma_wyrm_guard", new double[][] {{1, 2, 4}, {0.8, 4, 8}, {0.4, 1, 2}, {0.35, 1, 1}, {0.4, 1, 1}}),
                 // pool 0 is the nested vanilla piglin table
                 Map.entry("piglin_bastion_executioner", new double[][] {{1, 1, 1}, {1, 2, 5}, {0.25, 1, 1}, {0.08, 1, 1}}));

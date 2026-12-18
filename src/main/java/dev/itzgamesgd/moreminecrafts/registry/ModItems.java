@@ -61,6 +61,10 @@ public final class ModItems {
     public static final Item ANCIENT_CLOCK_SPRING = material("ancient_clock_spring");
     public static final Item ANCIENT_WORLD_TREE_SAP = material("ancient_world_tree_sap");
     public static final Item LAVA_HEARTSTONE = material("lava_heartstone");
+    /** High-tier elite materials (owner 2026-12-18): four of one craft that elite's accessory. */
+    public static final Item BASALT_CARAPACE_SHARD = fireResistantMaterial("basalt_carapace_shard");
+    public static final Item SIEGE_PISTON_CORE = fireResistantMaterial("siege_piston_core");
+    public static final Item RIFT_HORN_FRAGMENT = fireResistantMaterial("rift_horn_fragment");
     public static final Item PERMAFROST_CRYSTAL = material("permafrost_crystal");
     public static final Item ABYSSAL_PEARL_CORE = material("abyssal_pearl_core");
     public static final Item MERMAID_SCALE = material("mermaid_scale");
@@ -379,6 +383,9 @@ public final class ModItems {
             entries.accept(ANCIENT_CLOCK_SPRING);
             entries.accept(ANCIENT_WORLD_TREE_SAP);
             entries.accept(LAVA_HEARTSTONE);
+            entries.accept(BASALT_CARAPACE_SHARD);
+            entries.accept(SIEGE_PISTON_CORE);
+            entries.accept(RIFT_HORN_FRAGMENT);
             entries.accept(PERMAFROST_CRYSTAL);
             entries.accept(ABYSSAL_PEARL_CORE);
             entries.accept(MERMAID_SCALE);

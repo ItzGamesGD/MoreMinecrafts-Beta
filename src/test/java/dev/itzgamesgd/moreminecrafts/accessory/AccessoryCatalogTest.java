@@ -21,9 +21,9 @@ class AccessoryCatalogTest {
     }
 
     @Test
-    void finalizedRosterHasTwentyUniqueIdsAndExactlyFiveCategories() {
-        assertEquals(20, AccessoryDefinition.ALL.size());
-        assertEquals(20, AccessoryDefinition.ALL.stream().map(AccessoryDefinition::registryId).distinct().count());
+    void finalizedRosterHasTwentyThreeUniqueIdsAndExactlyFiveCategories() {
+        assertEquals(23, AccessoryDefinition.ALL.size()); // + 3 high-tier elite accessories (2026-12-18)
+        assertEquals(23, AccessoryDefinition.ALL.stream().map(AccessoryDefinition::registryId).distinct().count());
         assertEquals(5, AccessoryCategory.values().length);
 
         var counts = new EnumMap<AccessoryCategory, Integer>(AccessoryCategory.class);
@@ -32,8 +32,8 @@ class AccessoryCatalogTest {
             assertTrue(definition.translationKey().startsWith("item.moreminecrafts."));
             counts.merge(definition.category(), 1, Integer::sum);
         }
-        assertEquals(8, counts.get(AccessoryCategory.COMBAT));
-        assertEquals(4, counts.get(AccessoryCategory.DEFENSE_SURVIVAL));
+        assertEquals(10, counts.get(AccessoryCategory.COMBAT)); // + piston gauntlet, rift horn
+        assertEquals(5, counts.get(AccessoryCategory.DEFENSE_SURVIVAL)); // + basalt crest
         assertEquals(2, counts.get(AccessoryCategory.SUPPORT_RECOVERY));
         assertEquals(5, counts.get(AccessoryCategory.EXPLORATION_MOBILITY)); // + feather_charm
         assertEquals(1, counts.get(AccessoryCategory.LIFESTYLE_GATHERING));

@@ -16,6 +16,9 @@ public final class T1AccessoryRules {
             case T1_SUSTAINED_RECOVERY -> Map.of("heal_interval_ticks", List.of(60d, 56d, 52d, 48d, 44d, 40d));
             case T1_SPRINT_ACCELERATION -> Map.of("speed_bonus_percent", List.of(15d, 19d, 23d, 27d, 31d, 35d));
             case T1_DOUBLE_JUMP -> Map.of("cooldown_ticks", List.of(600d, 540d, 480d, 420d, 360d, 300d));
+            case T1_BASALT_CREST -> Map.of(EliteAccessoryRules.CREST_CHANCE_STAT, EliteAccessoryRules.CREST_CHANCE_PERCENT);
+            case T1_PISTON_GAUNTLET -> Map.of(EliteAccessoryRules.PISTON_KNOCKBACK_STAT, EliteAccessoryRules.PISTON_KNOCKBACK);
+            case T1_RIFT_HORN -> Map.of(EliteAccessoryRules.RIFT_FIRE_STAT, EliteAccessoryRules.RIFT_FIRE_DAMAGE_PERCENT);
             default -> Map.of();
         };
     }
