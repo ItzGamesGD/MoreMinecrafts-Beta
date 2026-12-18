@@ -31,11 +31,12 @@ def close(a, b):
 if model["source"]["sha256"] != hashlib.sha256(raw).hexdigest():
     err("recorded source sha256 does not match the .bbmodel")
 png = open(tex_path, "rb").read()
-if png != base64.b64decode(bb["textures"][0]["source"].split(",", 1)[1]):
+n_tex = len(bb["textures"])  # >1: converter --stack-textures stacks them vertically (texture k sits k*height below texture 0)
+if n_tex == 1 and png != base64.b64decode(bb["textures"][0]["source"].split(",", 1)[1]):
     err("texture PNG differs from the texture embedded in the .bbmodel")
 w, h = struct.unpack(">II", png[16:24])
-if (w, h) != (bb["resolution"]["width"], bb["resolution"]["height"]):
-    err("texture size %dx%d != model resolution" % (w, h))
+if (w, h) != (bb["resolution"]["width"], bb["resolution"]["height"] * n_tex):
+    err("texture size %dx%d != model resolution (x%d stacked textures)" % (w, h, n_tex))
 if model["texture"]["uv_width"] != w or model["texture"]["uv_height"] != h:
     err("model texture size mismatch")
 
@@ -79,9 +80,13 @@ for name, b in out_bones.items():
 # --- cubes
 total = 0
 for name, b in out_bones.items():
-    for c in b["cubes"]:
+    kid_uuids = src_bones[name][2]
+    for idx, c in enumerate(b["cubes"]):
         total += 1
-        el = next(e for e in bb["elements"] if e["name"] == c["name"])
+        # cubes are emitted in source child order; names may repeat (mirrored L/R pairs), so match by position.
+        el = elements[kid_uuids[idx]]
+        if el["name"] != c["name"]:
+            err("%s cube order differs from source (%s)" % (c["name"], el["name"]))
         f, t = el["from"], el["to"]
         mn = [min(-f[0], -t[0]), min(24 - f[1], 24 - t[1]), min(f[2], t[2])]
         mx = [max(-f[0], -t[0]), max(24 - f[1], 24 - t[1]), max(f[2], t[2])]
@@ -115,6 +120,8 @@ for name, b in out_bones.items():
             if not textured:
                 continue
             u0, v0, u1, v1 = sf["uv"]
+            dv = sf["texture"] * bb["resolution"]["height"] if n_tex > 1 else 0
+            v0, v1 = v0 + dv, v1 + dv
             uvs = {(round(v[3], 4), round(v[4], 4)) for v in c["faces"][mc_face]["vertices"]}
             want = {(u0, v0), (u1, v0), (u1, v1), (u0, v1)}
             if uvs != {(round(a, 4), round(b2, 4)) for a, b2 in want}:
