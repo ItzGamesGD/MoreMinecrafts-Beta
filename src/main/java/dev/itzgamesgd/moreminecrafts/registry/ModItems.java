@@ -180,6 +180,17 @@ public final class ModItems {
                             dev.itzgamesgd.moreminecrafts.special.t3.MoonlitAfterglowItem.Tuning.ATTACK_DAMAGE_BASELINE,
                             dev.itzgamesgd.moreminecrafts.special.t3.MoonlitAfterglowItem.Tuning.ATTACK_SPEED_BASELINE)
                     .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item POSEIDON_SPEAR = register(dev.itzgamesgd.moreminecrafts.special.t3.PoseidonSpearItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.PoseidonSpearItem(new Item.Properties().stacksTo(1)
+                    .attributes(dev.itzgamesgd.moreminecrafts.special.t3.PoseidonSpearItem.createAttributes())
+                    .enchantable(15).component(DataComponents.WEAPON, new Weapon(1))
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
+    public static final Item FROZEN_SWORD = register(dev.itzgamesgd.moreminecrafts.special.t3.FrozenSwordItem.ID, key ->
+            new dev.itzgamesgd.moreminecrafts.special.t3.FrozenSwordItem(new Item.Properties().stacksTo(1)
+                    .sword(ToolMaterial.NETHERITE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.FrozenSwordItem.Tuning.ATTACK_DAMAGE_BASELINE,
+                            dev.itzgamesgd.moreminecrafts.special.t3.FrozenSwordItem.Tuning.ATTACK_SPEED_BASELINE)
+                    .fireResistant().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).setId(key)));
 
     public static final Item MOB_CAPTURE_TOOL = register("mob_capture_tool", key -> new Item(new Item.Properties().durability(30).setId(key)));
     public static final Item CAPTURED_MOB_EGG = register("captured_mob_egg", key -> new CapturedMobEggItem(new Item.Properties().stacksTo(1).setId(key)));
@@ -341,6 +352,8 @@ public final class ModItems {
             entries.accept(HOLY_SWORD_SOLARIS);
             entries.accept(THANATOS_MACE);
             entries.accept(MOONLIT_AFTERGLOW);
+            entries.accept(POSEIDON_SPEAR);
+            entries.accept(FROZEN_SWORD);
             DAGGERS.values().forEach(entries::accept);
             GREATSWORDS.values().forEach(entries::accept);
             entries.accept(GAUNTLET);

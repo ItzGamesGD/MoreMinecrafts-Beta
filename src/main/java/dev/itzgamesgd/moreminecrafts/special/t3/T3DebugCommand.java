@@ -56,6 +56,7 @@ final class T3DebugCommand {
                                                 .then(Commands.argument("at", Vec3Argument.vec3())
                                                         .executes(c -> skill(c, Vec3Argument.getVec3(c, "at")))))))
                         .then(Commands.literal("cooldown").then(Commands.literal("reset").executes(T3DebugCommand::resetCooldowns)))
+                        .then(Commands.literal("frost").then(Commands.literal("restore").executes(T3DebugCommand::frostRestore)))
                         .then(Commands.literal("state").executes(T3DebugCommand::state))));
     }
 
@@ -112,6 +113,12 @@ final class T3DebugCommand {
         int cleared = T3Ability.resetAll(c.getSource().getPlayerOrException());
         c.getSource().sendSuccess(() -> Component.literal("Cleared " + cleared + " T3 cooldown(s)"), true);
         return 1;
+    }
+
+    private static int frostRestore(CommandContext<CommandSourceStack> c) {
+        int restored = FrostDomainManager.forceRestoreLevel(c.getSource().getLevel());
+        c.getSource().sendSuccess(() -> Component.literal("Restored " + restored + " Frozen Sword glacier domain block(s)"), true);
+        return restored;
     }
 
     private static int state(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

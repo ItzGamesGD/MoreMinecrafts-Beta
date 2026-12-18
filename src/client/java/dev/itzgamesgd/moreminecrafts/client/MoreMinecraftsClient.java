@@ -88,6 +88,17 @@ public final class MoreMinecraftsClient implements ClientModInitializer {
                 }));
         ClientPlayNetworking.registerGlobalReceiver(dev.itzgamesgd.moreminecrafts.network.MoonlitNightSkyPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> dev.itzgamesgd.moreminecrafts.client.t3.MoonlitNightSkyClient.apply(payload.durationTicks())));
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
+                dev.itzgamesgd.moreminecrafts.special.t3.T3Entities.POSEIDON_SPEAR,
+                dev.itzgamesgd.moreminecrafts.client.t3.T3PoseidonSpearRenderer::new);
+        dev.itzgamesgd.moreminecrafts.special.t3.FrozenSwordItem.setClientIceSlipBypass(
+                dev.itzgamesgd.moreminecrafts.client.t3.FrostDomainClient::ignoresIceSlip);
+        ClientPlayNetworking.registerGlobalReceiver(dev.itzgamesgd.moreminecrafts.network.PoseidonFlightPosePayload.TYPE, (payload, context) ->
+                context.client().execute(() -> dev.itzgamesgd.moreminecrafts.client.t3.PoseidonFlightPoseClient.setFlying(
+                        payload.entityId(), payload.flying())));
+        ClientPlayNetworking.registerGlobalReceiver(dev.itzgamesgd.moreminecrafts.network.FrostDomainClientPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> dev.itzgamesgd.moreminecrafts.client.t3.FrostDomainClient.update(
+                        payload.active(), payload.cx(), payload.cy(), payload.cz(), payload.radius())));
         ClientPlayNetworking.registerGlobalReceiver(ProgressionSnapshotPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> ProgressionClientApi.replace(payload.revision(), payload.values())));
         ClientPlayNetworking.registerGlobalReceiver(ProgressionDeltaPayload.TYPE, (payload, context) ->
@@ -114,6 +125,8 @@ public final class MoreMinecraftsClient implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> ProgressionClientApi.requestSnapshot());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ProgressionClientApi.reset();
+            dev.itzgamesgd.moreminecrafts.client.t3.PoseidonFlightPoseClient.clear();
+            dev.itzgamesgd.moreminecrafts.client.t3.FrostDomainClient.clear();
             fishingChallengeStart = -1;
             fishingSpecies = null;
             fishingCaptureAllowed = false;

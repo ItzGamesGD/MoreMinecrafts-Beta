@@ -21,9 +21,20 @@ abstract class T3SwapHandsMixin {
             target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V"),
             cancellable = true)
     private void moreminecrafts$t3FKey(ServerboundPlayerActionPacket packet, CallbackInfo ci) {
-        if (packet.getAction() == ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND
-                && this.hasClientLoaded() && T3Input.onSwapHands(this.player)) {
-            ci.cancel();
+        if (this.hasClientLoaded()) {
+            T3Input.onBlockAction(this.player, packet.getAction());
+            if (packet.getAction() == ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND
+                    && T3Input.onSwapHands(this.player)) {
+                ci.cancel();
+            }
+        }
+    }
+
+    @Inject(method = "handleAnimate", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V"))
+    private void moreminecrafts$t3MainHandSwing(net.minecraft.network.protocol.game.ServerboundSwingPacket packet, CallbackInfo ci) {
+        if (this.hasClientLoaded() && packet.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
+            T3Input.onMainHandSwing(this.player);
         }
     }
 }

@@ -30,12 +30,13 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * In-game test of the five implemented T3 weapons through a real client (opt-in: {@code -Dmoreminecrafts.t3.client=true},
+ * In-game test of all seven implemented T3 weapons through a real client (opt-in: {@code -Dmoreminecrafts.t3.client=true},
  * run by {@code .github/workflows/t3-client-ingame.yml}). Every skill is started by the real input a player uses —
  * mouse buttons, the swap-hands (F) key, jump and Shift — and travels the real network to a dedicated server; the
- * server state is then read back (cooldown started, damage dealt, mark placed, descent phase) and the client state where
- * the effect is client-side (Moonlit night sky). A screenshot is taken at each visual moment for review of the
- * placeholder {@code VfxCues}; the screenshots prove nothing about how good the visuals are (LIVE VALIDATION PENDING).
+ * server state is then read back (cooldown started, damage dealt, mark placed, descent phase, domain/block restore)
+ * and the client state where the effect is client-side (Moonlit night sky, Poseidon flight pose). A screenshot is taken
+ * at each visual moment for review of the placeholder {@code VfxCues}; the screenshots prove nothing about how good the
+ * visuals are (LIVE VALIDATION PENDING).
  *
  * <p>Golems are the targets: they stand still (no AI), have 100 health and are not hostile, so the world can be
  * peaceful.</p>
@@ -70,7 +71,7 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
             context.runOnClient(c -> {
                 if (!c.gui.hud.isHidden()) c.gui.hud.toggle();
                 // One fixed camera for the whole run (owner 2026-12-17): third person behind the player, so every
-                // weapon is filmed the same way and the Moonlit ground slashes stay visible.
+                // weapon is filmed the same way and ground slashes / domains stay visible.
                 c.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             });
             context.waitTicks(40);
@@ -80,6 +81,8 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
             segment("holy_sword_solaris", () -> solaris(context, server, connection));
             segment("thanatos_mace", () -> thanatos(context, server, connection));
             segment("moonlit_afterglow", () -> moonlit(context, server, connection));
+            segment("poseidon_spear", () -> poseidon(context, server, connection));
+            segment("frozen_sword", () -> frozen(context, server, connection));
             System.out.println("T3_CLIENT_INGAME_COMPLETE");
         }
     }
@@ -257,6 +260,153 @@ public final class T3ClientInGameTest implements FabricClientGameTest {
         screenshot(context, "moonlit-f-boomerang-return");
         expectCooldown(server, MoonlitAfterglowItem.ID, "full_moon_boomerang", "Moonlit F");
         ok("moonlit_afterglow");
+    }
+
+    private void poseidon(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
+        List<Integer> golems = arena(context, server, connection, ModItems.POSEIDON_SPEAR, 3);
+        // Passive 1: 수압 찌르기 (3 consecutive hits on same target)
+        label("포세이돈의 창", "패시브 수압 찌르기");
+        attack(context, server, golems.getFirst());
+        context.waitTicks(18);
+        attack(context, server, golems.getFirst());
+        context.waitTicks(18);
+        float beforeThird = health(server, golems.getFirst());
+        attack(context, server, golems.getFirst());
+        context.waitTicks(4);
+        screenshot(context, "poseidon-passive-pressure-burst");
+        if (health(server, golems.getFirst()) >= beforeThird) throw new AssertionError("Poseidon 3rd hit dealt no damage");
+
+        // Passive 2: 해신의 권능 (in a temporary superflat water pool)
+        label("포세이돈의 창", "패시브 해신의 권능 (물속)");
+        server.runCommand("fill -1 -61 -4 1 -61 -2 minecraft:water");
+        server.runOnServer(s -> player(s).teleportTo(s.overworld(), 0.5, GROUND - 1.0, -2.5, Set.of(), 0, 0, true));
+        connection.waitForClientboundPackets();
+        context.waitTicks(8);
+        boolean mightOn = server.computeOnServer(s -> PoseidonSpearItem.isMightActive(player(s)));
+        if (!mightOn) throw new AssertionError("Poseidon Sea God's Might did not activate in water");
+        screenshot(context, "poseidon-passive-might-water");
+        server.runOnServer(s -> player(s).teleportTo(s.overworld(), 0.5, GROUND, 0.5, Set.of(), 0, 0, true));
+        server.runCommand("fill -1 -61 -4 1 -61 -2 minecraft:grass_block");
+        connection.waitForClientboundPackets();
+        context.waitTicks(6);
+
+        // Right-click: 투척 · 재입력 비행 · 공중 튀어오르기 즉시 귀환
+        label("포세이돈의 창", "우클릭 투척 · 비행 · 튀어오르기");
+        context.runOnClient(c -> {
+            c.player.setYRot(0.0F);
+            c.player.setXRot(-18.0F);
+        });
+        context.waitTicks(2);
+        context.getInput().holdMouseFor(SDL_RIGHT, 15);
+        context.waitTicks(4);
+        boolean thrown = server.computeOnServer(s -> PoseidonSpearItem.isThrown(player(s)));
+        if (!thrown) throw new AssertionError("Poseidon right-click hold/release did not throw spear");
+        screenshot(context, "poseidon-right-throw");
+        expectCooldown(server, PoseidonSpearItem.ID, "spear_throw", "Poseidon right-click throw");
+
+        context.getInput().pressMouse(SDL_RIGHT);
+        context.waitTicks(3);
+        PoseidonSpearItem.ThrowPhase phase = server.computeOnServer(s -> PoseidonSpearItem.throwPhase(player(s)));
+        if (phase != PoseidonSpearItem.ThrowPhase.FLYING) throw new AssertionError("Poseidon re-input did not start flight: " + phase);
+        screenshot(context, "poseidon-right-flight");
+
+        context.getInput().pressMouse(SDL_RIGHT);
+        context.waitTicks(3);
+        boolean stillThrown = server.computeOnServer(s -> PoseidonSpearItem.isThrown(player(s)));
+        if (stillThrown) throw new AssertionError("Poseidon mid-flight right-click did not immediately recall spear");
+        screenshot(context, "poseidon-right-vault-recall");
+        context.waitFor(c -> c.player.onGround(), 80);
+
+        // F: 대해의 결계 + 결계 내 좌클릭 돌진 + 결계 내 우클릭 8방 추적
+        label("포세이돈의 창", "F 대해의 결계");
+        server.runOnServer(s -> player(s).teleportTo(s.overworld(), 0.5, GROUND, 0.5, Set.of(), 0, 0, true));
+        connection.waitForClientboundPackets();
+        context.waitTicks(5);
+        pressF(context);
+        context.waitTicks(3);
+        attack(context, server, golems.getFirst());
+        context.waitTicks(8);
+        expectCooldown(server, PoseidonSpearItem.ID, "ocean_domain", "Poseidon F Ocean Domain");
+        screenshot(context, "poseidon-f-domain-intro");
+        context.waitTicks(14);
+        screenshot(context, "poseidon-f-domain-mega-pillar");
+
+        // In-domain left-click dash toward a distant golem (outside melee reach, clear line of sight)
+        label("포세이돈의 창", "결계 좌클릭 돌진 & 우클릭 8방 창");
+        int farId = server.computeOnServer(s -> {
+            ServerLevel level = s.overworld();
+            IronGolem g = EntityTypes.IRON_GOLEM.create(level, EntitySpawnReason.COMMAND);
+            if (g == null) throw new AssertionError("far golem not created");
+            g.snapTo(-6.5, GROUND, 0.5, -90, 0);
+            g.setNoAi(true);
+            g.setPersistenceRequired();
+            level.addFreshEntity(g);
+            return g.getId();
+        });
+        connection.waitForClientboundPackets();
+        context.waitTicks(4);
+        face(context, server, farId);
+        context.getInput().pressMouse(SDL_LEFT);
+        context.waitTicks(4);
+        expectCooldown(server, PoseidonSpearItem.ID, "domain_dash", "Poseidon in-domain left-click dash");
+        screenshot(context, "poseidon-f-domain-dash");
+
+        // In-domain right-click 8-way homing volley
+        context.getInput().pressMouse(SDL_RIGHT);
+        context.waitTicks(8);
+        expectCooldown(server, PoseidonSpearItem.ID, "domain_volley", "Poseidon in-domain 8-way volley");
+        screenshot(context, "poseidon-f-domain-volley");
+        context.waitTicks(15);
+        server.runOnServer(s -> PoseidonSpearItem.cleanupPlayer(s, player(s).getUUID(), player(s)));
+        ok("poseidon_spear");
+    }
+
+    private void frozen(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
+        List<Integer> golems = arena(context, server, connection, ModItems.FROZEN_SWORD, 3);
+        // Passive: 만년설의 빙결 스택 + chilled bonus hit
+        label("빙결검", "패시브 만년설의 빙결 스택");
+        attack(context, server, golems.getFirst());
+        context.waitTicks(16);
+        attack(context, server, golems.getFirst());
+        context.waitTicks(4);
+        int stacksAfterHits = server.computeOnServer(s -> FrozenSwordItem.stacks(player(s)));
+        if (stacksAfterHits < 2) throw new AssertionError("Frozen Sword hits did not accumulate stacks: " + stacksAfterHits);
+        screenshot(context, "frozen-passive-frost-hit");
+
+        // Right-click: 빙하 쇄도 / 서리 장막
+        label("빙결검", "우클릭 빙하 쇄도 / 서리 장막");
+        face(context, server, golems.getFirst());
+        context.getInput().pressMouse(SDL_RIGHT);
+        context.waitTicks(8);
+        expectCooldown(server, FrozenSwordItem.ID, "glacier_surge", "Frozen Sword right-click surge + wall");
+        screenshot(context, "frozen-right-surge-wall");
+        context.waitTicks(12);
+
+        // F: 절대영도: 빙하 결계 (block transform + restore)
+        label("빙결검", "F 절대영도: 빙하 결계 (변환)");
+        server.runOnServer(s -> FrozenSwordItem.setStacks(player(s), FrozenSwordItem.Tuning.MAX_STACKS));
+        context.waitTicks(2);
+        pressF(context);
+        context.waitTicks(10);
+        expectCooldown(server, FrozenSwordItem.ID, "absolute_zero", "Frozen Sword F Absolute Zero");
+        boolean iced = server.computeOnServer(s -> {
+            var st = s.overworld().getBlockState(new net.minecraft.core.BlockPos(2, GROUND - 1, 2));
+            return st.is(net.minecraft.world.level.block.Blocks.PACKED_ICE)
+                    || st.is(net.minecraft.world.level.block.Blocks.BLUE_ICE);
+        });
+        if (!iced) throw new AssertionError("Absolute Zero did not replace ground blocks with packed/blue ice");
+        screenshot(context, "frozen-f-absolute-zero-active");
+        context.waitTicks(25);
+
+        label("빙결검", "F 절대영도: 빙하 결계 (복구)");
+        server.runCommand("mmt3 frost restore");
+        context.waitTicks(6);
+        boolean restored = server.computeOnServer(s ->
+                s.overworld().getBlockState(new net.minecraft.core.BlockPos(2, GROUND - 1, 2))
+                        .is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK));
+        if (!restored) throw new AssertionError("Absolute Zero blocks did not restore cleanly");
+        screenshot(context, "frozen-f-absolute-zero-restored");
+        ok("frozen_sword");
     }
 
     // ------------------------------------------------------------------ fixture

@@ -32,4 +32,20 @@ public final class T3Input {
         if (player.isSpectator()) return false;
         return player.getMainHandItem().getItem() instanceof MoonlitAfterglowItem moonlit && moonlit.onJump(player, player.getMainHandItem());
     }
+
+    /** Records vanilla block-break action packets so mining swings never trigger Poseidon's in-domain dash. */
+    public static void onBlockAction(ServerPlayer player, net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action action) {
+        switch (action) {
+            case START_DESTROY_BLOCK -> T3AttackContext.recordBlockDig(player, true);
+            case ABORT_DESTROY_BLOCK, STOP_DESTROY_BLOCK -> T3AttackContext.recordBlockDig(player, false);
+            default -> { }
+        }
+    }
+
+    /** Main-hand swing packet (air left-click): Poseidon's Spear dashes toward an enemy when inside its Ocean Domain. */
+    public static void onMainHandSwing(ServerPlayer player) {
+        if (player.isSpectator()) return;
+        ItemStack main = player.getMainHandItem();
+        if (main.getItem() instanceof PoseidonSpearItem spear) spear.onMainHandSwing(player, main);
+    }
 }

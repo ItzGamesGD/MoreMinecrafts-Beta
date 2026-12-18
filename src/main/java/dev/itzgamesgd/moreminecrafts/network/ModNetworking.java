@@ -28,6 +28,8 @@ public final class ModNetworking {
         PayloadTypeRegistry.serverboundPlay().register(NearbyChestPullPayload.TYPE, NearbyChestPullPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(FishingChallengePayload.TYPE, FishingChallengePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(MoonlitNightSkyPayload.TYPE, MoonlitNightSkyPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PoseidonFlightPosePayload.TYPE, PoseidonFlightPosePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(FrostDomainClientPayload.TYPE, FrostDomainClientPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ProgressionSnapshotPayload.TYPE, ProgressionSnapshotPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ProgressionDeltaPayload.TYPE, ProgressionDeltaPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ProgressionActionResultPayload.TYPE, ProgressionActionResultPayload.CODEC);

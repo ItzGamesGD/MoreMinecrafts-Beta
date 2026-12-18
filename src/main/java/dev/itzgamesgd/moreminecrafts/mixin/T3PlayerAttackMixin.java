@@ -16,10 +16,16 @@ abstract class T3PlayerAttackMixin {
 
     @Shadow private boolean canCriticalAttack(Entity entity) { throw new AssertionError(); }
 
-    @Inject(method = "attack", at = @At("HEAD"))
+    @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
     private void moreminecrafts$t3SwingStart(Entity entity, CallbackInfo ci) {
         Player self = (Player) (Object) this;
         if (self.level().isClientSide()) return;
+        if (self instanceof net.minecraft.server.level.ServerPlayer sp
+                && sp.getMainHandItem().getItem() instanceof dev.itzgamesgd.moreminecrafts.special.t3.PoseidonSpearItem
+                && dev.itzgamesgd.moreminecrafts.special.t3.PoseidonSpearItem.isThrown(sp)) {
+            ci.cancel();
+            return;
+        }
         boolean full = this.getAttackStrengthScale(0.5F) > 0.9F;
         T3AttackContext.begin(self, full, full && this.canCriticalAttack(entity), entity);
     }
