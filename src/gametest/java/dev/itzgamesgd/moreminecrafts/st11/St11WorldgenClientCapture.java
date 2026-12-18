@@ -69,10 +69,8 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
         properties.setProperty("simulation-distance", "6");
         properties.setProperty("max-tick-time", "-1");
         try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
-                .adjustSettings(settings -> settings.setSeed(Long.toString(seed))).createServer(properties);
-             TestDedicatedServerConnection connection = server.connect()) {
-            context.waitFor(c -> c.player != null && c.level != null);
-            context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(12); });
+                .adjustSettings(settings -> settings.setSeed(Long.toString(seed))).createServer(properties)) {
+            // locate and verify before the client joins: the search blocks the server thread long enough to time a client out
             List<St11NaturalCheck.Found> found = new ArrayList<>();
             List<List<View>> views = new ArrayList<>();
             server.runOnServer(s -> {
@@ -102,17 +100,23 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
                     found.add(f);
                     views.add(pickViews(entry));
                 }
-                ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
-                player.setGameMode(GameType.SPECTATOR);
-                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 3600, 0, false, false, false));
             });
             if (found.isEmpty()) throw new AssertionError("no ST-11 structure found in the Nether for seed " + seed);
-            for (int i = 0; i < found.size(); i++) {
-                St11NaturalCheck.Found f = found.get(i);
-                for (View v : views.get(i)) captures.add(capture(context, server, connection, out, "st11-" + f.id().substring(5) + "-" + v.name(), f, v));
+            try (TestDedicatedServerConnection connection = server.connect()) {
+                context.waitFor(c -> c.player != null && c.level != null);
+                context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(12); });
+                server.runOnServer(s -> {
+                    ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+                    player.setGameMode(GameType.SPECTATOR);
+                    player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 3600, 0, false, false, false));
+                });
+                for (int i = 0; i < found.size(); i++) {
+                    St11NaturalCheck.Found f = found.get(i);
+                    for (View v : views.get(i)) captures.add(capture(context, server, connection, out, "st11-" + f.id().substring(5) + "-" + v.name(), f, v));
+                }
+                manifest.put("client", context.computeOnClient(c -> Map.of("window", c.getWindow().getWidth() + "x" + c.getWindow().getHeight(),
+                        "fov", c.options.fov().get(), "render_distance", c.options.renderDistance().get())));
             }
-            manifest.put("client", context.computeOnClient(c -> Map.of("window", c.getWindow().getWidth() + "x" + c.getWindow().getHeight(),
-                    "fov", c.options.fov().get(), "render_distance", c.options.renderDistance().get())));
         }
         manifest.put("status", "PASS");
         try {
@@ -157,7 +161,7 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
         boolean reached = true;
         try {
             context.waitFor(c -> c.level != null && c.level.dimension() == Level.NETHER && c.player.position().distanceTo(new Vec3(x, y, z)) < 0.6, 1200);
-        } catch (RuntimeException e) {
+        } catch (AssertionError | RuntimeException e) {
             reached = false;
         }
         var box = f.box();

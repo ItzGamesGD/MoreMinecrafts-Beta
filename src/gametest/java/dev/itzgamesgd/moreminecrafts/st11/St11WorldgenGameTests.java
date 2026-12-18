@@ -70,7 +70,7 @@ public final class St11WorldgenGameTests {
             ctx.assertTrue(s.biomes().unwrapKey().equals(Optional.of(BiomeTags.IS_NETHER)), def.id() + " biomes " + s.biomes());
             ctx.assertTrue(s.spawnOverrides().isEmpty(), def.id() + " has spawn overrides " + s.spawnOverrides());
             ctx.assertTrue(s.terrainAdaptation() == TerrainAdjustment.NONE, def.id() + " terrain adaptation " + s.terrainAdaptation());
-            ctx.assertTrue(s.step() == GenerationStep.Decoration.SURFACE_STRUCTURES, def.id() + " step " + s.step());
+            ctx.assertTrue(s.step() == GenerationStep.Decoration.TOP_LAYER_MODIFICATION, def.id() + " step " + s.step());
         }
         var tag = structures.get(TagKey.create(Registries.STRUCTURE, id("st11_lava_sea"))).orElseThrow();
         ctx.assertTrue(tag.size() == 8, "tag #moreminecrafts:st11_lava_sea holds " + tag.size());
