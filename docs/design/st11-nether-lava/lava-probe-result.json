@@ -1,0 +1,337 @@
+{
+  "status": "PASS",
+  "seeds": [
+    1101,
+    10079,
+    314159265,
+    867530926,
+    20261218
+  ],
+  "chunks_per_seed": 16384,
+  "total_chunks": 81920,
+  "biome_chunks": {
+    "minecraft:nether_wastes": 29331,
+    "minecraft:crimson_forest": 15782,
+    "minecraft:warped_forest": 8984,
+    "minecraft:soul_sand_valley": 14339,
+    "minecraft:basalt_deltas": 13484
+  },
+  "structures": [
+    {
+      "id": "st11_basalt_hamlet",
+      "size": [
+        91,
+        81,
+        111
+      ],
+      "height_above_lava": 68,
+      "occupied_8x8_cells": 103,
+      "pass_50_chunks": 585,
+      "pass_70_chunks": 562,
+      "pass_90_chunks": 503,
+      "pass_100_chunks": 285,
+      "rate_50": 0.0071,
+      "rate_70": 0.0069,
+      "rate_90": 0.0061,
+      "rate_100": 0.0035,
+      "one_in_chunks_50": 140.03,
+      "one_in_chunks_70": 145.77,
+      "one_in_chunks_90": 162.86,
+      "rot_any_rate_50": 0.0141,
+      "rot_any_rate_70": 0.0135,
+      "rot_any_rate_90": 0.0112,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0084,
+        "minecraft:crimson_forest": 0.0047,
+        "minecraft:warped_forest": 0.0066,
+        "minecraft:soul_sand_valley": 0.0036,
+        "minecraft:basalt_deltas": 0.0098
+      }
+    },
+    {
+      "id": "st11_penal_galley",
+      "size": [
+        115,
+        47,
+        44
+      ],
+      "height_above_lava": 40,
+      "occupied_8x8_cells": 60,
+      "pass_50_chunks": 3200,
+      "pass_70_chunks": 2959,
+      "pass_90_chunks": 2380,
+      "pass_100_chunks": 1370,
+      "rate_50": 0.0391,
+      "rate_70": 0.0361,
+      "rate_90": 0.0291,
+      "rate_100": 0.0167,
+      "one_in_chunks_50": 25.6,
+      "one_in_chunks_70": 27.69,
+      "one_in_chunks_90": 34.42,
+      "rot_any_rate_50": 0.0645,
+      "rot_any_rate_70": 0.0591,
+      "rot_any_rate_90": 0.048,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0389,
+        "minecraft:crimson_forest": 0.0269,
+        "minecraft:warped_forest": 0.0412,
+        "minecraft:soul_sand_valley": 0.0301,
+        "minecraft:basalt_deltas": 0.0439
+      }
+    },
+    {
+      "id": "st11_ossuary",
+      "size": [
+        60,
+        56,
+        165
+      ],
+      "height_above_lava": 45,
+      "occupied_8x8_cells": 88,
+      "pass_50_chunks": 974,
+      "pass_70_chunks": 944,
+      "pass_90_chunks": 766,
+      "pass_100_chunks": 363,
+      "rate_50": 0.0119,
+      "rate_70": 0.0115,
+      "rate_90": 0.0094,
+      "rate_100": 0.0044,
+      "one_in_chunks_50": 84.11,
+      "one_in_chunks_70": 86.78,
+      "one_in_chunks_90": 106.95,
+      "rot_any_rate_50": 0.0251,
+      "rot_any_rate_70": 0.0242,
+      "rot_any_rate_90": 0.0199,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0139,
+        "minecraft:crimson_forest": 0.0081,
+        "minecraft:warped_forest": 0.0109,
+        "minecraft:soul_sand_valley": 0.0073,
+        "minecraft:basalt_deltas": 0.0154
+      }
+    },
+    {
+      "id": "st11_chainhold",
+      "size": [
+        71,
+        83,
+        129
+      ],
+      "height_above_lava": 70,
+      "occupied_8x8_cells": 69,
+      "pass_50_chunks": 144,
+      "pass_70_chunks": 141,
+      "pass_90_chunks": 133,
+      "pass_100_chunks": 95,
+      "rate_50": 0.0018,
+      "rate_70": 0.0017,
+      "rate_90": 0.0016,
+      "rate_100": 0.0012,
+      "one_in_chunks_50": 568.89,
+      "one_in_chunks_70": 580.99,
+      "one_in_chunks_90": 615.94,
+      "rot_any_rate_50": 0.0024,
+      "rot_any_rate_70": 0.0024,
+      "rot_any_rate_90": 0.0021,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0026,
+        "minecraft:crimson_forest": 0.001,
+        "minecraft:warped_forest": 8.0E-4,
+        "minecraft:soul_sand_valley": 6.0E-4,
+        "minecraft:basalt_deltas": 0.0024
+      }
+    },
+    {
+      "id": "st11_beacon_harbor",
+      "size": [
+        105,
+        80,
+        150
+      ],
+      "height_above_lava": 67,
+      "occupied_8x8_cells": 143,
+      "pass_50_chunks": 604,
+      "pass_70_chunks": 569,
+      "pass_90_chunks": 414,
+      "pass_100_chunks": 173,
+      "rate_50": 0.0074,
+      "rate_70": 0.0069,
+      "rate_90": 0.0051,
+      "rate_100": 0.0021,
+      "one_in_chunks_50": 135.63,
+      "one_in_chunks_70": 143.97,
+      "one_in_chunks_90": 197.87,
+      "rot_any_rate_50": 0.013,
+      "rot_any_rate_70": 0.0124,
+      "rot_any_rate_90": 0.0093,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0092,
+        "minecraft:crimson_forest": 0.0055,
+        "minecraft:warped_forest": 0.0066,
+        "minecraft:soul_sand_valley": 0.0032,
+        "minecraft:basalt_deltas": 0.0079
+      }
+    },
+    {
+      "id": "st11_forgeworks",
+      "size": [
+        82,
+        65,
+        121
+      ],
+      "height_above_lava": 52,
+      "occupied_8x8_cells": 144,
+      "pass_50_chunks": 806,
+      "pass_70_chunks": 774,
+      "pass_90_chunks": 625,
+      "pass_100_chunks": 259,
+      "rate_50": 0.0098,
+      "rate_70": 0.0094,
+      "rate_90": 0.0076,
+      "rate_100": 0.0032,
+      "one_in_chunks_50": 101.64,
+      "one_in_chunks_70": 105.84,
+      "one_in_chunks_90": 131.07,
+      "rot_any_rate_50": 0.0194,
+      "rot_any_rate_70": 0.0187,
+      "rot_any_rate_90": 0.0155,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0113,
+        "minecraft:crimson_forest": 0.0073,
+        "minecraft:warped_forest": 0.0061,
+        "minecraft:soul_sand_valley": 0.0074,
+        "minecraft:basalt_deltas": 0.0125
+      }
+    },
+    {
+      "id": "st11_barter_exchange",
+      "size": [
+        59,
+        50,
+        58
+      ],
+      "height_above_lava": 37,
+      "occupied_8x8_cells": 55,
+      "pass_50_chunks": 4198,
+      "pass_70_chunks": 3877,
+      "pass_90_chunks": 3159,
+      "pass_100_chunks": 2106,
+      "rate_50": 0.0512,
+      "rate_70": 0.0473,
+      "rate_90": 0.0386,
+      "rate_100": 0.0257,
+      "one_in_chunks_50": 19.51,
+      "one_in_chunks_70": 21.13,
+      "one_in_chunks_90": 25.93,
+      "rot_any_rate_50": 0.0745,
+      "rot_any_rate_70": 0.0681,
+      "rot_any_rate_90": 0.0544,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0522,
+        "minecraft:crimson_forest": 0.0376,
+        "minecraft:warped_forest": 0.0494,
+        "minecraft:soul_sand_valley": 0.0388,
+        "minecraft:basalt_deltas": 0.0558
+      }
+    },
+    {
+      "id": "st11_scriptorium_abbey",
+      "size": [
+        51,
+        60,
+        57
+      ],
+      "height_above_lava": 47,
+      "occupied_8x8_cells": 47,
+      "pass_50_chunks": 3697,
+      "pass_70_chunks": 3464,
+      "pass_90_chunks": 2929,
+      "pass_100_chunks": 2175,
+      "rate_50": 0.0451,
+      "rate_70": 0.0423,
+      "rate_90": 0.0358,
+      "rate_100": 0.0266,
+      "one_in_chunks_50": 22.16,
+      "one_in_chunks_70": 23.65,
+      "one_in_chunks_90": 27.97,
+      "rot_any_rate_50": 0.0831,
+      "rot_any_rate_70": 0.0772,
+      "rot_any_rate_90": 0.0632,
+      "biome_pass70_rates": {
+        "minecraft:nether_wastes": 0.0453,
+        "minecraft:crimson_forest": 0.035,
+        "minecraft:warped_forest": 0.0492,
+        "minecraft:soul_sand_valley": 0.0335,
+        "minecraft:basalt_deltas": 0.0491
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 1101,
+      "pass70_chunks": {
+        "st11_basalt_hamlet": 37,
+        "st11_penal_galley": 334,
+        "st11_ossuary": 69,
+        "st11_chainhold": 18,
+        "st11_beacon_harbor": 49,
+        "st11_forgeworks": 61,
+        "st11_barter_exchange": 501,
+        "st11_scriptorium_abbey": 469
+      }
+    },
+    {
+      "seed": 10079,
+      "pass70_chunks": {
+        "st11_basalt_hamlet": 30,
+        "st11_penal_galley": 317,
+        "st11_ossuary": 46,
+        "st11_chainhold": 10,
+        "st11_beacon_harbor": 40,
+        "st11_forgeworks": 57,
+        "st11_barter_exchange": 559,
+        "st11_scriptorium_abbey": 422
+      }
+    },
+    {
+      "seed": 314159265,
+      "pass70_chunks": {
+        "st11_basalt_hamlet": 31,
+        "st11_penal_galley": 273,
+        "st11_ossuary": 59,
+        "st11_chainhold": 3,
+        "st11_beacon_harbor": 38,
+        "st11_forgeworks": 38,
+        "st11_barter_exchange": 468,
+        "st11_scriptorium_abbey": 390
+      }
+    },
+    {
+      "seed": 867530926,
+      "pass70_chunks": {
+        "st11_basalt_hamlet": 299,
+        "st11_penal_galley": 1028,
+        "st11_ossuary": 421,
+        "st11_chainhold": 84,
+        "st11_beacon_harbor": 293,
+        "st11_forgeworks": 335,
+        "st11_barter_exchange": 1186,
+        "st11_scriptorium_abbey": 1114
+      }
+    },
+    {
+      "seed": 20261218,
+      "pass70_chunks": {
+        "st11_basalt_hamlet": 165,
+        "st11_penal_galley": 1007,
+        "st11_ossuary": 349,
+        "st11_chainhold": 26,
+        "st11_beacon_harbor": 149,
+        "st11_forgeworks": 283,
+        "st11_barter_exchange": 1163,
+        "st11_scriptorium_abbey": 1069
+      }
+    }
+  ],
+  "elapsed_seconds": 4.019887905
+}
