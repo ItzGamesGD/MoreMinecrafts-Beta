@@ -65,6 +65,8 @@ public final class St05A02A03LiveProbe implements ModInitializer {
     private static final Logger LOG = LoggerFactory.getLogger("st05-a02-a03-probe");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final String DIM_OVERWORLD = "minecraft:overworld";
+    /** Q09 profile selected by -Dmm.st05.a02a03.profile (A = current design values); set once per JVM in run(). */
+    private static volatile St05A02A03ProbeCore.Q09Profile PROFILE = St05A02A03ProbeCore.Q09Profile.A;
     private static final List<String> FIXTURE_IDS = List.of("complete", "interrupted", "corrupt", "conflict");
 
     @Override
@@ -110,6 +112,7 @@ public final class St05A02A03LiveProbe implements ModInitializer {
             throw new IllegalStateException("Overworld ServerLevel unavailable");
         }
         long seed = level.getSeed();
+        PROFILE = St05A02A03ProbeCore.Q09Profile.byName(System.getProperty("mm.st05.a02a03.profile", "A"));
 
         Map<String, Object> doc = new LinkedHashMap<>();
         doc.put("probe", "ST05_A02_A03_ISOLATED_PROBE");
@@ -117,6 +120,7 @@ public final class St05A02A03LiveProbe implements ModInitializer {
         doc.put("seed", seed);
         doc.put("dimension", DIM_OVERWORLD);
         doc.put("region_radius", regionRadius);
+        doc.put("q09_profile", PROFILE.name());
         doc.put("min_separation_blocks", minSeparation);
         doc.put("worldgen_registered", false);
         doc.put("arena_blocks_placed", false);
@@ -170,7 +174,7 @@ public final class St05A02A03LiveProbe implements ModInitializer {
             int threads = order.equals("parallel") ? 4 : 1;
             VoxelMask mask = samplePlanMask(level, originX, originZ, widthX, widthZ, order, threads);
             A02EvaluationResult res = St05A02A03ProbeCore.evaluateA02(
-                    mask, seed, DIM_OVERWORLD, ownedBounds, minSeparation, DeterministicBudget.defaults());
+                    mask, seed, DIM_OVERWORLD, ownedBounds, minSeparation, DeterministicBudget.defaults(), PROFILE);
 
             Map<String, Object> summary = new LinkedHashMap<>();
             summary.put("mask_sha256", res.maskSha256());
@@ -202,7 +206,7 @@ public final class St05A02A03LiveProbe implements ModInitializer {
         }
 
         doc.put("owned_bounds", List.of(ownedBounds[0], ownedBounds[1], ownedBounds[2], ownedBounds[3]));
-        doc.put("observed_window_blocks", List.of(widthX, widthZ, St05A02A03ProbeCore.Y_HEIGHT));
+        doc.put("observed_window_blocks", List.of(widthX, widthZ, PROFILE.yHeight()));
         doc.put("order_independence_pass", allIdentical && baseline != null && baseline.duplicateIds() == 0);
         doc.put("orders", orderSummaries);
         if (baseline != null) {
@@ -230,8 +234,8 @@ public final class St05A02A03LiveProbe implements ModInitializer {
     ) throws Exception {
         var gen = level.getChunkSource().getGenerator();
         var rs = level.getChunkSource().randomState();
-        int h = St05A02A03ProbeCore.Y_HEIGHT;
-        int y0 = St05A02A03ProbeCore.Y_MIN;
+        int h = PROFILE.yHeight();
+        int y0 = PROFILE.yMin();
         boolean[] open = new boolean[widthX * widthZ * h];
         boolean[] fluid = new boolean[widthX * widthZ * h];
 
@@ -486,7 +490,7 @@ public final class St05A02A03LiveProbe implements ModInitializer {
                 1
         );
         A02EvaluationResult a02 = St05A02A03ProbeCore.evaluateA02(
-                mask, seed, DIM_OVERWORLD, ownedBounds, minSeparation, DeterministicBudget.defaults());
+                mask, seed, DIM_OVERWORLD, ownedBounds, minSeparation, DeterministicBudget.defaults(), PROFILE);
         doc.put("a02_restart_mask_sha256", a02.maskSha256());
         doc.put("a02_restart_decision_sha256", a02.decisionSha256());
         doc.put("a02", a02.toMap());
@@ -552,7 +556,7 @@ public final class St05A02A03LiveProbe implements ModInitializer {
                 1
         );
         A02EvaluationResult a02 = St05A02A03ProbeCore.evaluateA02(
-                mask, seed, DIM_OVERWORLD, ownedBounds, minSeparation, DeterministicBudget.defaults());
+                mask, seed, DIM_OVERWORLD, ownedBounds, minSeparation, DeterministicBudget.defaults(), PROFILE);
         doc.put("a02_reload_mask_sha256", a02.maskSha256());
         doc.put("a02_reload_decision_sha256", a02.decisionSha256());
         doc.put("a02", a02.toMap());

@@ -39,12 +39,48 @@ def wilson95(k: int, n: int) -> dict:
     }
 
 
+def _mean(xs):
+    return round(sum(xs) / len(xs), 3) if xs else None
+
+
+def summarize_footprints(fps):
+    """Measurement-only summary of arena footprint metrics for fit-passing candidates.
+
+    `safe_footprint_*` = no fluid anywhere in the full 68x23 footprint (WG-Q44 blocker), Y range inside the observed
+    window, and XZ reach inside the observed window. Straight-line gap is only a proxy for the WG-Q08 path cap.
+    """
+    def pick(rows):
+        n = len(rows)
+        fluid = [r for r in rows if r["fluid_voxels"] > 0]
+        outside = [r for r in rows if not (r["y_inside_window"] and r["xz_inside_window_with_reach"])]
+        safe = [r for r in rows if r["fluid_voxels"] == 0 and r["y_inside_window"] and r["xz_inside_window_with_reach"]]
+        reach = [r for r in safe if r["cave_within_reach_32"]]
+        solid_frac = [r["solid_voxels_replaced"] / r["footprint_voxels_in_window"] for r in safe if r["footprint_voxels_in_window"]]
+        shell_frac = [r["shell_open_voxels"] / r["shell_voxels"] for r in safe if r["shell_voxels"]]
+        return {
+            "n": n,
+            "with_fluid_in_full_footprint": len(fluid),
+            "outside_observed_window": len(outside),
+            "safe_footprint": len(safe),
+            "safe_and_cave_within_32": len(reach),
+            "mean_rock_replaced_fraction_of_footprint": _mean(solid_frac),
+            "mean_outer_shell_open_fraction": _mean(shell_frac),
+            "mean_other_cave_voxels_consumed": _mean([r["other_cave_voxels_consumed"] for r in safe]),
+        }
+    out = {"candidates": len(fps)}
+    if fps:
+        out["all_fit_passing"] = pick(fps)
+        out["planned_placements"] = pick([r for r in fps if r["status"] == "PLANNED_PLACEMENT"])
+    return out
+
+
 def main() -> int:
     results_root = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("build/st05-a02-a03-probe/results")
-    seed_dirs = sorted(
-        [p for p in results_root.iterdir() if p.is_dir() and (p / "a02-order.json").is_file()],
-        key=lambda p: p.name,
-    )
+    mode_files = ("a02-order.json", "a03-prepare.json", "a03-restart.json", "a03-reload.json")
+    all_dirs = sorted([p for p in results_root.iterdir() if p.is_dir()], key=lambda p: p.name)
+    # A seed whose job failed part-way must not crash the whole aggregate: report it and aggregate the rest.
+    incomplete_seeds = [p.name for p in all_dirs if not all((p / f).is_file() for f in mode_files)]
+    seed_dirs = [p for p in all_dirs if all((p / f).is_file() for f in mode_files)]
     if not seed_dirs:
         print(f"ERROR: No per-seed probe results found under {results_root}", file=sys.stderr)
         return 1
@@ -74,7 +110,12 @@ def main() -> int:
         "G6_zero_elapsed_time_aborts": True,
         "G7_accounting_invariants": True,
     }
-    failures = []
+    failures = [f"seed={name}: incomplete evidence (missing one of {', '.join(mode_files)})" for name in incomplete_seeds]
+    telemetry = {"seeds_with_telemetry": 0, "component_size_histogram": {}, "decision_reason_counts": {}}
+    footprints = []
+    telemetry_sums = ("owned_components", "frontier_touching_components", "large_frontier_components_ge_250k",
+                      "y_window_clipped_components", "component_budget_exhausted")
+    max_component_voxels = 0
     per_seed = []
     min_observed_sep = None
 
@@ -108,6 +149,20 @@ def main() -> int:
             if aborts != 0:
                 gates["G6_zero_elapsed_time_aborts"] = False
                 failures.append(f"seed={seed_name} mode={mode_name}: elapsed_time_aborts={aborts}")
+
+        tel = a02.get("telemetry")
+        if isinstance(tel, dict):
+            telemetry["seeds_with_telemetry"] += 1
+            for k in telemetry_sums:
+                telemetry[k] = telemetry.get(k, 0) + int(tel.get(k, 0))
+            max_component_voxels = max(max_component_voxels, int(tel.get("max_component_voxels", 0)))
+            for bucket, n in (tel.get("component_size_histogram") or {}).items():
+                telemetry["component_size_histogram"][bucket] = telemetry["component_size_histogram"].get(bucket, 0) + int(n)
+            for reason, n in (tel.get("decision_reason_counts") or {}).items():
+                telemetry["decision_reason_counts"][reason] = telemetry["decision_reason_counts"].get(reason, 0) + int(n)
+            for fp in (tel.get("footprints") or []):
+                if isinstance(fp, dict):
+                    footprints.append(dict(fp, seed=seed_name))
 
         if not a02_doc.get("order_independence_pass", False):
             gates["G2_order_independence"] = False
@@ -182,8 +237,15 @@ def main() -> int:
             "G7_accounting_invariants",
         )
     )
+    telemetry["max_component_voxels"] = max_component_voxels
+    telemetry["footprint_summary"] = summarize_footprints(footprints)
+    telemetry["footprints"] = footprints
+    # G2-G5 pass vacuously when nothing reaches a roll: never report that as PASS.
+    exercised = totals["rolls_drawn"] > 0
     if not technical_gates_pass:
         verdict = "FAIL"
+    elif not exercised:
+        verdict = "INCONCLUSIVE_NO_PLACEMENT_EXERCISED"
     elif not gates["G1_formal_30_seed_sample"]:
         verdict = "SMOKE_PASS_INSUFFICIENT_SEEDS_FOR_FORMAL_APPROVAL"
     else:
@@ -197,6 +259,9 @@ def main() -> int:
         "gates": gates,
         "failures": failures,
         "per_seed": per_seed,
+        "incomplete_seeds": incomplete_seeds,
+        "placement_pipeline_exercised": exercised,
+        "telemetry": telemetry,
         "pending_owner_bundle": ["A04", "A05", "A06", "A07", "A08"],
     }
 
@@ -243,6 +308,27 @@ def main() -> int:
             f"| Fit rate (95% Wilson CI) | `{uncertainty['fit_rate']}` |",
         ]
     )
+    md.extend(["", "## Measurement telemetry (not a gate)", "",
+               f"- Placement pipeline exercised (rolls drawn > 0): `{exercised}`"
+               + ("" if exercised else " — G2-G5 above are vacuous for placement"),
+               f"- Incomplete seeds: `{incomplete_seeds}`",
+               f"- Seeds with telemetry: `{telemetry['seeds_with_telemetry']}`",
+               f"- Max component voxels: `{max_component_voxels}`"])
+    for k in telemetry_sums:
+        md.append(f"- {k}: `{telemetry.get(k, 0)}`")
+    md.extend(["", "| Component size bucket | Count |", "|---|---:|"])
+    for bucket, n in telemetry["component_size_histogram"].items():
+        md.append(f"| {bucket} | {n} |")
+    fs = telemetry["footprint_summary"]
+    md.extend(["", "### Arena footprint measurement (measurement only; no design rule applied)", ""])
+    if not fs["candidates"]:
+        md.append("- No footprint data (no candidate passed the fit check).")
+    else:
+        for k, v in fs.items():
+            md.append(f"- {k}: `{v}`")
+    md.extend(["", "| Decision status/reason | Count |", "|---|---:|"])
+    for reason, n in sorted(telemetry["decision_reason_counts"].items()):
+        md.append(f"| {reason} | {n} |")
     if failures:
         md.extend(["", "## Failures", ""])
         for f in failures:
