@@ -44,7 +44,6 @@
     "T3FallDamageMixin",
     "T3IncomingDamageMixin",
     "T3FrostFrictionMixin",
-    "T3PlayerSwingMixin",
     "ExplosiveMaceMixin",
     "LivingEntityMixin",
     "AbstractArrowAccessor",
