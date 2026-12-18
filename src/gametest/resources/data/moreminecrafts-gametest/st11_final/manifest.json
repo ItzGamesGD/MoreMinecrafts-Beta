@@ -810,19 +810,19 @@
     115,
     44
    ],
-   "solid_blocks": 13743,
+   "solid_blocks": 13778,
    "dry_pocket_faces_sealed": 4,
    "top_blocks": {
     "warped_planks": 6366,
     "warped_hyphae": 1988,
     "stripped_warped_stem": 1333,
     "blackstone": 1154,
-    "iron_chain": 495,
+    "iron_chain": 499,
     "stripped_warped_hyphae": 460,
     "iron_bars": 457,
-    "warped_fence": 340,
+    "warped_fence": 341,
     "white_wool": 332,
-    "warped_stairs": 193,
+    "warped_stairs": 195,
     "warped_trapdoor": 158,
     "warped_slab": 128,
     "light_gray_wool": 83,
@@ -1065,15 +1065,15 @@
      "kind": "interior",
      "eye": [
       -31,
-      15,
-      4
+      16,
+      -3
      ],
      "look": [
-      -42,
+      -41,
       15,
-      2
+      3
      ],
-     "note": "Captain's cabin: the vault under the transom windows"
+     "note": "Captain's cabin: strongboxes, desk, rug, dining table, shelf wall, lamps"
     },
     {
      "name": "fg-10-interior-stations",
@@ -1123,7 +1123,7 @@
      3
     ]
    },
-   "sha256": "a8530ec807b7bdce302db1ad04fe38de4d68872d50728768365d314ccb9bc445",
+   "sha256": "62268fe2e71573171cce3f72ff77cd25ba8aad130c2a5a0e5f7b96d020163536",
    "checks": {
     "walk": {
      "start_cell": [
@@ -1131,7 +1131,7 @@
       2,
       24
      ],
-     "visited_cells": 3106,
+     "visited_cells": 3113,
      "chests": {
       "main@-42,15,3": {
        "reachable": true,
@@ -1207,13 +1207,16 @@
       "floor_y": -3,
       "floor_cells": 88,
       "volume": 352,
-      "non_air_ratio": 0.057,
-      "equipment_blocks": 8,
+      "non_air_ratio": 0.105,
+      "equipment_blocks": 20,
       "equipment_tile_coverage": 0.667,
       "top_equipment": {
        "chiseled_bookshelf": 6,
-       "lectern": 1,
-       "cartography_table": 1
+       "brown_wool": 6,
+       "iron_chain": 2,
+       "crimson_planks": 2,
+       "decorated_pot": 2,
+       "lectern": 1
       },
       "approximate": false,
       "note": "",
@@ -1248,16 +1251,16 @@
       "floor_y": 14,
       "floor_cells": 147,
       "volume": 588,
-      "non_air_ratio": 0.104,
-      "equipment_blocks": 44,
-      "equipment_tile_coverage": 0.4,
+      "non_air_ratio": 0.131,
+      "equipment_blocks": 53,
+      "equipment_tile_coverage": 0.52,
       "top_equipment": {
        "iron_bars": 18,
        "warped_planks": 16,
-       "warped_fence": 5,
+       "warped_fence": 6,
+       "crimson_shelf": 5,
        "red_wool": 2,
-       "stripped_warped_hyphae": 2,
-       "lectern": 1
+       "stripped_warped_hyphae": 2
       },
       "approximate": false,
       "note": "",
@@ -1586,17 +1589,17 @@
     60,
     165
    ],
-   "solid_blocks": 16301,
+   "solid_blocks": 16342,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
-    "bone_block": 12015,
+    "bone_block": 12019,
     "crimson_planks": 841,
     "calcite": 626,
     "basalt": 528,
     "blackstone": 488,
     "magma_block": 287,
     "polished_basalt": 253,
-    "iron_chain": 223,
+    "iron_chain": 244,
     "smooth_basalt": 192,
     "crimson_slab": 145,
     "stripped_crimson_hyphae": 129,
@@ -1933,14 +1936,14 @@
      "name": "fb-08-interior-guardpost",
      "kind": "interior",
      "eye": [
-      0,
-      13,
+      4,
+      12,
       -39
      ],
      "look": [
-      0,
+      -1,
       11,
-      -50
+      -51
      ],
      "note": "Guard post at the foot of the skull steps, the hoard behind"
     }
@@ -1962,7 +1965,7 @@
      95
     ]
    },
-   "sha256": "693b39e0923a3d6fb24ef9146240c72d85f6050c9ee6521d12c764d799bf6192",
+   "sha256": "3ec48ae8b0e7f70624a19f1de181e671889e93fb62a93e34e2c633f78ef13420",
    "checks": {
     "walk": {
      "start_cell": [
@@ -1970,7 +1973,7 @@
       1,
       95
      ],
-     "visited_cells": 2466,
+     "visited_cells": 2464,
      "chests": {
       "main@0,11,-50": {
        "reachable": true,
@@ -2024,16 +2027,16 @@
       "floor_y": 10,
       "floor_cells": 190,
       "volume": 760,
-      "non_air_ratio": 0.049,
-      "equipment_blocks": 19,
-      "equipment_tile_coverage": 0.286,
+      "non_air_ratio": 0.075,
+      "equipment_blocks": 34,
+      "equipment_tile_coverage": 0.607,
       "top_equipment": {
        "polished_blackstone_bricks": 12,
-       "raw_gold_block": 2,
-       "soul_campfire": 1,
-       "crimson_fence": 1,
-       "tripwire_hook": 1,
-       "bell": 1
+       "bone_block": 4,
+       "decorated_pot": 4,
+       "raw_gold_block": 4,
+       "wither_skeleton_skull": 3,
+       "skeleton_skull": 2
       },
       "approximate": false,
       "note": "",
@@ -2313,23 +2316,23 @@
     71,
     129
    ],
-   "solid_blocks": 65396,
+   "solid_blocks": 65520,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
-    "polished_blackstone_bricks": 27629,
+    "polished_blackstone_bricks": 27641,
     "blackstone": 14740,
     "cracked_polished_blackstone_bricks": 8127,
     "basalt": 4790,
     "polished_blackstone": 3727,
     "gilded_blackstone": 1181,
     "magma_block": 1163,
+    "iron_chain": 884,
     "polished_basalt": 880,
     "chiseled_polished_blackstone": 877,
-    "iron_chain": 865,
-    "polished_blackstone_brick_wall": 464,
-    "polished_blackstone_brick_slab": 330,
+    "polished_blackstone_brick_wall": 455,
+    "polished_blackstone_brick_slab": 344,
     "iron_bars": 261,
-    "stripped_crimson_stem": 97
+    "stripped_crimson_stem": 129
    },
    "height_grid": {
     "cell": 8,
@@ -2622,16 +2625,16 @@
      "name": "fa-07-interior-winches",
      "kind": "interior",
      "eye": [
-      0,
-      24,
+      6,
+      27,
       10
      ],
      "look": [
-      -9,
-      25,
-      -7
+      -6,
+      24,
+      -9
      ],
-     "note": "Winch hall: drums, chains to the ceiling pulleys, tension stations"
+     "note": "Winch hall: great winch drums paying chain up to the beams, the chain hub over the stairwell, tension stations"
     },
     {
      "name": "fa-08-interior-lock",
@@ -2666,7 +2669,7 @@
      -12
     ]
    },
-   "sha256": "0db64175647f1749267becbeaeaa52dfae33d3a103ffd3502ff3ec0586a6351b",
+   "sha256": "9529379ad083fea951dbb1942d37ec50752826032f8db8c0a58c5ad4df74d381",
    "checks": {
     "walk": {
      "start_cell": [
@@ -2674,7 +2677,7 @@
       2,
       92
      ],
-     "visited_cells": 1909,
+     "visited_cells": 1897,
      "chests": {
       "main@0,14,-5": {
        "reachable": true,
@@ -2702,16 +2705,16 @@
       "floor_y": 22,
       "floor_cells": 625,
       "volume": 2500,
-      "non_air_ratio": 0.05,
-      "equipment_blocks": 113,
-      "equipment_tile_coverage": 0.627,
+      "non_air_ratio": 0.062,
+      "equipment_blocks": 119,
+      "equipment_tile_coverage": 0.554,
       "top_equipment": {
-       "iron_chain": 38,
-       "polished_blackstone_brick_wall": 38,
+       "iron_chain": 29,
+       "polished_blackstone_brick_wall": 29,
+       "polished_blackstone_bricks": 19,
        "stripped_crimson_stem": 9,
-       "polished_blackstone_bricks": 7,
-       "anvil": 6,
-       "iron_block": 5
+       "iron_block": 8,
+       "grindstone": 5
       },
       "approximate": false,
       "note": "",
@@ -2724,16 +2727,16 @@
       "floor_y": 13,
       "floor_cells": 144,
       "volume": 576,
-      "non_air_ratio": 0.097,
-      "equipment_blocks": 13,
-      "equipment_tile_coverage": 0.227,
+      "non_air_ratio": 0.115,
+      "equipment_blocks": 21,
+      "equipment_tile_coverage": 0.5,
       "top_equipment": {
+       "decorated_pot": 6,
        "iron_chain": 5,
+       "gold_block": 4,
        "polished_blackstone_wall": 2,
        "raw_gold_block": 2,
-       "gold_block": 2,
-       "iron_bars": 1,
-       "iron_block": 1
+       "iron_bars": 1
       },
       "approximate": false,
       "note": "",
@@ -2978,11 +2981,11 @@
     105,
     150
    ],
-   "solid_blocks": 71942,
+   "solid_blocks": 72347,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
     "obsidian": 49532,
-    "polished_blackstone_bricks": 7069,
+    "polished_blackstone_bricks": 7063,
     "crying_obsidian": 4152,
     "magma_block": 3215,
     "blackstone": 2364,
@@ -2990,11 +2993,11 @@
     "polished_blackstone_brick_slab": 621,
     "blackstone_stairs": 620,
     "polished_blackstone_brick_wall": 441,
-    "crimson_planks": 320,
+    "crimson_planks": 354,
     "crimson_fence": 258,
     "purple_stained_glass": 220,
-    "iron_chain": 100,
-    "iron_bars": 95
+    "stripped_crimson_stem": 214,
+    "crimson_slab": 99
    },
    "height_grid": {
     "cell": 8,
@@ -3404,16 +3407,16 @@
      "name": "fe-07-interior-customs",
      "kind": "interior",
      "eye": [
-      12,
-      6,
+      5,
+      8,
       -37
      ],
      "look": [
-      -6,
+      -4,
       6,
-      -46
+      -50
      ],
-     "note": "Customs warehouse: crane hoist, mooring chains, repair stand, inspection desk"
+     "note": "Customs warehouse: ordered pallet racks, gantry crane over the aisle, inspection desk and weigh station"
     },
     {
      "name": "fe-08-interior-keeper",
@@ -3428,7 +3431,7 @@
       41,
       -4
      ],
-     "note": "Keeper's room: railed stair opening, chests"
+     "note": "Keeper's room: watch desk with logbook and chart table, railed stair opening, strongboxes"
     }
    ],
    "markers": {
@@ -3448,7 +3451,7 @@
      96
     ]
    },
-   "sha256": "64a0409ff2241d1d023da259d96e0a485e91a6fdec86cdae4e187d165fb27c2f",
+   "sha256": "19acc3c3b3617110cec3c939f482617e053a79b7b6e20ea9fc0d33056432fa71",
    "checks": {
     "walk": {
      "start_cell": [
@@ -3456,7 +3459,7 @@
       2,
       96
      ],
-     "visited_cells": 3174,
+     "visited_cells": 3102,
      "chests": {
       "main@-1,41,-4": {
        "reachable": true,
@@ -3482,18 +3485,18 @@
       "label_ko": "세관 창고",
       "kind": "core",
       "floor_y": 4,
-      "floor_cells": 432,
-      "volume": 1728,
-      "non_air_ratio": 0.077,
-      "equipment_blocks": 103,
-      "equipment_tile_coverage": 0.667,
+      "floor_cells": 408,
+      "volume": 1632,
+      "non_air_ratio": 0.165,
+      "equipment_blocks": 165,
+      "equipment_tile_coverage": 0.556,
       "top_equipment": {
        "iron_bars": 46,
-       "iron_chain": 17,
-       "polished_blackstone_bricks": 6,
-       "iron_block": 5,
-       "polished_blackstone_wall": 4,
-       "anvil": 3
+       "crimson_planks": 28,
+       "decorated_pot": 21,
+       "iron_chain": 18,
+       "brown_wool": 18,
+       "crimson_shelf": 12
       },
       "approximate": false,
       "note": "",
@@ -3506,14 +3509,16 @@
       "floor_y": 40,
       "floor_cells": 36,
       "volume": 144,
-      "non_air_ratio": 0.118,
-      "equipment_blocks": 8,
-      "equipment_tile_coverage": 0.5,
+      "non_air_ratio": 0.153,
+      "equipment_blocks": 11,
+      "equipment_tile_coverage": 0.75,
       "top_equipment": {
        "polished_blackstone_wall": 3,
        "obsidian": 2,
        "crying_obsidian": 2,
-       "iron_chain": 1
+       "lightning_rod": 2,
+       "iron_chain": 1,
+       "crimson_shelf": 1
       },
       "approximate": false,
       "note": "",
@@ -3628,14 +3633,14 @@
      "entity": "moreminecrafts:crimson_nether_golem",
      "elite": true,
      "pos": [
-      6.0,
+      0.0,
       5.0,
-      -44.0
+      -42.0
      ],
      "block_pos": [
-      6,
+      0,
       5,
-      -44
+      -42
      ],
      "room": "customs warehouse",
      "note": "unloading floor",
@@ -3752,23 +3757,23 @@
     82,
     121
    ],
-   "solid_blocks": 33486,
+   "solid_blocks": 34320,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
-    "blackstone": 9847,
-    "polished_blackstone": 6462,
-    "polished_blackstone_bricks": 3663,
-    "nether_bricks": 3197,
+    "blackstone": 9799,
+    "polished_blackstone": 6467,
+    "polished_blackstone_bricks": 3709,
+    "nether_bricks": 3395,
     "polished_basalt": 1743,
-    "basalt": 1569,
+    "basalt": 1568,
     "nether_brick_stairs": 1129,
-    "crimson_planks": 916,
+    "crimson_planks": 1100,
     "red_nether_bricks": 912,
-    "magma_block": 678,
+    "magma_block": 677,
     "cracked_nether_bricks": 674,
-    "nether_brick_fence": 612,
-    "chiseled_polished_blackstone": 422,
-    "iron_chain": 208
+    "nether_brick_fence": 591,
+    "chiseled_polished_blackstone": 430,
+    "iron_bars": 199
    },
    "height_grid": {
     "cell": 8,
@@ -4079,19 +4084,19 @@
      "note": "Inside the strongroom, now standing on the deck"
     },
     {
-     "name": "fc-07-interior-line",
+     "name": "fc-07-interior-forge",
      "kind": "interior",
      "eye": [
-      -17,
-      6,
-      -20
+      -16,
+      12,
+      -19
      ],
      "look": [
-      10,
-      5,
-      -34
+      6,
+      4,
+      -36
      ],
-     "note": "Foundry process line: intake, hung crucible, channel, moulds, forge"
+     "note": "Foundry: crucible, lava troughs, furnace banks, pours, gallery, rails"
     },
     {
      "name": "fc-08-interior-assay",
@@ -4107,6 +4112,36 @@
       33
      ],
      "note": "Assay room: sample table, scales, ingot shelves, the hoard"
+    },
+    {
+     "name": "fc-09-interior-east",
+     "kind": "interior",
+     "eye": [
+      16,
+      12,
+      -19
+     ],
+     "look": [
+      -6,
+      4,
+      -36
+     ],
+     "note": "Foundry from the east stair: goods yard, branch, banks, ladle, hearth pour"
+    },
+    {
+     "name": "fc-10-interior-pour",
+     "kind": "interior",
+     "eye": [
+      0,
+      6,
+      -19
+     ],
+     "look": [
+      0,
+      6,
+      -40
+     ],
+     "note": "Foundry from the great door: crucible and the hearth pour"
     }
    ],
    "markers": {
@@ -4126,7 +4161,7 @@
      74
     ]
    },
-   "sha256": "a03ae5ad0f9833bd3be508ec38efef382dc61a44517ca757a3b57fcf0dda42f7",
+   "sha256": "6215b9af50b012c7c1dcc9638d0f46945b97d60710698752c483aee973a7e357",
    "checks": {
     "walk": {
      "start_cell": [
@@ -4134,7 +4169,7 @@
       4,
       74
      ],
-     "visited_cells": 5714,
+     "visited_cells": 5712,
      "chests": {
       "main@0,4,33": {
        "reachable": true,
@@ -4160,18 +4195,18 @@
       "label_ko": "주조장",
       "kind": "core",
       "floor_y": 3,
-      "floor_cells": 927,
-      "volume": 3708,
-      "non_air_ratio": 0.047,
-      "equipment_blocks": 158,
-      "equipment_tile_coverage": 0.624,
+      "floor_cells": 899,
+      "volume": 3596,
+      "non_air_ratio": 0.159,
+      "equipment_blocks": 488,
+      "equipment_tile_coverage": 0.809,
       "top_equipment": {
-       "polished_blackstone_bricks": 23,
-       "iron_chain": 21,
-       "crimson_shelf": 21,
-       "iron_trapdoor": 15,
-       "blast_furnace": 13,
-       "smithing_table": 12
+       "nether_bricks": 92,
+       "lava": 84,
+       "polished_blackstone_bricks": 55,
+       "rail": 38,
+       "crimson_shelf": 32,
+       "crimson_planks": 16
       },
       "approximate": false,
       "note": "",
@@ -4378,22 +4413,22 @@
     59,
     58
    ],
-   "solid_blocks": 39934,
+   "solid_blocks": 40016,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
     "blackstone": 18774,
     "basalt": 8563,
     "red_nether_bricks": 2866,
-    "crimson_planks": 2696,
+    "crimson_planks": 2698,
     "magma_block": 2231,
     "polished_blackstone_bricks": 1647,
     "polished_blackstone_brick_stairs": 543,
     "stripped_crimson_stem": 526,
     "nether_bricks": 429,
     "iron_bars": 253,
-    "gold_block": 200,
+    "gold_block": 204,
     "polished_blackstone_brick_slab": 199,
-    "iron_chain": 173,
+    "iron_chain": 198,
     "polished_blackstone_brick_wall": 136
    },
    "height_grid": {
@@ -4592,34 +4627,34 @@
      "note": "From the clerks' gallery down onto the weighing line"
     },
     {
-     "name": "fh-08-interior-storehouse",
-     "kind": "interior",
-     "eye": [
-      10,
-      3,
-      -15
-     ],
-     "look": [
-      -10,
-      3,
-      -24
-     ],
-     "note": "Storehouse: chute bins and crate stacks (mid reward)"
-    },
-    {
      "name": "fh-09-interior-reward",
      "kind": "interior",
      "eye": [
       0,
-      15,
-      -17
+      16,
+      -16
      ],
      "look": [
       0,
-      16,
+      17,
       -23
      ],
-     "note": "Treasury under the gold dome: the vault"
+     "note": "Dome treasury: strongboxes, tribute piles with candles, the gold chandelier"
+    },
+    {
+     "name": "fh-08-interior-storehouse",
+     "kind": "interior",
+     "eye": [
+      14,
+      4,
+      -14
+     ],
+     "look": [
+      -8,
+      3,
+      -24
+     ],
+     "note": "Storehouse: barrel rows with goods on top, shelf wall, lamps over the aisles"
     },
     {
      "name": "fh-10-interior-counting",
@@ -4669,7 +4704,7 @@
      -23
     ]
    },
-   "sha256": "721eae8a274a2f838f4b279595f1571bcac55d55f19019a07c7c49f6decfa4f0",
+   "sha256": "3f69564425cf1e28d499e48990995e5a4622404cba96477d0471d2d485812a2e",
    "checks": {
     "walk": {
      "start_cell": [
@@ -4677,7 +4712,7 @@
       3,
       17
      ],
-     "visited_cells": 2028,
+     "visited_cells": 2015,
      "chests": {
       "main@0,15,-23": {
        "reachable": true,
@@ -4731,9 +4766,9 @@
       "floor_y": 14,
       "floor_cells": 237,
       "volume": 948,
-      "non_air_ratio": 0.044,
-      "equipment_blocks": 26,
-      "equipment_tile_coverage": 0.606,
+      "non_air_ratio": 0.057,
+      "equipment_blocks": 28,
+      "equipment_tile_coverage": 0.667,
       "top_equipment": {
        "iron_chain": 5,
        "raw_gold_block": 4,
@@ -4753,13 +4788,17 @@
       "floor_y": 14,
       "floor_cells": 37,
       "volume": 148,
-      "non_air_ratio": 0.02,
-      "equipment_blocks": 0,
-      "equipment_tile_coverage": 0.0,
-      "top_equipment": {},
+      "non_air_ratio": 0.095,
+      "equipment_blocks": 6,
+      "equipment_tile_coverage": 0.5,
+      "top_equipment": {
+       "gold_block": 2,
+       "decorated_pot": 2,
+       "raw_gold_block": 2
+      },
       "approximate": false,
       "note": "",
-      "equipment_layers": 0
+      "equipment_layers": 1
      },
      {
       "name": "clerks gallery",
@@ -4787,16 +4826,16 @@
       "floor_y": 2,
       "floor_cells": 140,
       "volume": 560,
-      "non_air_ratio": 0.061,
-      "equipment_blocks": 26,
-      "equipment_tile_coverage": 0.5,
+      "non_air_ratio": 0.082,
+      "equipment_blocks": 32,
+      "equipment_tile_coverage": 0.65,
       "top_equipment": {
        "iron_bars": 8,
        "iron_chain": 6,
+       "crimson_shelf": 4,
        "decorated_pot": 3,
-       "raw_gold_block": 2,
-       "crimson_shelf": 2,
-       "cartography_table": 1
+       "crimson_planks": 2,
+       "raw_gold_block": 2
       },
       "approximate": false,
       "note": "",
@@ -4809,15 +4848,16 @@
       "floor_y": 2,
       "floor_cells": 372,
       "volume": 1488,
-      "non_air_ratio": 0.091,
-      "equipment_blocks": 60,
-      "equipment_tile_coverage": 0.364,
+      "non_air_ratio": 0.106,
+      "equipment_blocks": 70,
+      "equipment_tile_coverage": 0.455,
       "top_equipment": {
        "crimson_shelf": 48,
        "iron_chain": 5,
+       "decorated_pot": 4,
        "cauldron": 3,
-       "crimson_trapdoor": 2,
-       "iron_block": 2
+       "raw_gold_block": 2,
+       "gold_block": 2
       },
       "approximate": false,
       "note": "",
@@ -5041,7 +5081,7 @@
     51,
     57
    ],
-   "solid_blocks": 42545,
+   "solid_blocks": 42552,
    "dry_pocket_faces_sealed": 0,
    "top_blocks": {
     "blackstone": 19517,
@@ -5324,7 +5364,7 @@
      -6
     ]
    },
-   "sha256": "a7dc309535d2a1ea94375daf92bbf781ca6818bf78d25b8ff8b6b915307aea2f",
+   "sha256": "949dc0dff6f422fcc5d9e0c440153fb8df802d32d13927b36baa1a592b78d494",
    "checks": {
     "walk": {
      "start_cell": [
@@ -5332,7 +5372,7 @@
       3,
       13
      ],
-     "visited_cells": 1691,
+     "visited_cells": 1690,
      "chests": {
       "main@-24,21,-6": {
        "reachable": true,
@@ -5445,13 +5485,14 @@
       "floor_y": 20,
       "floor_cells": 27,
       "volume": 108,
-      "non_air_ratio": 0.139,
-      "equipment_blocks": 6,
-      "equipment_tile_coverage": 0.5,
+      "non_air_ratio": 0.167,
+      "equipment_blocks": 7,
+      "equipment_tile_coverage": 0.667,
       "top_equipment": {
        "ladder": 3,
        "iron_chain": 2,
-       "lectern": 1
+       "lectern": 1,
+       "raw_gold_block": 1
       },
       "approximate": false,
       "note": "",

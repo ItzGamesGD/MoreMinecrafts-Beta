@@ -53,6 +53,7 @@ def build():
     _lift(B)
     _gallery(B)
     _counting(B)
+    _polish(B)
     # ---------------- rooms
     K.room(B, 'barter hall', '계량 홀', 'core', (-15, -12, 15, 6), G)
     K.room(B, 'counting house', '계수실', 'room', (-12, -25, 12, -14), C, lambda x, z: not B.in_octo(x, z + 20, 4.2))
@@ -70,6 +71,9 @@ def build():
     K.guard_first(B, 'moreminecrafts:piglin_bastion_executioner', 'quay', [(2, G + 1, 12), (3, G + 1, 13), (2, G + 1, 14)], 'landing stage')
     # ---------------- views
     K.rename_views(B, 'fh')
+    B.views = [v for v in B.views if v['name'] not in ('fh-08-interior-storehouse', 'fh-09-interior-reward')]
+    B.view('fh-09-interior-reward', 'interior', (0, C + 2, -16), (0, C + 3, -23), 'Dome treasury: strongboxes, tribute piles with candles, the gold chandelier')
+    B.view('fh-08-interior-storehouse', 'interior', (14, G + 2, -14), (-8, G + 1, -24), 'Storehouse: barrel rows with goods on top, shelf wall, lamps over the aisles')
     B.view('fh-10-interior-counting', 'interior', (-10, C + 2, -15), (2, C + 1, -22), 'Counting house gold line and the dome vault door')
     B.view('fh-11-interior-customs', 'interior', (26, G + 2, 4), (19, G + 2, -6), 'Customs: cargo chain rail from the pier, scales, seized-goods cage')
     B.mark('reward_main', [0, C + 1, -23])
@@ -151,3 +155,62 @@ def _counting(B):
            K.one(S('raw_gold_block')), K.overhead(CHY, 4, 2)]
     r = {'rect': [-12, -25, 12, -14], 'floor_y': C, 'test': lambda x, z: not B.in_octo(x, z + 20, 4.2)}
     K.fill_tiles(B, r, kit, seed=71, share=0.6)
+
+
+def _hang(B, x, z, floor, lamp, lo):
+    """Chain from the ceiling down to y `lo`, lamp at its end. Only when the whole drop is free."""
+    top = None
+    for y in range(lo + 1, floor + 14):
+        if B.get(x, y, z) not in (None, AIR):
+            top = y
+            break
+    if top is None or not all(K.free(B, x, y, z) for y in range(lo, top)):
+        return False
+    for y in range(lo + 1, top):
+        B.set(x, y, z, CHY)
+    B.set(x, lo, z, lamp)
+    return True
+
+
+def _polish(B):
+    lamp = S('lantern', hanging='true', waterlogged='false')
+    # storehouse: goods stacked on the barrel rows, lamps over the aisles, a weigh beam by each strongbox
+    for x in range(-14, 15):
+        if 'barrel' in B.get(x, G + 1, -24):
+            K.put(B, x, G + 2, -24, (S('decorated_pot', cracked='false', facing='south', waterlogged='false'),
+                                    S('brown_wool'), S('barrel', facing='up', open='false'))[(x + 15) % 3])
+        if 'barrel' in B.get(x, G + 1, -21):
+            K.put(B, x, G + 2, -21, S('barrel', facing='up', open='false') if x % 2 else S('brown_wool'))
+        if 'barrel' in B.get(x, G + 1, -20):
+            K.put(B, x, G + 2, -20, S('lantern', hanging='false', waterlogged='false') if (x + 1) % 8 == 0 else
+                  S('decorated_pot', cracked='false', facing='south', waterlogged='false'))
+    for x in (-12, -6, 0, 6, 12):
+        for z in (-22, -17):
+            _hang(B, x, z, G, lamp, G + 4)
+    for sx in (-1, 1):
+        K.put(B, 14 * sx, G + 1, -17, S('gold_block'))
+        K.put(B, 14 * sx, G + 2, -17, S('light_weighted_pressure_plate', power='0'))
+        K.put(B, 14 * sx, G + 1, -19, S('raw_gold_block'))
+        K.put(B, 13 * sx, G + 1, -19, S('decorated_pot', cracked='false', facing='south', waterlogged='false'))
+    # dome treasury: a gold chandelier on a long chain, tribute piles and candles round the ring
+    _hang(B, 0, -20, C, S('lantern', hanging='true', waterlogged='false'), C + 4)
+    for (x, z, st) in ((-3, -21, S('gold_block')), (3, -21, S('gold_block')), (-3, -19, S('raw_gold_block')),
+                       (3, -19, S('raw_gold_block')), (-2, -24, S('gilded_blackstone')), (2, -24, S('gilded_blackstone'))):
+        if K.put(B, x, C + 1, z, st):
+            K.put(B, x, C + 2, z, S('candle', candles='3', lit='true', waterlogged='false'))
+    for (x, z) in ((-3, -20), (3, -20)):
+        K.put(B, x, C + 1, z, S('decorated_pot', cracked='false', facing='south', waterlogged='false'))
+    # counting house: lamps over the counting tables and the gold line
+    for (x, z) in ((-8, -22), (8, -22), (-8, -17), (8, -17), (-4, -15), (4, -15), (-11, -20), (11, -20)):
+        _hang(B, x, z, C, lamp, C + 4)
+    # customs: lamps hung off the cargo rail, crates and a tally post by the walls
+    for z in (-6, 0, 5):
+        if B.get(21, G + 5, z).startswith('minecraft:iron_chain') and K.free(B, 21, G + 4, z):
+            B.set(21, G + 4, z, lamp)
+    for (x, y, z, st) in ((18, G + 1, -8, S('barrel', facing='up', open='false')), (18, G + 2, -8, S('brown_wool')),
+                          (19, G + 1, -8, S('crimson_planks')), (26, G + 1, -8, S('barrel', facing='up', open='false')),
+                          (27, G + 1, -8, S('crimson_planks')), (27, G + 2, -8, S('barrel', facing='up', open='false')),
+                          (27, G + 1, 0, S('crimson_shelf', facing='west', powered='false', side_chain='unconnected', waterlogged='false')),
+                          (27, G + 2, 0, S('crimson_shelf', facing='west', powered='false', side_chain='unconnected', waterlogged='false')),
+                          (18, G + 1, 4, S('bell', attachment='floor', facing='east', powered='false'))):
+        K.put(B, x, y, z, st)
