@@ -45,33 +45,26 @@ jobs:
           python3 -I tools/st11-nether-lava/fetch_vanilla.py "$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)" build/vanilla
           python3 -I tools/st11-nether-lava/st11_final.py build --check --report build/vanilla/reports/blocks.json | tee build/st11-blocks.txt
           grep -q 'block-state validation: PASS' build/st11-blocks.txt
-      - name: Build and unit tests
-        run: ./gradlew test build compileGametestJava --no-daemon --max-workers=2
-      - name: GameTests (all; only the failure already present on main is tolerated)
-        timeout-minutes: 45
-        # main 0911add's own build.yml run fails the same way: the ST-01 search-preparation
-        # shutdown test and an OutOfMemoryError while saving the world after the tests finish.
-        # Those are out of ST-11 scope; any other failed test, or a run that never completes, fails this step.
+      - name: Build, unit tests and GameTests (only the failure already seen on main is tolerated)
+        timeout-minutes: 50
+        # One Gradle invocation: `build` already runs the GameTests here; a second runGameTest in the same
+        # run directory fails on leftover world state. main 0911add's own build.yml run failed the ST-01
+        # search-preparation shutdown test (intermittent) and ran out of heap saving the world after the tests.
+        # Those are out of ST-11 scope; any other failed test, a run without a GameTest summary, or a failure
+        # before the GameTests fails this step.
         run: |
           set +e
-          # the world save after the tests can run out of heap and hang; stop the run 120 s after the summary
-          ( timeout 40m ./gradlew runGameTest --no-daemon --max-workers=2 > build/gametest.log 2>&1 ) &
-          run=$!
-          while kill -0 "$run" 2>/dev/null; do
-            if grep -q 'GAME TESTS COMPLETE' build/gametest.log 2>/dev/null; then
-              sleep 120; pkill -f 'net.fabricmc' || true; pkill -f GradleWrapperMain || true; break
-            fi
-            sleep 10
-          done
-          wait "$run"
+          timeout 45m ./gradlew test build compileGametestJava runGameTest --no-daemon --max-workers=2 > build/gametest.log 2>&1
           code=$?
           set -e
+          grep -E 'BUILD (SUCCESSFUL|FAILED)|Task :[A-Za-z]+ FAILED' build/gametest.log || true
           grep -E 'GAME TESTS COMPLETE|required tests (failed|passed)|\(Minecraft\)    - ' build/gametest.log | sed 's/^.*(Minecraft) //' || true
           grep -q 'GAME TESTS COMPLETE' build/gametest.log || { tail -n 80 build/gametest.log; exit 1; }
           failed=$(sed -n 's/.*(Minecraft)    - \([^ ]*\): .*/\1/p' build/gametest.log | sort -u)
           unexpected=$(printf '%s\n' "$failed" | grep -v '^$' | grep -vx 'moreminecrafts-gametest:st01search_preparation_game_tests_shutdown_stops_the_worker_and_afresh_service_works' || true)
           if [ -n "$unexpected" ]; then echo "unexpected GameTest failures:"; echo "$unexpected"; exit 1; fi
           echo "gradle exit $code; failed tests: ${failed:-none}"
+          if [ "$code" -ne 0 ] && [ -z "$failed" ]; then tail -n 80 build/gametest.log; exit "$code"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
