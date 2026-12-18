@@ -24,7 +24,11 @@ public enum AccessoryDefinition {
     T1_SPRINT_ACCELERATION("t1_sprint_acceleration", "item.moreminecrafts.t1_sprint_acceleration", AccessoryCategory.EXPLORATION_MOBILITY),
     T1_DOUBLE_JUMP("t1_double_jump", "item.moreminecrafts.t1_double_jump", AccessoryCategory.EXPLORATION_MOBILITY),
     /** 13th T2 accessory (owner-decided id). Passive fall reduction + air jump; numbers in {@link FeatherCharmRules} are provisional. */
-    FEATHER_CHARM("feather_charm", "item.moreminecrafts.feather_charm", AccessoryCategory.EXPLORATION_MOBILITY);
+    FEATHER_CHARM("feather_charm", "item.moreminecrafts.feather_charm", AccessoryCategory.EXPLORATION_MOBILITY),
+    /** High-tier elite accessories (owner 2026-12-18): T1-strength, crafted from four of one elite's own material. */
+    T1_BASALT_CREST("t1_basalt_crest", "item.moreminecrafts.t1_basalt_crest", AccessoryCategory.DEFENSE_SURVIVAL),
+    T1_PISTON_GAUNTLET("t1_piston_gauntlet", "item.moreminecrafts.t1_piston_gauntlet", AccessoryCategory.COMBAT),
+    T1_RIFT_HORN("t1_rift_horn", "item.moreminecrafts.t1_rift_horn", AccessoryCategory.COMBAT);
 
     public static final List<AccessoryDefinition> ALL = List.of(values());
 

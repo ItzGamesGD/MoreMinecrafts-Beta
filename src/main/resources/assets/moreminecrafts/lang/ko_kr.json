@@ -1334,5 +1334,11 @@
   "moreminecrafts.ui.brewing.queue": "투입",
   "moreminecrafts.ui.brewing.collect": "회수",
   "moreminecrafts.ui.brewing.status": "%s 대기:%s 완료:%s",
-  "moreminecrafts.ui.nearby_chests.title": "주변 상자"
+  "moreminecrafts.ui.nearby_chests.title": "주변 상자",
+  "item.moreminecrafts.t1_basalt_crest": "현무암 갑각 문장",
+  "item.moreminecrafts.t1_piston_gauntlet": "피스톤 건틀릿",
+  "item.moreminecrafts.t1_rift_horn": "균열 뿔",
+  "item.moreminecrafts.basalt_carapace_shard": "현무암 갑각 파편",
+  "item.moreminecrafts.siege_piston_core": "공성 피스톤 코어",
+  "item.moreminecrafts.rift_horn_fragment": "균열 뿔 조각"
 }

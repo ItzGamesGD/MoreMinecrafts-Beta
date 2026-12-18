@@ -19,8 +19,10 @@ abstract class T1AccessoryDamageMixin {
             @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) DamageSource source) {
         if (!((Object) this instanceof ServerPlayer player)) return amount;
         // Heavy Buffer still sees the unreduced amount; the Feather Charm fall reduction is applied after it.
+        // The Basalt Carapace Crest roll runs on what Heavy Buffer leaves.
         return dev.itzgamesgd.moreminecrafts.accessory.FeatherCharmAbility.reduceFallDamage(player, source,
-                T1AccessoryRuntime.bufferDamage(player, amount));
+                dev.itzgamesgd.moreminecrafts.accessory.EliteAccessoryAbilities.carapace(player, source,
+                        T1AccessoryRuntime.bufferDamage(player, amount)));
     }
     @WrapMethod(method = "hurtServer")
     private boolean moreminecrafts$afterActualDamage(ServerLevel level, DamageSource source, float amount, Operation<Boolean> original) {

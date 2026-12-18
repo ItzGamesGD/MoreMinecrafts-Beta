@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class T1AccessoryRulesTest {
     @Test void sevenT1sUseFiveLevelStoneOnlyEnhancementWithoutChangingT2() {
         var t1 = AccessoryDefinition.ALL.stream().filter(a -> a.registryId().startsWith("t1_")).toList();
-        assertEquals(7, t1.size());
+        assertEquals(10, t1.size()); // 7 T1 + 3 high-tier elite accessories
         for (var accessory : t1) {
             for (int level = 0; level < 5; level++) {
                 var plan = AccessoryEnhancementRules.plan(accessory, level, level + 2, 0, 0).orElseThrow();

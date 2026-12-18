@@ -1410,5 +1410,11 @@
   "moreminecrafts.ui.brewing.queue": "Queue",
   "moreminecrafts.ui.brewing.collect": "Collect",
   "moreminecrafts.ui.brewing.status": "%s Q:%s O:%s",
-  "moreminecrafts.ui.nearby_chests.title": "Nearby"
+  "moreminecrafts.ui.nearby_chests.title": "Nearby",
+  "item.moreminecrafts.t1_basalt_crest": "Basalt Carapace Crest",
+  "item.moreminecrafts.t1_piston_gauntlet": "Piston Gauntlet",
+  "item.moreminecrafts.t1_rift_horn": "Rift Horn",
+  "item.moreminecrafts.basalt_carapace_shard": "Basalt Carapace Shard",
+  "item.moreminecrafts.siege_piston_core": "Siege Piston Core",
+  "item.moreminecrafts.rift_horn_fragment": "Rift Horn Fragment"
 }

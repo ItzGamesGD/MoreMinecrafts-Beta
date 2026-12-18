@@ -137,6 +137,7 @@
       "dev.itzgamesgd.moreminecrafts.progression.QuestWitherSkullCrashGameTests",
       "dev.itzgamesgd.moreminecrafts.mob.sky.SkyHabitatGameTests",
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryGameTests",
+      "dev.itzgamesgd.moreminecrafts.accessory.EliteAccessoryGameTests",
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryPhysicsGameTests",
       "dev.itzgamesgd.moreminecrafts.accessory.FeatherCharmGameTests",
       "dev.itzgamesgd.moreminecrafts.accessory.T1AccessoryShockwaveGameTests",
