@@ -124,9 +124,17 @@ public final class T3PoseidonGameTests {
             PoseidonSpearItem.syncMight(p);
             ctx.assertTrue(p.isInWater(), "player is in water");
             ctx.assertTrue(PoseidonSpearItem.isMightActive(p), "Might turns on in water");
-            ctx.assertTrue(p.getAttributeValue(Attributes.ATTACK_DAMAGE) > baseAtk[0] + 1.0, "attack damage boosted");
-            ctx.assertTrue(p.getAttributeValue(Attributes.ATTACK_SPEED) > baseSpd[0] + 0.1, "attack speed boosted");
-            ctx.assertTrue(p.getAttributeValue(Attributes.MOVEMENT_SPEED) > baseMove[0] + 0.01, "move speed boosted");
+            // Might multiplies the totals (ADD_MULTIPLIED_TOTAL). The mock player never ticks, so the spear's own +8
+            // attack damage modifier is not applied and the base is the bare 1.0: compare ratios, not fixed offsets.
+            double atk = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            double spd = p.getAttributeValue(Attributes.ATTACK_SPEED);
+            double move = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            ctx.assertTrue(atk > baseAtk[0] * (1.0 + PoseidonSpearItem.Tuning.MIGHT_DAMAGE_BONUS) - 1.0E-4,
+                    "attack damage boosted: " + baseAtk[0] + " -> " + atk);
+            ctx.assertTrue(spd > baseSpd[0] * (1.0 + PoseidonSpearItem.Tuning.MIGHT_ATTACK_SPEED_BONUS) - 1.0E-4,
+                    "attack speed boosted: " + baseSpd[0] + " -> " + spd);
+            ctx.assertTrue(move > baseMove[0] * (1.0 + PoseidonSpearItem.Tuning.MIGHT_MOVE_SPEED_BONUS) - 1.0E-4,
+                    "move speed boosted: " + baseMove[0] + " -> " + move);
 
             // Step back onto dry land
             Vec3 dry = ctx.absoluteVec(new Vec3(1.5, 1.0, 1.5));
@@ -329,13 +337,16 @@ public final class T3PoseidonGameTests {
         });
     }
 
-    @GameTest(maxTicks = 180, padding = 32)
+    @GameTest(maxTicks = 320, padding = 32)
     public void poseidon_domain_rightClickVolley8WayTracksTwiceAndReturns(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 3.5, 3.5, 0.0F);
         IronGolem golem = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 3.5, 5.5);
+        BlockPos center = p.blockPosition();
 
-        ctx.runAfterDelay(2, () -> {
+        // The 8 tridents fly ~7.5 blocks out of the 8-wide test box before homing; keep the chunks around the
+        // caster entity-ticking so none freezes in an unforced neighbour chunk (a real player's chunks always tick).
+        ctx.runAfterDelay(2, () -> T3TestSupport.whenEntityTickingAround(ctx, center, () -> {
             pressF(p);
             T3TestSupport.fullSwing(p);
             p.attack(golem);
@@ -345,16 +356,20 @@ public final class T3PoseidonGameTests {
             spear().use(p.level(), p, InteractionHand.MAIN_HAND);
             ctx.assertTrue(PoseidonSpearItem.volleysInFlight(p) == 8, "8 tridents launched: " + PoseidonSpearItem.volleysInFlight(p));
             ctx.assertTrue(spear().domainVolleyAbility().remainingTicks(p) > 0, "volley cooldown started");
-        });
-        ctx.runAfterDelay(145, () -> {
-            ctx.assertTrue(PoseidonSpearItem.volleysInFlight(p) == 0, "all 8 volley tridents returned");
-            float lost = golem.getMaxHealth() - golem.getHealth();
-            float perHit = PoseidonSpearItem.scaledSkillDamage(p, PoseidonSpearItem.Tuning.VOLLEY_DAMAGE);
-            ctx.assertTrue(lost > perHit * 8.0F - 0.1F, "repeat hits on one enemy occurred (up to 2 per trident): " + lost);
-            ctx.assertTrue(lost <= perHit * 16.0F + 0.5F, "at most 2 hits per trident: " + lost);
-            PoseidonSpearItem.cleanupPlayer(p.level().getServer(), p.getUUID(), p);
-            ctx.succeed();
-        });
+
+            // Every trident is discarded by VOLLEY_MAX_LIFE_TICKS + 40 at the latest.
+            ctx.runAfterDelay(PoseidonSpearItem.Tuning.VOLLEY_MAX_LIFE_TICKS + 45, () -> {
+                T3TestSupport.releaseEntityTicking(ctx, center);
+                ctx.assertTrue(PoseidonSpearItem.volleysInFlight(p) == 0,
+                        "all 8 volley tridents returned: " + PoseidonSpearItem.volleysInFlight(p) + " still in flight");
+                float lost = golem.getMaxHealth() - golem.getHealth();
+                float perHit = PoseidonSpearItem.scaledSkillDamage(p, PoseidonSpearItem.Tuning.VOLLEY_DAMAGE);
+                ctx.assertTrue(lost > perHit * 8.0F - 0.1F, "repeat hits on one enemy occurred (up to 2 per trident): " + lost);
+                ctx.assertTrue(lost <= perHit * 16.0F + 0.5F, "at most 2 hits per trident: " + lost);
+                PoseidonSpearItem.cleanupPlayer(p.level().getServer(), p.getUUID(), p);
+                ctx.succeed();
+            });
+        }));
     }
 
     @GameTest(padding = 32)

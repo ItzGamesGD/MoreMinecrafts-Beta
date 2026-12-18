@@ -93,7 +93,9 @@ public final class ContractCatalogGameTests implements CustomTestMethodInvoker {
                 "moreminecrafts:piglin_bastion_executioner", "moreminecrafts:crimson_nether_golem", "moreminecrafts:abyssal_diving_bell_automaton", "moreminecrafts:basalt_rift_marauder",
                 // Phase 3/4 summon-only bosses (ritual and summon deferred) and their arm and skull entities.
                 "moreminecrafts:crying_obsidian_rift_weaver", "moreminecrafts:rift_weaver_arm", "moreminecrafts:soul_lantern_ferryman",
-                "moreminecrafts:ferryman_skull", "moreminecrafts:hydrothermal_prismarine_sea_dragon", "moreminecrafts:sea_dragon_orb", "moreminecrafts:sea_dragon_segment", "moreminecrafts:rift_arena_display");
+                "moreminecrafts:ferryman_skull", "moreminecrafts:hydrothermal_prismarine_sea_dragon", "moreminecrafts:sea_dragon_orb", "moreminecrafts:sea_dragon_segment", "moreminecrafts:rift_arena_display",
+                // T3 Special weapon projectiles (never-saved, not mobs).
+                "moreminecrafts:t3_poseidon_spear");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:immortal_gladiator")), "arena boss is never pooled into ordinary contracts");
         ctx.assertTrue(allCombatMobs().stream().noneMatch(m -> m.id().equals("moreminecrafts:mother_spider") || m.id().equals("moreminecrafts:juvenile_spider")), "nest-only spiders are not ordinary contract mobs");
         BuiltInRegistries.ENTITY_TYPE.keySet().forEach(id -> {

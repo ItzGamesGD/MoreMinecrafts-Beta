@@ -65,11 +65,14 @@ public final class T3FrostGameTests {
                     "melee hit adds stack: " + FrozenSwordItem.stacks(p));
             golem.discard();
 
-            // Spawn the 1-HP husk only after hit 1 so vanilla sword sweep on golem cannot kill it early.
+            // Spawn the weak husk only after hit 1 so vanilla sword sweep on golem cannot kill it early.
+            // The mock player never ticks, so the sword's attack damage modifier is not applied and a swing deals the
+            // bare 1.0 (about 0.94 after the husk's 2 armor): at 1 HP the husk survived and no kill was ever counted.
             Husk weak = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 2.5, 3.0);
-            weak.setHealth(1.0F);
+            weak.setHealth(0.25F);
             T3TestSupport.fullSwing(p);
             p.attack(weak);
+            ctx.assertTrue(weak.isDeadOrDying(), "the weak husk dies to the swing");
             int expected = FrozenSwordItem.Tuning.STACK_PER_HIT * 2 + FrozenSwordItem.Tuning.STACK_PER_KILL;
             ctx.assertTrue(FrozenSwordItem.stacks(p) == expected, "kill adds bonus stacks: " + FrozenSwordItem.stacks(p));
 
