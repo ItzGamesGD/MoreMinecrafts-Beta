@@ -79,6 +79,14 @@ loom {
             runDir = "build/st06-sky-palace/run"
             ideConfigGenerated false
         }
+        // ST-11 Nether lava-sea feasibility probe; inert unless -Dmm.st11.lava_probe.out is set; not part of check/build/CI.
+        st11LavaProbe {
+            server()
+            name = "ST-11 Nether Lava Sea Probe"
+            source sourceSets.gametest
+            runDir = "build/st11-lava-probe/run"
+            ideConfigGenerated false
+        }
         st03NaturalProbe {
             server()
             name = "ST-03 V2 Natural Placement Probe"

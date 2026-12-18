@@ -1,0 +1,48 @@
+name: ST-11 Lava Sea Feasibility Probe
+on:
+  push:
+    branches: ['claude/st11-worldgen-plan-**']
+    paths:
+      - 'src/gametest/java/dev/itzgamesgd/moreminecrafts/st11/St11LavaSeaProbe.java'
+      - 'src/gametest/resources/fabric.mod.json'
+      - '.github/workflows/st11-lava-probe.yml'
+      - 'build.gradle'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run ST-11 Nether Lava Sea Probe (5 seeds)
+        run: |
+          mkdir -p build/st11-lava-probe/run build/st11-lava-probe/out
+          echo 'eula=true' > build/st11-lava-probe/run/eula.txt
+          cat > build/st11-lava-probe/run/server.properties <<PROPS
+          level-name=world
+          level-seed=1101
+          generate-structures=false
+          online-mode=false
+          server-port=25577
+          view-distance=2
+          simulation-distance=2
+          spawn-monsters=false
+          spawn-protection=0
+          max-tick-time=-1
+          sync-chunk-writes=false
+          enable-status=false
+          PROPS
+          JAVA_TOOL_OPTIONS="-Xmx4G -Dmm.st11.lava_probe.out=$PWD/build/st11-lava-probe/out" timeout 1200 ./gradlew runSt11LavaProbe --no-daemon --max-workers=2
+          cat build/st11-lava-probe/out/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-lava-probe-result
+          path: build/st11-lava-probe/out/
+          retention-days: 30

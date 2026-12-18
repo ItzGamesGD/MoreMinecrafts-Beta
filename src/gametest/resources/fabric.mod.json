@@ -24,7 +24,8 @@
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01d3.St01D8MapTradeBench",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.SkyTowerPhase2Probe",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.a02a03.St05A02A03LiveProbe",
-      "dev.itzgamesgd.moreminecrafts.endpalace.St06NaturalProbe"
+      "dev.itzgamesgd.moreminecrafts.endpalace.St06NaturalProbe",
+      "dev.itzgamesgd.moreminecrafts.st11.St11LavaSeaProbe"
     ],
     "fabric-gametest": [
       "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
