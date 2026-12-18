@@ -4,7 +4,10 @@ import dev.itzgamesgd.moreminecrafts.boss.PiglinForgemaster;
 import dev.itzgamesgd.moreminecrafts.boss.PiglinForgemasterEntities;
 import dev.itzgamesgd.moreminecrafts.client.model.BoneAnimations;
 import dev.itzgamesgd.moreminecrafts.client.model.BoneModelLoader;
+import dev.itzgamesgd.moreminecrafts.client.model.PoseBlend;
 import dev.itzgamesgd.moreminecrafts.core.ModIds;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
@@ -29,11 +32,15 @@ public final class PiglinForgemasterRenderer
         final AnimationState[] pose = new AnimationState[PiglinForgemaster.Skill.values().length];
         boolean phaseTwo;
         boolean dying;
+        float speed = 1.0F;
+        final PoseBlend.Frame blend = new PoseBlend.Frame();
 
         State() {
             for (int i = 0; i < pose.length; i++) pose[i] = new AnimationState();
         }
     }
+
+    private final Map<PiglinForgemaster, PoseBlend.Tracker> trackers = new WeakHashMap<>();
 
     public PiglinForgemasterRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new Model(BoneModelLoader.load(ctx.getResourceManager(), MODEL), BoneAnimations.load(ctx.getResourceManager(), MODEL)), 1.4F);
@@ -54,6 +61,23 @@ public final class PiglinForgemasterRenderer
         state.phaseTwo = boss.phaseTwo();
         state.dying = boss.isDeadOrDying();
         for (int i = 0; i < state.pose.length; i++) state.pose[i].copyFrom(boss.poseStates[i]);
+        state.speed = state.phaseTwo ? 1.2F : 1.0F; // matches the server's +20% attack speed
+
+        int layer = PoseBlend.LOCO;
+        float ms = 0.0F;
+        if (state.dying) {
+            layer = PoseBlend.DEATH;
+            ms = state.deathTime * 50.0F; // deathTime counts ticks since death; the clip holds its last pose
+        } else {
+            for (int i = 1; i < state.pose.length; i++) {
+                if (state.pose[i].isStarted()) {
+                    layer = i;
+                    ms = state.pose[i].getTimeInMillis(state.ageInTicks) * state.speed;
+                    break;
+                }
+            }
+        }
+        trackers.computeIfAbsent(boss, k -> new PoseBlend.Tracker()).update(state.blend, layer, state.ageInTicks, ms, state.speed);
     }
 
     @Override
@@ -86,28 +110,32 @@ public final class PiglinForgemasterRenderer
             }
         }
 
+        private void layer(State s, int id, float weight, float ms) {
+            if (weight <= 0.0F) return;
+            if (id == PoseBlend.DEATH) {
+                death.apply((long) ms, weight);
+            } else if (id == PoseBlend.LOCO) {
+                idle.apply((long) (s.ageInTicks * 50.0F), weight);
+                // same maths as KeyframeAnimation.applyWalk(pos, speed, 3.0, 2.5), with the fade weight on top
+                walk.apply((long) (s.walkAnimationPos * 50.0F * 3.0F), Math.min(s.walkAnimationSpeed * 2.5F, 1.0F) * weight);
+            } else if (skills[id] != null) {
+                skills[id].apply((long) ms, weight);
+            }
+        }
+
         @Override
         public void setupAnim(State s) {
             super.setupAnim(s);
             head.yRot += s.yRot * ((float) Math.PI / 180.0F);
             head.xRot += s.xRot * ((float) Math.PI / 180.0F);
 
-            if (s.dying) {
-                // deathTime counts ticks since death; the clip holds its last pose.
-                death.apply((long) (s.deathTime * 50.0F), 1.0F);
-                return;
-            }
-            boolean acting = false;
-            float speed = s.phaseTwo ? 1.2F : 1.0F; // matches the server's +20% attack speed
-            for (int i = 1; i < skills.length; i++) {
-                if (s.pose[i].isStarted()) {
-                    acting = true;
-                    skills[i].apply(s.pose[i], s.ageInTicks, speed);
+            PoseBlend.Frame b = s.blend;
+            if (b.prevLayer != b.layer) layer(s, b.prevLayer, 1.0F - b.weight, b.prevMs);
+            layer(s, b.layer, b.weight, b.ms);
+            if (!s.dying) {
+                for (int i = 1; i < skills.length; i++) {
+                    if (i != b.layer && s.pose[i].isStarted()) skills[i].apply(s.pose[i], s.ageInTicks, s.speed);
                 }
-            }
-            if (!acting) {
-                idle.apply((long) (s.ageInTicks * 50.0F), 1.0F);
-                walk.applyWalk(s.walkAnimationPos, s.walkAnimationSpeed, 3.0F, 2.5F);
             }
         }
     }

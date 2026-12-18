@@ -16,12 +16,13 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Real-client frame sequences of the Lava Forgemaster performing each skill (opt-in via
- * {@code -Dmoreminecrafts.forgemaster.capture=true}). One screenshot every {@link #STEP} ticks per clip, named
+ * {@code -Dmoreminecrafts.forgemaster.capture=true}). One screenshot every {@link #STEP} ticks per clip ({@code -Dmoreminecrafts.forgemaster.capture.step=1} for 20 fps; the client test advances whole ticks, so 60 fps is not reachable this way), named
  * {@code forgemaster-<clip>-NNN}; the capture script turns each clip into an mp4. Appearance/animation review only.
  */
 public final class PiglinForgemasterClientCapture implements FabricClientGameTest {
     private static final int Y = 100;
-    private static final int STEP = 2;
+    /** Game ticks between screenshots: 2 = 10 fps (default, as before), 1 = 20 fps, the most the client test can do. */
+    private static final int STEP = Math.max(1, Integer.getInteger("moreminecrafts.forgemaster.capture.step", 2));
     private static final Vec3 BOSS = new Vec3(0.5, Y, 0.5);
     // Boss faces +Z; camera sits to its right-front for a three-quarter view that shows the axe arm and the sagittal swing.
     private static final Vec3 CAM = new Vec3(-5.2, Y + 2.3, 4.4);

@@ -1,0 +1,52 @@
+name: Boss animation metrics
+
+# Python-only quick check (no game, no Gradle): the generated animation sources are in sync and the reworked clips pass the
+# offline "naturalness" metrics N1-N9 (tools/bbmodel/anim_metrics.py). Only the pilot boss (piglin_forgemaster) fails the
+# build; the other keyframe mobs are reported but never fail it (they are rolled out later).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/bbmodel/**"
+      - "src/main/resources/assets/moreminecrafts/entity_models/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/boss/PiglinForgemaster.java"
+      - ".github/workflows/anim-metrics.yml"
+  pull_request:
+    paths:
+      - "tools/bbmodel/**"
+      - "src/main/resources/assets/moreminecrafts/entity_models/**"
+      - "src/main/java/dev/itzgamesgd/moreminecrafts/boss/PiglinForgemaster.java"
+      - ".github/workflows/anim-metrics.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generated animation sources are up to date
+        run: |
+          python3 tools/bbmodel/add_animations.py > /dev/null
+          git diff --exit-code -- tools/bbmodel/source
+          python3 tools/bbmodel/convert_bbmodel.py tools/bbmodel/source/piglin_forgemaster.bbmodel --animations \
+            --model-out src/main/resources/assets/moreminecrafts/entity_models/piglin_forgemaster.json \
+            --texture-out src/main/resources/assets/moreminecrafts/textures/entity/piglin_forgemaster.png --check
+      - name: Pilot boss must pass N1-N9
+        run: |
+          python3 tools/bbmodel/anim_metrics.py src/main/resources/assets/moreminecrafts/entity_models/piglin_forgemaster.json \
+            --java-skills src/main/java/dev/itzgamesgd/moreminecrafts/boss/PiglinForgemaster.java --enforce | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Other keyframe mobs (report only)
+        continue-on-error: true
+        run: |
+          for m in deep_sea_poseidon sky_wyvern floating_jellyfish; do
+            echo "### $m" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 tools/bbmodel/anim_metrics.py src/main/resources/assets/moreminecrafts/entity_models/$m.json | tee -a "$GITHUB_STEP_SUMMARY"
+          done

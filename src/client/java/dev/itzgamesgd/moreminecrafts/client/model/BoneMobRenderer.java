@@ -7,6 +7,8 @@ import dev.itzgamesgd.moreminecrafts.boss.DeepSeaPoseidon;
 import dev.itzgamesgd.moreminecrafts.mob.sky.FloatingJellyfish;
 import dev.itzgamesgd.moreminecrafts.mob.sky.SkyWyvern;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
@@ -34,10 +36,12 @@ public final class BoneMobRenderer<T extends BoneSkillMonster> extends MobRender
         float skillSpeed = 1.0F;
         boolean dying;
         float hurtTicks;
+        final PoseBlend.Frame blend = new PoseBlend.Frame();
     }
 
     private final Identifier texture;
     private final boolean translucent;
+    private final Map<T, PoseBlend.Tracker> trackers = new WeakHashMap<>();
 
     public BoneMobRenderer(EntityRendererProvider.Context ctx, Spec spec, List<String> skills) {
         super(ctx, new Model(spec, skills,
@@ -77,6 +81,23 @@ public final class BoneMobRenderer<T extends BoneSkillMonster> extends MobRender
         state.skillSpeed = mob.animationSpeed();
         state.dying = mob.isDeadOrDying();
         state.hurtTicks = mob.hurtTime > 0 ? (10 - mob.hurtTime) + partialTick : -1.0F;
+
+        // Which layer drives the pose this frame (the first running skill clip wins; others still add on top).
+        int layer = PoseBlend.LOCO;
+        float ms = 0.0F;
+        if (state.dying) {
+            layer = PoseBlend.DEATH;
+            ms = state.deathTime * 50.0F;
+        } else {
+            for (int i = 1; i < state.pose.length; i++) {
+                if (state.pose[i].isStarted()) {
+                    layer = i;
+                    ms = state.pose[i].getTimeInMillis(state.ageInTicks) * state.skillSpeed;
+                    break;
+                }
+            }
+        }
+        trackers.computeIfAbsent(mob, k -> new PoseBlend.Tracker()).update(state.blend, layer, state.ageInTicks, ms, state.skillSpeed);
     }
 
     @Override
@@ -118,29 +139,39 @@ public final class BoneMobRenderer<T extends BoneSkillMonster> extends MobRender
             for (int i = 0; i < skillNames.size(); i++) skills[i + 1] = anims.bake(skillNames.get(i), root);
         }
 
+        private void layer(State s, int id, float weight, float ms) {
+            if (weight <= 0.0F) return;
+            if (id == PoseBlend.DEATH) {
+                death.apply((long) ms, weight);
+            } else if (id == PoseBlend.LOCO) {
+                base.apply((long) (s.ageInTicks * 50.0F), weight);
+                if (locomotion != null) {
+                    // same maths as KeyframeAnimation.applyWalk, with the fade weight on top
+                    locomotion.apply((long) (s.walkAnimationPos * 50.0F * spec.locoTime()),
+                            Math.min(s.walkAnimationSpeed * spec.locoScale(), 1.0F) * weight);
+                }
+            } else if (id < skills.length) {
+                skills[id].apply((long) ms, weight);
+            }
+        }
+
         @Override
         public void setupAnim(State s) {
             super.setupAnim(s);
-            if (s.dying) {
-                death.apply((long) (s.deathTime * 50.0F), 1.0F);
-                return;
-            }
-            if (look != null) {
+            if (look != null && !s.dying) {
                 look.yRot += s.yRot * ((float) Math.PI / 180.0F) * 0.6F;
                 look.xRot += s.xRot * ((float) Math.PI / 180.0F) * 0.6F;
             }
-            boolean acting = false;
-            for (int i = 1; i < skills.length && i < s.pose.length; i++) {
-                if (s.pose[i].isStarted()) {
-                    acting = true;
-                    skills[i].apply(s.pose[i], s.ageInTicks, s.skillSpeed);
+            PoseBlend.Frame b = s.blend;
+            if (b.prevLayer != b.layer) layer(s, b.prevLayer, 1.0F - b.weight, b.prevMs);
+            layer(s, b.layer, b.weight, b.ms);
+            if (!s.dying) {
+                // any further running skill clips keep stacking at full weight, as before
+                for (int i = 1; i < skills.length && i < s.pose.length; i++) {
+                    if (i != b.layer && s.pose[i].isStarted()) skills[i].apply(s.pose[i], s.ageInTicks, s.skillSpeed);
                 }
+                if (hurt != null && s.hurtTicks >= 0.0F) hurt.apply((long) (s.hurtTicks * 50.0F), 1.0F);
             }
-            if (!acting) {
-                base.apply((long) (s.ageInTicks * 50.0F), 1.0F);
-                if (locomotion != null) locomotion.applyWalk(s.walkAnimationPos, s.walkAnimationSpeed, spec.locoTime(), spec.locoScale());
-            }
-            if (hurt != null && s.hurtTicks >= 0.0F) hurt.apply((long) (s.hurtTicks * 50.0F), 1.0F);
         }
     }
 }

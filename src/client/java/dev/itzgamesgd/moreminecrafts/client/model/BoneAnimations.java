@@ -24,6 +24,8 @@ import org.joml.Vector3f;
  * Reads the {@code animations} block that {@code tools/bbmodel/convert_bbmodel.py --animations} writes next to the bones of
  * a "moreminecrafts:bone_model/1" file and bakes them into vanilla {@link KeyframeAnimation}s. Values are already in
  * ModelPart convention (rotation degrees, position pixels, scale multiplier), so no sign handling happens here.
+ * A key may carry a third element naming its interpolation (linear when absent, catmullrom, step); a clip's
+ * {@code markers} (hit / impact / telegraph times) are tooling data and ignored here.
  */
 public final class BoneAnimations {
     private final Map<String, AnimationDefinition> definitions;
@@ -73,6 +75,7 @@ public final class BoneAnimations {
             }
         }
         List<Keyframe> keyframes = new ArrayList<>();
+        Vector3f previous = null;
         for (JsonElement f : frames) {
             JsonArray pair = f.getAsJsonArray();
             float t = pair.get(0).getAsFloat();
@@ -85,7 +88,18 @@ public final class BoneAnimations {
                 case "scale" -> KeyframeAnimations.scaleVec(x, y, z);
                 default -> new Vector3f(x, y, z); // position is a raw ModelPart offset in pixels
             };
-            keyframes.add(new Keyframe(t, vec, AnimationChannel.Interpolations.LINEAR));
+            // Optional third element: "linear" (default, absent in older files), "catmullrom" or "step". As in vanilla,
+            // a key's interpolation shapes the segment that ends at it.
+            String mode = pair.size() > 2 ? pair.get(2).getAsString() : "linear";
+            switch (mode) {
+                case "catmullrom" -> keyframes.add(new Keyframe(t, vec, AnimationChannel.Interpolations.CATMULLROM));
+                // step: hold the previous key's value until this key's time, then jump (pre target = previous value)
+                case "step" -> keyframes.add(previous == null
+                        ? new Keyframe(t, vec, AnimationChannel.Interpolations.LINEAR)
+                        : new Keyframe(t, previous, vec, AnimationChannel.Interpolations.LINEAR));
+                default -> keyframes.add(new Keyframe(t, vec, AnimationChannel.Interpolations.LINEAR));
+            }
+            previous = vec;
         }
         return new AnimationChannel(target, keyframes.toArray(new Keyframe[0]));
     }
