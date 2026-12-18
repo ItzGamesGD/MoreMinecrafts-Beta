@@ -313,10 +313,16 @@ public final class FrostDomainManager {
 
     /** Restores every expired domain in a decoded {@link FrostDomainData} (restart / reload verification seam). */
     public static int restoreAllInData(ServerLevel level, FrostDomainData data, boolean forceExpire) {
+        return restoreCasterInData(level, data, null, forceExpire);
+    }
+
+    /** Restores domains in {@code data} matching {@code onlyCaster} (or all domains when {@code onlyCaster} is null). */
+    public static int restoreCasterInData(ServerLevel level, FrostDomainData data, @Nullable UUID onlyCaster, boolean forceExpire) {
         int restored = 0;
         Iterator<FrostDomainData.DomainEntry> it = data.domains.iterator();
         while (it.hasNext()) {
             FrostDomainData.DomainEntry d = it.next();
+            if (onlyCaster != null && !onlyCaster.equals(d.casterId)) continue;
             if (forceExpire) d.expired = true;
             if (d.expired || level.getGameTime() >= d.expireGameTime) {
                 d.expired = true;
@@ -337,6 +343,18 @@ public final class FrostDomainManager {
         // Sync caster domain buffs immediately for online players in this level.
         for (ServerPlayer player : level.players()) {
             FrozenSwordItem.syncDomainBuff(player);
+        }
+        return restored;
+    }
+
+    /** Test cleanup helper: expires and restores only domains owned by {@code casterId} in {@code level}. */
+    public static int forceRestoreForCaster(ServerLevel level, UUID casterId) {
+        FrostDomainData data = data(level);
+        int restored = restoreCasterInData(level, data, casterId, true);
+        if (data.domains.isEmpty()) ACTIVE_DIMENSIONS.remove(level.dimension());
+        else ACTIVE_DIMENSIONS.add(level.dimension());
+        for (ServerPlayer player : level.players()) {
+            if (casterId.equals(player.getUUID())) FrozenSwordItem.syncDomainBuff(player);
         }
         return restored;
     }

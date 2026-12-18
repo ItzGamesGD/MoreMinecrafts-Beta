@@ -44,6 +44,7 @@ public final class T3FrostGameTests {
         var conn = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(conn);
         ctx.getLevel().getServer().getPlayerList().placeNewPlayer(conn, p, cookie);
+        p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
         p.setGameMode(mode);
         p.snapTo(ctx.absoluteVec(new Vec3(x, 1.0, z)), 0.0F, 0.0F);
         p.setOnGround(true);
@@ -118,6 +119,7 @@ public final class T3FrostGameTests {
         Vec3 rivalOrigin = rival.position();
 
         ctx.runAfterDelay(2, () -> {
+            rules.set(GameRules.PVP, true, level.getServer());
             ctx.assertTrue(sword().forceSkill(caster, caster.getMainHandItem(), T3Skill.RIGHT, null), "right-click surge cast");
         });
         ctx.runAfterDelay(12, () -> {
@@ -300,12 +302,12 @@ public final class T3FrostGameTests {
         FrostDomainData reloaded = FrostDomainData.CODEC.parse(NbtOps.INSTANCE, encoded).getOrThrow();
         ctx.assertTrue(reloaded.totalPendingCells() > 0, "reloaded SavedData contains saved cells");
 
-        // Restore using the reloaded data instance
-        FrostDomainManager.restoreAllInData(level, reloaded, true);
+        // Restore using the reloaded data instance (scoped to this caster so concurrent Frost tests are untouched)
+        FrostDomainManager.restoreCasterInData(level, reloaded, p.getUUID(), true);
         ctx.assertTrue(level.getBlockState(ctx.absolutePos(sampleRel)).equals(original),
                 "reloaded SavedData restored exact original BlockState");
-        // Clean up live data too
-        FrostDomainManager.forceRestoreLevel(level);
+        // Clean up live data for this caster too
+        FrostDomainManager.forceRestoreForCaster(level, p.getUUID());
         FrozenSwordItem.cleanupPlayer(p.getUUID(), p);
         ctx.succeed();
     }
@@ -356,7 +358,7 @@ public final class T3FrostGameTests {
             ctx.assertFalse(FrozenSwordItem.ignoresIceSlip(caster), "no slip immunity outside domain");
             ctx.assertFalse(FrozenSwordItem.isDomainBuffActive(caster), "combat buff removed outside domain");
 
-            FrostDomainManager.forceRestoreLevel(ctx.getLevel());
+            FrostDomainManager.forceRestoreForCaster(ctx.getLevel(), caster.getUUID());
             FrozenSwordItem.cleanupPlayer(caster.getUUID(), caster);
             ctx.succeed();
         });

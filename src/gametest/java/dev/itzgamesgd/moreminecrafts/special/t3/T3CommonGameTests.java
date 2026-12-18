@@ -221,7 +221,7 @@ public final class T3CommonGameTests {
                 "Frozen Sword: F never swaps hands");
         ctx.assertTrue(((FrozenSwordItem) ModItems.FROZEN_SWORD).absoluteZeroAbility().remainingTicks(frost) > 0,
                 "Frozen Sword: F casts Absolute Zero");
-        FrostDomainManager.forceRestoreLevel(ctx.getLevel());
+        FrostDomainManager.forceRestoreForCaster(ctx.getLevel(), frost.getUUID());
         FrozenSwordItem.cleanupPlayer(frost.getUUID(), frost);
         ctx.succeed();
     }
@@ -230,6 +230,16 @@ public final class T3CommonGameTests {
     @GameTest(maxTicks = 50, padding = 32)
     public void t3_batch3_noStateLeakAfterDeathDisconnectOrDimensionChange(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 8; z++) {
+                for (int y = 7; y <= 10; y++) {
+                    BlockPos ceil = new BlockPos(x, y, z);
+                    if (ctx.getBlockState(ceil).is(net.minecraft.world.level.block.Blocks.BARRIER)) {
+                        ctx.setBlock(ceil, net.minecraft.world.level.block.Blocks.AIR);
+                    }
+                }
+            }
+        }
         var level = ctx.getLevel();
         var server = level.getServer();
         var nether = server.getLevel(net.minecraft.world.level.Level.NETHER);
@@ -238,6 +248,8 @@ public final class T3CommonGameTests {
         ServerPlayer mover = realPlayer(ctx, "b3m" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 2.5);
         ServerPlayer leaver = realPlayer(ctx, "b3l" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 4.5);
         ServerPlayer victim = realPlayer(ctx, "b3d" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 6.5);
+        mover.setXRot(-60.0F);
+        victim.setXRot(-60.0F);
 
         mover.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.POSEIDON_SPEAR));
         leaver.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FROZEN_SWORD));
@@ -270,6 +282,7 @@ public final class T3CommonGameTests {
             ctx.assertFalse(FrozenSwordItem.hasAnyRuntimeState(leaver.getUUID()), "leaver Frost maps empty after disconnect");
             ctx.assertTrue(T3Scheduler.activeFor(leaver) == 0, "leaver scheduler tasks stopped");
 
+            ctx.assertFalse(victim.isAlive(), "victim died");
             ctx.assertFalse(PoseidonSpearItem.hasAnyRuntimeState(victim.getUUID()), "victim Poseidon maps empty after death");
             ctx.assertFalse(FrozenSwordItem.hasAnyRuntimeState(victim.getUUID()), "victim Frost maps empty after death");
             ctx.assertTrue(T3Scheduler.activeFor(victim) == 0, "victim scheduler tasks stopped");
@@ -322,6 +335,7 @@ public final class T3CommonGameTests {
         var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
         new io.netty.channel.embedded.EmbeddedChannel(connection);
         ctx.getLevel().getServer().getPlayerList().placeNewPlayer(connection, p, cookie);
+        p.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
         p.setGameMode(mode);
         p.snapTo(ctx.absoluteVec(new net.minecraft.world.phys.Vec3(x, 1.0, x)), 0.0F, 0.0F);
         return p;

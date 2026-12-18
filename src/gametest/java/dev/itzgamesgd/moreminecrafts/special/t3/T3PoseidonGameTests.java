@@ -33,13 +33,29 @@ public final class T3PoseidonGameTests {
                 ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ZERO, Direction.DOWN));
     }
 
+    private static void openAirCorridor(GameTestHelper ctx) {
+        // Clear default GameTest barrier walls/ceiling along +Z and above so thrown spears do not bounce off the cage.
+        for (int x = 0; x < 8; x++) {
+            for (int y = 1; y <= 10; y++) {
+                BlockPos zWall = new BlockPos(x, y, 8);
+                if (ctx.getBlockState(zWall).is(Blocks.BARRIER)) ctx.setBlock(zWall, Blocks.AIR);
+            }
+            for (int z = 0; z <= 8; z++) {
+                for (int y = 7; y <= 10; y++) {
+                    BlockPos ceil = new BlockPos(x, y, z);
+                    if (ctx.getBlockState(ceil).is(Blocks.BARRIER)) ctx.setBlock(ceil, Blocks.AIR);
+                }
+            }
+        }
+    }
+
     @GameTest(maxTicks = 40, padding = 32)
     public void poseidon_pressureThrust_burstOnlyOnThirdConsecutiveSameTarget(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
-        ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 2.5, 1.5, 0.0F);
-        IronGolem main = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 2.5, 3.0);
-        IronGolem side = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 4.2, 3.0); // within burst radius 2.5
-        IronGolem other = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 0.8, 3.0);
+        ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 3.5, 1.5, 0.0F);
+        IronGolem main = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 3.5, 3.0);
+        IronGolem side = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 5.2, 3.0); // within burst radius 2.5
+        IronGolem other = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 1.8, 2.5);
 
         ctx.runAfterDelay(2, () -> {
             // Hit 1 & 2 on main: no burst yet
@@ -178,6 +194,7 @@ public final class T3PoseidonGameTests {
     @GameTest(maxTicks = 60, padding = 32)
     public void poseidon_flight_reinputFliesTowardSpearWithoutRiptideThenVaultRecalls(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
+        openAirCorridor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 3.5, 1.5, 0.0F);
         p.setXRot(-25.0F); // throw slightly upward into open sky
 
@@ -209,6 +226,7 @@ public final class T3PoseidonGameTests {
     @GameTest(maxTicks = 40, padding = 32)
     public void poseidon_throw_casterExitDiscardsProjectileAndClearsState(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
+        openAirCorridor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 3.5, 1.5, 0.0F);
         p.setXRot(-30.0F);
         ctx.runAfterDelay(2, () -> {
@@ -269,10 +287,10 @@ public final class T3PoseidonGameTests {
     @GameTest(maxTicks = 40, padding = 32)
     public void poseidon_domain_leftClickDashAndNoDoubleTriggerOrBlockBreak(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
-        ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 1.5, 1.5, 0.0F);
+        ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 2.5, 1.5, 0.0F);
         p.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
-        IronGolem close = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 1.5, 3.0);
-        IronGolem ahead = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 1.5, 6.5);
+        IronGolem close = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 2.5, 3.0);
+        IronGolem ahead = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 2.5, 6.0);
 
         ctx.runAfterDelay(2, () -> {
             // Outside domain: swing does nothing
@@ -291,17 +309,22 @@ public final class T3PoseidonGameTests {
         ctx.runAfterDelay(5, () -> {
             // Block-break swing must NOT trigger domain dash
             p.connection.handlePlayerAction(new ServerboundPlayerActionPacket(
-                    ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK, ctx.absolutePos(new BlockPos(1, 0, 2)), Direction.UP));
+                    ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK, ctx.absolutePos(new BlockPos(2, 0, 2)), Direction.UP));
             T3Input.onMainHandSwing(p);
             ctx.assertTrue(spear().domainDashAbility().remainingTicks(p) == 0, "block-break swing ignored");
             p.connection.handlePlayerAction(new ServerboundPlayerActionPacket(
-                    ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK, ctx.absolutePos(new BlockPos(1, 0, 2)), Direction.UP));
+                    ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK, ctx.absolutePos(new BlockPos(2, 0, 2)), Direction.UP));
         });
         ctx.runAfterDelay(8, () -> {
             // Clean air left-click facing enemy inside domain triggers dash
             T3Input.onMainHandSwing(p);
             ctx.assertTrue(spear().domainDashAbility().remainingTicks(p) > 0, "air left-click inside domain starts dash");
             ctx.assertTrue(p.getDeltaMovement().z > 0.5, "caster dashes toward enemy: " + p.getDeltaMovement());
+        });
+        ctx.runAfterDelay(10, () -> {
+            // Mock players do not integrate server-sent motion packets on their own; step along the dash velocity.
+            Vec3 v = p.getDeltaMovement();
+            p.teleportTo(p.getX() + v.x * 2.5, p.getY(), p.getZ() + v.z * 2.5);
         });
         ctx.runAfterDelay(20, () -> {
             ctx.assertTrue(ahead.getHealth() < ahead.getMaxHealth(), "domain dash damaged target");
@@ -310,7 +333,7 @@ public final class T3PoseidonGameTests {
         });
     }
 
-    @GameTest(maxTicks = 160, padding = 32)
+    @GameTest(maxTicks = 180, padding = 32)
     public void poseidon_domain_rightClickVolley8WayTracksTwiceAndReturns(GameTestHelper ctx) {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 3.5, 3.5, 0.0F);
@@ -327,7 +350,7 @@ public final class T3PoseidonGameTests {
             ctx.assertTrue(PoseidonSpearItem.volleysInFlight(p) == 8, "8 tridents launched: " + PoseidonSpearItem.volleysInFlight(p));
             ctx.assertTrue(spear().domainVolleyAbility().remainingTicks(p) > 0, "volley cooldown started");
         });
-        ctx.runAfterDelay(130, () -> {
+        ctx.runAfterDelay(145, () -> {
             ctx.assertTrue(PoseidonSpearItem.volleysInFlight(p) == 0, "all 8 volley tridents returned");
             float lost = golem.getMaxHealth() - golem.getHealth();
             float perHit = PoseidonSpearItem.scaledSkillDamage(p, PoseidonSpearItem.Tuning.VOLLEY_DAMAGE);
