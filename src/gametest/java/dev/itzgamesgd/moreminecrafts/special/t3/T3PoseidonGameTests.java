@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -277,7 +276,7 @@ public final class T3PoseidonGameTests {
 
         ctx.runAfterDelay(2, () -> {
             // Outside domain: swing does nothing
-            p.connection.handleAnimate(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+            p.swing(InteractionHand.MAIN_HAND);
             ctx.assertTrue(spear().domainDashAbility().remainingTicks(p) == 0, "no dash outside domain");
 
             // Create domain by F + melee hit on close golem
@@ -285,7 +284,7 @@ public final class T3PoseidonGameTests {
             T3TestSupport.fullSwing(p);
             p.attack(close);
             // Same-tick swing packet right after melee hit MUST NOT also trigger domain dash
-            p.connection.handleAnimate(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+            p.swing(InteractionHand.MAIN_HAND);
             ctx.assertTrue(spear().domainDashAbility().remainingTicks(p) == 0, "melee hit + swing never double-triggers dash");
             close.discard();
         });
@@ -293,14 +292,14 @@ public final class T3PoseidonGameTests {
             // Block-break swing must NOT trigger domain dash
             p.connection.handlePlayerAction(new ServerboundPlayerActionPacket(
                     ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK, ctx.absolutePos(new BlockPos(1, 0, 2)), Direction.UP));
-            p.connection.handleAnimate(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+            p.swing(InteractionHand.MAIN_HAND);
             ctx.assertTrue(spear().domainDashAbility().remainingTicks(p) == 0, "block-break swing ignored");
             p.connection.handlePlayerAction(new ServerboundPlayerActionPacket(
                     ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK, ctx.absolutePos(new BlockPos(1, 0, 2)), Direction.UP));
         });
         ctx.runAfterDelay(8, () -> {
             // Clean air left-click facing enemy inside domain triggers dash
-            p.connection.handleAnimate(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+            p.swing(InteractionHand.MAIN_HAND);
             ctx.assertTrue(spear().domainDashAbility().remainingTicks(p) > 0, "air left-click inside domain starts dash");
             ctx.assertTrue(p.getDeltaMovement().z > 0.5, "caster dashes toward enemy: " + p.getDeltaMovement());
         });

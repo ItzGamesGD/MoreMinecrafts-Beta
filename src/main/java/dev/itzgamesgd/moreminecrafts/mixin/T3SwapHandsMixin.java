@@ -29,12 +29,4 @@ abstract class T3SwapHandsMixin {
             }
         }
     }
-
-    @Inject(method = "handleAnimate", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
-            target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V"))
-    private void moreminecrafts$t3MainHandSwing(net.minecraft.network.protocol.game.ServerboundSwingPacket packet, CallbackInfo ci) {
-        if (this.hasClientLoaded() && packet.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
-            T3Input.onMainHandSwing(this.player);
-        }
-    }
 }

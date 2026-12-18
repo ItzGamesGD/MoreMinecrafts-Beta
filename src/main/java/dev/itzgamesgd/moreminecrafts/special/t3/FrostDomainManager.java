@@ -288,7 +288,7 @@ public final class FrostDomainManager {
         List<FrostDomainData.SavedCell> remaining = new ArrayList<>();
         for (FrostDomainData.SavedCell cell : domain.cells) {
             BlockPos pos = BlockPos.of(cell.posLong());
-            if (onlyChunk != null && (pos.getX() >> 4 != onlyChunk.x || pos.getZ() >> 4 != onlyChunk.z)) {
+            if (onlyChunk != null && (pos.getX() >> 4 != onlyChunk.x() || pos.getZ() >> 4 != onlyChunk.z())) {
                 remaining.add(cell);
                 continue;
             }
