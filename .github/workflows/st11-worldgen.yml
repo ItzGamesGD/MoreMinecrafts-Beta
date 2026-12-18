@@ -43,12 +43,22 @@ jobs:
       - name: Build and unit tests
         run: ./gradlew test build compileGametestJava --no-daemon --max-workers=2
       - name: GameTests (all; only the failure already present on main is tolerated)
+        timeout-minutes: 45
         # main 0911add's own build.yml run fails the same way: the ST-01 search-preparation
         # shutdown test and an OutOfMemoryError while saving the world after the tests finish.
         # Those are out of ST-11 scope; any other failed test, or a run that never completes, fails this step.
         run: |
           set +e
-          ./gradlew runGameTest --no-daemon --max-workers=2 > build/gametest.log 2>&1
+          # the world save after the tests can run out of heap and hang; stop the run 120 s after the summary
+          ( timeout 40m ./gradlew runGameTest --no-daemon --max-workers=2 > build/gametest.log 2>&1 ) &
+          run=$!
+          while kill -0 "$run" 2>/dev/null; do
+            if grep -q 'GAME TESTS COMPLETE' build/gametest.log 2>/dev/null; then
+              sleep 120; pkill -f 'net.fabricmc' || true; pkill -f GradleWrapperMain || true; break
+            fi
+            sleep 10
+          done
+          wait "$run"
           code=$?
           set -e
           grep -E 'GAME TESTS COMPLETE|required tests (failed|passed)|\(Minecraft\)    - ' build/gametest.log | sed 's/^.*(Minecraft) //' || true
