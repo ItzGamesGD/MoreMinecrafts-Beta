@@ -20,7 +20,7 @@ if [[ -n "$icd" ]]; then export VK_ICD_FILENAMES="$icd"; fi
 xvfb-run -a -s '-screen 0 1600x1000x24 +extension GLX +render -noreset' bash -euo pipefail -c '
   openbox --sm-disable > build/st11-worldgen/captures/openbox.log 2>&1 &
   trap "kill $! 2>/dev/null || true" EXIT
-  timeout 3300 ./gradlew runClientGameTest --args="--width 1280 --height 720" --no-daemon --max-workers=2 2>&1 | tee build/st11-worldgen/captures/client.log
+  timeout 5700 ./gradlew runClientGameTest --args="--width 1280 --height 720" --no-daemon --max-workers=2 2>&1 | tee build/st11-worldgen/captures/client.log
 '
 grep -Eq 'ST11_WORLDGEN_CLIENT_CAPTURE_COMPLETE [0-9]+' "$out/client.log"
 python3 - "$out" <<'PY'

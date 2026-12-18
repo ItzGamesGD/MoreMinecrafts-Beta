@@ -104,7 +104,7 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
             if (found.isEmpty()) throw new AssertionError("no ST-11 structure found in the Nether for seed " + seed);
             try (TestDedicatedServerConnection connection = server.connect()) {
                 context.waitFor(c -> c.player != null && c.level != null);
-                context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(12); });
+                context.runOnClient(c -> { c.gui.hud.toggle(); c.options.renderDistance().set(10); });
                 server.runOnServer(s -> {
                     ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
                     player.setGameMode(GameType.SPECTATOR);
@@ -178,7 +178,7 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
         }
         connection.waitForClientboundPackets();
         String target = context.computeOnClient(c -> String.valueOf(BuiltInRegistries.BLOCK.getKey(c.level.getBlockState(look).getBlock())));
-        context.waitTicks(160);
+        context.waitTicks(100);
         connection.waitForClientboundPackets();
         context.waitTicks(10);
         cap.put("position_reached", reached);
