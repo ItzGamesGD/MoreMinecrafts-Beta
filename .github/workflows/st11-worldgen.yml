@@ -20,9 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: '25'}
-      - uses: gradle/actions/setup-gradle@v4
       - name: Original design-branch templates (for the cell comparison only; not part of the build)
         uses: actions/checkout@v4
         with:
@@ -30,6 +27,9 @@ jobs:
           path: build/st11-source
           persist-credentials: false
           sparse-checkout: src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
       - name: Collect the original templates
         run: |
           mkdir -p build/st11-original
