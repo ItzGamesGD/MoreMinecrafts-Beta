@@ -43,6 +43,7 @@
     "T3PlayerAttackMixin",
     "T3FallDamageMixin",
     "T3IncomingDamageMixin",
+    "T3FrostFrictionMixin",
     "ExplosiveMaceMixin",
     "LivingEntityMixin",
     "AbstractArrowAccessor",
@@ -171,6 +172,8 @@
   },
   "client": [
     "MoonlitNightSkyClientLevelMixin",
+    "T3PoseidonFlightStateMixin",
+    "T3PoseidonFlightRendererMixin",
     "WraithParticleAlphaInvoker",
     "AbstractContainerScreenAccessor",
     "AccessoryInventoryScreenMixin",

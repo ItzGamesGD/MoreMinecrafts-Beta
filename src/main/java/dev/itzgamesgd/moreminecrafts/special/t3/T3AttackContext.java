@@ -17,6 +17,12 @@ public final class T3AttackContext {
     private static final ThreadLocal<Swing> CURRENT = new ThreadLocal<>();
     /** Game time of each player's last melee hit that landed on a mob (any weapon). Swings that hit nothing do not count. */
     private static final Map<UUID, Long> LAST_MOB_HIT = new ConcurrentHashMap<>();
+    /** Game time of each player's last {@code Player.attack} call (for distinguishing air swings from melee clicks). */
+    private static final Map<UUID, Long> LAST_ATTACK_TICK = new ConcurrentHashMap<>();
+    /** Players currently mining a block (between START_DESTROY_BLOCK and ABORT/STOP_DESTROY_BLOCK). */
+    private static final java.util.Set<UUID> DIGGING = ConcurrentHashMap.newKeySet();
+    /** Game time of each player's last block-dig action packet (also catches instant-break ticks). */
+    private static final Map<UUID, Long> LAST_DIG_TICK = new ConcurrentHashMap<>();
 
     private T3AttackContext() {}
 
@@ -38,6 +44,7 @@ public final class T3AttackContext {
 
     public static void begin(Player player, boolean fullStrength, boolean jumpCritical, Entity target) {
         long now = player.level().getGameTime();
+        LAST_ATTACK_TICK.put(player.getUUID(), now);
         Long last = LAST_MOB_HIT.get(player.getUUID());
         CURRENT.set(new Swing(fullStrength, jumpCritical, last == null ? Long.MAX_VALUE : now - last, target));
     }
@@ -49,6 +56,42 @@ public final class T3AttackContext {
     public static void end(Player player, Entity target) {
         CURRENT.remove();
         if (landedOnMob(player, target)) LAST_MOB_HIT.put(player.getUUID(), player.level().getGameTime());
+    }
+
+    /** True when {@code player} ran {@code Player.attack} on the current game tick. */
+    public static boolean attackedThisTick(Player player) {
+        Long tick = LAST_ATTACK_TICK.get(player.getUUID());
+        return tick != null && tick == player.level().getGameTime();
+    }
+
+    /** Records vanilla block-digging actions so mining swings do not trigger Poseidon's domain air-swing dash. */
+    public static void recordBlockDig(Player player, boolean starting) {
+        UUID id = player.getUUID();
+        LAST_DIG_TICK.put(id, player.level().getGameTime());
+        if (starting) DIGGING.add(id);
+        else DIGGING.remove(id);
+    }
+
+    /** True while the player is mining a block or received a dig action on this tick. */
+    public static boolean isBlockDigSwing(Player player) {
+        UUID id = player.getUUID();
+        if (DIGGING.contains(id)) return true;
+        Long tick = LAST_DIG_TICK.get(id);
+        return tick != null && tick == player.level().getGameTime();
+    }
+
+    /** Drops per-player transient swing/dig tracking on disconnect, death or dimension change. */
+    public static void clearPlayer(UUID playerId) {
+        LAST_ATTACK_TICK.remove(playerId);
+        DIGGING.remove(playerId);
+        LAST_DIG_TICK.remove(playerId);
+    }
+
+    /** Drops all transient swing/dig tracking on server stop. */
+    public static void clearAllTransient() {
+        LAST_ATTACK_TICK.clear();
+        DIGGING.clear();
+        LAST_DIG_TICK.clear();
     }
 
     /** True when {@code target} is a mob (not a player or an armor stand) that this player just hurt (this tick). */

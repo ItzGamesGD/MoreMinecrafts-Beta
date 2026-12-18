@@ -27,11 +27,25 @@ public final class T3Combat {
 
     /** A living thing the caster's skill may hurt: not the caster, not allied, not a tamed pet of the caster. */
     public static boolean isEnemy(ServerPlayer owner, LivingEntity target) {
-        if (target == owner || !target.isAlive() || target.isSpectator() || target.isAlliedTo(owner)) return false;
+        return target.isAlive() && wasEnemy(owner, target);
+    }
+
+    /** Same enemy rules as {@link #isEnemy} without requiring {@code target.isAlive()} (for AFTER_DEATH kill triggers). */
+    public static boolean wasEnemy(ServerPlayer owner, LivingEntity target) {
+        if (target == owner || target.isSpectator() || target.isAlliedTo(owner)) return false;
         if (target instanceof ArmorStand) return false;
         if (target instanceof TamableAnimal pet && pet.isTame() && pet.isOwnedBy(owner)) return false;
         if (target instanceof Player other) return !other.isCreative() && owner.canHarmPlayer(other);
         return true;
+    }
+
+    /** Sets velocity on an entity and always sends {@code ClientboundSetEntityMotionPacket} when it is a ServerPlayer. */
+    public static void pushEntity(LivingEntity entity, Vec3 velocity) {
+        entity.setDeltaMovement(velocity);
+        entity.needsSync = true;
+        if (entity instanceof ServerPlayer sp) {
+            sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
+        }
     }
 
     /**

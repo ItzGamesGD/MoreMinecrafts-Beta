@@ -58,7 +58,7 @@ public final class T3CommonGameTests {
 
     @GameTest
     public void t3_items_registeredUnbreakableSingleStack(GameTestHelper ctx) {
-        ctx.assertTrue(T3Weapons.items().size() == 5, "batches 1 and 2 register five T3 weapons");
+        ctx.assertTrue(T3Weapons.items().size() == 7, "all seven LOCKED T3 weapons are registered");
         for (Item item : T3Weapons.items()) {
             ItemStack stack = new ItemStack(item);
             String id = BuiltInRegistries.ITEM.getKey(item).getPath();
@@ -202,6 +202,132 @@ public final class T3CommonGameTests {
         ctx.succeed();
     }
 
+    @GameTest(padding = 32)
+    public void t3_fKey_batch3WeaponsCancelSwapAndCastTheirFSkill(GameTestHelper ctx) {
+        T3TestSupport.floor(ctx);
+        ServerPlayer poseidon = T3TestSupport.player(ctx, ModItems.POSEIDON_SPEAR, 2.5, 2.5, 0.0F);
+        poseidon.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TORCH));
+        pressF(poseidon);
+        ctx.assertTrue(poseidon.getMainHandItem().is(ModItems.POSEIDON_SPEAR) && poseidon.getOffhandItem().is(Items.TORCH),
+                "Poseidon: F never swaps hands");
+        ctx.assertTrue(PoseidonSpearItem.isDomainArmed(poseidon), "Poseidon: F arms Ocean Domain");
+        PoseidonSpearItem.cleanupPlayer(poseidon.level().getServer(), poseidon.getUUID(), poseidon);
+
+        ServerPlayer frost = T3TestSupport.player(ctx, ModItems.FROZEN_SWORD, 4.5, 2.5, 0.0F);
+        frost.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TORCH));
+        FrozenSwordItem.setStacks(frost, FrozenSwordItem.Tuning.MAX_STACKS);
+        pressF(frost);
+        ctx.assertTrue(frost.getMainHandItem().is(ModItems.FROZEN_SWORD) && frost.getOffhandItem().is(Items.TORCH),
+                "Frozen Sword: F never swaps hands");
+        ctx.assertTrue(((FrozenSwordItem) ModItems.FROZEN_SWORD).absoluteZeroAbility().remainingTicks(frost) > 0,
+                "Frozen Sword: F casts Absolute Zero");
+        FrostDomainManager.forceRestoreForCaster(ctx.getLevel(), frost.getUUID());
+        FrozenSwordItem.cleanupPlayer(frost.getUUID(), frost);
+        ctx.succeed();
+    }
+
+    /** Lesson 6: after death, disconnect, or dimension change, every Batch 3 per-caster state map is empty. */
+    @GameTest(maxTicks = 50, padding = 32)
+    public void t3_batch3_noStateLeakAfterDeathDisconnectOrDimensionChange(GameTestHelper ctx) {
+        T3TestSupport.floor(ctx);
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 8; z++) {
+                for (int y = 7; y <= 10; y++) {
+                    BlockPos ceil = new BlockPos(x, y, z);
+                    if (ctx.getBlockState(ceil).is(net.minecraft.world.level.block.Blocks.BARRIER)) {
+                        ctx.setBlock(ceil, net.minecraft.world.level.block.Blocks.AIR);
+                    }
+                }
+            }
+        }
+        var level = ctx.getLevel();
+        var server = level.getServer();
+        var nether = server.getLevel(net.minecraft.world.level.Level.NETHER);
+        ctx.assertTrue(nether != null, "nether exists");
+        String suffix = Long.toString(level.getGameTime() % 100000);
+        ServerPlayer mover = realPlayer(ctx, "b3m" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 2.5);
+        ServerPlayer leaver = realPlayer(ctx, "b3l" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 4.5);
+        ServerPlayer victim = realPlayer(ctx, "b3d" + suffix, net.minecraft.world.level.GameType.SURVIVAL, 6.5);
+        mover.setXRot(-60.0F);
+        victim.setXRot(-60.0F);
+
+        mover.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.POSEIDON_SPEAR));
+        leaver.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FROZEN_SWORD));
+        victim.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.POSEIDON_SPEAR));
+
+        // Populate Batch 3 states on all three players
+        ((PoseidonSpearItem) ModItems.POSEIDON_SPEAR).forceSkill(mover, mover.getMainHandItem(), T3Skill.CHARGE, null);
+        pressF(mover);
+        FrozenSwordItem.setStacks(leaver, 5);
+        ((FrozenSwordItem) ModItems.FROZEN_SWORD).forceSkill(leaver, leaver.getMainHandItem(), T3Skill.RIGHT, null);
+        ((PoseidonSpearItem) ModItems.POSEIDON_SPEAR).forceSkill(victim, victim.getMainHandItem(), T3Skill.CHARGE, null);
+        FrozenSwordItem.setStacks(victim, 4);
+
+        ctx.runAfterDelay(3, () -> {
+            // 1. Dimension change
+            mover.teleport(new net.minecraft.world.level.portal.TeleportTransition(nether,
+                    new net.minecraft.world.phys.Vec3(4.5, 120.0, 4.5), net.minecraft.world.phys.Vec3.ZERO, 0, 0,
+                    net.minecraft.world.level.portal.TeleportTransition.DO_NOTHING));
+            // 2. Disconnect (remove from player list)
+            server.getPlayerList().remove(leaver);
+            // 3. Death
+            victim.kill(level);
+        });
+        ctx.runAfterDelay(8, () -> {
+            ctx.assertFalse(PoseidonSpearItem.hasAnyRuntimeState(mover.getUUID()), "mover Poseidon maps empty after dimension change");
+            ctx.assertFalse(FrozenSwordItem.hasAnyRuntimeState(mover.getUUID()), "mover Frost maps empty after dimension change");
+            ctx.assertTrue(T3Scheduler.activeFor(mover) == 0, "mover scheduler tasks stopped");
+
+            ctx.assertFalse(PoseidonSpearItem.hasAnyRuntimeState(leaver.getUUID()), "leaver Poseidon maps empty after disconnect");
+            ctx.assertFalse(FrozenSwordItem.hasAnyRuntimeState(leaver.getUUID()), "leaver Frost maps empty after disconnect");
+            ctx.assertTrue(T3Scheduler.activeFor(leaver) == 0, "leaver scheduler tasks stopped");
+
+            ctx.assertFalse(victim.isAlive(), "victim died");
+            ctx.assertFalse(PoseidonSpearItem.hasAnyRuntimeState(victim.getUUID()), "victim Poseidon maps empty after death");
+            ctx.assertFalse(FrozenSwordItem.hasAnyRuntimeState(victim.getUUID()), "victim Frost maps empty after death");
+            ctx.assertTrue(T3Scheduler.activeFor(victim) == 0, "victim scheduler tasks stopped");
+
+            server.getPlayerList().remove(mover);
+            server.getPlayerList().remove(victim);
+            ctx.succeed();
+        });
+    }
+
+    /** [LOCKED] no multiplayer player-count scaling: Batch 3 damage is identical with 4 extra players nearby. */
+    @GameTest(maxTicks = 50, padding = 32)
+    public void t3_noPlayerCountScaling_batch3DamageSameWithMorePlayers(GameTestHelper ctx) {
+        T3TestSupport.floor(ctx);
+        ServerPlayer p = T3TestSupport.player(ctx, ModItems.FROZEN_SWORD, 1.5, 1.5, 0.0F);
+        IronGolem soloTarget = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 1.5, 3.0);
+        float[] soloDamage = new float[1];
+        IronGolem[] crowdTarget = new IronGolem[1];
+
+        ctx.runAfterDelay(2, () -> {
+            T3TestSupport.fullSwing(p);
+            p.attack(soloTarget);
+            soloTarget.damageCooldownTime = 0;
+            T3TestSupport.fullSwing(p);
+            p.attack(soloTarget);
+            soloDamage[0] = soloTarget.getMaxHealth() - soloTarget.getHealth();
+            soloTarget.discard();
+
+            for (int i = 0; i < 4; i++) T3TestSupport.player(ctx, null, 3.5 + i * 0.8, 6.0, 0.0F);
+            crowdTarget[0] = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 1.5, 3.0);
+        });
+        ctx.runAfterDelay(6, () -> {
+            T3TestSupport.fullSwing(p);
+            p.attack(crowdTarget[0]);
+            crowdTarget[0].damageCooldownTime = 0;
+            T3TestSupport.fullSwing(p);
+            p.attack(crowdTarget[0]);
+            float crowdDamage = crowdTarget[0].getMaxHealth() - crowdTarget[0].getHealth();
+            ctx.assertTrue(Math.abs(crowdDamage - soloDamage[0]) < 0.01F,
+                    "Frozen Sword damage unchanged with 4 extra players: solo=" + soloDamage[0] + " crowd=" + crowdDamage);
+            FrozenSwordItem.cleanupPlayer(p.getUUID(), p);
+            ctx.succeed();
+        });
+    }
+
     private static ServerPlayer realPlayer(GameTestHelper ctx, String name, net.minecraft.world.level.GameType mode, double x) {
         var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), name), false);
@@ -209,6 +335,7 @@ public final class T3CommonGameTests {
         var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
         new io.netty.channel.embedded.EmbeddedChannel(connection);
         ctx.getLevel().getServer().getPlayerList().placeNewPlayer(connection, p, cookie);
+        p.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
         p.setGameMode(mode);
         p.snapTo(ctx.absoluteVec(new net.minecraft.world.phys.Vec3(x, 1.0, x)), 0.0F, 0.0F);
         return p;

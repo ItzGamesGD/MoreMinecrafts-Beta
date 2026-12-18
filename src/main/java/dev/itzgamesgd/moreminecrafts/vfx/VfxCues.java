@@ -71,7 +71,16 @@ public final class VfxCues {
         // T3 Moonlit Afterglow (월야잔광, design §2.6)
         T3_MOONLIT_AFTERGLOW_SLASH, T3_MOONLIT_STEP, T3_MOONLIT_DESCENT_RISE, T3_MOONLIT_DESCENT_DIVE,
         T3_MOONLIT_DESCENT_LANDING, T3_MOONLIT_DESCENT_SLASH, T3_MOONLIT_BOOMERANG, T3_MOONLIT_BOOMERANG_HIT,
-        T3_MOONLIT_BOOMERANG_ABSORB
+        T3_MOONLIT_BOOMERANG_ABSORB,
+        // T3 Poseidon Spear (포세이돈의 창, design §2.2)
+        T3_POSEIDON_PRESSURE_BURST, T3_POSEIDON_MIGHT_AURA, T3_POSEIDON_CHARGE, T3_POSEIDON_SPEAR_TRAIL,
+        T3_POSEIDON_SPEAR_HIT, T3_POSEIDON_SPEAR_RETURN, T3_POSEIDON_FLIGHT_STREAM, T3_POSEIDON_FLIGHT_VAULT,
+        T3_POSEIDON_DOMAIN_ARM, T3_POSEIDON_DOMAIN_DRAGON_SPIRAL, T3_POSEIDON_DOMAIN_WATER_PILLARS,
+        T3_POSEIDON_DOMAIN_MEGA_PILLAR, T3_POSEIDON_DOMAIN_FIELD, T3_POSEIDON_DOMAIN_DASH,
+        T3_POSEIDON_VOLLEY_TRAIL, T3_POSEIDON_VOLLEY_HIT,
+        // T3 Frozen Sword (빙결검, design §2.7)
+        T3_FROST_HIT, T3_FROST_SPIKE, T3_FROST_WALL, T3_FROST_WALL_BLOCK,
+        T3_FROST_DOMAIN_CAST, T3_FROST_DOMAIN_FIELD
     }
 
     /**
@@ -141,6 +150,10 @@ public final class VfxCues {
             case T3_THANATOS_MORTAL_SWORD, T3_THANATOS_SENTENCE_MACE -> ParticleTypes.SOUL_FIRE_FLAME;
             case T3_MOONLIT_AFTERGLOW_SLASH, T3_MOONLIT_DESCENT_SLASH, T3_MOONLIT_BOOMERANG -> MOON_SILVER;
             case T3_MOONLIT_STEP, T3_MOONLIT_DESCENT_DIVE -> ParticleTypes.END_ROD;
+            case T3_POSEIDON_SPEAR_TRAIL, T3_POSEIDON_SPEAR_RETURN, T3_POSEIDON_DOMAIN_DASH -> POSEIDON_AQUA;
+            case T3_POSEIDON_DOMAIN_MEGA_PILLAR -> POSEIDON_DEEP;
+            case T3_POSEIDON_VOLLEY_TRAIL -> POSEIDON_FOAM;
+            case T3_FROST_SPIKE, T3_FROST_WALL -> FROST_ICE;
             default -> TIDE_PALE; // aim lines
         };
         if (cue.name().startsWith("T3_")) {
@@ -210,6 +223,14 @@ public final class VfxCues {
     private static final ParticleOptions SOUL_DARK = new DustParticleOptions(0x2A2440, 1.4F);
     private static final ParticleOptions MOON_SILVER = new DustParticleOptions(0xDDE8FF, 1.1F);
     private static final ParticleOptions MOON_BLUE = new DustParticleOptions(0x8FA8FF, 1.3F);
+    // Batch 3 temporary palettes (palettes undecided — kept distinct from batch 1/2):
+    // Poseidon Spear: deep ocean blue + bright aqua + seafoam white (brighter & bluer than Thanatos teal 0x3FD9D0).
+    private static final ParticleOptions POSEIDON_DEEP = new DustParticleOptions(0x0066CC, 1.4F);
+    private static final ParticleOptions POSEIDON_AQUA = new DustParticleOptions(0x1CC8FF, 1.2F);
+    private static final ParticleOptions POSEIDON_FOAM = new DustParticleOptions(0xE8FAFF, 1.0F);
+    // Frozen Sword: pale glacial ice sky-blue + snow white (kept distinct from Moonlit silver-indigo).
+    private static final ParticleOptions FROST_ICE = new DustParticleOptions(0x8EEAFF, 1.2F);
+    private static final ParticleOptions FROST_PALE = new DustParticleOptions(0xC8F6FF, 1.0F);
 
     private static void t3(ServerLevel level, Cue cue, Vec3 at, double size, double progress) {
         switch (cue) {
@@ -317,6 +338,88 @@ public final class VfxCues {
             }
             case T3_MOONLIT_BOOMERANG_HIT -> level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
             case T3_MOONLIT_BOOMERANG_ABSORB -> sphere(level, MOON_SILVER, at, size, 10);
+            // Poseidon Spear (§2.2) placeholders
+            case T3_POSEIDON_PRESSURE_BURST -> {
+                ring(level, POSEIDON_DEEP, at, size, Math.max(20, (int) (size * 8)));
+                sphere(level, POSEIDON_AQUA, at, size * 0.55, 18);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 24, size * 0.4, 0.4, size * 0.4, 0.12);
+                level.sendParticles(ParticleTypes.BUBBLE_POP, at.x, at.y, at.z, 10, size * 0.3, 0.3, size * 0.3, 0.04);
+            }
+            case T3_POSEIDON_MIGHT_AURA -> {
+                ring(level, POSEIDON_AQUA, at, size, 10);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.4, at.z, 4, 0.35, 0.2, 0.35, 0.02);
+            }
+            case T3_POSEIDON_CHARGE -> {
+                level.sendParticles(POSEIDON_AQUA, at.x, at.y + 1.0, at.z, 2 + (int) (progress * 5), 0.4, 0.5, 0.4, 0.0);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 1.0, at.z, 2 + (int) (progress * 4), 0.3, 0.3, 0.3, 0.05);
+            }
+            case T3_POSEIDON_SPEAR_HIT -> {
+                sphere(level, POSEIDON_FOAM, at, Math.max(0.5, size), 12);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 16, 0.3, 0.3, 0.3, 0.08);
+            }
+            case T3_POSEIDON_FLIGHT_STREAM -> {
+                ring(level, POSEIDON_AQUA, at.add(0, 0.8, 0), size * 0.7, 10);
+                level.sendParticles(POSEIDON_FOAM, at.x, at.y + 0.8, at.z, 6, 0.3, 0.3, 0.3, 0.02);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.8, at.z, 8, 0.35, 0.25, 0.35, 0.08);
+            }
+            case T3_POSEIDON_FLIGHT_VAULT -> {
+                ring(level, POSEIDON_FOAM, at, size, 18);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.2, at.z, 24, 0.6, 0.3, 0.6, 0.15);
+            }
+            case T3_POSEIDON_DOMAIN_ARM -> {
+                ring(level, POSEIDON_DEEP, at, size, 16);
+                ring(level, POSEIDON_FOAM, at.add(0, 0.5, 0), size * 0.7, 12);
+            }
+            case T3_POSEIDON_DOMAIN_DRAGON_SPIRAL -> {
+                double angle = progress * Math.PI * 4.0;
+                double y = 0.5 + progress * 14.0;
+                for (int tail = 0; tail < 6; tail++) {
+                    double a = angle - tail * 0.22;
+                    double ty = Math.max(0.2, y - tail * 0.7);
+                    Vec3 p = new Vec3(at.x + Math.cos(a) * size, at.y + ty, at.z + Math.sin(a) * size);
+                    level.sendParticles(tail == 0 ? POSEIDON_FOAM : POSEIDON_AQUA, p.x, p.y, p.z, 4, 0.35, 0.35, 0.35, 0.0);
+                    level.sendParticles(ParticleTypes.SPLASH, p.x, p.y, p.z, 3, 0.3, 0.3, 0.3, 0.05);
+                }
+            }
+            case T3_POSEIDON_DOMAIN_WATER_PILLARS -> {
+                double h = 1.0 + progress * 10.0;
+                for (int i = 0; i < 6; i++) {
+                    double a = i * Math.PI / 3.0 + progress * 0.6;
+                    double px = at.x + Math.cos(a) * size;
+                    double pz = at.z + Math.sin(a) * size;
+                    for (double y = 0.5; y <= h; y += 1.5) {
+                        level.sendParticles(POSEIDON_DEEP, px, at.y + y, pz, 2, 0.25, 0.25, 0.25, 0.0);
+                        level.sendParticles(ParticleTypes.SPLASH, px, at.y + y, pz, 2, 0.2, 0.2, 0.2, 0.04);
+                    }
+                }
+            }
+            case T3_POSEIDON_DOMAIN_FIELD -> {
+                ring(level, POSEIDON_DEEP, at, size, Math.max(32, (int) (size * 4)));
+                ring(level, POSEIDON_AQUA, at, size * 0.6, 20);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.15, at.z, 12, size * 0.45, 0.05, size * 0.45, 0.02);
+            }
+            case T3_POSEIDON_VOLLEY_HIT -> {
+                sphere(level, POSEIDON_AQUA, at, size, 12);
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 10, 0.25, 0.25, 0.25, 0.08);
+            }
+            // Frozen Sword (§2.7) placeholders
+            case T3_FROST_HIT -> {
+                level.sendParticles(FROST_ICE, at.x, at.y, at.z, 8, Math.max(0.25, size * 0.4), 0.3, Math.max(0.25, size * 0.4), 0.0);
+                level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 6 + (int) (progress * 6), 0.3, 0.3, 0.3, 0.03);
+            }
+            case T3_FROST_WALL_BLOCK -> {
+                sphere(level, FROST_PALE, at, size, 12);
+                level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 14, 0.25, 0.25, 0.25, 0.06);
+            }
+            case T3_FROST_DOMAIN_CAST -> {
+                ring(level, FROST_ICE, at, size, Math.max(36, (int) (size * 4)));
+                ring(level, FROST_PALE, at.add(0, 1.0, 0), size * 0.65, 28);
+                level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 1.5, at.z, 50, size * 0.5, 1.5, size * 0.5, 0.05);
+            }
+            case T3_FROST_DOMAIN_FIELD -> {
+                ring(level, FROST_ICE, at, size, Math.max(28, (int) (size * 3)));
+                level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 1.2, at.z, 24, size * 0.5, 1.2, size * 0.5, 0.02);
+            }
             default -> { }
         }
     }
@@ -324,12 +427,24 @@ public final class VfxCues {
     private static void t3Line(ServerLevel level, Cue cue, ParticleOptions particle, Vec3 from, Vec3 d, double len,
                                double radius, double progress) {
         int points = Math.max(2, (int) Math.ceil(len * 2.0));
-        double spread = cue == Cue.T3_FLAME_AXE_PILLAR ? radius * 0.5 : cue == Cue.T3_FLAME_AXE_WAVE_FRONT ? 0.2 : 0.05;
+        double spread = cue == Cue.T3_FLAME_AXE_PILLAR || cue == Cue.T3_POSEIDON_DOMAIN_MEGA_PILLAR ? radius * 0.5
+                : cue == Cue.T3_FLAME_AXE_WAVE_FRONT ? 0.2 : 0.05;
         for (int i = 0; i <= points; i++) {
             Vec3 p = from.add(d.scale((double) i / points));
             level.sendParticles(particle, p.x, p.y, p.z, 1, spread, spread, spread, 0.0);
             if (cue == Cue.T3_FLAME_AXE_WAVE_FRONT)
                 level.sendParticles(ParticleTypes.FLAME, p.x, p.y + 0.8, p.z, 1, 0.1, 0.4, 0.1, 0.02);
+            if (cue == Cue.T3_POSEIDON_DOMAIN_MEGA_PILLAR)
+                level.sendParticles(POSEIDON_FOAM, p.x, p.y, p.z, 2, radius * 0.35, 0.2, radius * 0.35, 0.0);
+            if (cue == Cue.T3_FROST_WALL) {
+                for (double y = 0.3; y <= radius; y += 0.9) {
+                    level.sendParticles(FROST_PALE, p.x, p.y + y, p.z, 1, 0.08, 0.08, 0.08, 0.0);
+                    level.sendParticles(ParticleTypes.SNOWFLAKE, p.x, p.y + y, p.z, 1, 0.1, 0.1, 0.1, 0.01);
+                }
+            }
+            if (cue == Cue.T3_FROST_SPIKE) {
+                level.sendParticles(ParticleTypes.SNOWFLAKE, p.x, p.y, p.z, 2, 0.2, 0.15, 0.2, 0.02);
+            }
         }
         if (cue == Cue.T3_THANATOS_SENTENCE_MACE) { // the giant mace head at the falling end
             Vec3 end = from.add(d);
@@ -338,6 +453,13 @@ public final class VfxCues {
         if (cue == Cue.T3_THUNDER_STRIKE_BOLT || cue == Cue.T3_THUNDER_BURST_BOLT) {
             Vec3 end = from.add(d);
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, end.x, end.y + 0.5, end.z, 12, 0.3, 0.35, 0.3, 0.08);
+        }
+        if (cue == Cue.T3_POSEIDON_DOMAIN_MEGA_PILLAR) {
+            ring(level, POSEIDON_AQUA, from, radius * 1.4, 24);
+            level.sendParticles(ParticleTypes.SPLASH, from.x, from.y + 2.0, from.z, 40, radius * 0.6, 2.0, radius * 0.6, 0.2);
+        }
+        if (cue == Cue.T3_FROST_SPIKE) {
+            ring(level, FROST_PALE, from, radius * 0.7, 10);
         }
     }
 
