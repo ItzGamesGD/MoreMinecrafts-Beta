@@ -56,15 +56,18 @@ public final class T3FrostGameTests {
         T3TestSupport.floor(ctx);
         ServerPlayer p = T3TestSupport.player(ctx, ModItems.FROZEN_SWORD, 2.5, 1.5, 0.0F);
         IronGolem golem = T3TestSupport.dummy(ctx, EntityTypes.IRON_GOLEM, 2.5, 3.0);
-        Husk weak = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 4.0, 3.0);
-        weak.setHealth(1.0F);
 
         ctx.runAfterDelay(2, () -> {
             ctx.assertTrue(FrozenSwordItem.stacks(p) == 0, "starts at 0 stacks");
             T3TestSupport.fullSwing(p);
             p.attack(golem);
-            ctx.assertTrue(FrozenSwordItem.stacks(p) == FrozenSwordItem.Tuning.STACK_PER_HIT, "melee hit adds stack");
+            ctx.assertTrue(FrozenSwordItem.stacks(p) == FrozenSwordItem.Tuning.STACK_PER_HIT,
+                    "melee hit adds stack: " + FrozenSwordItem.stacks(p));
+            golem.discard();
 
+            // Spawn the 1-HP husk only after hit 1 so vanilla sword sweep on golem cannot kill it early.
+            Husk weak = T3TestSupport.dummy(ctx, EntityTypes.HUSK, 2.5, 3.0);
+            weak.setHealth(1.0F);
             T3TestSupport.fullSwing(p);
             p.attack(weak);
             int expected = FrozenSwordItem.Tuning.STACK_PER_HIT * 2 + FrozenSwordItem.Tuning.STACK_PER_KILL;
