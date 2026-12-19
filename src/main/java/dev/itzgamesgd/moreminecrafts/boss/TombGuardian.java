@@ -124,6 +124,7 @@ public class TombGuardian extends Monster {
 
     public TombGuardian(EntityType<? extends TombGuardian> type, Level level) {
         super(type, level);
+        this.xpReward = BossExperience.TOMB_GUARDIAN;
         setPersistenceRequired();
     }
 
@@ -334,6 +335,10 @@ public class TombGuardian extends Monster {
 
     @Override
     protected boolean shouldDropLoot(ServerLevel level) { return !lootSuppressed && super.shouldDropLoot(level); }
+
+    /** An uncredited guardian (debug, free-spawned or orphaned) drops no experience either, like its loot. */
+    @Override
+    public boolean shouldDropExperience() { return !lootSuppressed && super.shouldDropExperience(); }
 
     @Override
     public void remove(Entity.RemovalReason reason) {

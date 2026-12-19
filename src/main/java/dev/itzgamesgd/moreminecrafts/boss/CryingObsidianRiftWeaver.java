@@ -104,6 +104,7 @@ public final class CryingObsidianRiftWeaver extends BoneBoss {
 
     public CryingObsidianRiftWeaver(EntityType<? extends CryingObsidianRiftWeaver> type, Level level) {
         super(type, level, BossEvent.BossBarColor.PURPLE);
+        this.xpReward = BossExperience.RIFT_WEAVER;
         for (int i = 1; i < cooldown.length; i++) cooldown[i] = 60 + i * 20;
     }
 
