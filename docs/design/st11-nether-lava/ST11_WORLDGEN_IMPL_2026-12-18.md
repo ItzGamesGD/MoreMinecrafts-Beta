@@ -4,6 +4,10 @@ Status: **implementation notes, not owner decisions.** Owner decisions are recor
 [`STRUCTURE_AUTHORITY_INDEX.md` — ST-11 owner decisions (2026-12-19)](../../STRUCTURE_AUTHORITY_INDEX.md#st-11-nether-lava-sea-structures-owner-decisions-2026-12-19).
 Every number marked **PROVISIONAL** below is a measured or proposed value that the owner has not confirmed.
 
+**Revision of 2026-12-19 (Draft PR #394, owner decisions 1–7 of that day): section 7 records it and supersedes the
+values of sections 2–6 that it lists** (site rule, weights, spacing, exclusion, fire proofing, repair reach). Sections
+2–6 otherwise describe the first version (run 50405225956 on `36506e0`).
+
 Source of the builds, loot tables and guards: design-branch commit `2bc7e0f8793274fbfa5b1bd94e0978295b612364`
 (`claude/st11-candidates-round2-20261216`, with #387 and #390). Worldgen plan: PR #392 @ `6f0479c1`.
 
@@ -187,3 +191,151 @@ world lava) are not validated by automation.
    `top_layer_modification`, the experience-bottle quantities.
 6. Two starts overlap a Nether fortress's pieces in spite of the exclusion zone; accept or widen the zone.
 7. Merge of the Draft PR.
+
+## 7. Revision of 2026-12-19 (Draft PR #394) — owner decisions 1–7
+
+Owner decisions (recorded in [`STRUCTURE_AUTHORITY_INDEX.md`](../../STRUCTURE_AUTHORITY_INDEX.md#st-11-nether-lava-sea-structures-owner-decisions-2026-12-19)):
+(1) lower the H/I share a little; (2) add an entrance check to the site rule; (3) replace flammable blocks with
+similar-looking non-flammable blocks; (4) search time stays as is (report only); (5) widen the fortress exclusion to the
+smallest value that removes the two overlaps; (6) all values stay PROVISIONAL; (7) the PR stays Draft. Decisions 5.2
+(70 % / clearance 2), 5.3 (y = 31, supports), 5.5 (four rotations) and the 7-chunk reach are unchanged; the new rules
+only add conditions. Main merged first (`aa3f5b2`: #395, #396, #397); furnace research state save NPE fixed separately
+(`56ae793`, same pattern as #397, with a GameTest for furnace, blast furnace and smoker).
+
+### 7.1 Entrance (decision 2)
+
+Under the old rule 11 of 45 placement starts had a blocked entrance. Classified by the original terrain
+(`getBaseColumn`, run 50519243615): **9 by the original terrain** (netherrack, magma, basalt, soul sand, blackstone;
+one of them also by a later basalt feature), **2 by later features only** (basalt), **0 by a fortress**.
+
+New site condition (ANDed with the others, `St11SiteEvaluator.entranceOpen`, used by the site probe and the placement
+check alike): the 3 x 3 cells in front of the build's entrance marker — 1 to 3 blocks out, feet to feet + 2, template
+cells excluded — must be air or lava in the original terrain. Entrance markers per build are in `St11Layout.DEFS`
+(GameTest: equal to the manifest markers). Result: **11 / 45 → 1 / 45** blocked, all by later basalt features
+(at most 10 % is the target, so no clearing pass was added; nothing of a fortress is removed).
+
+### 7.2 Shares (decision 1) — PROVISIONAL
+
+Inverse-squared weights alone left H at 24.0 % and I at 20.5 % (cycle-2 probe, entrance rule on). Each of H and I
+therefore also has an **acceptance r** (`"acceptance"` in its structure JSON, default 1.0): before its site search a
+build accepts a start chunk only if `St11LavaStructure.acceptanceRoll` (a `WorldgenRandom` seeded by
+`setLargeFeatureWithSalt(seed, chunkX, chunkZ, 0x57110000 ^ id.hashCode())`, independent of `context.random()`) is
+below r; a build that does not accept counts as "no site", so vanilla draws again. The site probe replays exactly this
+draw. Lowering r alone moves H/I chunks to G (G has no r), so the six other weights were refitted together, on a ×100
+finer scale, by a local search over the probe's per-chunk hit dump (`tools/st11-nether-lava/share-fit/Fit.java`;
+the CI probe then confirmed the committed values exactly). r = **0.5** for both is the lowest allowed value and is
+needed: at 0.55 H is 24.4 % (r_H) or I 21.4 % (r_I).
+
+| | D | G | B | A | E | C | H | I | q |
+|---|---|---|---|---|---|---|---|---|---|
+| weight before | 16 | 1 | 9 | 57 | 22 | 11 | 1 | 1 | |
+| **weight now** | **2700** | **7** | **2300** | **11250** | **6500** | **2500** | **25** | **25** | |
+| r before → now | 1 | 1 | 1 | 1 | 1 | 1 | 1 → **0.5** | 1 → **0.5** | |
+| share before (first version) | 6.2 | 15.9 | 8.0 | 6.8 | 5.9 | 7.4 | 26.8 | 23.1 | 0.613 |
+| **share now** (run 50536069677) | **6.67** | **19.49** | **9.61** | **6.39** | **7.56** | **8.44** | **22.25** | **19.59** | **0.559** |
+
+All six others are within 6–20 %; A (kept at its inverse-squared ratio to D) is 6.4 %, its ceiling is pass rate / q =
+7.13 % / 0.559 = **12.8 %**. Pass rates with the entrance rule: D 14.6, G 46.9, B 17.2, A 7.1, E 11.2, C 16.4,
+H 58.2, I 56.0 %.
+
+Spacing for the 1,333 target (1,000–2,000) with the new exclusion: S² / (0.505 × 0.559) → **spacing 25 → 19,
+separation 9 → 7** (round(19 × 12 / 32)); model 1,279 chunks per structure. Grid simulation over the five probe seeds
+(real exclusion): 64 starts, **1,280 chunks per structure**, **0 ST-11 overlaps** (in the cycle-3 grid with nearly the same
+shares, spacing 18 and below and 25–26 had 1–4 overlaps, 19–24 none; the pick needs 0).
+
+### 7.3 Fire (decision 3)
+
+Rule (`st11_final.py fireproof`, after `connect` so neighbour states stay as built): a lava-flammable block
+(`ignitedByLava`) with a cell in lava's reach (±1 horizontally, 0–3 below) that is either at or below the lava top
+outside the build, or template lava, or — at any height — outside the build (world lava above the sea: falls, pockets)
+is changed as follows: wool → same-colour concrete; carpet → crimson pressure plate when no redstone part is within 2
+and the block below is full (all 4 here; otherwise removed); barrel → stripped crimson stem (axis from facing);
+bookshelf / chiseled bookshelf → chiseled nether bricks; crimson shelf → crimson trapdoor (top half, closed). Chests,
+crafting/smithing/cartography tables, loom, lectern, composter and campfires are kept and not moved: where lava could
+reach them from the sea, the open cells under them inside the build bounds are filled with blackstone; next to open
+air above the sea they stay (listed as `kept_open_air`). Crimson and warped wood are not flammable and stay. No block
+was moved.
+
+| Build | Replaced (from → to: count) | Blackstone under kept blocks | Kept blocks next to open air (not replaced or moved)¹ |
+|---|---|---|---|
+| D | barrel → stripped_crimson_stem: 9, crimson_shelf → crimson_trapdoor: 4, red_wool → red_concrete: 2 | 9 | soul_campfire 8, chest 2, lectern 1, loom 1 |
+| G | white_wool → white_concrete: 332, light_gray_wool → light_gray_concrete: 83, black_wool → black_concrete: 9, barrel → stripped_crimson_stem: 8, chiseled_bookshelf → chiseled_nether_bricks: 8, brown_wool → brown_concrete: 6, red_wool → red_concrete: 5, blue_wool → blue_concrete: 5, brown_carpet → crimson_pressure_plate: 4, crimson_shelf → crimson_trapdoor: 2 | 0 | chest 1 |
+| B | crimson_shelf → crimson_trapdoor: 5, barrel → stripped_crimson_stem: 4, red_wool → red_concrete: 2, brown_wool → brown_concrete: 2 | 62 | soul_campfire 2, lectern 2, chest 2, smithing_table 1, crafting_table 1, composter 1, loom 1 |
+| A | barrel → stripped_crimson_stem: 2 | 0 | soul_campfire 7, chest 2, lectern 2 |
+| E | barrel → stripped_crimson_stem: 48, brown_wool → brown_concrete: 11, crimson_shelf → crimson_trapdoor: 9 | 0 | soul_campfire 4 |
+| C | barrel → stripped_crimson_stem: 29, crimson_shelf → crimson_trapdoor: 16 | 0 | smithing_table 8, chest 4, campfire 2, cartography_table 1 |
+| H | barrel → stripped_crimson_stem: 5 | 0 | — |
+| I | — | 0 | — |
+
+¹ Counted over the whole build; the manifest list `kept_open_air` currently omits kept blocks that also had a fill
+under them (B's crafting table, loom, smithing table and composter, D's loom) — a record gap only, the tiles are as
+counted here.
+
+Each build's manifest entry `fire_proofing` lists every changed cell (`replaced`: position, design-branch state, new
+state; `filled_below`; `kept_open_air`). `install --check --original` now checks that the tiles equal the
+2bc7e0f8 originals **plus exactly those cells** (positions, other states, block entities and entities unchanged).
+GameTest `noLavaFlammableBlockWithinLavaReach` (seed-independent): no lava-flammable block in reach of the lava sea or
+of template lava, no replaceable decoration next to open air, every replacement not `ignitedByLava` and equal to the
+tile, every fill blackstone. G's sails (white and light-gray wool, 415 blocks) are the largest change.
+
+Placement check 8 (flammable build blocks next to world lava, per start), before → after: first version G 18–34, B 11–18, E 6, D 3, C 2–3, H 0–2, A 0, I 0 → final run (50536069677) **G 0**, **B 0–2** (one crafting table or loom on the open yard in each of three B starts in basalt deltas, next to delta lava above the sea: a kept functional block, see 7.9), D, A, E, C, H, I 0.
+Captures: artifact `st11-worldgen-captures` of run 50524505331 (head 4462448: the tiles are the same as on the final head): `st11-fire-before-after.jpg` and
+`st11-penal_galley-fire-*-before/after.png`, `st11-ossuary-fire-*-before/after.png` (same views; "before" puts the
+replaced cells back to the design-branch blocks on the server, then restores them).
+
+### 7.4 Fortress exclusion (decision 5) — PROVISIONAL
+
+The two overlaps of the first version: D 184, -42 vs fortress 189, -49 (seed 10079), Chebyshev distance **7**; I -25,
+-18 vs fortress -33, -17 (seed 314159265), distance **8**. Smallest `chunk_count` above both: **6 → 9**. Model
+survival of a placement chunk 0.768 → 0.505 (measured 0.532 in the grid simulation). After the change the two are
+gone; with the new sites a third appeared on seed 867530926 (E 14, 140 vs fortress 10, 152, distance **12**; the
+build reaches up to 7 chunks from its start chunk). Removing it would need `chunk_count` 12 (survival 0.14) or 13,
+which on the 27-chunk `nether_complexes` grid excludes every chunk (survival 0): not applied; owner item. Final run:
+with spacing 19 more starts lie near fortresses and **5 starts overlap a fortress** (seed 867530926: B 23, 60 vs 35, 55 at 12; C -73, 103 vs -60, 89 at 14; seed 314159265: G 133, 20 vs 139, 30 at 10; E -8, 57 vs 3, 49 at 11; C 9, 39 vs 3, 49 at 10), all beyond the largest useful chunk_count.
+
+### 7.5 Repair reach
+
+The final-configuration placement run found build cells of B (seed 10079) and H (seed 867530926) in basalt deltas
+overwritten by delta features of a chunk next to the pieces but outside the start box: such a chunk held no
+reference and never ran `afterPlace`. `St11LavaStructure.adjustBoundingBox` now widens the start box (references
+only) by 16 blocks horizontally; pieces, site rule and reach are unchanged (7 chunks + 16 blocks stay inside the
+8-chunk reference radius). The checks use the pieces' box. With closer spacing a neighbouring build's guards can walk
+into a box; the guard check counts a guard for the nearest build and lists the rest.
+
+### 7.6 Search time (decision 4, report only)
+
+Cold `findValidGenerationPoint` per call (CI runner, every eighth chunk of seed 1101): first version p50 21.6 /
+p95 81.8 / max 133.6 ms → now **p50 14.2 / p95 54.4 / max 102.6 (run 50536069677)** ms (runner speed varies between runs, section 3). Unchanged in kind:
+p95 above the 30 ms target, max inside 200 ms.
+
+### 7.7 Validation (final head `f6a2fcb`, run 50536069677)
+
+| Check | Result |
+|---|---|
+| Build, `:test` (11 JUnit tests incl. entrance and mask tests), 954 GameTests incl. the furnace save test and `noLavaFlammableBlockWithinLavaReach` | PASS (no tolerated failure any more; the St01 test passes after the main merge) |
+| `st11_final.py build --check`, `install --check --original` (originals + listed fire cells), `loot --check` | PASS |
+| Site probe (committed configuration replayed, grid simulation) | PASS: shares as in 7.2, 1,280 chunks per structure, 0 ST-11 overlaps |
+| Placement, seeds 10079 / 314159265 / 867530926 × 15 starts | 314159265 and 867530926 PASS; **10079 FAIL**: B 200, -35 overlaps D 210, -37 (check 7; D's hounds walked into B's box, which is how check 6 found it) |
+| Placement checks 1–8 over the 45 starts | 1 template cells: 0 mismatches (after 7.5); 2 bounds/y: 45/45; 3 site rule on original terrain incl. entrance: 45/45; 4 entrance blocked: 1/45; 5 floating supports: 0; 6 chests/guards: 44/45 (the overlap); 7 ST-11 overlaps: **1 pair**; 8 fire: 7.3 |
+| Chunk saving after the checks (`saveAllChunks`), "Failed to save chunk" / block-entity save exceptions | saved; **0** / **0** on all three seeds |
+| Client capture | before/after pairs in run 50524505331 (24 views + 6 pairs); final run's capture see the PR |
+
+**ST-11 overlap at spacing 19 (owner item).** The grid simulation over the five probe seeds (64 starts) found no
+overlap at 19/7, but the placement probe found one pair on seed 10079 outside the probe area. A build may reach 7
+chunks from its start chunk, so no spacing below about 40 (separation 15) rules out overlaps; avoiding them needs either
+a stricter site rule (for example keeping the rotated box on this start's side of the neighbouring placement chunks)
+or a sparser grid, both outside decisions 1–7.
+
+### 7.8 PROVISIONAL values now
+
+spacing 19, separation 7, salt 110311, weights D 2700 G 7 B 2300 A 11250 E 6500 C 2500 H 25 I 25, acceptance H 0.5
+I 0.5 (others 1.0), exclusion `minecraft:nether_complexes` chunk_count 9, density target 1,333 chunks per structure,
+share targets H 22 % / I 19 % (±1), entrance cells 3 x 3 (1–3 out, feet to +2), repair margin 16 blocks.
+
+### 7.9 Still open
+
+Owner: ST-11 overlaps at spacing 19 (7.7); fortress overlaps beyond the exclusion (7.4); B's kept crafting table /
+loom on the open yard next to delta lava (7.3: moving inward does not help on an open platform; replacing them would
+treat them as decoration); r at its lower bound 0.5 (7.2); G at 19.5 % close to 20 %. LIVE
+VALIDATION PENDING: finding the builds on foot, felt frequency, that fire does not start in play, the look of G and
+B (and the other builds) with the look-alike blocks, combat with the placed guards.
