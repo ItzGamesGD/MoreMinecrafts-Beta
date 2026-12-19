@@ -37,9 +37,10 @@ public final class St11Layout {
 
     /**
      * One final build. {@code extendSupports}: decision 5.3, the six builds whose piers and footings are extended down
-     * to the lava floor (D, A, E, C, H, I); G (galley) and B (ossuary) are not.
+     * to the lava floor (D, A, E, C, H, I); G (galley) and B (ossuary) are not. {@code entrance}: the manifest's
+     * {@code markers.entrance} (authored; the approach is +z).
      */
-    public record Def(String id, char letter, BlockPos authoredMin, BlockPos authoredMax, boolean extendSupports) {
+    public record Def(String id, char letter, BlockPos authoredMin, BlockPos authoredMax, boolean extendSupports, BlockPos entrance) {
         public int columnsX() { return Math.ceilDiv(authoredMax.getX() - authoredMin.getX() + 1, TILE); }
         public int columnsZ() { return Math.ceilDiv(authoredMax.getZ() - authoredMin.getZ() + 1, TILE); }
         public int height() { return authoredMax.getY() - authoredMin.getY() + 1; }
@@ -67,16 +68,30 @@ public final class St11Layout {
         public BlockPos pivot() { return BlockPos.ZERO.subtract(authoredMin); }
     }
 
-    /** Adoption order of the owner decision (ST11_VARIANTS_2026-12-16): D G B A E C H I. Bounds = manifest authored_bounds. */
+    /**
+     * Adoption order of the owner decision (ST11_VARIANTS_2026-12-16): D G B A E C H I. Bounds = manifest
+     * authored_bounds, entrance = manifest markers.entrance (a GameTest checks both).
+     */
     public static final List<Def> DEFS = List.of(
-            new Def("st11_basalt_hamlet", 'D', new BlockPos(-45, -12, -60), new BlockPos(45, 68, 50), true),
-            new Def("st11_penal_galley", 'G', new BlockPos(-58, -6, -18), new BlockPos(56, 40, 25), false),
-            new Def("st11_ossuary", 'B', new BlockPos(-28, -10, -69), new BlockPos(31, 45, 95), false),
-            new Def("st11_chainhold", 'A', new BlockPos(-35, -12, -35), new BlockPos(35, 70, 93), true),
-            new Def("st11_beacon_harbor", 'E', new BlockPos(-52, -12, -53), new BlockPos(52, 67, 96), true),
-            new Def("st11_forgeworks", 'C', new BlockPos(-44, -12, -46), new BlockPos(37, 52, 74), true),
-            new Def("st11_barter_exchange", 'H', new BlockPos(-29, -12, -27), new BlockPos(29, 37, 30), true),
-            new Def("st11_scriptorium_abbey", 'I', new BlockPos(-29, -12, -34), new BlockPos(21, 47, 22), true));
+            new Def("st11_basalt_hamlet", 'D', new BlockPos(-45, -12, -60), new BlockPos(45, 68, 50), true, new BlockPos(0, 2, 46)),
+            new Def("st11_penal_galley", 'G', new BlockPos(-58, -6, -18), new BlockPos(56, 40, 25), false, new BlockPos(0, 2, 24)),
+            new Def("st11_ossuary", 'B', new BlockPos(-28, -10, -69), new BlockPos(31, 45, 95), false, new BlockPos(0, 1, 95)),
+            new Def("st11_chainhold", 'A', new BlockPos(-35, -12, -35), new BlockPos(35, 70, 93), true, new BlockPos(0, 2, 92)),
+            new Def("st11_beacon_harbor", 'E', new BlockPos(-52, -12, -53), new BlockPos(52, 67, 96), true, new BlockPos(-14, 2, 96)),
+            new Def("st11_forgeworks", 'C', new BlockPos(-44, -12, -46), new BlockPos(37, 52, 74), true, new BlockPos(-41, 4, 74)),
+            new Def("st11_barter_exchange", 'H', new BlockPos(-29, -12, -27), new BlockPos(29, 37, 30), true, new BlockPos(0, 3, 17)),
+            new Def("st11_scriptorium_abbey", 'I', new BlockPos(-29, -12, -34), new BlockPos(21, 47, 22), true, new BlockPos(2, 3, 13)));
+
+    /** Entrance check: cells 1..ENTRANCE_DEPTH blocks out (+z authored) from the marker, feet level to ENTRANCE_HEIGHT above. */
+    public static final int ENTRANCE_DEPTH = 3, ENTRANCE_HEIGHT = 2;
+
+    /** The authored cells the entrance check looks at, before excluding the template's own cells. */
+    public static List<BlockPos> entranceCells(Def def) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int d = 1; d <= ENTRANCE_DEPTH; d++)
+            for (int h = 0; h <= ENTRANCE_HEIGHT; h++) out.add(def.entrance().offset(0, h, d));
+        return out;
+    }
 
     public static Def def(String id) {
         for (Def d : DEFS) if (d.id().equals(id)) return d;
@@ -125,18 +140,24 @@ public final class St11Layout {
         int nu = Math.ceilDiv(def.authoredMax().getX() - x0 + 1, cell), nv = Math.ceilDiv(def.authoredMax().getZ() - z0 + 1, cell);
         int[][] need = new int[nv][nu];
         for (int[] row : need) java.util.Arrays.fill(row, -1);
+        java.util.Set<BlockPos> entranceCells = new java.util.LinkedHashSet<>(entranceCells(def));
         for (Tile tile : def.tiles()) {
             StructureTemplate template = templates.get(tile.template())
                     .orElseThrow(() -> new IllegalStateException("missing ST-11 template " + tile.template()));
             forEachBlock(template, (pos, state) -> {
-                if (state.isAir()) return;
                 int ax = pos.getX() + tile.authoredMin().getX(), ay = pos.getY() + tile.authoredMin().getY(), az = pos.getZ() + tile.authoredMin().getZ();
+                // a cell the template fills (a block, or explicit air that carves terrain) is not terrain at the entrance
+                if (!state.is(net.minecraft.world.level.block.Blocks.STRUCTURE_BLOCK)) entranceCells.remove(new BlockPos(ax, ay, az));
+                if (state.isAir()) return;
                 int u = (ax - x0) / cell, v = (az - z0) / cell;
                 need[v][u] = Math.max(need[v][u], Math.max(ay, 0));
             });
         }
+        int[] entrance = new int[entranceCells.size() * 3];
+        int i = 0;
+        for (BlockPos p : entranceCells) { entrance[i++] = p.getX(); entrance[i++] = p.getY(); entrance[i++] = p.getZ(); }
         return new St11SiteEvaluator.Shape(def.id(), x0, z0, need, def.authoredMin().getX(), def.authoredMax().getX(),
-                def.authoredMin().getZ(), def.authoredMax().getZ());
+                def.authoredMin().getZ(), def.authoredMax().getZ(), entrance);
     }
 
     /** Full-block cells of a tile's bottom layer (template y 0 = the build's authored min y). */

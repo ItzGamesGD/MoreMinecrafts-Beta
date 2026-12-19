@@ -16,8 +16,11 @@ import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -41,22 +44,53 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public final class St11LavaStructure extends Structure {
     public static final MapCodec<St11LavaStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
             Codec.STRING.validate(id -> St11Layout.known(id) ? DataResult.success(id) : DataResult.error(() -> "unknown ST-11 final_id " + id))
-                    .fieldOf("final_id").forGetter(St11LavaStructure::finalId))
+                    .fieldOf("final_id").forGetter(St11LavaStructure::finalId),
+            Codec.doubleRange(0.0, 1.0).optionalFieldOf("acceptance", 1.0).forGetter(St11LavaStructure::acceptance))
             .apply(i, St11LavaStructure::new));
 
     private final String finalId;
+    private final double acceptance;
 
-    public St11LavaStructure(StructureSettings settings, String finalId) {
+    public St11LavaStructure(StructureSettings settings, String finalId, double acceptance) {
         super(settings);
         this.finalId = finalId;
+        this.acceptance = acceptance;
     }
 
     public String finalId() { return finalId; }
+
+    /**
+     * Share of start chunks in which this build tries at all (owner decision 2026-12-19, PR #394 item 1: H and I a little
+     * less often; the values in the structure JSONs are PROVISIONAL). When a chunk is not accepted the structure reports
+     * no site, so the structure set's weighted pick moves on to the next build exactly as when no site fits.
+     */
+    public double acceptance() { return acceptance; }
+
+    /** Per-structure salt of the acceptance roll (fixed; changing it reshuffles which chunks accept). */
+    static int acceptanceSalt(String finalId) { return 0x5711_0000 ^ finalId.hashCode(); }
+
+    /**
+     * Whether a build tries in a start chunk: a roll that depends only on the world seed, the chunk and the build (its own
+     * random, never {@code context.random()}, so no other build's result in the same chunk changes). Used by the site
+     * probe to replay the structure set's pick.
+     */
+    public static boolean accepted(long seed, int chunkX, int chunkZ, String finalId, double acceptance) {
+        if (acceptance >= 1.0) return true;
+        return acceptanceRoll(seed, chunkX, chunkZ, finalId) < acceptance;
+    }
+
+    /** The roll in [0, 1) that {@link #accepted} compares with the acceptance. */
+    public static double acceptanceRoll(long seed, int chunkX, int chunkZ, String finalId) {
+        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+        random.setLargeFeatureWithSalt(seed, chunkX, chunkZ, acceptanceSalt(finalId));
+        return random.nextDouble();
+    }
 
     public St11Layout.Def def() { return St11Layout.def(finalId); }
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        if (!accepted(context.seed(), context.chunkPos().x(), context.chunkPos().z(), finalId, acceptance)) return Optional.empty();
         Optional<St11SiteEvaluator.Site> found = site(context);
         if (found.isEmpty()) return Optional.empty();
         St11SiteEvaluator.Site site = found.get();
@@ -113,14 +147,20 @@ public final class St11LavaStructure extends Structure {
 
     public static St11SiteEvaluator.Column column(NoiseColumn col) {
         int lavaY = St11Layout.LAVA_Y;
+        // which of the 32 blocks from y 32 up are air or lava (entrance check)
+        int mask = 0;
+        for (int i = 0; i < 32; i++) {
+            BlockState b = col.getBlock(St11SiteEvaluator.OPEN_MASK_BASE + i);
+            if (b.isAir() || b.getFluidState().is(FluidTags.LAVA)) mask |= 1 << i;
+        }
         boolean open = col.getBlock(lavaY).getFluidState().is(FluidTags.LAVA) && col.getBlock(lavaY + 1).isAir();
         int y = lavaY + 1;
         if (!open) {
             while (y <= 64 && !col.getBlock(y).isAir()) y++;
-            if (y > 64 && !col.getBlock(y).isAir()) return new St11SiteEvaluator.Column(false, lavaY + 1);
+            if (y > 64 && !col.getBlock(y).isAir()) return new St11SiteEvaluator.Column(false, lavaY + 1, mask);
         }
         while (y <= 126 && col.getBlock(y).isAir()) y++;
-        return new St11SiteEvaluator.Column(open, y);
+        return new St11SiteEvaluator.Column(open, y, mask);
     }
 
     /**

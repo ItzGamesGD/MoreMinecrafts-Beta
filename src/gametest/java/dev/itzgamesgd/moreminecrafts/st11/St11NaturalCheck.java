@@ -148,6 +148,8 @@ public final class St11NaturalCheck {
         r.put("original_open_lava_share", e.occupied() == 0 ? 0 : Math.round(e.openLava() * 10000.0 / e.occupied()) / 10000.0);
         r.put("original_rule_pass", e.pass());
         r.put("original_ceiling_ok", e.ceilingOk());
+        r.put("original_entrance_open", St11SiteEvaluator.entranceOpen(shape, rot.ordinal(), f.ground().getX(), f.ground().getZ(),
+                (x, z) -> St11LavaStructure.column(gen.getBaseColumn(x, z, level, rs))));
         // 3. The owner rule (decision 5.2) is about the terrain: every occupied cell must have 2 air blocks between the
         // build's top and the cave ceiling on the terrain the site was chosen on (original_ceiling_ok, asserted).
         // After generation, blocks that are not the build right above its top (land of a land cell, basalt columns,

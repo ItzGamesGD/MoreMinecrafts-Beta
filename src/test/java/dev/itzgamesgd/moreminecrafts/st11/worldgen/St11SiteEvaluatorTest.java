@@ -195,4 +195,48 @@ class St11SiteEvaluatorTest {
             assertTrue(shared.size() <= 500, "shared cache is bounded");
         }
     }
+
+    /** The square shape with entrance cells 1..3 blocks south (+z) of authored (0, 2, 39), feet level to two above. */
+    private static Shape squareWithEntrance() {
+        Shape s = square(5);
+        int[] e = new int[27];
+        int i = 0;
+        for (int d = 1; d <= 3; d++) for (int h = 0; h <= 2; h++) { e[i++] = 0; e[i++] = 2 + h; e[i++] = 39 + d; }
+        return new Shape("square", s.x0(), s.z0(), s.need(), s.minX(), s.maxX(), s.minZ(), s.maxZ(), e);
+    }
+
+    @Test
+    void entranceIntoTerrainFailsOtherwisePasses() {
+        Shape s = squareWithEntrance();
+        int blockedY = St11SiteEvaluator.LAVA_Y + 3;            // authored y 3, one block above the entrance floor
+        int all = -1, withoutBlocked = ~(1 << (blockedY - St11SiteEvaluator.OPEN_MASK_BASE));
+        ColumnSampler open = (x, z) -> new Column(true, OPEN_CEILING, all);
+        ColumnSampler oneSolid = (x, z) -> new Column(true, OPEN_CEILING, x == 0 && z == 41 ? withoutBlocked : all);
+        ColumnSampler solidElsewhere = (x, z) -> new Column(true, OPEN_CEILING, x == 1 && z == 41 ? withoutBlocked : all);
+        var pass = St11SiteEvaluator.evaluate(s, 0, 0, 0, open);
+        assertTrue(pass.pass() && pass.entranceOk(), "open entrance passes");
+        var fail = St11SiteEvaluator.evaluate(s, 0, 0, 0, oneSolid);
+        assertFalse(fail.pass(), "one solid block in front of the entrance fails");
+        assertTrue(fail.ceilingOk() && !fail.entranceOk(), "ceiling and lava still fine, only the entrance fails");
+        assertTrue(St11SiteEvaluator.evaluate(s, 0, 0, 0, solidElsewhere).pass(), "a solid block beside the entrance strip does not count");
+        // the same cell under every rotation: authored (0, 3, 41) -> world (rotX, rotZ)
+        for (int r = 0; r < 4; r++) {
+            int wx = St11SiteEvaluator.rotX(r, 0, 41), wz = St11SiteEvaluator.rotZ(r, 0, 41);
+            ColumnSampler rotated = (x, z) -> new Column(true, OPEN_CEILING, x == wx && z == wz ? withoutBlocked : all);
+            assertFalse(St11SiteEvaluator.evaluate(s, r, 0, 0, rotated).pass(), "rotation " + r + " checks the rotated entrance cell");
+        }
+        // the entrance never rescues a placement the cells already fail, and a shape without entrance cells ignores it
+        assertFalse(St11SiteEvaluator.evaluate(s, 0, 0, 0, grid(s, 31, OPEN_CEILING)).entranceOk());
+        assertTrue(St11SiteEvaluator.evaluate(square(5), 0, 0, 0, oneSolid).pass());
+    }
+
+    @Test
+    void columnMaskDefaultsToOpenUpToTheCeilingOverLava() {
+        Column c = new Column(true, St11SiteEvaluator.LAVA_Y + 5);    // air y 32..35, ceiling at 36
+        assertTrue(c.openAt(St11SiteEvaluator.LAVA_Y + 4));
+        assertFalse(c.openAt(St11SiteEvaluator.LAVA_Y + 5));
+        Column land = new Column(false, 60);
+        assertFalse(land.openAt(St11SiteEvaluator.LAVA_Y + 2));
+        assertTrue(new Column(true, 200).openAt(70), "above the masked range: below the ceiling over open lava");
+    }
 }

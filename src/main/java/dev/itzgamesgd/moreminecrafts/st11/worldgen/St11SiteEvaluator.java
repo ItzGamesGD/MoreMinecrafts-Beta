@@ -11,7 +11,10 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * ST-11 site rule, pure logic (no Minecraft types, so it is unit-tested without a world). Owner decisions 2026-12-19:
  * 5.2 every occupied 8x8 cell needs at least 2 air blocks above the structure's top in that cell, and at least 70% of
- * the occupied cells must be open lava; 5.5 all four rotations, the one that fits is chosen.
+ * the occupied cells must be open lava; 5.5 all four rotations, the one that fits is chosen. Owner decision 2026-12-19
+ * (PR #394 item 2): the entrance must not open into terrain, so every cell in front of the entrance (1-3 blocks out
+ * from the entrance marker, feet level to two above, cells the template itself fills excluded) must be air or lava in
+ * the original terrain; this only makes the 5.2 rule stricter.
  *
  * <p>Rotations are indexed like {@code Rotation.values()}: 0 NONE, 1 CLOCKWISE_90 ((x, z) -> (-z, x)), 2 CLOCKWISE_180
  * ((x, z) -> (-x, -z)), 3 COUNTERCLOCKWISE_90 ((x, z) -> (z, -x)); this is {@code StructureTemplate.transform} about
@@ -41,8 +44,32 @@ public final class St11SiteEvaluator {
     /** Coarse pre-check: 3x3 samples, 16 blocks apart, around the chunk centre; no open lava in any -> no site. */
     public static final int COARSE_STEP = 16;
 
-    /** What the world column at (x, z) holds: open lava (y 31 lava, y 32 air) and the first non-air y above y 32. */
-    public record Column(boolean openLava, int ceilingY) {}
+    /** Lowest y described by {@link Column#openMask()}; bit i is y = OPEN_MASK_BASE + i. */
+    public static final int OPEN_MASK_BASE = LAVA_Y + 1;
+
+    /**
+     * What the world column at (x, z) holds: open lava (y 31 lava, y 32 air), the first non-air y above y 32, and which
+     * of the 32 blocks from y {@link #OPEN_MASK_BASE} up are air or lava ({@code openMask}, bit i = y base + i).
+     */
+    public record Column(boolean openLava, int ceilingY, int openMask) {
+        /** A column whose mask follows from the other two values: open from y 32 up to the ceiling over open lava. */
+        public Column(boolean openLava, int ceilingY) {
+            this(openLava, ceilingY, openLava ? maskBelow(ceilingY) : 0);
+        }
+
+        /** True when y is air or lava in this column (above the masked range: below the ceiling over open lava). */
+        public boolean openAt(int y) {
+            int i = y - OPEN_MASK_BASE;
+            if (i < 0) return openLava;
+            if (i >= 32) return openLava && y < ceilingY;
+            return (openMask >>> i & 1) != 0;
+        }
+
+        private static int maskBelow(int ceilingY) {
+            int n = Math.max(0, Math.min(32, ceilingY - OPEN_MASK_BASE));
+            return n == 32 ? -1 : (1 << n) - 1;
+        }
+    }
 
     @FunctionalInterface
     public interface ColumnSampler {
@@ -56,10 +83,20 @@ public final class St11SiteEvaluator {
      * A structure's footprint: the authored 8x8 height grid (cell value = highest authored non-air y in the cell, at
      * least 0; -1 = no block) starting at authored (x0, z0), and the authored x/z bounds of the whole build.
      */
-    public record Shape(String id, int x0, int z0, int[][] need, int minX, int maxX, int minZ, int maxZ) {
+    public record Shape(String id, int x0, int z0, int[][] need, int minX, int maxX, int minZ, int maxZ, int[] entrance) {
         public Shape {
             need = copy(need);
+            entrance = entrance.clone();
+            if (entrance.length % 3 != 0) throw new IllegalArgumentException("entrance cells are (x, y, z) triples");
         }
+
+        /** A shape without entrance cells. */
+        public Shape(String id, int x0, int z0, int[][] need, int minX, int maxX, int minZ, int maxZ) {
+            this(id, x0, z0, need, minX, maxX, minZ, maxZ, new int[0]);
+        }
+
+        /** Authored (x, y, z) cells in front of the entrance that must be open in the original terrain, as triples. */
+        public int[] entranceCopy() { return entrance.clone(); }
 
         public int occupied() {
             int n = 0;
@@ -81,7 +118,8 @@ public final class St11SiteEvaluator {
         public double lavaShare() { return openLava / (double) occupied; }
     }
 
-    public record Evaluation(boolean pass, boolean ceilingOk, int occupied, int openLava) {}
+    /** {@code entranceOk} is only looked at when the cells already pass (false otherwise). */
+    public record Evaluation(boolean pass, boolean ceilingOk, int occupied, int openLava, boolean entranceOk) {}
 
     public static int rotX(int rotation, int x, int z) {
         return switch (rotation) {
@@ -145,13 +183,25 @@ public final class St11SiteEvaluator {
                         if (c != null) continue;           // already counted in the first pass
                         c = sampler.sample(x, z);
                     }
-                    if (c.ceilingY() - 1 < LAVA_Y + h + CEILING_CLEARANCE) return new Evaluation(false, false, occupied, lava);
+                    if (c.ceilingY() - 1 < LAVA_Y + h + CEILING_CLEARANCE) return new Evaluation(false, false, occupied, lava, false);
                     if (c.openLava()) lava++;
-                    else if (++dry > maxDry) return new Evaluation(false, true, occupied, lava);
+                    else if (++dry > maxDry) return new Evaluation(false, true, occupied, lava, false);
                 }
             }
         }
-        return new Evaluation(lava * LAVA_DEN >= occupied * LAVA_NUM, true, occupied, lava);
+        if (lava * LAVA_DEN < occupied * LAVA_NUM) return new Evaluation(false, true, occupied, lava, false);
+        boolean entrance = entranceOpen(s, rotation, groundX, groundZ, sampler);
+        return new Evaluation(entrance, true, occupied, lava, entrance);
+    }
+
+    /** True when every entrance cell of the placement is air or lava in the original terrain. */
+    public static boolean entranceOpen(Shape s, int rotation, int groundX, int groundZ, ColumnSampler sampler) {
+        int[] e = s.entrance();
+        for (int i = 0; i < e.length; i += 3) {
+            int x = groundX + rotX(rotation, e[i], e[i + 2]), z = groundZ + rotZ(rotation, e[i], e[i + 2]);
+            if (!sampler.sample(x, z).openAt(LAVA_Y + e[i + 1])) return false;
+        }
+        return true;
     }
 
     /** Smallest open-lava cell count that passes for {@code occupied} cells. */
