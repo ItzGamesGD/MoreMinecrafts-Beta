@@ -52,7 +52,9 @@ for s in r['starts']:
     else:
         assert s['box_min_y_is_authored_bottom'], (tag, 'G/B box extends below the build')
     assert s['chests_ok'] == s['chests_expected'], (tag, s['chest_problems'])                         # 6
-    assert s['guards_match'] and s['guard_duplicates'] == 0, (tag, s['guards_expected'], s['guards_found'])
+    if s.get('guards_nearer_a_neighbour'):
+        print('NOTE: guards nearer a neighbouring ST-11 build (not counted)', tag, s['guards_nearer_a_neighbour'], s['neighbour_st11_pieces_within_48'])
+    assert s['guards_match'] and s['guard_duplicates'] == 0, (tag, s['guards_expected'], s['guards_found'], s.get('neighbour_st11_pieces_within_48'), s.get('guard_samples'))
     assert not s['st11_overlaps'], (tag, 'ST-11 overlap', s['st11_overlaps'])                         # 7
     if s['entrance_blocked']:                                                                          # 4 (warning)
         blocked += 1

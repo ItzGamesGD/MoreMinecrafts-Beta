@@ -356,6 +356,33 @@ public final class St11NaturalCheck {
         return r;
     }
 
+    static double boxDistance(BoundingBox b, BlockPos p) {
+        int dx = Math.max(0, Math.max(b.minX() - p.getX(), p.getX() - b.maxX()));
+        int dy = Math.max(0, Math.max(b.minY() - p.getY(), p.getY() - b.maxY()));
+        int dz = Math.max(0, Math.max(b.minZ() - p.getZ(), p.getZ() - b.maxZ()));
+        return Math.sqrt(dx * (double) dx + dy * (double) dy + dz * (double) dz);
+    }
+
+    /** Pieces boxes of the other ST-11 starts referenced in the chunks within {@code margin} blocks of this start. */
+    static List<BoundingBox> neighbourPieces(ServerLevel level, Found f, int margin) {
+        List<BoundingBox> out = new ArrayList<>();
+        BoundingBox wide = f.box().inflatedBy(margin, 0, margin);
+        for (St11Layout.Def d : St11Layout.DEFS) {
+            Structure s = St11WorldgenCheck.structure(level, d.id()).value();
+            Set<Long> starts = new LinkedHashSet<>();
+            for (int cx = wide.minX() >> 4; cx <= wide.maxX() >> 4; cx++)
+                for (int cz = wide.minZ() >> 4; cz <= wide.maxZ() >> 4; cz++)
+                    starts.addAll(level.getChunk(cx, cz, ChunkStatus.STRUCTURE_REFERENCES).getReferencesForStructure(s));
+            for (long k : starts) {
+                ChunkPos cp = new ChunkPos(ChunkPos.getX(k), ChunkPos.getZ(k));
+                if (cp.equals(f.chunk())) continue;
+                StructureStart st = level.getChunk(cp.x(), cp.z(), ChunkStatus.STRUCTURE_STARTS).getStartForStructure(s);
+                if (st != null && st.isValid() && piecesBox(st).intersects(wide)) out.add(piecesBox(st));
+            }
+        }
+        return out;
+    }
+
     /** Check 6, after entities are loaded: chests and tables, guards (kind, count, no duplicates). */
     public static Map<String, Object> contents(ServerLevel level, Found f, JsonObject entry) {
         Map<String, Object> r = new LinkedHashMap<>();
@@ -382,15 +409,31 @@ public final class St11NaturalCheck {
         // the build's guards are persistent (PersistenceRequired); natural spawns of the same kind (striders on the
         // lava sea) are not, and are listed separately
         Map<String, Integer> natural = new LinkedHashMap<>();
+        // other ST-11 builds near this one (pieces within 48 blocks): their guards can walk into this box, so a guard
+        // counts for the build whose pieces are nearest to it
+        List<BoundingBox> others = neighbourPieces(level, f, 48);
+        Map<String, Integer> neighbours = new LinkedHashMap<>();
+        List<String> guardSamples = new ArrayList<>();
         for (Entity e : level.getEntitiesOfClass(Entity.class, area, e -> expectedGuards.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString()))) {
             String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
             if (e instanceof net.minecraft.world.entity.Mob mob && !mob.isPersistenceRequired()) {
                 natural.merge(type, 1, Integer::sum);
                 continue;
             }
+            BlockPos at = e.blockPosition();
+            double own = boxDistance(b, at);
+            boolean theirs = others.stream().anyMatch(o -> boxDistance(o, at) < own);
+            guardSamples.add(type + " " + at.toShortString() + (theirs ? " nearer a neighbour" : ""));
+            if (theirs) {
+                neighbours.merge(type, 1, Integer::sum);
+                continue;
+            }
             if (!ids.add(e.getUUID())) duplicates++;
             guards.merge(type, 1, Integer::sum);
         }
+        r.put("neighbour_st11_pieces_within_48", others.stream().map(BoundingBox::toString).toList());
+        r.put("guards_nearer_a_neighbour", neighbours);
+        r.put("guard_samples", guardSamples);
         r.put("guards_expected", expectedGuards);
         r.put("guards_found", guards);
         r.put("non_persistent_same_kind", natural);
