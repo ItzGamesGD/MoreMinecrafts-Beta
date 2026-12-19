@@ -181,6 +181,17 @@ public final class St11SiteProbe implements ModInitializer {
             if (seed == SEEDS[0]) timing = timing(server, access, gen, biomeSource, rs, seed, structures, nether);
         }
 
+        // per-chunk site hits for offline replay: hits-<seed>.bin, one byte per chunk (index(cx, cz)), bit s = build s fits
+        String dumpDir = System.getProperty("mm.st11.site_probe.out");
+        if (dumpDir != null) {
+            for (SeedData sd : data) {
+                byte[] bits = new byte[chunks];
+                for (int i = 0; i < chunks; i++) for (int s = 0; s < n; s++) if (sd.hits[i][s].rotation() >= 0) bits[i] |= (byte) (1 << s);
+                try { Files.write(Path.of(dumpDir).resolve("hits-" + sd.seed + ".bin"), bits); } catch (Exception e) { throw new RuntimeException(e); }
+            }
+            result.put("hits_dump", "hits-<seed>.bin: byte per chunk, index = (cz + " + CHUNK_HALF + ") * " + (2 * CHUNK_HALF) + " + (cx + " + CHUNK_HALF + "), bit = structure order " + defs.stream().map(St11Layout.Def::id).toList());
+        }
+
         // per-structure pass rates, rotations, offsets, biomes
         long total = (long) chunks * SEEDS.length;
         List<Map<String, Object>> perStructure = new ArrayList<>();
@@ -300,13 +311,17 @@ public final class St11SiteProbe implements ModInitializer {
         // 22 % and 19 % (+-1 point) with acceptance r in 0.05 steps, not below 0.5; the other six (not A) refitted into 6-20 %
         int hIdx = indexOf(defs, "st11_barter_exchange"), iIdx = indexOf(defs, "st11_scriptorium_abbey");
         Map<String, Object> rec = new LinkedHashMap<>();
-        int[] w = inverseSquared(passRate);
+        // weights on a x10 scale (H = I = 10 from the inverse-squared plan) so the 1.15 steps of the fit are not lost to rounding
+        int[] w0 = inverseSquared(passRate);
+        double[] wd = new double[n];
+        for (int s = 0; s < n; s++) wd[s] = w0[s] * 10.0;
+        int[] w = roundWeights(wd);
         double[] acc = noAcc.clone();
         double[] sh = shares(data, chunks, w, allIndices(n), acc);
-        rec.put("inverse_pass_squared_weights", weightMap(defs, w));
-        rec.put("shares_without_acceptance", shareMap(defs, sh));
+        rec.put("inverse_pass_squared_weights", weightMap(defs, w0));
+        rec.put("shares_without_acceptance", shareMap(defs, shares(data, chunks, w0, allIndices(n), acc)));
         List<Map<String, Object>> rounds = new ArrayList<>();
-        for (int round = 0; round < 4; round++) {
+        for (int round = 0; round < 8; round++) {
             if (!hiOnTarget(sh, hIdx, iIdx)) {
                 double bestErr = Double.MAX_VALUE;
                 double[] bestAcc = acc;
@@ -321,15 +336,15 @@ public final class St11SiteProbe implements ModInitializer {
                 acc = bestAcc;
                 sh = shares(data, chunks, w, allIndices(n), acc);
             }
-            for (int k = 0; k < 60; k++) {
+            for (int k = 0; k < 80; k++) {
                 boolean changed = false;
                 for (int s = 0; s < n; s++) {
-                    char letter = defs.get(s).letter();
-                    if (letter == 'A' || s == hIdx || s == iIdx) continue;
-                    if (sh[s] < SHARE_MIN) { w[s] = Math.max(w[s] + 1, (int) Math.round(w[s] * 1.15)); changed = true; }
-                    else if (sh[s] > SHARE_MAX && w[s] > 1) { w[s] = Math.max(1, (int) Math.round(w[s] / 1.15)); changed = true; }
+                    if (defs.get(s).letter() == 'A' || s == hIdx || s == iIdx) continue;
+                    if (sh[s] < SHARE_MIN + 0.002) { wd[s] *= 1.15; changed = true; }
+                    else if (sh[s] > SHARE_MAX - 0.002) { wd[s] /= 1.15; changed = true; }
                 }
                 if (!changed) break;
+                w = roundWeights(wd);
                 sh = shares(data, chunks, w, allIndices(n), acc);
             }
             Map<String, Object> r = new LinkedHashMap<>();
@@ -362,8 +377,10 @@ public final class St11SiteProbe implements ModInitializer {
         result.put("single_set_grid", grid);
         Map<String, Object> pick = null;
         double bestGap = Double.MAX_VALUE;
+        // nearest to the target among the spacings inside 1,000-2,000 whose grid simulation has no ST-11 overlap
         for (Map<String, Object> g : grid) {
             double model = (Double) g.get("model_chunks_per_structure");
+            if (model < 1000 || model > 2000 || ((Number) g.get("st11_overlapping_pairs")).longValue() != 0) continue;
             double gap = Math.abs(model - TARGET_CHUNKS_PER_STRUCTURE);
             if (gap < bestGap) { bestGap = gap; pick = g; }
         }
@@ -401,6 +418,12 @@ public final class St11SiteProbe implements ModInitializer {
         double max = Arrays.stream(rate).max().orElse(1);
         int[] w = new int[rate.length];
         for (int i = 0; i < w.length; i++) w[i] = rate[i] <= 0 ? 1 : Math.max(1, (int) Math.round(base * max / rate[i]));
+        return w;
+    }
+
+    static int[] roundWeights(double[] wd) {
+        int[] w = new int[wd.length];
+        for (int s = 0; s < w.length; s++) w[s] = Math.max(1, (int) Math.round(wd[s]));
         return w;
     }
 
