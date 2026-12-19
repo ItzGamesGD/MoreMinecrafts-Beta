@@ -127,6 +127,93 @@ public final class ResearchStage3HandlersGameTests implements CustomTestMethodIn
     }
 
     @GameTest
+    public void hopperFilterSaveToleratesMissingStateAndRoundTrips(GameTestHelper ctx) {
+        // Regression: a hopper whose mixin filter/attribution fields were never initialised made
+        // saveAdditional throw an NPE, which aborted the whole chunk save ("Failed to save chunk").
+        BlockPos firstRel = new BlockPos(1, 2, 1);
+        BlockPos secondRel = new BlockPos(3, 2, 3);
+        ctx.setBlock(firstRel, Blocks.HOPPER);
+        ctx.setBlock(secondRel, Blocks.HOPPER);
+        var blank = (net.minecraft.world.level.block.entity.HopperBlockEntity)
+                ctx.getLevel().getBlockEntity(ctx.absolutePos(firstRel));
+        var configured = (net.minecraft.world.level.block.entity.HopperBlockEntity)
+                ctx.getLevel().getBlockEntity(ctx.absolutePos(secondRel));
+
+        clearMixinState(blank);
+        net.minecraft.nbt.CompoundTag blankSaved;
+        try {
+            blankSaved = saveHopper(blank, ctx);
+        } catch (RuntimeException failure) {
+            throw new AssertionError("saving a hopper with no filter state must not throw", failure);
+        }
+        var reloadedBlank = new net.minecraft.world.level.block.entity.HopperBlockEntity(
+                ctx.absolutePos(firstRel), Blocks.HOPPER.defaultBlockState());
+        loadHopper(reloadedBlank, blankSaved, ctx);
+        ctx.assertTrue(((HopperFilterAccess) reloadedBlank).moreminecrafts$getFilterState()
+                        .equals(HopperFilterState.emptyWhitelist()),
+                "a hopper saved without filter state reloads as the default empty whitelist");
+
+        HopperFilterState rules = new HopperFilterState(false,
+                List.of(new HopperFilterState.Entry("minecraft:cobblestone", false, 0)));
+        ((HopperFilterAccess) configured).moreminecrafts$setFilterState(rules);
+        var reloadedConfigured = new net.minecraft.world.level.block.entity.HopperBlockEntity(
+                ctx.absolutePos(secondRel), Blocks.HOPPER.defaultBlockState());
+        loadHopper(reloadedConfigured, saveHopper(configured, ctx), ctx);
+        ctx.assertTrue(((HopperFilterAccess) reloadedConfigured).moreminecrafts$getFilterState().equals(rules),
+                "configured hopper filter rules survive save and reload");
+        ctx.succeed();
+    }
+
+    private static void clearMixinState(net.minecraft.world.level.block.entity.HopperBlockEntity hopper) {
+        try {
+            int cleared = 0;
+            for (java.lang.reflect.Field field
+                    : net.minecraft.world.level.block.entity.HopperBlockEntity.class.getDeclaredFields()) {
+                if (field.getType() == HopperFilterState.class
+                        || field.getType() == BlockEntityResearchAttribution.State.class) {
+                    field.setAccessible(true);
+                    field.set(hopper, null);
+                    cleared++;
+                }
+            }
+            if (cleared < 2) throw new AssertionError("expected mixin filter and attribution fields on HopperBlockEntity");
+        } catch (IllegalAccessException exception) {
+            throw new AssertionError("could not clear hopper mixin state", exception);
+        }
+    }
+
+    private static net.minecraft.nbt.CompoundTag saveHopper(
+            net.minecraft.world.level.block.entity.HopperBlockEntity hopper, GameTestHelper ctx) {
+        var output = net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+                net.minecraft.util.ProblemReporter.DISCARDING, ctx.getLevel().registryAccess());
+        try {
+            Method save = net.minecraft.world.level.block.entity.HopperBlockEntity.class
+                    .getDeclaredMethod("saveAdditional", net.minecraft.world.level.storage.ValueOutput.class);
+            save.setAccessible(true);
+            save.invoke(hopper, output);
+        } catch (java.lang.reflect.InvocationTargetException thrown) {
+            throw thrown.getCause() instanceof RuntimeException runtime ? runtime
+                    : new AssertionError("hopper save failed", thrown.getCause());
+        } catch (ReflectiveOperationException exception) {
+            throw new AssertionError("could not save hopper block-entity state", exception);
+        }
+        return output.buildResult();
+    }
+
+    private static void loadHopper(net.minecraft.world.level.block.entity.HopperBlockEntity hopper,
+                                   net.minecraft.nbt.CompoundTag data, GameTestHelper ctx) {
+        try {
+            Method load = net.minecraft.world.level.block.entity.HopperBlockEntity.class
+                    .getDeclaredMethod("loadAdditional", net.minecraft.world.level.storage.ValueInput.class);
+            load.setAccessible(true);
+            load.invoke(hopper, net.minecraft.world.level.storage.TagValueInput.create(
+                    net.minecraft.util.ProblemReporter.DISCARDING, ctx.getLevel().registryAccess(), data));
+        } catch (ReflectiveOperationException exception) {
+            throw new AssertionError("could not load hopper block-entity state", exception);
+        }
+    }
+
+    @GameTest
     public void brewingMixConcentrateAndAutoProcess9Plus9ArePurchaseGated(GameTestHelper ctx) {
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
         BlockPos standRel = new BlockPos(3, 2, 3);
