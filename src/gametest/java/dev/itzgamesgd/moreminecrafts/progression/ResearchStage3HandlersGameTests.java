@@ -192,8 +192,8 @@ public final class ResearchStage3HandlersGameTests implements CustomTestMethodIn
             save.setAccessible(true);
             save.invoke(hopper, output);
         } catch (java.lang.reflect.InvocationTargetException thrown) {
-            throw thrown.getCause() instanceof RuntimeException runtime ? runtime
-                    : new AssertionError("hopper save failed", thrown.getCause());
+            if (thrown.getCause() instanceof RuntimeException runtime) throw runtime;
+            throw new AssertionError("hopper save failed", thrown.getCause());
         } catch (ReflectiveOperationException exception) {
             throw new AssertionError("could not save hopper block-entity state", exception);
         }
