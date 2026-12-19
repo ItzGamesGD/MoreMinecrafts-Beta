@@ -135,6 +135,7 @@ public final class PiglinForgemaster extends Monster {
 
     public PiglinForgemaster(EntityType<? extends PiglinForgemaster> type, Level level) {
         super(type, level);
+        this.xpReward = BossExperience.PIGLIN_FORGEMASTER;
         for (int i = 0; i < poseStates.length; i++) poseStates[i] = new AnimationState();
         setPersistenceRequired();
     }

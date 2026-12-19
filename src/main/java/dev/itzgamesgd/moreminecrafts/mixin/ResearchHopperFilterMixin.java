@@ -68,9 +68,12 @@ abstract class ResearchHopperFilterMixin implements HopperFilterAccess {
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void moreminecrafts$saveHopperFilter(ValueOutput output, CallbackInfo ci) {
+        // Read through the null-safe getters: some construction paths (e.g. hoppers placed by
+        // structure worldgen) reach saveAdditional with the @Unique field initialisers not applied,
+        // and encoding a null state threw an NPE that aborted the whole chunk save.
         BlockEntityResearchAttribution.save(output, "MoreMinecraftsHopperAttribution",
-                moreminecrafts$researchAttribution);
-        output.store("MoreMinecraftsHopperFilter", HopperFilterState.CODEC, moreminecrafts$filterState);
+                moreminecrafts$getResearchAttribution());
+        output.store("MoreMinecraftsHopperFilter", HopperFilterState.CODEC, moreminecrafts$getFilterState());
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
