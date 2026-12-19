@@ -66,6 +66,11 @@ public final class St11NaturalProbe implements ModInitializer {
                     St11NaturalCheck.Found f = found.get(i);
                     starts.get(i).putAll(St11NaturalCheck.contents(nether, f, St11WorldgenCheck.entry(manifest, f.id())));
                 }
+                // save every generated chunk (block entities included) so that a save failure shows up in the
+                // log as "Failed to save chunk"; run_worldgen_probe.sh counts those lines
+                long t = System.nanoTime();
+                result.put("chunks_saved", server.saveAllChunks(false, true, true));
+                result.put("save_seconds", (System.nanoTime() - t) / 1e9);
             } catch (Throwable t) {
                 error = t;
             }

@@ -24,10 +24,17 @@ sync-chunk-writes=false
 enable-status=false
 PROPS
 JAVA_TOOL_OPTIONS="-Xmx5G -Dmm.st11.worldgen_probe.out=$out" timeout 3000 ./gradlew runSt11WorldgenProbe --no-daemon --max-workers=2 2>&1 | tee "$out/probe.log" || true
-python3 - "$out/result.json" <<'PY'
-import json, sys
+python3 - "$out/result.json" "$out/probe.log" <<'PY'
+import json, re, sys
 r = json.load(open(sys.argv[1]))
 assert r['status'] == 'PASS', (r.get('error'), r.get('stack', '')[:2000])
+log = open(sys.argv[2], errors='replace').read()
+save_failures = len(re.findall(r'Failed to save chunk', log))
+be_save_errors = len(re.findall(r'at .*BlockEntity\.save(?:WithoutMetadata|Additional|WithFullMetadata)', log))
+print('chunk save: saveAllChunks=%s, "Failed to save chunk" lines %d, block-entity save stack frames %d'
+      % (r.get('chunks_saved'), save_failures, be_save_errors))
+assert r.get('chunks_saved') is not None, 'chunks were not saved'
+assert save_failures == 0 and be_save_errors == 0, 'chunk save failures in the probe log'
 for sid, p in r['per_structure'].items():
     assert p['found'] >= 1, ('no start found for', sid)
     if p['found'] < p['wanted']:
