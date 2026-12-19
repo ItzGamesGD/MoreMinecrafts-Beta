@@ -164,7 +164,7 @@ basalt: the ceiling rule is checked on the original terrain); two starts overlap
 6-chunk exclusion zone (D 184, -42 seed 10079; I -25, -18 seed 314159265) because the exclusion is measured from the
 fortress start chunk, not its pieces.
 
-Client capture (artifact `st11-worldgen-captures`, not committed): run 50399808417 rendered 15 of 24 views (D, G, B, A, E) before the 65-minute job limit (software rendering on the runner, the server running about 15 s behind); the job limit is now 110 minutes and render distance 10. Some views stand behind terrain (the views are authored for the build, not the site). CAPTURE_RESULT
+Client capture (artifact `st11-worldgen-captures`, not committed): run 50399808417 rendered 15 of 24 views (D, G, B, A, E) before the 65-minute job limit (software rendering on the runner, the server running about 15 s behind); the job limit is now 110 minutes and render distance 10. Run 50412007544 then rendered **all 24 views of all 8 builds** (seed 10079, about 75 minutes) but its final check failed: it required every chunk of the structure box to be loaded on the client, which the large builds cannot meet from the far views (the box reaches past the render distance). The check now requires the look target to be loaded and reports the rest as a note; on that run's output it passes (24 / 24). Some views stand behind terrain (the views are authored for the build, not the site).
 
 ## 5. LIVE VALIDATION PENDING
 

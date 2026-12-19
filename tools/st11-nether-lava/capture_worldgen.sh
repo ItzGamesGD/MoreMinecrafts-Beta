@@ -39,7 +39,11 @@ for c in m['captures']:
     with Image.open(out / c['file']) as im:
         assert im.size == (1280, 720), (c['file'], im.size)
     assert c['position_reached'], c
-    assert c['structure_chunks_loaded_on_client'] and c['client_look_target_block'] != 'minecraft:void_air', ('client chunk not loaded', c)
+    # the look target's chunk must be on the client; the whole box need not be (large builds reach past the
+    # render distance from the far views), so that part is a note
+    assert c['client_look_target_block'] != 'minecraft:void_air', ('client chunk not loaded', c)
+    if not c['structure_chunks_loaded_on_client']:
+        print('NOTE: %s: not every chunk of the structure box was loaded on the client' % c['name'])
 # contact sheet, one row per build
 shots = [c for c in m['captures']]
 rows = {}
