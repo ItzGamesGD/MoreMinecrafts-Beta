@@ -1,0 +1,201 @@
+package dev.itzgamesgd.moreminecrafts.st11;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.mojang.serialization.JsonOps;
+import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11Layout;
+import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11LavaPiece;
+import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11LavaStructure;
+import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11SiteEvaluator;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructureSets;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+
+/**
+ * ST-11 worldgen registration (owner decisions 2026-12-19): the eight structures, the structure set and the tag load
+ * with the committed values; the tiles hold the manifest's builds; one transform for every tile; supports on exactly six
+ * builds; pieces survive a save and load.
+ */
+public final class St11WorldgenGameTests {
+    /** Committed structure set values (PROVISIONAL numbers, see docs/STRUCTURE_AUTHORITY_INDEX.md ST-11 implementation note). */
+    record ExpectedSet(String id, int spacing, int separation, int salt, Map<String, Integer> weights) {}
+
+    static final List<ExpectedSet> SETS = List.of(new ExpectedSet("st11_lava_sea", 25, 9, 110311, weights(
+            "st11_basalt_hamlet", 16, "st11_penal_galley", 1, "st11_ossuary", 9, "st11_chainhold", 57,
+            "st11_beacon_harbor", 22, "st11_forgeworks", 11, "st11_barter_exchange", 1, "st11_scriptorium_abbey", 1)));
+
+    private static Map<String, Integer> weights(Object... kv) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        for (int i = 0; i < kv.length; i += 2) out.put((String) kv[i], (Integer) kv[i + 1]);
+        return out;
+    }
+
+    private static Identifier id(String path) { return Identifier.fromNamespaceAndPath("moreminecrafts", path); }
+
+    @GameTest(maxTicks = 200)
+    public void structuresSetAndTagLoadWithCommittedValues(GameTestHelper ctx) {
+        var access = ctx.getLevel().registryAccess();
+        var structures = access.lookupOrThrow(Registries.STRUCTURE);
+        for (St11Layout.Def def : St11Layout.DEFS) {
+            Structure s = structures.getValue(id(def.id()));
+            ctx.assertTrue(s instanceof St11LavaStructure l && l.finalId().equals(def.id()), def.id() + " is not an st11 lava structure: " + s);
+            ctx.assertTrue(s.biomes().unwrapKey().equals(Optional.of(BiomeTags.IS_NETHER)), def.id() + " biomes " + s.biomes());
+            ctx.assertTrue(s.spawnOverrides().isEmpty(), def.id() + " has spawn overrides " + s.spawnOverrides());
+            ctx.assertTrue(s.terrainAdaptation() == TerrainAdjustment.NONE, def.id() + " terrain adaptation " + s.terrainAdaptation());
+            ctx.assertTrue(s.step() == GenerationStep.Decoration.TOP_LAYER_MODIFICATION, def.id() + " step " + s.step());
+        }
+        var tag = structures.get(TagKey.create(Registries.STRUCTURE, id("st11_lava_sea"))).orElseThrow();
+        ctx.assertTrue(tag.size() == 8, "tag #moreminecrafts:st11_lava_sea holds " + tag.size());
+        for (St11Layout.Def def : St11Layout.DEFS) {
+            ctx.assertTrue(tag.stream().anyMatch(h -> h.is(id(def.id()))), "tag misses " + def.id());
+        }
+        var sets = access.lookupOrThrow(Registries.STRUCTURE_SET);
+        var ops = RegistryOps.create(JsonOps.INSTANCE, access);
+        int inSets = 0;
+        for (ExpectedSet e : SETS) {
+            StructureSet set = sets.getValue(id(e.id()));
+            ctx.assertTrue(set != null, "structure set " + e.id() + " missing");
+            Map<String, Integer> got = new LinkedHashMap<>();
+            for (StructureSet.StructureSelectionEntry entry : set.structures()) {
+                got.put(entry.structure().unwrapKey().orElseThrow().identifier().getPath(), entry.weight());
+            }
+            ctx.assertTrue(got.equals(e.weights()), e.id() + " weights " + got + " != " + e.weights());
+            inSets += got.size();
+            RandomSpreadStructurePlacement p = (RandomSpreadStructurePlacement) set.placement();
+            ctx.assertTrue(p.spacing() == e.spacing() && p.separation() == e.separation() && p.spreadType() == RandomSpreadType.LINEAR,
+                    e.id() + " placement " + p.spacing() + "/" + p.separation() + " " + p.spreadType());
+            JsonObject json = StructurePlacement.CODEC.encodeStart(ops, p).getOrThrow().getAsJsonObject();
+            ctx.assertTrue(json.get("salt").getAsInt() == e.salt(), e.id() + " salt " + json.get("salt"));
+            JsonObject zone = json.getAsJsonObject("exclusion_zone");
+            ctx.assertTrue(zone != null && zone.get("chunk_count").getAsInt() == 6
+                    && zone.get("other_set").getAsString().equals(BuiltinStructureSets.NETHER_COMPLEXES.identifier().toString()),
+                    e.id() + " exclusion zone " + zone);
+        }
+        ctx.assertTrue(inSets == 8, "the sets hold " + inSets + " structures");
+        ctx.succeed();
+    }
+
+    /** Tiles put back together = the manifest's build: cells, bounds, chests and tables, guards (kind, place, persistent). */
+    @GameTest(maxTicks = 400)
+    public void tilesHoldTheManifestBuilds(GameTestHelper ctx) {
+        JsonObject manifest = St11WorldgenCheck.manifest(ctx.getLevel().getServer());
+        ctx.assertTrue(manifest.get("note").getAsString().contains("worldgen registered"), "manifest note " + manifest.get("note"));
+        for (St11Layout.Def def : St11Layout.DEFS) {
+            JsonObject entry = St11WorldgenCheck.entry(manifest, def.id());
+            ctx.assertTrue(entry.get("template").getAsString().equals("moreminecrafts:st11/" + def.id() + "/tile_"), def.id() + " template " + entry.get("template"));
+            ctx.assertTrue(entry.getAsJsonObject("tiles").get("count").getAsInt() == def.tiles().size(), def.id() + " tile count");
+            JsonArray b = entry.getAsJsonArray("authored_bounds");
+            ctx.assertTrue(St11WorldgenCheck.pos(b.get(0).getAsJsonArray()).equals(def.authoredMin())
+                    && St11WorldgenCheck.pos(b.get(1).getAsJsonArray()).equals(def.authoredMax()), def.id() + " bounds differ from the manifest");
+            St11WorldgenCheck.Build build = St11WorldgenCheck.build(ctx.getLevel().getStructureTemplateManager(), def);
+            ctx.assertTrue(build.nonAir() == entry.get("solid_blocks").getAsLong(), def.id() + " non-air " + build.nonAir() + " != " + entry.get("solid_blocks"));
+            BoundingBox bounds = BoundingBox.encapsulatingPositions(build.cells().stream().map(St11WorldgenCheck.Cell::authored).toList()).orElseThrow();
+            ctx.assertTrue(bounds.equals(BoundingBox.fromCorners(def.authoredMin(), def.authoredMax())), def.id() + " cell bounds " + bounds);
+            Map<BlockPos, String> chests = new HashMap<>();
+            for (St11WorldgenCheck.Cell c : build.cells()) if (c.lootTable() != null) chests.put(c.authored(), c.lootTable());
+            ctx.assertTrue(chests.equals(St11WorldgenCheck.manifestChests(entry)), def.id() + " chests " + chests);
+            Map<BlockPos, String> guards = new HashMap<>();
+            for (St11WorldgenCheck.Guard g : build.guards()) {
+                ctx.assertTrue(g.persistent(), def.id() + " guard not persistent " + g);
+                ctx.assertTrue(guards.put(g.authored(), g.type()) == null, def.id() + " two guards at " + g.authored());
+            }
+            ctx.assertTrue(guards.equals(St11WorldgenCheck.manifestGuards(entry)), def.id() + " guards " + guards);
+        }
+        ctx.succeed();
+    }
+
+    @GameTest(maxTicks = 400)
+    public void runtimeHeightGridEqualsTheManifest(GameTestHelper ctx) {
+        JsonObject manifest = St11WorldgenCheck.manifest(ctx.getLevel().getServer());
+        for (St11Layout.Def def : St11Layout.DEFS) {
+            JsonObject entry = St11WorldgenCheck.entry(manifest, def.id());
+            St11SiteEvaluator.Shape shape = St11Layout.shape(def, ctx.getLevel().getStructureTemplateManager());
+            JsonArray origin = entry.getAsJsonObject("height_grid").getAsJsonArray("origin_xz");
+            ctx.assertTrue(shape.x0() == origin.get(0).getAsInt() && shape.z0() == origin.get(1).getAsInt(), def.id() + " grid origin");
+            int[][] expected = St11WorldgenCheck.manifestHeightGrid(entry);
+            ctx.assertTrue(Arrays.deepEquals(shape.needCopy(), expected), def.id() + " height grid " + Arrays.deepToString(shape.needCopy()));
+        }
+        ctx.succeed();
+    }
+
+    /** Every rotation: the tile boxes' union is the completion box (supports lower it to level min y + 5 on six builds). */
+    @GameTest(maxTicks = 400)
+    public void allTilesShareOneTransform(GameTestHelper ctx) {
+        BlockPos ground = new BlockPos(16 * 3000 + 8, St11Layout.LAVA_Y, 16 * 3000 + 8);
+        int minY = ctx.getLevel().getMinY();
+        int floor = minY + St11Layout.SUPPORT_FLOOR_ABOVE_MIN_Y;
+        List<String> extended = new ArrayList<>();
+        for (St11Layout.Def def : St11Layout.DEFS) {
+            if (def.extendSupports()) extended.add(String.valueOf(def.letter()));
+            for (Rotation rotation : Rotation.values()) {
+                StructurePiecesBuilder builder = new StructurePiecesBuilder();
+                St11LavaStructure.addPieces(builder, ctx.getLevel().getStructureTemplateManager(), def, ground, rotation, minY);
+                List<BoundingBox> boxes = new ArrayList<>();
+                int supported = 0;
+                for (StructurePiece piece : builder.build().pieces()) {
+                    boxes.add(piece.getBoundingBox());
+                    if (((St11LavaPiece) piece).supportMinY() != St11LavaPiece.NO_SUPPORT) supported++;
+                }
+                BoundingBox union = BoundingBox.encapsulatingBoxes(boxes).orElseThrow();
+                BoundingBox expected = St11Layout.completionBox(def, ground, rotation, floor);
+                ctx.assertTrue(boxes.size() == def.tiles().size(), def.id() + " " + rotation + " pieces " + boxes.size());
+                ctx.assertTrue(union.equals(expected), def.id() + " " + rotation + " union " + union + " != " + expected);
+                ctx.assertTrue(def.extendSupports() == (supported > 0), def.id() + " supported tiles " + supported);
+                ctx.assertTrue(!def.extendSupports() || union.minY() == floor, def.id() + " support floor " + union.minY());
+            }
+        }
+        ctx.assertTrue(String.join("", extended).equals("DAECHI"), "supports extended on " + extended + ", expected D A E C H I");
+        ctx.succeed();
+    }
+
+    @GameTest(maxTicks = 400)
+    public void piecesSurviveSaveAndLoad(GameTestHelper ctx) {
+        var level = ctx.getLevel();
+        StructurePieceSerializationContext sctx = StructurePieceSerializationContext.fromLevel(level);
+        BlockPos ground = new BlockPos(-16 * 2000 + 8, St11Layout.LAVA_Y, 16 * 1500 + 8);
+        for (St11Layout.Def def : St11Layout.DEFS) {
+            for (Rotation rotation : Rotation.values()) {
+                StructurePiecesBuilder builder = new StructurePiecesBuilder();
+                St11LavaStructure.addPieces(builder, level.getStructureTemplateManager(), def, ground, rotation, level.getMinY());
+                for (StructurePiece p : builder.build().pieces()) {
+                    St11LavaPiece piece = (St11LavaPiece) p;
+                    CompoundTag tag = piece.createTag(sctx);
+                    St11LavaPiece back = new St11LavaPiece(sctx, tag);
+                    ctx.assertTrue(back.getBoundingBox().equals(piece.getBoundingBox()), def.id() + " tile " + piece.tileIndex() + " " + rotation
+                            + " box " + back.getBoundingBox() + " != " + piece.getBoundingBox());
+                    ctx.assertTrue(back.getRotation() == rotation && back.ground().equals(ground) && back.finalId().equals(def.id())
+                            && back.tileIndex() == piece.tileIndex() && back.supportMinY() == piece.supportMinY(), def.id() + " fields after load");
+                }
+            }
+        }
+        ctx.succeed();
+    }
+}
