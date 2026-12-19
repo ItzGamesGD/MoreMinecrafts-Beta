@@ -56,7 +56,7 @@ for s in r['starts']:
     assert not s['st11_overlaps'], (tag, 'ST-11 overlap', s['st11_overlaps'])                         # 7
     if s['entrance_blocked']:                                                                          # 4 (warning)
         blocked += 1
-        print('WARNING: entrance blocked by terrain', tag, s['entrance_blocked_by'])
+        print('WARNING: entrance blocked', tag, s['entrance_blocked_by'], 'cause', s['entrance_blocked_cause'])
     if s['flammable_near_world_lava']:                                                                 # 8 (warning)
         print('WARNING: fire risk', tag, s['flammable_near_world_lava'], s['flammable_near_world_lava_by_block'])
     if s['cells_with_non_build_blocks_above_top']:

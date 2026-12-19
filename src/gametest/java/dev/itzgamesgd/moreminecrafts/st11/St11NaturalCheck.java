@@ -182,17 +182,29 @@ public final class St11NaturalCheck {
         BlockPos entrance = St11WorldgenCheck.pos(m);
         int blocked = 0;
         Map<String, Integer> blockedBy = new LinkedHashMap<>();
+        // cause per blocking cell: original_terrain = solid in the noise terrain (getBaseColumn: what the site rule can
+        // see); fortress = inside a piece of a fortress or bastion; later_feature = anything else placed afterwards
+        Map<String, Integer> blockedCause = new LinkedHashMap<>();
+        List<String> blockedSamples = new ArrayList<>();
         for (int d = 1; d <= 3; d++) for (int h = 0; h <= 2; h++) {
             BlockPos w = St11Layout.worldPos(entrance.offset(0, h, d), f.ground(), rot);
             BlockState s = level.getBlockState(w);
             if (s.isAir() || s.getFluidState().is(FluidTags.LAVA) || templateNonAir.contains(w)) continue;
             blocked++;
-            blockedBy.merge(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString(), 1, Integer::sum);
+            String name = BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
+            blockedBy.merge(name, 1, Integer::sum);
+            BlockState base = gen.getBaseColumn(w.getX(), w.getZ(), level, rs).getBlock(w.getY());
+            String cause = !(base.isAir() || base.getFluidState().is(FluidTags.LAVA)) ? "original_terrain"
+                    : inComplexPiece(level, w) ? "fortress" : "later_feature";
+            blockedCause.merge(cause, 1, Integer::sum);
+            if (blockedSamples.size() < 9) blockedSamples.add(w.toShortString() + " " + name + " " + cause);
         }
         r.put("entrance_marker", entrance.toShortString());
         r.put("entrance_terrain_blocks", blocked);
         r.put("entrance_blocked", blocked > 0);
         r.put("entrance_blocked_by", blockedBy);
+        r.put("entrance_blocked_cause", blockedCause);
+        r.put("entrance_blocked_samples", blockedSamples);
 
         // 5. supports
         r.putAll(supports(level, f, build));
@@ -276,6 +288,21 @@ public final class St11NaturalCheck {
     }
 
     /** Fortress and bastion starts whose boxes intersect (report only). */
+    /** True when {@code pos} lies inside a piece of a fortress or bastion referenced by its chunk. */
+    static boolean inComplexPiece(ServerLevel level, BlockPos pos) {
+        var reg = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+        ChunkAccess chunk = level.getChunk(pos.getX() >> 4, pos.getZ() >> 4, ChunkStatus.FULL);
+        for (var key : List.of(BuiltinStructures.FORTRESS, BuiltinStructures.BASTION_REMNANT)) {
+            Structure s = reg.getOrThrow(key).value();
+            for (long k : chunk.getReferencesForStructure(s)) {
+                StructureStart st = level.getChunk(ChunkPos.getX(k), ChunkPos.getZ(k), ChunkStatus.STRUCTURE_STARTS).getStartForStructure(s);
+                if (st == null || !st.isValid()) continue;
+                for (var piece : st.getPieces()) if (piece.getBoundingBox().isInside(pos)) return true;
+            }
+        }
+        return false;
+    }
+
     static List<String> complexOverlaps(ServerLevel level, BoundingBox box) {
         List<String> out = new ArrayList<>();
         var reg = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
