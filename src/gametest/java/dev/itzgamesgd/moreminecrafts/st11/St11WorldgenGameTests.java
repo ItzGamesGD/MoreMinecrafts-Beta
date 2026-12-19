@@ -54,11 +54,11 @@ public final class St11WorldgenGameTests {
     static final int EXCLUSION_CHUNKS = 9;
 
     /** Per-build acceptance r (PROVISIONAL, PR #394); builds not listed accept every chunk (1.0). */
-    static final Map<String, Double> ACCEPTANCE = Map.of();
+    static final Map<String, Double> ACCEPTANCE = Map.of("st11_barter_exchange", 0.5, "st11_scriptorium_abbey", 0.5);
 
-    static final List<ExpectedSet> SETS = List.of(new ExpectedSet("st11_lava_sea", 25, 9, 110311, weights(
-            "st11_basalt_hamlet", 16, "st11_penal_galley", 1, "st11_ossuary", 9, "st11_chainhold", 57,
-            "st11_beacon_harbor", 22, "st11_forgeworks", 11, "st11_barter_exchange", 1, "st11_scriptorium_abbey", 1)));
+    static final List<ExpectedSet> SETS = List.of(new ExpectedSet("st11_lava_sea", 19, 7, 110311, weights(
+            "st11_basalt_hamlet", 2700, "st11_penal_galley", 7, "st11_ossuary", 2300, "st11_chainhold", 11250,
+            "st11_beacon_harbor", 6500, "st11_forgeworks", 2500, "st11_barter_exchange", 25, "st11_scriptorium_abbey", 25)));
 
     private static Map<String, Integer> weights(Object... kv) {
         Map<String, Integer> out = new LinkedHashMap<>();
