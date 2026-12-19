@@ -73,6 +73,7 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
             // locate and verify before the client joins: the search blocks the server thread long enough to time a client out
             List<St11NaturalCheck.Found> found = new ArrayList<>();
             List<List<View>> views = new ArrayList<>();
+            List<JsonObject> entries = new ArrayList<>();
             server.runOnServer(s -> {
                 ServerLevel nether = s.getLevel(Level.NETHER);
                 JsonObject json = St11WorldgenCheck.manifest(s);
@@ -99,6 +100,7 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
                     targets.add(t);
                     found.add(f);
                     views.add(pickViews(entry));
+                    entries.add(entry);
                 }
             });
             if (found.isEmpty()) throw new AssertionError("no ST-11 structure found in the Nether for seed " + seed);
@@ -114,6 +116,35 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
                     St11NaturalCheck.Found f = found.get(i);
                     for (View v : views.get(i)) captures.add(capture(context, server, connection, out, "st11-" + f.id().substring(5) + "-" + v.name(), f, v));
                 }
+                // fire proofing (owner decision, PR #394): the same views of G and B as generated (after) and with the
+                // replaced cells put back to the design-branch blocks (before); the world is restored afterwards
+                List<Map<String, Object>> fire = new ArrayList<>();
+                for (int i = 0; i < found.size(); i++) {
+                    St11NaturalCheck.Found f = found.get(i);
+                    if (!FIRE_COMPARE.contains(f.id())) continue;
+                    var replaced = entries.get(i).getAsJsonObject("fire_proofing").getAsJsonArray("replaced");
+                    if (replaced.isEmpty()) continue;
+                    Map<BlockPos, String[]> cells = new LinkedHashMap<>();
+                    for (JsonElement r : replaced) {
+                        var a = r.getAsJsonArray();
+                        cells.put(St11WorldgenCheck.pos(a.get(0).getAsJsonArray()), new String[] {a.get(1).getAsString(), a.get(2).getAsString()});
+                    }
+                    for (View v : fireViews(entries.get(i), cells.keySet())) {
+                        String base = "st11-" + f.id().substring(5) + "-fire-" + v.name();
+                        Map<String, Object> after = capture(context, server, connection, out, base + "-after", f, v);
+                        int changed = setCells(server, f, cells, 0);
+                        Map<String, Object> before = capture(context, server, connection, out, base + "-before", f, v);
+                        setCells(server, f, cells, 1);
+                        Map<String, Object> pair = new LinkedHashMap<>();
+                        pair.put("structure", f.id());
+                        pair.put("view", v.name());
+                        pair.put("before", before.get("file"));
+                        pair.put("after", after.get("file"));
+                        pair.put("cells_reverted", changed);
+                        fire.add(pair);
+                    }
+                }
+                manifest.put("fire_before_after", fire);
                 manifest.put("client", context.computeOnClient(c -> Map.of("window", c.getWindow().getWidth() + "x" + c.getWindow().getHeight(),
                         "fov", c.options.fov().get(), "render_distance", c.options.renderDistance().get())));
             }
@@ -124,6 +155,54 @@ public final class St11WorldgenClientCapture implements FabricClientGameTest {
             Files.writeString(out.resolve("manifest.json"), new GsonBuilder().setPrettyPrinting().create().toJson(manifest), StandardCharsets.UTF_8);
         } catch (Exception e) { throw new AssertionError(e); }
         System.out.println("ST11_WORLDGEN_CLIENT_CAPTURE_COMPLETE " + captures.size());
+    }
+
+    static final Set<String> FIRE_COMPARE = Set.of("st11_penal_galley", "st11_ossuary");
+
+    /** The far view aimed closest to a fire-proofed cell, and the two interior or mid views closest to one (within 12 blocks). */
+    static List<View> fireViews(JsonObject entry, Set<BlockPos> cells) {
+        List<Map.Entry<Double, View>> scored = new ArrayList<>();
+        View far = null;
+        double farBest = Double.MAX_VALUE;
+        for (JsonElement e : entry.getAsJsonArray("views")) {
+            JsonObject v = e.getAsJsonObject();
+            String kind = v.get("kind").getAsString();
+            if (kind.equals("far")) {
+                View view = new View(v.get("name").getAsString(), St11WorldgenCheck.pos(v.getAsJsonArray("eye")), St11WorldgenCheck.pos(v.getAsJsonArray("look")));
+                double d = Double.MAX_VALUE;
+                for (BlockPos c : cells) d = Math.min(d, Math.sqrt(c.distSqr(view.look())));
+                if (d < farBest) { farBest = d; far = view; }
+                continue;
+            }
+            if (!kind.equals("interior") && !kind.equals("mid")) continue;
+            View view = new View(v.get("name").getAsString(), St11WorldgenCheck.pos(v.getAsJsonArray("eye")), St11WorldgenCheck.pos(v.getAsJsonArray("look")));
+            double best = Double.MAX_VALUE;
+            for (BlockPos c : cells) best = Math.min(best, Math.sqrt(c.distSqr(view.look())) + 0.25 * Math.sqrt(c.distSqr(view.eye())));
+            if (best <= 12) scored.add(Map.entry(best, view));
+        }
+        scored.sort(Map.Entry.comparingByKey());
+        List<View> out = new ArrayList<>();
+        if (far != null && farBest <= 24) out.add(far);
+        for (int i = 0; i < Math.min(2, scored.size()); i++) out.add(scored.get(i).getValue());
+        return out;
+    }
+
+    /** Sets the listed authored cells of a found start to column {@code which} (0 = design-branch block, 1 = look-alike). */
+    private static int setCells(TestDedicatedServerContext server, St11NaturalCheck.Found f, Map<BlockPos, String[]> cells, int which) {
+        int[] n = {0};
+        server.runOnServer(s -> {
+            ServerLevel nether = s.getLevel(Level.NETHER);
+            for (var e : cells.entrySet()) {
+                BlockPos at = St11Layout.worldPos(e.getKey(), f.ground(), f.rotation());
+                net.minecraft.world.level.block.state.BlockState state;
+                try {
+                    state = net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(
+                            nether.registryAccess().lookupOrThrow(Registries.BLOCK), e.getValue()[which], false).blockState();
+                } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) { throw new AssertionError(ex); }
+                if (nether.setBlock(at, state.rotate(f.rotation()), net.minecraft.world.level.block.Block.UPDATE_CLIENTS)) n[0]++;
+            }
+        });
+        return n[0];
     }
 
     /** The first two far views and the first mid view (entrance side) of a build. */

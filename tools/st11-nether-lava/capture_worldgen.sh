@@ -56,5 +56,24 @@ for r, (sid, cs) in enumerate(sorted(rows.items())):
         with Image.open(out / c['file']) as im:
             sheet.paste(im.convert('RGB').resize((w, h)), (i * w, r * h))
 sheet.save(out / 'st11-worldgen-sheet.jpg', quality=85)
+# fire proofing before/after (G and B, same views): one row per view, before | after
+fire = m.get('fire_before_after', [])
+for sid in ('st11_penal_galley', 'st11_ossuary'):
+    if sid in ids:
+        assert any(p['structure'] == sid for p in fire), ('no fire before/after view for', sid)
+for p in fire:
+    assert p['cells_reverted'] > 0, p
+    for k in ('before', 'after'):
+        with Image.open(out / p[k]) as im:
+            assert im.size == (1280, 720), (p[k], im.size)
+if fire:
+    w2, h2 = 640, 360
+    fs = Image.new('RGB', (w2 * 2, h2 * len(fire)), 'black')
+    for r, p in enumerate(fire):
+        for i, k in enumerate(('before', 'after')):
+            with Image.open(out / p[k]) as im:
+                fs.paste(im.convert('RGB').resize((w2, h2)), (i * w2, r * h2))
+    fs.save(out / 'st11-fire-before-after.jpg', quality=88)
+    print('fire before/after: %d view pairs' % len(fire))
 print('PASS: %d screenshots of %d natural ST-11 structures' % (len(m['captures']), len(m['targets'])))
 PY
