@@ -196,6 +196,17 @@ public final class St11WorldgenGameTests {
                 }
                 if (near) exposed.merge(BuiltInRegistries.BLOCK.getKey(e.getValue().getBlock()).toString(), 1, Integer::sum);
             }
+            // decoration with a look-alike (wool, carpet, barrel, bookshelves, shelves) next to open air at any height,
+            // where world lava above the lava sea can stand (owner decision 2026-12-19, PR #394)
+            for (var e : cells.entrySet()) {
+                String name = BuiltInRegistries.BLOCK.getKey(e.getValue().getBlock()).getPath();
+                if (!(name.endsWith("_wool") || name.endsWith("_carpet") || name.endsWith("bookshelf") || name.endsWith("_shelf") || name.equals("barrel"))) continue;
+                BlockPos p = e.getKey();
+                boolean open = false;
+                for (int dx = -1; dx <= 1 && !open; dx++) for (int dz = -1; dz <= 1 && !open; dz++) for (int dy = 0; dy <= 3 && !open; dy++)
+                    open = !cells.containsKey(p.offset(dx, -dy, dz));
+                if (open) exposed.merge("open_air:" + name, 1, Integer::sum);
+            }
             int n = exposed.values().stream().mapToInt(Integer::intValue).sum();
             total += n;
             report.append(def.letter()).append(' ').append(n).append(exposed).append("; ");

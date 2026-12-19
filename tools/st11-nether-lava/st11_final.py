@@ -10,7 +10,8 @@ them to the MAIN source set, structure/st11/<final_id>/tile_NN.nbt (tile index =
 authored x/z frame, like ST-06). The whole-structure templates are no longer written anywhere: `build` keeps the
 manifest (gametest source set) and pins each build's bytes by the sha256 recorded there. Since the fire proofing of
 2026-12-19 (owner decision on PR #394: flammable blocks within lava's reach become non-flammable look-alikes, kept
-functional blocks and reward chests get the lava cells under them filled) a build differs from the design-branch
+functional blocks and reward chests get the lava cells under them filled; decoration next to open air at any height,
+where world lava above the sea can stand, gets the look-alike too) a build differs from the design-branch
 template at 2bc7e0f8 exactly by the cells listed in its manifest entry `fire_proofing` (install --original checks it).
 
     python3 -I tools/st11-nether-lava/st11_final.py build [--only st11_basalt_hamlet] [--report blocks.json] [--check]
@@ -90,6 +91,14 @@ def fire_exposure(cells, pos):
     return out
 
 
+def open_exposure(cells, pos):
+    """Cells outside the build (no template block, explicit air included as a template block) within lava's reach of
+    pos: world lava above the lava sea (falls, pockets) can stand there at any height."""
+    x, y, z = pos
+    return [(x + dx, y - dy, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in range(0, 4)
+            if (x + dx, y - dy, z + dz) not in cells]
+
+
 def fire_replacement(cells, pos, state):
     """The look-alike that lava cannot set alight, or None for a block that is kept (FIRE_KEEP) or not flammable."""
     name, props = lib.parse_state(state)
@@ -124,15 +133,23 @@ def fireproof(B, orig_bounds):
     """Replace exposed flammable decoration with look-alikes; for kept blocks fill the world-lava cells in reach with
     blackstone (inside the authored bounds only). Returns the record kept in the manifest."""
     (bx0, by0, bz0), (bx1, by1, bz1) = orig_bounds
-    replaced, filled, unresolved = [], [], []
+    replaced, filled, unresolved, kept_open = [], [], [], []
     for pos in sorted(B.b, key=lambda p: (p[1], p[0], p[2])):
         st = B.b[pos]
-        if st == lib.AIR or pos[1] > 3:
+        if st == lib.AIR or not fire_candidate(lib.short(st)):
             continue
-        if not fire_candidate(lib.short(st)):
-            continue
-        reach = fire_exposure(B.b, pos)
+        reach = fire_exposure(B.b, pos) if pos[1] <= 3 else []
         if not reach:
+            # open air at any height (owner decision 2026-12-19, PR #394: the placement probe found G's sails and H/E
+            # barrels next to world lava above the lava sea): decoration with a look-alike is replaced, kept blocks are
+            # listed as kept_open_air (nothing is filled outside the build)
+            if open_exposure(B.b, pos):
+                new = fire_replacement(B.b, pos, st)
+                if new is not None:
+                    B.b[pos] = new
+                    replaced.append([list(pos), st, new])
+                else:
+                    kept_open.append([list(pos), st])
             continue
         new = fire_replacement(B.b, pos, st)
         if new is not None:
@@ -148,8 +165,10 @@ def fireproof(B, orig_bounds):
             else:
                 unresolved.append([list(pos), st, list(q), 'outside the authored bounds'])
     left = [[list(p), s] for p, s in sorted(B.b.items())
-            if s != lib.AIR and p[1] <= 3 and fire_candidate(lib.short(s)) and fire_exposure(B.b, p)]
-    return {'replaced': replaced, 'filled_below': filled, 'unresolved': unresolved, 'exposed_after': left}
+            if s != lib.AIR and fire_candidate(lib.short(s)) and ((p[1] <= 3 and fire_exposure(B.b, p))
+                                                                  or (fire_replacement(B.b, p, s) is not None and open_exposure(B.b, p)))]
+    return {'replaced': replaced, 'filled_below': filled, 'unresolved': unresolved, 'exposed_after': left,
+            'kept_open_air': kept_open}
 
 
 def export(B, orig_bounds):
