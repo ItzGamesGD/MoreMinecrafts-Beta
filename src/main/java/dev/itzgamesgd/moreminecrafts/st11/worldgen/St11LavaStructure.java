@@ -167,9 +167,20 @@ public final class St11LavaStructure extends Structure {
      * Runs once per decorated chunk the structure reaches, after that chunk's pieces (26.3 {@code
      * StructureStart.placeInChunk}). Decoration writes reach one chunk around the chunk being decorated, so a neighbour
      * decorated after this structure was placed can overwrite build cells there; each tile puts its changed cells back in
-     * the 3 x 3 chunks around this one. Chunks next to the structure box but outside it are never decorated through it,
-     * so a feature from there can still reach the outermost cells.
+     * the 3 x 3 chunks around this one. The start's box is widened by 16 blocks horizontally ({@link #adjustBoundingBox})
+     * so the chunks next to the pieces are referenced too and run this pass after their own features.
      */
+    /**
+     * The start box (references, so the chunks that run {@link #afterPlace}) reaches 16 blocks past the pieces: a feature
+     * of a chunk next to the build can write up to one chunk into it, and only a referenced chunk repairs that. The
+     * pieces, the site rule and the 7-chunk reach are unchanged; 7 chunks plus this margin stay inside the 8-chunk
+     * reference radius of 26.3 {@code ChunkGenerator.createReferences}.
+     */
+    @Override
+    public BoundingBox adjustBoundingBox(BoundingBox box) {
+        return box.inflatedBy(16, 0, 16);
+    }
+
     @Override
     public void afterPlace(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random,
             BoundingBox chunkBB, ChunkPos chunkPos, PiecesContainer pieces) {

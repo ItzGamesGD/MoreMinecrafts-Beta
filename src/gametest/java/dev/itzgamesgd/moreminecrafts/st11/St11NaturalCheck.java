@@ -50,7 +50,12 @@ public final class St11NaturalCheck {
 
     static Found found(String id, StructureStart start, BlockPos origin, String method) {
         St11LavaPiece first = St11WorldgenCheck.firstPiece(start);
-        return new Found(id, start.getChunkPos(), first.ground(), first.getRotation(), start.getPieces().size(), start.getBoundingBox(), origin, method);
+        return new Found(id, start.getChunkPos(), first.ground(), first.getRotation(), start.getPieces().size(), piecesBox(start), origin, method);
+    }
+
+    /** The box of the pieces (the start box is widened by St11LavaStructure.adjustBoundingBox for the repair pass). */
+    static BoundingBox piecesBox(StructureStart start) {
+        return BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(p -> p.getBoundingBox()).toList()).orElseThrow();
     }
 
     /**
@@ -283,7 +288,7 @@ public final class St11NaturalCheck {
                 ChunkPos cp = new ChunkPos(ChunkPos.getX(k), ChunkPos.getZ(k));
                 if (cp.equals(f.chunk())) continue;
                 StructureStart st = level.getChunk(cp.x(), cp.z(), ChunkStatus.STRUCTURE_STARTS).getStartForStructure(s);
-                if (st != null && st.isValid() && st.getBoundingBox().intersects(f.box())) out.add(d.id() + "@" + cp.x() + "," + cp.z() + " " + st.getBoundingBox());
+                if (st != null && st.isValid() && piecesBox(st).intersects(f.box())) out.add(d.id() + "@" + cp.x() + "," + cp.z() + " " + piecesBox(st));
             }
         }
         return new ArrayList<>(out);
