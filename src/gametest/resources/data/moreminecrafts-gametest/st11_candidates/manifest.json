@@ -1,0 +1,1954 @@
+{
+  "note": "ST-11 candidate mock-ups (design review only; no worldgen registration).",
+  "lava_top_world_y": 31,
+  "data_version": 5023,
+  "candidates": [
+    {
+      "id": "a_chainhold",
+      "title": "사슬 현수 성채 (Chainhold Citadel)",
+      "template": "moreminecrafts-gametest:st11_candidates/a_chainhold",
+      "size": [
+        71,
+        83,
+        129
+      ],
+      "origin_in_template": [
+        35,
+        12,
+        35
+      ],
+      "authored_bounds": [
+        [
+          -35,
+          -12,
+          -35
+        ],
+        [
+          35,
+          70,
+          93
+        ]
+      ],
+      "height_above_lava": 70,
+      "footprint_xz": [
+        71,
+        129
+      ],
+      "solid_blocks": 65120,
+      "solid_blocks_above_lava": 50588,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "polished_blackstone_bricks": 27626,
+        "blackstone": 14740,
+        "cracked_polished_blackstone_bricks": 8127,
+        "basalt": 4790,
+        "polished_blackstone": 3728,
+        "gilded_blackstone": 1181,
+        "magma_block": 1163,
+        "polished_basalt": 880,
+        "chiseled_polished_blackstone": 877,
+        "iron_chain": 742,
+        "polished_blackstone_brick_wall": 449,
+        "polished_blackstone_brick_slab": 321,
+        "iron_bars": 260,
+        "shroomlight": 96
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -35,
+          -35
+        ],
+        "rows_z": [
+          [
+            61,
+            61,
+            3,
+            -1,
+            -1,
+            -1,
+            57,
+            61,
+            58
+          ],
+          [
+            61,
+            66,
+            59,
+            -1,
+            -1,
+            -1,
+            59,
+            66,
+            58
+          ],
+          [
+            3,
+            59,
+            59,
+            60,
+            40,
+            60,
+            59,
+            58,
+            3
+          ],
+          [
+            -1,
+            -1,
+            60,
+            61,
+            62,
+            61,
+            60,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            40,
+            62,
+            70,
+            61,
+            40,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            60,
+            61,
+            61,
+            60,
+            60,
+            -1,
+            -1
+          ],
+          [
+            57,
+            59,
+            59,
+            60,
+            42,
+            60,
+            59,
+            58,
+            57
+          ],
+          [
+            61,
+            66,
+            58,
+            -1,
+            42,
+            -1,
+            58,
+            66,
+            58
+          ],
+          [
+            58,
+            58,
+            3,
+            -1,
+            42,
+            -1,
+            57,
+            58,
+            58
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            41,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            10,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            6,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            4,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            4,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            4,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            13,
+            11,
+            13,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "a-01-far-approach",
+          "kind": "far",
+          "eye": [
+            -12,
+            8,
+            76
+          ],
+          "look": [
+            0,
+            34,
+            0
+          ],
+          "note": "Approach across the lava near the Nether fog limit (~80 blocks)"
+        },
+        {
+          "name": "a-02-far-aerial",
+          "kind": "far",
+          "eye": [
+            64,
+            50,
+            22
+          ],
+          "look": [
+            0,
+            28,
+            0
+          ],
+          "note": "Elevated three-quarter view of the whole citadel (~77 blocks)"
+        },
+        {
+          "name": "a-03-mid-causeway",
+          "kind": "mid",
+          "eye": [
+            11,
+            7,
+            54
+          ],
+          "look": [
+            0,
+            30,
+            0
+          ],
+          "note": "Mid-distance from the causeway, the ramp rising ahead"
+        },
+        {
+          "name": "a-04-route-ramp",
+          "kind": "route",
+          "eye": [
+            0,
+            15,
+            35
+          ],
+          "look": [
+            0,
+            26,
+            8
+          ],
+          "note": "On the chain-hung ramp just below the citadel door"
+        },
+        {
+          "name": "a-05-interior-hall",
+          "kind": "interior",
+          "eye": [
+            0,
+            23,
+            11
+          ],
+          "look": [
+            0,
+            25,
+            -8
+          ],
+          "note": "Main hall of the hanging keep"
+        },
+        {
+          "name": "a-06-interior-treasury",
+          "kind": "interior",
+          "eye": [
+            -3,
+            14,
+            4
+          ],
+          "look": [
+            0,
+            14,
+            -5
+          ],
+          "note": "Treasury inside the keel above the lava oculus"
+        }
+      ],
+      "markers": {
+        "reward_main": [
+          0,
+          14,
+          -5
+        ],
+        "entrance": [
+          0,
+          2,
+          92
+        ]
+      },
+      "sha256": "6dc488def2f2f01b7db09a125819938eb0c713317776e87647b290c9cbe6efbf",
+      "block_validation": "PASS"
+    },
+    {
+      "id": "b_ossuary",
+      "title": "거신의 유골 (Ossuary of the Fallen Colossus)",
+      "template": "moreminecrafts-gametest:st11_candidates/b_ossuary",
+      "size": [
+        60,
+        56,
+        165
+      ],
+      "origin_in_template": [
+        28,
+        10,
+        69
+      ],
+      "authored_bounds": [
+        [
+          -28,
+          -10,
+          -69
+        ],
+        [
+          31,
+          45,
+          95
+        ]
+      ],
+      "height_above_lava": 45,
+      "footprint_xz": [
+        60,
+        165
+      ],
+      "solid_blocks": 16162,
+      "solid_blocks_above_lava": 15249,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "bone_block": 11997,
+        "crimson_planks": 840,
+        "calcite": 626,
+        "basalt": 528,
+        "blackstone": 488,
+        "magma_block": 287,
+        "polished_basalt": 253,
+        "smooth_basalt": 192,
+        "iron_chain": 157,
+        "crimson_slab": 144,
+        "stripped_crimson_hyphae": 129,
+        "crimson_stem": 100,
+        "polished_blackstone": 87,
+        "crimson_fence": 70
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -28,
+          -69
+        ],
+        "rows_z": [
+          [
+            -1,
+            -1,
+            16,
+            18,
+            17,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            18,
+            26,
+            19,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            22,
+            26,
+            23,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            25,
+            26,
+            25,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            42,
+            45,
+            33,
+            45,
+            44,
+            26,
+            -1
+          ],
+          [
+            -1,
+            41,
+            33,
+            34,
+            33,
+            41,
+            22,
+            22
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            25,
+            25,
+            10,
+            10,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            23,
+            30,
+            30,
+            24,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            25,
+            34,
+            34,
+            26,
+            19,
+            -1
+          ],
+          [
+            -1,
+            23,
+            27,
+            37,
+            37,
+            27,
+            26,
+            -1
+          ],
+          [
+            -1,
+            25,
+            28,
+            38,
+            38,
+            28,
+            27,
+            -1
+          ],
+          [
+            -1,
+            25,
+            28,
+            38,
+            38,
+            28,
+            27,
+            -1
+          ],
+          [
+            -1,
+            21,
+            24,
+            34,
+            34,
+            24,
+            21,
+            -1
+          ],
+          [
+            2,
+            18,
+            22,
+            29,
+            29,
+            22,
+            15,
+            -1
+          ],
+          [
+            3,
+            6,
+            16,
+            22,
+            22,
+            12,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            8,
+            9,
+            16,
+            16,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            10,
+            10,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0,
+            2,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            2,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            2,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            10,
+            8,
+            10,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "b-01-far-approach",
+          "kind": "far",
+          "eye": [
+            40,
+            9,
+            70
+          ],
+          "look": [
+            0,
+            14,
+            0
+          ],
+          "note": "Approach from the south-east near the fog limit: tail, ribcage, skull in depth"
+        },
+        {
+          "name": "b-02-far-side",
+          "kind": "far",
+          "eye": [
+            68,
+            36,
+            0
+          ],
+          "look": [
+            0,
+            12,
+            -8
+          ],
+          "note": "Elevated side view of the skeleton silhouette (~72 blocks)"
+        },
+        {
+          "name": "b-03-mid-tail",
+          "kind": "mid",
+          "eye": [
+            18,
+            5,
+            76
+          ],
+          "look": [
+            0,
+            14,
+            20
+          ],
+          "note": "Mid-distance at the tail landing"
+        },
+        {
+          "name": "b-04-route-spine",
+          "kind": "route",
+          "eye": [
+            3,
+            23,
+            36
+          ],
+          "look": [
+            4,
+            18,
+            -10
+          ],
+          "note": "Walking the spine between the dorsal spikes"
+        },
+        {
+          "name": "b-05-interior-heart",
+          "kind": "interior",
+          "eye": [
+            17,
+            3,
+            19
+          ],
+          "look": [
+            5,
+            7,
+            15
+          ],
+          "note": "Chest-cavity camp under the smouldering heart"
+        },
+        {
+          "name": "b-06-interior-skull",
+          "kind": "interior",
+          "eye": [
+            4,
+            11,
+            -40
+          ],
+          "look": [
+            0,
+            11,
+            -50
+          ],
+          "note": "Treasure chamber inside the skull between the eye sockets"
+        }
+      ],
+      "markers": {
+        "reward_main": [
+          0,
+          11,
+          -50
+        ],
+        "reward_mid": [
+          14,
+          3,
+          16
+        ],
+        "entrance": [
+          0,
+          1,
+          95
+        ]
+      },
+      "sha256": "959d14cba9c16bf8c7e25c71418e53d1b1c176844d338c475d31442995c2635b",
+      "block_validation": "PASS"
+    },
+    {
+      "id": "c_forgeworks",
+      "title": "가라앉는 대장간 도시 (The Sinking Forgeworks)",
+      "template": "moreminecrafts-gametest:st11_candidates/c_forgeworks",
+      "size": [
+        82,
+        65,
+        121
+      ],
+      "origin_in_template": [
+        44,
+        12,
+        46
+      ],
+      "authored_bounds": [
+        [
+          -44,
+          -12,
+          -46
+        ],
+        [
+          37,
+          52,
+          74
+        ]
+      ],
+      "height_above_lava": 52,
+      "footprint_xz": [
+        82,
+        121
+      ],
+      "solid_blocks": 30574,
+      "solid_blocks_above_lava": 20520,
+      "dry_pocket_faces_sealed": 5,
+      "top_blocks": {
+        "blackstone": 7541,
+        "polished_blackstone": 6472,
+        "polished_blackstone_bricks": 3691,
+        "nether_bricks": 3195,
+        "polished_basalt": 1755,
+        "basalt": 1480,
+        "nether_brick_stairs": 1129,
+        "red_nether_bricks": 907,
+        "crimson_planks": 898,
+        "cracked_nether_bricks": 669,
+        "nether_brick_fence": 619,
+        "magma_block": 435,
+        "chiseled_polished_blackstone": 423,
+        "iron_bars": 183
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -44,
+          -46
+        ],
+        "rows_z": [
+          [
+            -1,
+            4,
+            22,
+            44,
+            44,
+            52,
+            22,
+            40,
+            22,
+            6,
+            4
+          ],
+          [
+            -1,
+            5,
+            30,
+            44,
+            44,
+            52,
+            30,
+            40,
+            30,
+            4,
+            4
+          ],
+          [
+            -1,
+            6,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            3,
+            4
+          ],
+          [
+            -1,
+            4,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            35,
+            35,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            3,
+            6,
+            4,
+            6,
+            3,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            4,
+            5,
+            3,
+            6,
+            4,
+            6,
+            3,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            7,
+            6,
+            5,
+            5,
+            4,
+            4,
+            4,
+            31,
+            33,
+            4
+          ],
+          [
+            5,
+            13,
+            13,
+            3,
+            3,
+            5,
+            3,
+            10,
+            31,
+            33,
+            0
+          ],
+          [
+            5,
+            12,
+            11,
+            1,
+            16,
+            14,
+            14,
+            8,
+            31,
+            33,
+            0
+          ],
+          [
+            5,
+            8,
+            8,
+            0,
+            13,
+            18,
+            15,
+            2,
+            31,
+            33,
+            0
+          ],
+          [
+            5,
+            0,
+            19,
+            18,
+            12,
+            13,
+            10,
+            0,
+            31,
+            33,
+            0
+          ],
+          [
+            5,
+            0,
+            17,
+            17,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            5,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            5,
+            -1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            13,
+            -1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "c-01-far-approach",
+          "kind": "far",
+          "eye": [
+            30,
+            12,
+            68
+          ],
+          "look": [
+            0,
+            20,
+            -8
+          ],
+          "note": "Approach from the south-east near the fog limit: smoke stacks, crane and the sinking half"
+        },
+        {
+          "name": "c-02-far-aerial",
+          "kind": "far",
+          "eye": [
+            -48,
+            44,
+            46
+          ],
+          "look": [
+            0,
+            10,
+            -6
+          ],
+          "note": "Elevated view of both halves and the tilt line (~75 blocks)"
+        },
+        {
+          "name": "c-03-mid-jetty",
+          "kind": "mid",
+          "eye": [
+            -41,
+            5,
+            46
+          ],
+          "look": [
+            -4,
+            10,
+            6
+          ],
+          "note": "Mid-distance from the west jetty"
+        },
+        {
+          "name": "c-04-route-tilt",
+          "kind": "route",
+          "eye": [
+            0,
+            5,
+            0
+          ],
+          "look": [
+            0,
+            0,
+            24
+          ],
+          "note": "At the hinge, looking down the tilted street to the strongroom"
+        },
+        {
+          "name": "c-05-interior-foundry",
+          "kind": "interior",
+          "eye": [
+            12,
+            4,
+            -21
+          ],
+          "look": [
+            -4,
+            8,
+            -34
+          ],
+          "note": "Foundry hall with the lava crucible"
+        },
+        {
+          "name": "c-06-interior-strongroom",
+          "kind": "interior",
+          "eye": [
+            0,
+            1,
+            21
+          ],
+          "look": [
+            0,
+            -2,
+            31
+          ],
+          "note": "Inside the half-sunken strongroom, below the lava line"
+        }
+      ],
+      "markers": {
+        "reward_main": "strongroom vault (south end, below lava line)",
+        "reward_mid": [
+          0,
+          4,
+          -24
+        ],
+        "entrance": [
+          -41,
+          4,
+          74
+        ]
+      },
+      "sha256": "d86ede6686945aeb898d411507aa7fdaec30458a7595bdeb387a8b7f9b53d2e7",
+      "block_validation": "PASS"
+    },
+    {
+      "id": "d_basalt_hamlet",
+      "title": "현무암 기둥 군락 (Basalt Stilt Hamlet)",
+      "template": "moreminecrafts-gametest:st11_candidates/d_basalt_hamlet",
+      "size": [
+        91,
+        81,
+        111
+      ],
+      "origin_in_template": [
+        45,
+        12,
+        60
+      ],
+      "authored_bounds": [
+        [
+          -45,
+          -12,
+          -60
+        ],
+        [
+          45,
+          68,
+          50
+        ]
+      ],
+      "height_above_lava": 68,
+      "footprint_xz": [
+        91,
+        111
+      ],
+      "solid_blocks": 58160,
+      "solid_blocks_above_lava": 28666,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "basalt": 38806,
+        "polished_basalt": 6943,
+        "blackstone": 5059,
+        "magma_block": 2141,
+        "crimson_planks": 1047,
+        "warped_wart_block": 826,
+        "crimson_slab": 684,
+        "nether_wart_block": 536,
+        "smooth_basalt": 468,
+        "crimson_fence": 380,
+        "stripped_crimson_hyphae": 328,
+        "polished_blackstone_bricks": 254,
+        "iron_chain": 191,
+        "stripped_crimson_stem": 128
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -45,
+          -60
+        ],
+        "rows_z": [
+          [
+            -1,
+            -1,
+            -1,
+            2,
+            20,
+            2,
+            2,
+            12,
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            18,
+            2,
+            2,
+            14,
+            2,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            39,
+            39,
+            -1,
+            37,
+            37,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            22,
+            20,
+            44,
+            42,
+            36,
+            39,
+            37,
+            -1,
+            -1,
+            -1,
+            16,
+            1
+          ],
+          [
+            20,
+            14,
+            32,
+            32,
+            -1,
+            37,
+            -1,
+            -1,
+            -1,
+            -1,
+            18,
+            16
+          ],
+          [
+            -1,
+            -1,
+            37,
+            36,
+            57,
+            64,
+            61,
+            30,
+            34,
+            29,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            39,
+            37,
+            57,
+            68,
+            61,
+            30,
+            36,
+            29,
+            -1,
+            -1
+          ],
+          [
+            12,
+            10,
+            27,
+            27,
+            -1,
+            37,
+            1,
+            -1,
+            24,
+            11,
+            11,
+            -1
+          ],
+          [
+            10,
+            4,
+            34,
+            32,
+            -1,
+            -1,
+            -1,
+            24,
+            30,
+            23,
+            13,
+            -1
+          ],
+          [
+            6,
+            7,
+            31,
+            30,
+            -1,
+            -1,
+            -1,
+            24,
+            27,
+            23,
+            2,
+            1
+          ],
+          [
+            3,
+            6,
+            24,
+            24,
+            7,
+            19,
+            18,
+            19,
+            21,
+            -1,
+            9,
+            2
+          ],
+          [
+            -1,
+            -1,
+            29,
+            27,
+            17,
+            24,
+            19,
+            20,
+            26,
+            19,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            2,
+            7,
+            7,
+            9,
+            10,
+            2,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            8,
+            8,
+            3,
+            5,
+            6,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "d-01-far-approach",
+          "kind": "far",
+          "eye": [
+            -20,
+            8,
+            66
+          ],
+          "look": [
+            0,
+            26,
+            -10
+          ],
+          "note": "Approach from the south near the fog limit: the stack skyline and bridges"
+        },
+        {
+          "name": "d-02-far-aerial",
+          "kind": "far",
+          "eye": [
+            52,
+            48,
+            40
+          ],
+          "look": [
+            0,
+            24,
+            -8
+          ],
+          "note": "Elevated view of the cluster and the bridge chain (~75 blocks)"
+        },
+        {
+          "name": "d-03-mid-dock",
+          "kind": "mid",
+          "eye": [
+            9,
+            3,
+            52
+          ],
+          "look": [
+            -8,
+            18,
+            6
+          ],
+          "note": "Mid-distance from the lava dock"
+        },
+        {
+          "name": "d-04-route-bridge",
+          "kind": "route",
+          "eye": [
+            -22,
+            19,
+            23
+          ],
+          "look": [
+            -22,
+            30,
+            -24
+          ],
+          "note": "On the rope bridges climbing the western stacks"
+        },
+        {
+          "name": "d-05-interior-pavilion",
+          "kind": "interior",
+          "eye": [
+            24,
+            25,
+            -9
+          ],
+          "look": [
+            21,
+            25,
+            -13
+          ],
+          "note": "Herder's cache pavilion on the side stack"
+        },
+        {
+          "name": "d-06-interior-eyrie",
+          "kind": "interior",
+          "eye": [
+            1,
+            51,
+            -9
+          ],
+          "look": [
+            0,
+            51,
+            -15
+          ],
+          "note": "Eyrie summit room with the hoard"
+        }
+      ],
+      "markers": {
+        "reward_main": [
+          0,
+          51,
+          -15
+        ],
+        "reward_side": [
+          22,
+          25,
+          -14
+        ],
+        "entrance": [
+          0,
+          2,
+          46
+        ]
+      },
+      "sha256": "a4478f14c71da7a6bbd56a74502c7b1d569182b74db2e9d3e3578b1320f92f7f",
+      "block_validation": "PASS"
+    },
+    {
+      "id": "e_beacon_harbor",
+      "title": "흑요석 등대 항구 (Obsidian Beacon Harbor)",
+      "template": "moreminecrafts-gametest:st11_candidates/e_beacon_harbor",
+      "size": [
+        105,
+        80,
+        150
+      ],
+      "origin_in_template": [
+        52,
+        12,
+        53
+      ],
+      "authored_bounds": [
+        [
+          -52,
+          -12,
+          -53
+        ],
+        [
+          52,
+          67,
+          96
+        ]
+      ],
+      "height_above_lava": 67,
+      "footprint_xz": [
+        105,
+        150
+      ],
+      "solid_blocks": 71803,
+      "solid_blocks_above_lava": 24726,
+      "dry_pocket_faces_sealed": 0,
+      "top_blocks": {
+        "obsidian": 49552,
+        "polished_blackstone_bricks": 7063,
+        "crying_obsidian": 4152,
+        "magma_block": 3215,
+        "blackstone": 2364,
+        "polished_blackstone": 2343,
+        "polished_blackstone_brick_slab": 621,
+        "blackstone_stairs": 620,
+        "polished_blackstone_brick_wall": 441,
+        "crimson_planks": 317,
+        "crimson_fence": 258,
+        "purple_stained_glass": 220,
+        "iron_bars": 95,
+        "shroomlight": 81
+      },
+      "height_grid": {
+        "cell": 8,
+        "origin_xz": [
+          -52,
+          -53
+        ],
+        "rows_z": [
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            24,
+            24,
+            24,
+            24,
+            24,
+            0,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0,
+            6,
+            26,
+            26,
+            26,
+            26,
+            26,
+            6,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0,
+            6,
+            6,
+            20,
+            20,
+            20,
+            20,
+            20,
+            6,
+            6,
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            6,
+            6,
+            5,
+            -1,
+            -1,
+            -1,
+            18,
+            3,
+            5,
+            6,
+            6,
+            0,
+            -1
+          ],
+          [
+            0,
+            6,
+            5,
+            -1,
+            -1,
+            -1,
+            3,
+            3,
+            12,
+            14,
+            5,
+            6,
+            0,
+            -1
+          ],
+          [
+            3,
+            6,
+            5,
+            -1,
+            -1,
+            48,
+            57,
+            48,
+            -1,
+            -1,
+            -1,
+            6,
+            6,
+            -1
+          ],
+          [
+            6,
+            6,
+            10,
+            10,
+            9,
+            58,
+            67,
+            59,
+            8,
+            10,
+            10,
+            7,
+            6,
+            0
+          ],
+          [
+            3,
+            6,
+            -1,
+            -1,
+            -1,
+            57,
+            61,
+            58,
+            5,
+            -1,
+            -1,
+            5,
+            6,
+            -1
+          ],
+          [
+            3,
+            6,
+            5,
+            3,
+            3,
+            5,
+            5,
+            5,
+            -1,
+            -1,
+            5,
+            6,
+            4,
+            -1
+          ],
+          [
+            0,
+            6,
+            6,
+            12,
+            14,
+            3,
+            -1,
+            -1,
+            -1,
+            -1,
+            4,
+            6,
+            0,
+            -1
+          ],
+          [
+            -1,
+            1,
+            6,
+            6,
+            5,
+            25,
+            -1,
+            25,
+            25,
+            5,
+            6,
+            5,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            2,
+            6,
+            25,
+            31,
+            25,
+            31,
+            26,
+            6,
+            6,
+            0,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            25,
+            25,
+            -1,
+            25,
+            25,
+            0,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            3,
+            3,
+            -1,
+            -1,
+            0,
+            8,
+            5,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            3,
+            3,
+            -1,
+            -1,
+            7,
+            7,
+            4,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            3,
+            3,
+            -1,
+            -1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            3,
+            3,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            3,
+            3,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            13,
+            13,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "views": [
+        {
+          "name": "e-01-far-approach",
+          "kind": "far",
+          "eye": [
+            30,
+            10,
+            64
+          ],
+          "look": [
+            0,
+            30,
+            0
+          ],
+          "note": "Approach from the south near the fog limit: lighthouse, ring and gate towers"
+        },
+        {
+          "name": "e-02-far-aerial",
+          "kind": "far",
+          "eye": [
+            -52,
+            46,
+            52
+          ],
+          "look": [
+            0,
+            18,
+            0
+          ],
+          "note": "Elevated view of ring, basin, bridges and island (~79 blocks)"
+        },
+        {
+          "name": "e-03-mid-causeway",
+          "kind": "mid",
+          "eye": [
+            0,
+            6,
+            60
+          ],
+          "look": [
+            0,
+            26,
+            0
+          ],
+          "note": "Mid-distance in front of the harbor mouth, between the gate towers"
+        },
+        {
+          "name": "e-04-route-bridge",
+          "kind": "route",
+          "eye": [
+            -30,
+            8,
+            0
+          ],
+          "look": [
+            0,
+            30,
+            0
+          ],
+          "note": "Crossing the west arched bridge to the island"
+        },
+        {
+          "name": "e-05-interior-vault",
+          "kind": "interior",
+          "eye": [
+            0,
+            41,
+            2
+          ],
+          "look": [
+            0,
+            41,
+            -4
+          ],
+          "note": "Keeper's vault below the lantern gallery"
+        },
+        {
+          "name": "e-06-interior-lantern",
+          "kind": "interior",
+          "eye": [
+            0,
+            48,
+            8
+          ],
+          "look": [
+            0,
+            51,
+            0
+          ],
+          "note": "Gallery and the glowing lantern room"
+        }
+      ],
+      "markers": {
+        "reward_main": [
+          0,
+          41,
+          -4
+        ],
+        "reward_mid": "customs warehouse (north arc)",
+        "entrance": [
+          -14,
+          2,
+          96
+        ]
+      },
+      "sha256": "481cf4a4c7e26b79e40f7d935e0e9707fba72d76b163c530e4c2b6565174811d",
+      "block_validation": "PASS"
+    }
+  ]
+}

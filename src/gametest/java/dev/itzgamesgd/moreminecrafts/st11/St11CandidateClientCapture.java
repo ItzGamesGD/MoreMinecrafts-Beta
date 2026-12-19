@@ -1,0 +1,430 @@
+package dev.itzgamesgd.moreminecrafts.st11;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+import java.util.Set;
+import java.util.stream.IntStream;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * ST-11 design-round capture (gated by {@code -Dmm.st11.capture=true}). NOT worldgen registration: a real client joins a
+ * dedicated server (normal world generation, vanilla structures off), the server searches the Nether for wide open lava
+ * seas with the noise generator's base columns, and the test places each candidate template from
+ * {@code tools/st11-nether-lava} on its own site with the authored y 0 on the top lava block. Every view in the
+ * candidate manifest is then captured from a spectator camera. Screenshots and {@code manifest.json} go to
+ * {@code -Dmm.st11.capture.out}.
+ */
+public final class St11CandidateClientCapture implements FabricClientGameTest {
+    private static final String NS = "moreminecrafts-gametest";
+    private static final int STEP = 8;
+    /** Candidate sites stay this far apart so no candidate shows up in another's views (Nether fog ends at 96). */
+    private static final int SITE_SEPARATION = 288;
+
+    private record Site(int ox, int oz, double score, double footprint, double sky, double margin, double views, int feasible) {}
+
+    @Override
+    public void runTest(ClientGameTestContext context) {
+        if (!Boolean.getBoolean("mm.st11.capture")) return;
+        Path out = Path.of(System.getProperty("mm.st11.capture.out", "build/st11-nether-lava/captures"));
+        long seed = Long.getLong("mm.st11.capture.seed", 1101L);
+        int radius = Integer.getInteger("mm.st11.capture.radius", 1536);
+        String only = System.getProperty("mm.st11.capture.only", "");
+        int settle = Integer.getInteger("mm.st11.capture.settle", 120);
+        double gamma = Double.parseDouble(System.getProperty("mm.st11.capture.gamma", "1.0"));
+
+        Map<String, Object> manifest = new LinkedHashMap<>();
+        List<Map<String, Object>> results = new ArrayList<>();
+        manifest.put("minecraft", "26.3");
+        manifest.put("seed", seed);
+        manifest.put("world", "normal world generation, generate-structures=false (no fortress/bastion/mod structures); "
+                + "each candidate placed by this test on a lava-sea site found with ChunkGenerator.getBaseColumn");
+        manifest.put("search_radius", radius);
+        manifest.put("night_vision", false);
+        manifest.put("gamma", gamma);
+        manifest.put("candidates", results);
+
+        Properties properties = new Properties();
+        properties.setProperty("online-mode", "false");
+        properties.setProperty("level-seed", Long.toString(seed));
+        properties.setProperty("level-type", "minecraft:normal");
+        properties.setProperty("generate-structures", "false");
+        properties.setProperty("spawn-protection", "0");
+        properties.setProperty("spawn-monsters", "false");
+        properties.setProperty("view-distance", "8");
+        properties.setProperty("simulation-distance", "4");
+        properties.setProperty("max-tick-time", "-1");
+        try (TestDedicatedServerContext server = context.worldBuilder().setUseConsistentSettings(false)
+                .adjustSettings(settings -> {
+                    settings.setSeed(Long.toString(seed));
+                    // the server.properties flag alone is overridden by the world creation state
+                    settings.setGenerateStructures(false);
+                }).createServer(properties);
+             TestDedicatedServerConnection connection = server.connect()) {
+            context.waitFor(c -> c.player != null && c.level != null);
+            context.runOnClient(c -> {
+                if (!c.gui.hud.isHidden()) c.gui.hud.toggle();
+                // Nether fog ends at 96 blocks (dimension attribute fog_end_distance), so 8 chunks (128) shows everything visible
+                c.options.renderDistance().set(8);
+                c.options.gamma().set(gamma);
+            });
+
+            JsonObject candidates = new JsonObject();
+            int[] lavaTop = new int[1];
+            short[][] map = new short[3][];
+            long[] searchMillis = new long[1];
+            server.runOnServer(s -> {
+                try (Reader r = s.getResourceManager().openAsReader(Identifier.fromNamespaceAndPath(NS, "st11_candidates/manifest.json"))) {
+                    candidates.add("m", JsonParser.parseReader(r));
+                } catch (java.io.IOException ex) {
+                    throw new AssertionError("ST-11 candidate manifest missing", ex);
+                }
+                ServerLevel nether = s.getLevel(Level.NETHER);
+                long t0 = System.currentTimeMillis();
+                lavaTop[0] = nether.getChunkSource().getGenerator().getSeaLevel() - 1;
+                short[][] m = scan(nether, radius, lavaTop[0]);
+                map[0] = m[0]; map[1] = m[1]; map[2] = m[2];
+                searchMillis[0] = System.currentTimeMillis() - t0;
+                ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+                player.setGameMode(GameType.SPECTATOR);
+            });
+            JsonObject m = candidates.getAsJsonObject("m");
+            int lavaY = lavaTop[0];
+            manifest.put("lava_top_world_y", lavaY);
+            manifest.put("lava_scan_millis", searchMillis[0]);
+            int n = 2 * radius / STEP + 1;
+            long open = 0;
+            for (short v : map[0]) if (v > 0) open++;
+            manifest.put("lava_scan_columns", n * n);
+            manifest.put("lava_scan_open_lava_columns", open);
+            if (m.get("lava_top_world_y").getAsInt() != lavaY) throw new AssertionError("lava top mismatch: generator " + lavaY);
+
+            List<int[]> taken = new ArrayList<>();
+            for (JsonElement ce : m.getAsJsonArray("candidates")) {
+                JsonObject c = ce.getAsJsonObject();
+                String id = c.get("id").getAsString();
+                if (!only.isEmpty() && !Arrays.asList(only.split(",")).contains(id)) continue;
+                Site site = bestSite(c, map, radius, lavaY, taken);
+                if (site == null) throw new AssertionError("no lava-sea site found for " + id + " within radius " + radius);
+                taken.add(new int[] {site.ox, site.oz});
+                Map<String, Object> res = new LinkedHashMap<>();
+                res.put("id", id);
+                res.put("site_origin_world", List.of(site.ox, lavaY, site.oz));
+                res.put("site_score", round(site.score));
+                res.put("site_footprint_open", round(site.footprint));
+                res.put("site_open_sky_to_top", round(site.sky));
+                res.put("site_margin_open", round(site.margin));
+                res.put("site_view_lines_clear", round(site.views));
+                res.put("feasible_sites_in_scan", site.feasible);
+                List<Map<String, Object>> captures = new ArrayList<>();
+                res.put("captures", captures);
+                results.add(res);
+
+                server.runOnServer(s -> place(s.getLevel(Level.NETHER), c, site, lavaY, res));
+                for (JsonElement ve : c.getAsJsonArray("views")) {
+                    captures.add(capture(context, server, connection, out, id, ve.getAsJsonObject(), site, lavaY, c, settle, captures.isEmpty()));
+                }
+                // release this site before the next one so the (software-rendered, CPU-shared) server stays responsive
+                server.runOnServer(s -> {
+                    ServerLevel nether = s.getLevel(Level.NETHER);
+                    for (long key : nether.getForceLoadedChunks().toLongArray())
+                        nether.setChunkForced(net.minecraft.world.level.ChunkPos.getX(key), net.minecraft.world.level.ChunkPos.getZ(key), false);
+                });
+            }
+            manifest.put("client", context.computeOnClient(c -> Map.of("window", c.getWindow().getWidth() + "x" + c.getWindow().getHeight(),
+                    "fov", c.options.fov().get(), "render_distance", c.options.renderDistance().get(), "gamma", c.options.gamma().get())));
+        }
+        manifest.put("status", "PASS");
+        try {
+            Files.createDirectories(out);
+            Files.writeString(out.resolve("manifest.json"), new GsonBuilder().setPrettyPrinting().create().toJson(manifest), StandardCharsets.UTF_8);
+        } catch (Exception e) { throw new AssertionError(e); }
+        int shots = results.stream().mapToInt(r -> ((List<?>) r.get("captures")).size()).sum();
+        System.out.println("ST11_CLIENT_CAPTURE_COMPLETE " + shots);
+    }
+
+    /**
+     * Noise-only scan of the Nether on an 8-block grid. map[0] = air run above the top lava block (0 = not lava there),
+     * map[1]/map[2] = lowest/highest y of the first air run above the lava line (any column) for line-of-sight checks.
+     */
+    private static short[][] scan(ServerLevel level, int radius, int lavaY) {
+        ChunkGenerator gen = level.getChunkSource().getGenerator();
+        RandomState rs = level.getChunkSource().randomState();
+        int n = 2 * radius / STEP + 1;
+        short[] clear = new short[n * n], lo = new short[n * n], hi = new short[n * n];
+        int top = Math.min(level.getMinY() + level.dimensionType().logicalHeight() - 2, lavaY + 96);
+        IntStream.range(0, n * n).parallel().forEach(i -> {
+            int x = -radius + (i % n) * STEP, z = -radius + (i / n) * STEP;
+            NoiseColumn col = gen.getBaseColumn(x, z, level, rs);
+            BlockState surface = col.getBlock(lavaY);
+            int y = lavaY + 1;
+            while (y <= top && !col.getBlock(y).isAir()) y++;
+            int low = y;
+            while (y <= top && col.getBlock(y).isAir()) y++;
+            lo[i] = (short) low;
+            hi[i] = (short) (y - 1);
+            clear[i] = (short) (surface.getFluidState().is(FluidTags.LAVA) && low == lavaY + 1 ? y - low : 0);
+        });
+        return new short[][] {clear, lo, hi};
+    }
+
+    private static Site bestSite(JsonObject c, short[][] map, int radius, int lavaY, List<int[]> taken) {
+        int n = 2 * radius / STEP + 1;
+        JsonObject hg = c.getAsJsonObject("height_grid");
+        int cell = hg.get("cell").getAsInt();
+        if (cell != STEP) throw new AssertionError("height grid cell " + cell);
+        int gx0 = hg.getAsJsonArray("origin_xz").get(0).getAsInt(), gz0 = hg.getAsJsonArray("origin_xz").get(1).getAsInt();
+        JsonArray rows = hg.getAsJsonArray("rows_z");
+        int nv = rows.size(), nu = rows.get(0).getAsJsonArray().size();
+        int[][] need = new int[nv][nu];
+        for (int v = 0; v < nv; v++) for (int u = 0; u < nu; u++) need[v][u] = rows.get(v).getAsJsonArray().get(u).getAsInt();
+        short[] clear = map[0];
+        // authored origin sits at world (gx - gx0, gz - gz0) where (gx, gz) is a scan grid point: cells line up with samples
+        int ring = 2;
+        // open sky over the whole footprint up to the candidate's top: no ceiling or overhang hanging into the view
+        int skyReq = c.get("height_above_lava").getAsInt() + 6;
+        List<double[]> ranked = new ArrayList<>();
+        for (int j = ring; j + nv + ring < n; j++) {
+            for (int i = ring; i + nu + ring < n; i++) {
+                int ox = -radius + i * STEP - gx0, oz = -radius + j * STEP - gz0;
+                boolean near = false;
+                for (int[] t : taken) if (Math.hypot(t[0] - ox, t[1] - oz) < SITE_SEPARATION) near = true;
+                int occ = 0, ok = 0, skyOk = 0, mOcc = 0, mOk = 0;
+                for (int v = -ring; v < nv + ring; v++) {
+                    for (int u = -ring; u < nu + ring; u++) {
+                        boolean inside = v >= 0 && v < nv && u >= 0 && u < nu;
+                        int h = inside ? need[v][u] : -1;
+                        int req = h >= 0 ? h + 4 : 6;
+                        int least = Integer.MAX_VALUE;
+                        for (int dv = 0; dv <= 1; dv++)
+                            for (int du = 0; du <= 1; du++)
+                                least = Math.min(least, clear[(j + v + dv) * n + (i + u + du)]);
+                        boolean good = least >= req;
+                        if (h >= 0) { occ++; if (good) ok++; if (least >= skyReq) skyOk++; } else { mOcc++; if (good) mOk++; }
+                    }
+                }
+                double fp = occ == 0 ? 0 : ok / (double) occ, mg = mOcc == 0 ? 1 : mOk / (double) mOcc;
+                double sky = occ == 0 ? 0 : skyOk / (double) occ;
+                if (fp >= 0.80) ranked.add(new double[] {fp * 0.5 + sky * 0.3 + mg * 0.2, ox, oz, fp, mg, sky, near ? 1 : 0});
+            }
+        }
+        ranked.sort((a, b) -> Double.compare(b[0], a[0]));
+        // how often this candidate could be placed at all: distinct windows (>=160 blocks apart) in the scanned square
+        // whose footprint is >=95% open lava with >=85% open sky to the candidate's top
+        List<double[]> distinct = new ArrayList<>();
+        for (double[] r : ranked) {
+            if (r[3] < 0.95 || r[5] < 0.85) continue;
+            boolean close = false;
+            for (double[] d : distinct) if (Math.hypot(d[1] - r[1], d[2] - r[2]) < 160) { close = true; break; }
+            if (!close) distinct.add(r);
+        }
+        int feasible = distinct.size();
+        Site best = null;
+        ranked.removeIf(r -> r[6] > 0);
+        for (int k = 0; k < Math.min(600, ranked.size()); k++) {
+            double[] r = ranked.get(k);
+            double views = viewScore(c, map, radius, lavaY, (int) r[1], (int) r[2]);
+            double score = r[3] * 0.40 + r[5] * 0.20 + r[4] * 0.15 + views * 0.25;
+            if (best == null || score > best.score + 1e-9
+                    || (Math.abs(score - best.score) < 1e-9 && Math.hypot(r[1], r[2]) < Math.hypot(best.ox, best.oz))) {
+                best = new Site((int) r[1], (int) r[2], score, r[3], r[5], r[4], views, feasible);
+            }
+        }
+        return best;
+    }
+
+    /** Fraction of exterior view lines (eye to look target, outside the template footprint) that stay in open air. */
+    private static double viewScore(JsonObject c, short[][] map, int radius, int lavaY, int ox, int oz) {
+        int n = 2 * radius / STEP + 1;
+        JsonArray b = c.getAsJsonArray("authored_bounds");
+        int x0 = b.get(0).getAsJsonArray().get(0).getAsInt(), z0 = b.get(0).getAsJsonArray().get(2).getAsInt();
+        int x1 = b.get(1).getAsJsonArray().get(0).getAsInt(), z1 = b.get(1).getAsJsonArray().get(2).getAsInt();
+        int total = 0, clearPts = 0;
+        for (JsonElement ve : c.getAsJsonArray("views")) {
+            JsonObject v = ve.getAsJsonObject();
+            if (v.get("kind").getAsString().equals("interior")) continue;
+            double[] e = vec(v.getAsJsonArray("eye")), l = vec(v.getAsJsonArray("look"));
+            e[1] += 1.62;
+            double len = Math.sqrt(sq(l[0] - e[0]) + sq(l[1] - e[1]) + sq(l[2] - e[2]));
+            for (double t = 0; t <= len; t += 2) {
+                double ax = e[0] + (l[0] - e[0]) * t / len, ay = e[1] + (l[1] - e[1]) * t / len, az = e[2] + (l[2] - e[2]) * t / len;
+                if (ax >= x0 && ax <= x1 && az >= z0 && az <= z1 && t > 0) continue;
+                int i = (int) Math.round((ox + ax + radius) / STEP), j = (int) Math.round((oz + az + radius) / STEP);
+                total++;
+                if (i < 0 || j < 0 || i >= n || j >= n) continue;
+                int wy = (int) Math.floor(lavaY + ay);
+                if (wy >= map[1][j * n + i] && wy <= map[2][j * n + i]) clearPts++;
+            }
+        }
+        return total == 0 ? 1 : clearPts / (double) total;
+    }
+
+    private static void place(ServerLevel level, JsonObject c, Site site, int lavaY, Map<String, Object> res) {
+        String id = c.get("id").getAsString();
+        StructureTemplate template = level.getStructureTemplateManager()
+                .get(Identifier.fromNamespaceAndPath(NS, "st11_candidates/" + id))
+                .orElseThrow(() -> new AssertionError("missing template st11_candidates/" + id));
+        JsonArray o = c.getAsJsonArray("origin_in_template");
+        BlockPos pos = new BlockPos(site.ox - o.get(0).getAsInt(), lavaY - o.get(1).getAsInt(), site.oz - o.get(2).getAsInt());
+        var size = template.getSize();
+        long t0 = System.currentTimeMillis();
+        int chunks = 0;
+        for (int cx = (pos.getX() >> 4) - 1; cx <= (pos.getX() + size.getX()) >> 4; cx++)
+            for (int cz = (pos.getZ() >> 4) - 1; cz <= (pos.getZ() + size.getZ()) >> 4; cz++) {
+                level.getChunk(cx, cz);
+                level.setChunkForced(cx, cz, true);
+                chunks++;
+            }
+        long t1 = System.currentTimeMillis();
+        // terrain or features already inside the box above the lava, recorded before placement (the template overwrites
+        // only its own cells; everything else in the box stays as generated)
+        JsonObject hg = c.getAsJsonObject("height_grid");
+        int gx0 = hg.getAsJsonArray("origin_xz").get(0).getAsInt(), gz0 = hg.getAsJsonArray("origin_xz").get(1).getAsInt();
+        JsonArray rows = hg.getAsJsonArray("rows_z");
+        int intruding = 0, envelope = 0, lavaUnder = 0, lavaCols = 0;
+        for (int x = pos.getX(); x < pos.getX() + size.getX(); x++)
+            for (int z = pos.getZ(); z < pos.getZ() + size.getZ(); z++) {
+                int u = (x - site.ox - gx0) / STEP, v = (z - site.oz - gz0) / STEP;
+                int h = rows.get(v).getAsJsonArray().get(u).getAsInt();
+                if (h < 0) continue;
+                lavaCols++;
+                if (level.getFluidState(new BlockPos(x, lavaY, z)).is(FluidTags.LAVA)) lavaUnder++;
+                for (int y = lavaY + 1; y <= lavaY + h; y++) {
+                    envelope++;
+                    if (!level.getBlockState(new BlockPos(x, y, z)).isAir()) intruding++;
+                }
+            }
+        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true)
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
+        boolean placed = template.placeInWorld(level, pos, pos, settings, level.getRandom(), Block.UPDATE_CLIENTS);
+        if (!placed) throw new AssertionError("template placement returned false for " + id);
+        Map<String, Integer> containers = new LinkedHashMap<>();
+        for (Block block : List.of(Blocks.VAULT, Blocks.CHEST, Blocks.BARREL)) {
+            int found = 0;
+            for (var info : template.filterBlocks(pos, settings, block))
+                if (level.getBlockState(info.pos()).is(block)) found++;
+            containers.put(BuiltInRegistries.BLOCK.getKey(block).getPath(), found);
+        }
+        BlockPos center = new BlockPos(site.ox, lavaY + 8, site.oz);
+        res.put("template_pos_world", List.of(pos.getX(), pos.getY(), pos.getZ()));
+        res.put("biome_at_origin", level.getBiome(center).getRegisteredName());
+        res.put("chunks_generated", chunks);
+        res.put("chunk_generation_millis", t1 - t0);
+        res.put("placement_millis", System.currentTimeMillis() - t1);
+        // generated terrain/feature blocks inside the candidate's own 8x8-column envelope (lava top .. cell height),
+        // recorded before placement; the template overwrites only its own cells
+        res.put("terrain_blocks_inside_envelope", intruding);
+        res.put("terrain_fraction_of_envelope", round(intruding / (double) Math.max(1, envelope)));
+        res.put("lava_at_top_fraction_of_occupied_columns", round(lavaUnder / (double) Math.max(1, lavaCols)));
+        res.put("reward_containers_in_world", containers);
+    }
+
+    private static Map<String, Object> capture(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection,
+            Path out, String id, JsonObject v, Site site, int lavaY, JsonObject c, int settle, boolean first) {
+        long t0 = System.currentTimeMillis();
+        double[] e = vec(v.getAsJsonArray("eye")), l = vec(v.getAsJsonArray("look"));
+        double x = site.ox + e[0] + 0.5, y = lavaY + e[1], z = site.oz + e[2] + 0.5;
+        double tx = site.ox + l[0] + 0.5, ty = lavaY + l[1] + 0.5, tz = site.oz + l[2] + 0.5;
+        float yaw = (float) Math.toDegrees(Math.atan2(-(tx - x), tz - z));
+        float pitch = (float) -Math.toDegrees(Math.atan2(ty - (y + 1.62), Math.hypot(tx - x, tz - z)));
+        String name = "st11-" + v.get("name").getAsString();
+        Map<String, Object> cap = new LinkedHashMap<>();
+        cap.put("name", name);
+        cap.put("kind", v.get("kind").getAsString());
+        cap.put("note", v.get("note").getAsString());
+        cap.put("world_feet", List.of(x, y, z));
+        cap.put("yaw", yaw);
+        cap.put("pitch", pitch);
+        cap.put("distance_to_look", round(Math.sqrt(sq(tx - x) + sq(ty - y - 1.62) + sq(tz - z))));
+        server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().teleportTo(s.getLevel(Level.NETHER), x, y, z, Set.of(), yaw, pitch, true));
+        boolean reached = true;
+        try {
+            context.waitFor(cl -> cl.level != null && cl.level.dimension() == Level.NETHER && cl.player.position().distanceTo(new Vec3(x, y, z)) < 0.6, 1200);
+        } catch (RuntimeException | AssertionError ex) {
+            reached = false;
+        }
+        JsonArray b = c.getAsJsonArray("authored_bounds");
+        int bx0 = site.ox + b.get(0).getAsJsonArray().get(0).getAsInt(), bz0 = site.oz + b.get(0).getAsJsonArray().get(2).getAsInt();
+        int bx1 = site.ox + b.get(1).getAsJsonArray().get(0).getAsInt(), bz1 = site.oz + b.get(1).getAsJsonArray().get(2).getAsInt();
+        // chunks of the candidate within the render distance of this camera
+        int camCx = ((int) Math.floor(x)) >> 4, camCz = ((int) Math.floor(z)) >> 4;
+        boolean loaded = true;
+        try {
+            context.waitFor(cl -> {
+                for (int cx = bx0 >> 4; cx <= bx1 >> 4; cx++)
+                    for (int cz = bz0 >> 4; cz <= bz1 >> 4; cz++)
+                        if (Math.max(Math.abs(cx - camCx), Math.abs(cz - camCz)) <= 6 && !cl.level.getChunkSource().hasChunk(cx, cz)) return false;
+                return true;
+            }, first ? 4800 : 2400);
+        } catch (RuntimeException | AssertionError ex) {
+            loaded = false;
+        }
+        long t1 = System.currentTimeMillis();
+        connection.waitForClientboundPackets();
+        context.waitTicks(first ? settle * 2 : settle);
+        boolean compiled = true;
+        try {
+            context.waitFor(cl -> cl.levelRenderer.hasRenderedAllSections(), 1200);
+        } catch (RuntimeException | AssertionError ex) {
+            compiled = false;
+        }
+        context.waitTicks(20);
+        BlockPos look = BlockPos.containing(tx, ty, tz);
+        cap.put("chunk_wait_millis", t1 - t0);
+        cap.put("total_millis", System.currentTimeMillis() - t0);
+        cap.put("position_reached", reached);
+        cap.put("candidate_chunks_loaded_on_client", loaded);
+        cap.put("all_sections_rendered", compiled);
+        cap.put("client_look_target_block", context.computeOnClient(cl -> String.valueOf(BuiltInRegistries.BLOCK.getKey(cl.level.getBlockState(look).getBlock()))));
+        Path shot = context.takeScreenshot(name);
+        try {
+            Files.createDirectories(out);
+            Files.copy(shot, out.resolve(shot.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+            cap.put("file", shot.getFileName().toString());
+        } catch (Exception ex) { throw new AssertionError(ex); }
+        System.out.println("ST11_SCREENSHOT " + id + " " + shot.getFileName());
+        return cap;
+    }
+
+    private static double[] vec(JsonArray a) {
+        return new double[] {a.get(0).getAsDouble(), a.get(1).getAsDouble(), a.get(2).getAsDouble()};
+    }
+
+    private static double sq(double d) { return d * d; }
+
+    private static double round(double d) { return Math.round(d * 1000.0) / 1000.0; }
+}
