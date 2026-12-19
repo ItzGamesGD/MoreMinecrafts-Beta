@@ -1,6 +1,11 @@
 package dev.itzgamesgd.moreminecrafts.st11;
 
 import com.google.gson.GsonBuilder;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
+import com.mojang.serialization.JsonOps;
+import com.google.gson.JsonObject;
 import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11Layout;
 import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11LavaStructure;
 import dev.itzgamesgd.moreminecrafts.st11.worldgen.St11SiteEvaluator;
@@ -96,10 +101,12 @@ public final class St11SiteProbe implements ModInitializer {
     static final class SeedData {
         final long seed;
         final Hit[][] hits;          // [chunk index][structure]
+        final double[][] roll;       // [chunk index][structure]: St11LavaStructure.acceptanceRoll
         final String[] biome;        // chunk-centre biome
         SeedData(long seed, int chunks, int structures) {
             this.seed = seed;
             this.hits = new Hit[chunks][structures];
+            this.roll = new double[chunks][structures];
             this.biome = new String[chunks];
         }
     }
@@ -120,7 +127,31 @@ public final class St11SiteProbe implements ModInitializer {
         int side = 2 * CHUNK_HALF, chunks = side * side;
         result.put("seeds", SEEDS);
         result.put("chunks_per_seed", chunks);
-        result.put("rule", "occupied 8x8 cells: open lava share >= 70%, ceiling - 1 >= 31 + top + 2 in every cell; 4 rotations; offsets step 8 within 7 chunks; coarse 3x3/16 lava pre-check");
+        result.put("rule", "occupied 8x8 cells: open lava share >= 70%, ceiling - 1 >= 31 + top + 2 in every cell; entrance cells (1-3 out, "
+                + "feet to +2, template cells excluded) air or lava in the original terrain; 4 rotations; offsets step 8 within 7 chunks; "
+                + "coarse 3x3/16 lava pre-check");
+        // the committed structure set and acceptances (what the world generates with)
+        RandomSpreadStructurePlacement committed = (RandomSpreadStructurePlacement) access.lookupOrThrow(Registries.STRUCTURE_SET)
+                .getValue(Identifier.fromNamespaceAndPath("moreminecrafts", "st11_lava_sea")).placement();
+        JsonObject committedJson = StructurePlacement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE, access), committed)
+                .getOrThrow().getAsJsonObject();
+        int salt = committedJson.get("salt").getAsInt();
+        int exclusion = committedJson.getAsJsonObject("exclusion_zone").get("chunk_count").getAsInt();
+        int[] committedWeights = new int[n];
+        for (var entry : access.lookupOrThrow(Registries.STRUCTURE_SET).getValue(Identifier.fromNamespaceAndPath("moreminecrafts", "st11_lava_sea")).structures())
+            committedWeights[indexOf(defs, entry.structure().unwrapKey().orElseThrow().identifier().getPath())] = entry.weight();
+        double[] committedAcc = new double[n];
+        for (int s = 0; s < n; s++) committedAcc[s] = structures.get(s).acceptance();
+        double[] noAcc = new double[n];
+        Arrays.fill(noAcc, 1.0);
+        Map<String, Object> committedOut = new LinkedHashMap<>();
+        committedOut.put("spacing", committed.spacing());
+        committedOut.put("separation", committed.separation());
+        committedOut.put("salt", salt);
+        committedOut.put("exclusion_chunk_count", exclusion);
+        committedOut.put("weights", weightMap(defs, committedWeights));
+        committedOut.put("acceptance", accMap(defs, committedAcc));
+        result.put("committed", committedOut);
 
         List<SeedData> data = new ArrayList<>();
         Map<String, Object> timing = new LinkedHashMap<>();
@@ -143,6 +174,7 @@ public final class St11SiteProbe implements ModInitializer {
                             server.getStructureTemplateManager(), seed, cp, nether, st.biomes()::contains);
                     Optional<St11SiteEvaluator.Site> site = st.site(ctx, shared);
                     sd.hits[i][s] = site.map(h -> new Hit(h.rotation(), h.dx(), h.dz(), h.openLava(), h.occupied())).orElse(new Hit(-1, 0, 0, 0, 0));
+                    sd.roll[i][s] = St11LavaStructure.acceptanceRoll(seed, cx, cz, st.finalId());
                 }
             });
             data.add(sd);
@@ -251,12 +283,71 @@ public final class St11SiteProbe implements ModInitializer {
         }
         result.put("split_sets", split);
 
-        // spacing from the target density, then the real grid with exclusion and overlaps
         RandomSpreadStructurePlacement complexes = (RandomSpreadStructurePlacement) access.lookupOrThrow(Registries.STRUCTURE_SET)
                 .getOrThrow(BuiltinStructureSets.NETHER_COMPLEXES).value().placement();
-        double survive = 1 - Math.pow(2 * 6 + 1, 2) / Math.pow(complexes.spacing(), 2);
+        double survive = 1 - Math.pow(2 * exclusion + 1, 2) / Math.pow(complexes.spacing(), 2);
         result.put("exclusion_survival_model", round(survive, 4));
-        int[] chosenWeights = plans.get(bestPlan);
+
+        // the committed configuration as the world generates it (weights, acceptances, spacing, exclusion)
+        double[] cs = shares(data, chunks, committedWeights, allIndices(n), committedAcc);
+        committedOut.put("shares", shareMap(defs, cs));
+        committedOut.put("q", round(cs[n], 5));
+        committedOut.put("model_chunks_per_structure", round(committed.spacing() * committed.spacing() / (survive * cs[n]), 1));
+        committedOut.putAll(simulateGrid(data, defs, committedWeights, committedAcc, allIndices(n), committed.spacing(), committed.separation(),
+                salt, exclusion, complexes, server, nether));
+
+        // recommendation (owner decision 2026-12-19, PR #394 item 1): weights by inverse pass rate squared; H and I to about
+        // 22 % and 19 % (+-1 point) with acceptance r in 0.05 steps, not below 0.5; the other six (not A) refitted into 6-20 %
+        int hIdx = indexOf(defs, "st11_barter_exchange"), iIdx = indexOf(defs, "st11_scriptorium_abbey");
+        Map<String, Object> rec = new LinkedHashMap<>();
+        int[] w = inverseSquared(passRate);
+        double[] acc = noAcc.clone();
+        double[] sh = shares(data, chunks, w, allIndices(n), acc);
+        rec.put("inverse_pass_squared_weights", weightMap(defs, w));
+        rec.put("shares_without_acceptance", shareMap(defs, sh));
+        List<Map<String, Object>> rounds = new ArrayList<>();
+        for (int round = 0; round < 4; round++) {
+            if (!hiOnTarget(sh, hIdx, iIdx)) {
+                double bestErr = Double.MAX_VALUE;
+                double[] bestAcc = acc;
+                for (int a = 20; a >= 10; a--) for (int b = 20; b >= 10; b--) {
+                    double[] tryAcc = noAcc.clone();
+                    tryAcc[hIdx] = a / 20.0;
+                    tryAcc[iIdx] = b / 20.0;
+                    double[] t = shares(data, chunks, w, allIndices(n), tryAcc);
+                    double err = Math.abs(t[hIdx] - H_TARGET) + Math.abs(t[iIdx] - I_TARGET);
+                    if (err < bestErr - 1e-9) { bestErr = err; bestAcc = tryAcc; }
+                }
+                acc = bestAcc;
+                sh = shares(data, chunks, w, allIndices(n), acc);
+            }
+            for (int k = 0; k < 60; k++) {
+                boolean changed = false;
+                for (int s = 0; s < n; s++) {
+                    char letter = defs.get(s).letter();
+                    if (letter == 'A' || s == hIdx || s == iIdx) continue;
+                    if (sh[s] < SHARE_MIN) { w[s] = Math.max(w[s] + 1, (int) Math.round(w[s] * 1.15)); changed = true; }
+                    else if (sh[s] > SHARE_MAX && w[s] > 1) { w[s] = Math.max(1, (int) Math.round(w[s] / 1.15)); changed = true; }
+                }
+                if (!changed) break;
+                sh = shares(data, chunks, w, allIndices(n), acc);
+            }
+            Map<String, Object> r = new LinkedHashMap<>();
+            r.put("weights", weightMap(defs, w));
+            r.put("acceptance", accMap(defs, acc));
+            r.put("shares", shareMap(defs, sh));
+            rounds.add(r);
+            if (hiOnTarget(sh, hIdx, iIdx) && othersWithin(defs, sh)) break;
+        }
+        rec.put("rounds", rounds);
+        rec.put("weights", weightMap(defs, w));
+        rec.put("acceptance", accMap(defs, acc));
+        rec.put("shares", shareMap(defs, sh));
+        rec.put("h_i_on_target", hiOnTarget(sh, hIdx, iIdx));
+        rec.put("acceptance_at_lower_bound_0_5", acc[hIdx] <= 0.5 || acc[iIdx] <= 0.5);
+        rec.put("others_within_6_20", othersWithin(defs, sh));
+        rec.put("q", round(sh[n], 5));
+        double qRec = sh[n];
         List<Map<String, Object>> grid = new ArrayList<>();
         for (int spacing = 8; spacing <= 48; spacing++) {
             int separation = (int) Math.round(spacing * 12 / 32.0);
@@ -264,8 +355,8 @@ public final class St11SiteProbe implements ModInitializer {
             Map<String, Object> g = new LinkedHashMap<>();
             g.put("spacing", spacing);
             g.put("separation", separation);
-            g.put("model_chunks_per_structure", round(spacing * spacing / (survive * q), 1));
-            g.putAll(simulateGrid(data, defs, chosenWeights, allIndices(n), spacing, separation, 110311, complexes, server, nether));
+            g.put("model_chunks_per_structure", round(spacing * spacing / (survive * qRec), 1));
+            g.putAll(simulateGrid(data, defs, w, acc, allIndices(n), spacing, separation, salt, exclusion, complexes, server, nether));
             grid.add(g);
         }
         result.put("single_set_grid", grid);
@@ -276,8 +367,16 @@ public final class St11SiteProbe implements ModInitializer {
             double gap = Math.abs(model - TARGET_CHUNKS_PER_STRUCTURE);
             if (gap < bestGap) { bestGap = gap; pick = g; }
         }
+        rec.put("spacing_pick", pick);
+        result.put("recommendation", rec);
         result.put("single_set_pick", pick);
         result.put("timing", timing);
+    }
+
+    static final double H_TARGET = 0.22, I_TARGET = 0.19, HI_TOLERANCE = 0.01;
+
+    static boolean hiOnTarget(double[] sh, int h, int i) {
+        return Math.abs(sh[h] - H_TARGET) <= HI_TOLERANCE + 1e-9 && Math.abs(sh[i] - I_TARGET) <= HI_TOLERANCE + 1e-9;
     }
 
     static boolean isLarge(St11Layout.Def d) { return "ADEC".indexOf(d.letter()) >= 0; }
@@ -313,7 +412,7 @@ public final class St11SiteProbe implements ModInitializer {
     }
 
     /** Vanilla's weighted pick for one placement chunk: which entry generates (-1 = none). */
-    static int pick(long seed, int cx, int cz, int[] weights, int[] entries, Hit[] hits) {
+    static int pick(long seed, int cx, int cz, int[] weights, int[] entries, Hit[] hits, double[] roll, double[] acc) {
         List<Integer> options = new ArrayList<>();
         int total = 0;
         for (int e : entries) { options.add(e); total += weights[e]; }
@@ -328,7 +427,8 @@ public final class St11SiteProbe implements ModInitializer {
                 index++;
             }
             int selected = options.get(index);
-            if (hits[selected].rotation() >= 0) return selected;
+            // St11LavaStructure.findGenerationPoint: a build that does not accept the chunk reports no site
+            if (hits[selected].rotation() >= 0 && (acc[selected] >= 1.0 || roll[selected] < acc[selected])) return selected;
             options.remove(index);
             total -= weights[selected];
         }
@@ -336,22 +436,37 @@ public final class St11SiteProbe implements ModInitializer {
     }
 
     static double[] shares(List<SeedData> data, int chunks, int[] weights, int[] entries) {
+        double[] acc = new double[weights.length];
+        Arrays.fill(acc, 1.0);
+        return shares(data, chunks, weights, entries, acc);
+    }
+
+    /** Shares of the builds among the chunks that get one; element [length] is q (chunks with a build / all chunks). */
+    static double[] shares(List<SeedData> data, int chunks, int[] weights, int[] entries, double[] acc) {
         int side = 2 * CHUNK_HALF;
         long[] count = new long[weights.length];
-        long sum = 0;
+        long sum = 0, all = 0;
         for (SeedData sd : data) for (int i = 0; i < chunks; i++) {
-            int got = pick(sd.seed, i % side - CHUNK_HALF, i / side - CHUNK_HALF, weights, entries, sd.hits[i]);
+            all++;
+            int got = pick(sd.seed, i % side - CHUNK_HALF, i / side - CHUNK_HALF, weights, entries, sd.hits[i], sd.roll[i], acc);
             if (got >= 0) { count[got]++; sum++; }
         }
-        double[] share = new double[weights.length];
-        for (int s = 0; s < share.length; s++) share[s] = sum == 0 ? 0 : count[s] / (double) sum;
+        double[] share = new double[weights.length + 1];
+        for (int s = 0; s < weights.length; s++) share[s] = sum == 0 ? 0 : count[s] / (double) sum;
+        share[weights.length] = sum / (double) all;
         return share;
+    }
+
+    static Map<String, Double> accMap(List<St11Layout.Def> defs, double[] acc) {
+        Map<String, Double> m = new LinkedHashMap<>();
+        for (int s = 0; s < acc.length; s++) m.put(defs.get(s).id(), round(acc[s], 2));
+        return m;
     }
 
     /** Distance of a share vector from the targets: A as high as possible (to 1/8), the others inside 6-20%. */
     static double score(List<St11Layout.Def> defs, double[] share) {
         double sc = 0;
-        for (int s = 0; s < share.length; s++) {
+        for (int s = 0; s < defs.size(); s++) {
             if (defs.get(s).letter() == 'A') sc += Math.max(0, 0.125 - share[s]) * 2;
             else if (share[s] < SHARE_MIN) sc += SHARE_MIN - share[s];
             else if (share[s] > SHARE_MAX) sc += share[s] - SHARE_MAX;
@@ -361,7 +476,7 @@ public final class St11SiteProbe implements ModInitializer {
     }
 
     static boolean othersWithin(List<St11Layout.Def> defs, double[] share) {
-        for (int s = 0; s < share.length; s++) {
+        for (int s = 0; s < defs.size(); s++) {
             if (defs.get(s).letter() != 'A' && (share[s] < SHARE_MIN || share[s] > SHARE_MAX)) return false;
         }
         return true;
@@ -375,13 +490,13 @@ public final class St11SiteProbe implements ModInitializer {
 
     static Map<String, Double> shareMap(List<St11Layout.Def> defs, double[] share) {
         Map<String, Double> m = new LinkedHashMap<>();
-        for (int s = 0; s < share.length; s++) m.put(defs.get(s).id(), round(share[s], 4));
+        for (int s = 0; s < defs.size(); s++) m.put(defs.get(s).id(), round(share[s], 4));
         return m;
     }
 
     /** The actual random_spread grid over the probe area: placement chunks, exclusion, weighted pick, density, overlaps. */
-    static Map<String, Object> simulateGrid(List<SeedData> data, List<St11Layout.Def> defs, int[] weights, int[] entries, int spacing,
-            int separation, int salt, RandomSpreadStructurePlacement complexes, MinecraftServer server, ServerLevel nether) {
+    static Map<String, Object> simulateGrid(List<SeedData> data, List<St11Layout.Def> defs, int[] weights, double[] acc, int[] entries, int spacing,
+            int separation, int salt, int exclusion, RandomSpreadStructurePlacement complexes, MinecraftServer server, ServerLevel nether) {
         RandomSpreadStructurePlacement p = new RandomSpreadStructurePlacement(spacing, separation, RandomSpreadType.LINEAR, salt);
         int side = 2 * CHUNK_HALF;
         long starts = 0, candidates = 0, excluded = 0, overlaps = 0;
@@ -392,9 +507,9 @@ public final class St11SiteProbe implements ModInitializer {
                 ChunkPos c = p.getPotentialStructureChunk(sd.seed, cx, cz);
                 if (c.x() != cx || c.z() != cz) continue;
                 candidates++;
-                if (nearComplex(complexes, sd.seed, cx, cz, 6)) { excluded++; continue; }
+                if (nearComplex(complexes, sd.seed, cx, cz, exclusion)) { excluded++; continue; }
                 Hit[] hits = sd.hits[index(cx, cz)];
-                int got = pick(sd.seed, cx, cz, weights, entries, hits);
+                int got = pick(sd.seed, cx, cz, weights, entries, hits, sd.roll[index(cx, cz)], acc);
                 if (got < 0) continue;
                 starts++;
                 Hit h = hits[got];
@@ -406,6 +521,7 @@ public final class St11SiteProbe implements ModInitializer {
         Map<String, Object> g = new LinkedHashMap<>();
         long area = (long) side * side * data.size();
         g.put("placement_chunks", candidates);
+        g.put("exclusion_survival_measured", candidates == 0 ? null : round(1 - excluded / (double) candidates, 4));
         g.put("excluded_by_nether_complexes", excluded);
         g.put("starts", starts);
         g.put("measured_chunks_per_structure", starts == 0 ? null : round(area / (double) starts, 1));
