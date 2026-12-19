@@ -257,9 +257,17 @@ public final class St01SearchPreparation {
                 ready.clear();
                 warm.clear();
             }
+            long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(awaitMillis);
             executor.shutdownNow();
             try {
-                return executor.awaitTermination(awaitMillis, TimeUnit.MILLISECONDS);
+                if (!executor.awaitTermination(awaitMillis, TimeUnit.MILLISECONDS)) return false;
+                // awaitTermination returns once the pool is terminated, which can be a moment before the worker thread
+                // itself has finished exiting. Join it within the remaining time so "stopped" means the thread is gone.
+                Thread t = worker;
+                if (t == null) return true;
+                long leftMillis = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime());
+                if (leftMillis > 0) t.join(leftMillis);
+                return !t.isAlive();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 return false;
