@@ -32,6 +32,11 @@ abstract class KnowledgeFurnaceMixin implements FurnaceResearchStateAccess {
 
     @Override
     public FurnaceResearchState moreminecrafts$getResearchState() {
+        // Some construction paths (e.g. furnaces placed by structure worldgen) reach this block entity
+        // with the @Unique field initialiser not applied; never hand out or save a null state.
+        if (moreminecrafts$researchState == null) {
+            moreminecrafts$researchState = FurnaceResearchState.empty();
+        }
         return moreminecrafts$researchState;
     }
 
@@ -50,10 +55,12 @@ abstract class KnowledgeFurnaceMixin implements FurnaceResearchStateAccess {
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void moreminecrafts$saveSmeltProvenance(ValueOutput output, CallbackInfo ci) {
         AbstractFurnaceBlockEntity furnace = (AbstractFurnaceBlockEntity) (Object) this;
-        if (!moreminecrafts$researchState.equals(FurnaceResearchState.empty())) {
+        // Read through the null-safe getter (same fix as the hopper filter save, #397): a null state
+        // here threw an NPE that aborted the whole chunk save.
+        FurnaceResearchState state = moreminecrafts$getResearchState();
+        if (!state.equals(FurnaceResearchState.empty())) {
             output.putInt("MoreMinecraftsFurnaceResearchVersion", 2);
-            output.store("MoreMinecraftsFurnaceResearchState", FurnaceResearchState.CODEC,
-                    moreminecrafts$researchState);
+            output.store("MoreMinecraftsFurnaceResearchState", FurnaceResearchState.CODEC, state);
         }
         var pending = SmeltingOutputProvenance.save(furnace);
         if (!pending.isEmpty()) {
