@@ -204,6 +204,13 @@
   - `magma_core_siege_golem` → `siege_piston_core`(공성 피스톤 코어) → `t1_piston_gauntlet`(피스톤 건틀릿, 전투): 충전 공격(90% 이상)이 체력을 깎으면 넉백 0.4~0.8 추가.
   - `basalt_rift_marauder` → `rift_horn_fragment`(균열 뿔 조각) → `t1_rift_horn`(균열 뿔, 전투): 충전 공격에 화염 피해 6~11% 추가, 3초 점화. 화염 면역 대상에는 둘 다 없다.
   - 세 장신구는 아티팩트 코어 매핑, ST-03 상급 전리품, T2 구조물 상자 장신구 목록에 넣지 않았다.
-- **미정:** 보스 경험치는 아직 바닐라 기본값 5라서 중급·상급 엘리트가 보스보다 경험치를 더 준다. 보스 경험치 조정은 정하지 않았다.
+- **보스 경험치:** 아래 2026-12-19 결정으로 정해졌다.
 - 일반 몹(`coral_crested_harpooner`, `piglin_bastion_executioner`, `ember_blaze_hound`)은 이 등급 밖이며 경험치 5 그대로다.
 
+## 오너 결정 2026-12-19 — 보스 처치 경험치
+
+- **배경:** 엘리트 등급(하급 5, 중급 15, 상급 30) 이후에도 보스는 바닐라 몬스터 기본값 5를 주어 상급 엘리트보다 적었다.
+- **값(진행 순서 기준, 임시값):** `tomb_guardian` 50, `piglin_forgemaster` 100, `hydrothermal_prismarine_sea_dragon` 100, `crying_obsidian_rift_weaver` 250, `soul_lantern_ferryman` 500(최종 보스급, 엔더 드래곤 재처치 값과 같음).
+- **그대로:** 잠긴 `deep_sea_poseidon`은 5, `immortal_gladiator`는 경험치 없음(투기장 보상 사용).
+- **왕릉 수호자:** 전리품이 막히는 수호자(디버그·자유 소환·고아 사본)는 경험치도 떨구지 않는다.
+- 구현: `boss/BossExperience`의 상수를 각 보스 생성자의 `xpReward`로 쓴다.

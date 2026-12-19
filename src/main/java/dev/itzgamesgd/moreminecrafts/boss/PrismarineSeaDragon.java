@@ -131,6 +131,7 @@ public final class PrismarineSeaDragon extends BoneBoss {
 
     public PrismarineSeaDragon(EntityType<? extends PrismarineSeaDragon> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE);
+        this.xpReward = BossExperience.SEA_DRAGON;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

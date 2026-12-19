@@ -104,6 +104,7 @@ public final class SoulLanternFerryman extends BoneBoss {
 
     public SoulLanternFerryman(EntityType<? extends SoulLanternFerryman> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE);
+        this.xpReward = BossExperience.FERRYMAN;
         for (int i = 1; i < cooldown.length; i++) cooldown[i] = 40 + i * 20;
     }
 
