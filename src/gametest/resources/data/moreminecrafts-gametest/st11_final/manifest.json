@@ -1,5 +1,5 @@
 {
- "note": "ST-11 final builds, worldgen registered (owner decisions 2026-12-19): templates are the 32x32 column tiles under data/moreminecrafts/structure/st11/<id>/ (st11_final.py install); sha256 is the whole build, identical to the design-branch template at 2bc7e0f8",
+ "note": "ST-11 final builds, worldgen registered (owner decisions 2026-12-19): templates are the 32x32 column tiles under data/moreminecrafts/structure/st11/<id>/ (st11_final.py install); sha256 is the whole build: the design-branch template at 2bc7e0f8 plus the fire proofing of 2026-12-19 (owner decision, PR #394; fire_proofing lists every changed cell)",
  "lava_top_world_y": 31,
  "data_version": 5023,
  "criteria": {
@@ -50,12 +50,83 @@
     91,
     111
    ],
-   "solid_blocks": 58277,
+   "solid_blocks": 58286,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [
+     [
+      [
+       -3,
+       2,
+       45
+      ],
+      "minecraft:crimson_shelf[facing=east,powered=false,side_chain=unconnected,waterlogged=false]",
+      "minecraft:crimson_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]"
+     ],
+     [
+      [
+       3,
+       2,
+       45
+      ],
+      "minecraft:crimson_shelf[facing=west,powered=false,side_chain=unconnected,waterlogged=false]",
+      "minecraft:crimson_trapdoor[facing=west,half=top,open=false,powered=false,waterlogged=false]"
+     ]
+    ],
+    "filled_below": [
+     [
+      -3,
+      -1,
+      44
+     ],
+     [
+      -3,
+      -1,
+      45
+     ],
+     [
+      -3,
+      -1,
+      46
+     ],
+     [
+      -2,
+      -1,
+      44
+     ],
+     [
+      -2,
+      -1,
+      45
+     ],
+     [
+      -2,
+      -1,
+      46
+     ],
+     [
+      -1,
+      -1,
+      44
+     ],
+     [
+      -1,
+      -1,
+      45
+     ],
+     [
+      -1,
+      -1,
+      46
+     ]
+    ],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "basalt": 38806,
     "polished_basalt": 6943,
-    "blackstone": 5059,
+    "blackstone": 5068,
     "magma_block": 2141,
     "crimson_planks": 1039,
     "warped_wart_block": 835,
@@ -417,7 +488,7 @@
      -14
     ]
    },
-   "sha256": "3e0b69bccd6647c2231f7ade1e7c1a15d399947917068141735fdc33e4ee438a",
+   "sha256": "46f5b5b32e1766abfb5740b4c2dade6c3510690f972152d8d98d5dcf67b7ea0c",
    "checks": {
     "walk": {
      "start_cell": [
@@ -826,6 +897,265 @@
    ],
    "solid_blocks": 13778,
    "dry_pocket_faces_sealed": 4,
+   "fire_proofing": {
+    "replaced": [
+     [
+      [
+       -28,
+       -2,
+       -3
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -28,
+       -2,
+       3
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -27,
+       -2,
+       -4
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -27,
+       -2,
+       4
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -26,
+       -2,
+       -4
+      ],
+      "minecraft:chiseled_bookshelf[facing=south]",
+      "minecraft:chiseled_nether_bricks"
+     ],
+     [
+      [
+       -26,
+       -2,
+       4
+      ],
+      "minecraft:chiseled_bookshelf[facing=north]",
+      "minecraft:chiseled_nether_bricks"
+     ],
+     [
+      [
+       -25,
+       -2,
+       -4
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -25,
+       -2,
+       4
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -24,
+       -2,
+       -4
+      ],
+      "minecraft:chiseled_bookshelf[facing=south]",
+      "minecraft:chiseled_nether_bricks"
+     ],
+     [
+      [
+       -24,
+       -2,
+       4
+      ],
+      "minecraft:chiseled_bookshelf[facing=north]",
+      "minecraft:chiseled_nether_bricks"
+     ],
+     [
+      [
+       -23,
+       -2,
+       -5
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ],
+     [
+      [
+       -23,
+       -2,
+       -4
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -23,
+       -2,
+       4
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -23,
+       -2,
+       5
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ],
+     [
+      [
+       -22,
+       -2,
+       -4
+      ],
+      "minecraft:chiseled_bookshelf[facing=south]",
+      "minecraft:chiseled_nether_bricks"
+     ],
+     [
+      [
+       -22,
+       -2,
+       4
+      ],
+      "minecraft:chiseled_bookshelf[facing=north]",
+      "minecraft:chiseled_nether_bricks"
+     ],
+     [
+      [
+       -12,
+       -2,
+       -3
+      ],
+      "minecraft:brown_carpet",
+      "minecraft:crimson_pressure_plate[powered=false]"
+     ],
+     [
+      [
+       -12,
+       -2,
+       3
+      ],
+      "minecraft:brown_carpet",
+      "minecraft:crimson_pressure_plate[powered=false]"
+     ],
+     [
+      [
+       0,
+       -2,
+       -3
+      ],
+      "minecraft:red_wool",
+      "minecraft:red_concrete"
+     ],
+     [
+      [
+       0,
+       -2,
+       3
+      ],
+      "minecraft:red_wool",
+      "minecraft:red_concrete"
+     ],
+     [
+      [
+       8,
+       -2,
+       -3
+      ],
+      "minecraft:brown_carpet",
+      "minecraft:crimson_pressure_plate[powered=false]"
+     ],
+     [
+      [
+       8,
+       -2,
+       3
+      ],
+      "minecraft:brown_carpet",
+      "minecraft:crimson_pressure_plate[powered=false]"
+     ],
+     [
+      [
+       20,
+       -2,
+       -3
+      ],
+      "minecraft:red_wool",
+      "minecraft:red_concrete"
+     ],
+     [
+      [
+       20,
+       -2,
+       3
+      ],
+      "minecraft:red_wool",
+      "minecraft:red_concrete"
+     ],
+     [
+      [
+       -26,
+       -1,
+       -4
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ],
+     [
+      [
+       -26,
+       -1,
+       4
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ],
+     [
+      [
+       -22,
+       -1,
+       -4
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ],
+     [
+      [
+       -22,
+       -1,
+       4
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ]
+    ],
+    "filled_below": [],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "warped_planks": 6366,
     "warped_hyphae": 1988,
@@ -1137,7 +1467,7 @@
      3
     ]
    },
-   "sha256": "62268fe2e71573171cce3f72ff77cd25ba8aad130c2a5a0e5f7b96d020163536",
+   "sha256": "b56033a18e4335e977f2529a7ae3fc7184af50884ce83c3ef0a5f147124a56f1",
    "checks": {
     "walk": {
      "start_cell": [
@@ -1200,7 +1530,7 @@
       "floor_cells": 370,
       "volume": 1480,
       "non_air_ratio": 0.238,
-      "equipment_blocks": 340,
+      "equipment_blocks": 344,
       "equipment_tile_coverage": 0.911,
       "top_equipment": {
        "iron_bars": 252,
@@ -1208,7 +1538,7 @@
        "tripwire_hook": 20,
        "warped_planks": 12,
        "decorated_pot": 4,
-       "bone_block": 4
+       "crimson_pressure_plate": 4
       },
       "approximate": false,
       "note": "",
@@ -1222,15 +1552,15 @@
       "floor_cells": 88,
       "volume": 352,
       "non_air_ratio": 0.105,
-      "equipment_blocks": 20,
-      "equipment_tile_coverage": 0.667,
+      "equipment_blocks": 28,
+      "equipment_tile_coverage": 0.75,
       "top_equipment": {
-       "chiseled_bookshelf": 6,
-       "brown_wool": 6,
+       "stripped_crimson_stem": 8,
+       "chiseled_nether_bricks": 6,
+       "brown_concrete": 6,
        "iron_chain": 2,
        "crimson_planks": 2,
-       "decorated_pot": 2,
-       "lectern": 1
+       "decorated_pot": 2
       },
       "approximate": false,
       "note": "",
@@ -1610,14 +1940,413 @@
     60,
     165
    ],
-   "solid_blocks": 16342,
+   "solid_blocks": 16404,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [
+     [
+      [
+       -2,
+       3,
+       17
+      ],
+      "minecraft:red_wool",
+      "minecraft:red_concrete"
+     ],
+     [
+      [
+       -2,
+       3,
+       22
+      ],
+      "minecraft:brown_wool",
+      "minecraft:brown_concrete"
+     ],
+     [
+      [
+       -1,
+       3,
+       10
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -1,
+       3,
+       22
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       2,
+       3,
+       8
+      ],
+      "minecraft:red_wool",
+      "minecraft:red_concrete"
+     ],
+     [
+      [
+       12,
+       3,
+       22
+      ],
+      "minecraft:crimson_shelf[facing=north,powered=false,side_chain=unconnected,waterlogged=false]",
+      "minecraft:crimson_trapdoor[facing=north,half=top,open=false,powered=false,waterlogged=false]"
+     ],
+     [
+      [
+       16,
+       3,
+       10
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       16,
+       3,
+       22
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       22,
+       3,
+       20
+      ],
+      "minecraft:crimson_shelf[facing=north,powered=false,side_chain=unconnected,waterlogged=false]",
+      "minecraft:crimson_trapdoor[facing=north,half=top,open=false,powered=false,waterlogged=false]"
+     ]
+    ],
+    "filled_below": [
+     [
+      -3,
+      0,
+      11
+     ],
+     [
+      -3,
+      0,
+      12
+     ],
+     [
+      -3,
+      0,
+      13
+     ],
+     [
+      -2,
+      0,
+      11
+     ],
+     [
+      -2,
+      0,
+      12
+     ],
+     [
+      -2,
+      0,
+      13
+     ],
+     [
+      -1,
+      0,
+      11
+     ],
+     [
+      -1,
+      0,
+      12
+     ],
+     [
+      -1,
+      0,
+      13
+     ],
+     [
+      4,
+      0,
+      20
+     ],
+     [
+      4,
+      0,
+      21
+     ],
+     [
+      4,
+      0,
+      22
+     ],
+     [
+      5,
+      0,
+      20
+     ],
+     [
+      5,
+      0,
+      21
+     ],
+     [
+      5,
+      0,
+      22
+     ],
+     [
+      6,
+      0,
+      20
+     ],
+     [
+      6,
+      0,
+      21
+     ],
+     [
+      6,
+      0,
+      22
+     ],
+     [
+      9,
+      0,
+      20
+     ],
+     [
+      9,
+      0,
+      21
+     ],
+     [
+      9,
+      0,
+      22
+     ],
+     [
+      10,
+      0,
+      20
+     ],
+     [
+      10,
+      0,
+      21
+     ],
+     [
+      10,
+      0,
+      22
+     ],
+     [
+      11,
+      0,
+      20
+     ],
+     [
+      11,
+      0,
+      21
+     ],
+     [
+      11,
+      0,
+      22
+     ],
+     [
+      9,
+      0,
+      23
+     ],
+     [
+      10,
+      0,
+      23
+     ],
+     [
+      10,
+      0,
+      24
+     ],
+     [
+      11,
+      0,
+      23
+     ],
+     [
+      11,
+      0,
+      24
+     ],
+     [
+      12,
+      0,
+      22
+     ],
+     [
+      12,
+      0,
+      23
+     ],
+     [
+      12,
+      0,
+      24
+     ],
+     [
+      13,
+      0,
+      10
+     ],
+     [
+      13,
+      0,
+      11
+     ],
+     [
+      13,
+      0,
+      12
+     ],
+     [
+      14,
+      0,
+      10
+     ],
+     [
+      14,
+      0,
+      11
+     ],
+     [
+      14,
+      0,
+      12
+     ],
+     [
+      15,
+      0,
+      10
+     ],
+     [
+      15,
+      0,
+      11
+     ],
+     [
+      15,
+      0,
+      12
+     ],
+     [
+      13,
+      0,
+      20
+     ],
+     [
+      13,
+      0,
+      21
+     ],
+     [
+      13,
+      0,
+      22
+     ],
+     [
+      14,
+      0,
+      20
+     ],
+     [
+      14,
+      0,
+      21
+     ],
+     [
+      14,
+      0,
+      22
+     ],
+     [
+      15,
+      0,
+      20
+     ],
+     [
+      15,
+      0,
+      21
+     ],
+     [
+      15,
+      0,
+      22
+     ],
+     [
+      18,
+      0,
+      22
+     ],
+     [
+      18,
+      0,
+      23
+     ],
+     [
+      18,
+      0,
+      24
+     ],
+     [
+      19,
+      0,
+      22
+     ],
+     [
+      19,
+      0,
+      23
+     ],
+     [
+      19,
+      0,
+      24
+     ],
+     [
+      20,
+      0,
+      22
+     ],
+     [
+      20,
+      0,
+      23
+     ],
+     [
+      20,
+      0,
+      24
+     ]
+    ],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "bone_block": 12019,
     "crimson_planks": 841,
     "calcite": 626,
+    "blackstone": 550,
     "basalt": 528,
-    "blackstone": 488,
     "magma_block": 287,
     "polished_basalt": 253,
     "iron_chain": 244,
@@ -1986,7 +2715,7 @@
      95
     ]
    },
-   "sha256": "3ec48ae8b0e7f70624a19f1de181e671889e93fb62a93e34e2c633f78ef13420",
+   "sha256": "f0c00a778a4b67c28180c853d7c202ebe77877f8ffa252270c6889e225c7b61c",
    "checks": {
     "walk": {
      "start_cell": [
@@ -2027,14 +2756,14 @@
       "floor_cells": 375,
       "volume": 1500,
       "non_air_ratio": 0.076,
-      "equipment_blocks": 104,
-      "equipment_tile_coverage": 0.755,
+      "equipment_blocks": 108,
+      "equipment_tile_coverage": 0.811,
       "top_equipment": {
        "polished_blackstone_wall": 24,
        "crimson_fence": 22,
        "bone_block": 15,
        "iron_chain": 10,
-       "crimson_shelf": 5,
+       "stripped_crimson_stem": 6,
        "nether_wart_block": 4
       },
       "approximate": false,
@@ -2346,6 +3075,12 @@
    ],
    "solid_blocks": 65520,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [],
+    "filled_below": [],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "polished_blackstone_bricks": 27641,
     "blackstone": 14740,
@@ -3018,6 +3753,67 @@
    ],
    "solid_blocks": 72347,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [
+     [
+      [
+       -27,
+       3,
+       22
+      ],
+      "minecraft:barrel[facing=east,open=false]",
+      "minecraft:stripped_crimson_stem[axis=x]"
+     ],
+     [
+      [
+       -14,
+       3,
+       22
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -13,
+       3,
+       22
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       15,
+       3,
+       -20
+      ],
+      "minecraft:barrel[facing=east,open=false]",
+      "minecraft:stripped_crimson_stem[axis=x]"
+     ],
+     [
+      [
+       28,
+       3,
+       -20
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       29,
+       3,
+       -20
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ]
+    ],
+    "filled_below": [],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "obsidian": 49532,
     "polished_blackstone_bricks": 7063,
@@ -3030,8 +3826,8 @@
     "polished_blackstone_brick_wall": 441,
     "crimson_planks": 354,
     "crimson_fence": 258,
+    "stripped_crimson_stem": 220,
     "purple_stained_glass": 220,
-    "stripped_crimson_stem": 214,
     "crimson_slab": 99
    },
    "height_grid": {
@@ -3486,7 +4282,7 @@
      96
     ]
    },
-   "sha256": "19acc3c3b3617110cec3c939f482617e053a79b7b6e20ea9fc0d33056432fa71",
+   "sha256": "608cf2f6dc363b0ac3665ef859e58d5d5bba3c36902b155193899c7ca548d445",
    "checks": {
     "walk": {
      "start_cell": [
@@ -3801,6 +4597,40 @@
    ],
    "solid_blocks": 34320,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [
+     [
+      [
+       -22,
+       1,
+       56
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       -7,
+       1,
+       66
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ],
+     [
+      [
+       12,
+       1,
+       57
+      ],
+      "minecraft:barrel[facing=up,open=false]",
+      "minecraft:stripped_crimson_stem[axis=y]"
+     ]
+    ],
+    "filled_below": [],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "blackstone": 9799,
     "polished_blackstone": 6467,
@@ -4203,7 +5033,7 @@
      74
     ]
    },
-   "sha256": "6215b9af50b012c7c1dcc9638d0f46945b97d60710698752c483aee973a7e357",
+   "sha256": "26eb5621b5633f8cdb44363d20702fd13d2547f020e548378ac53d868d4470cc",
    "checks": {
     "walk": {
      "start_cell": [
@@ -4464,6 +5294,12 @@
    ],
    "solid_blocks": 40016,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [],
+    "filled_below": [],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "blackstone": 18774,
     "basalt": 8563,
@@ -5139,6 +5975,12 @@
    ],
    "solid_blocks": 42552,
    "dry_pocket_faces_sealed": 0,
+   "fire_proofing": {
+    "replaced": [],
+    "filled_below": [],
+    "unresolved": [],
+    "exposed_after": []
+   },
    "top_blocks": {
     "blackstone": 19517,
     "basalt": 8991,

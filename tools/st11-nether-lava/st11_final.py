@@ -8,8 +8,10 @@ the design branch), then applies, in order: route fixes -> interior pass -> rewa
 Worldgen (owner decisions 2026-12-19): `install` cuts every final build into 32x32 column tiles (full height) and writes
 them to the MAIN source set, structure/st11/<final_id>/tile_NN.nbt (tile index = xi * tile_columns_z + zi over the
 authored x/z frame, like ST-06). The whole-structure templates are no longer written anywhere: `build` keeps the
-manifest (gametest source set) and pins each build's bytes by the sha256 recorded there, which is the sha256 of the
-original gametest template at 2bc7e0f8 (design branch).
+manifest (gametest source set) and pins each build's bytes by the sha256 recorded there. Since the fire proofing of
+2026-12-19 (owner decision on PR #394: flammable blocks within lava's reach become non-flammable look-alikes, kept
+functional blocks and reward chests get the lava cells under them filled) a build differs from the design-branch
+template at 2bc7e0f8 exactly by the cells listed in its manifest entry `fire_proofing` (install --original checks it).
 
     python3 -I tools/st11-nether-lava/st11_final.py build [--only st11_basalt_hamlet] [--report blocks.json] [--check]
     python3 -I tools/st11-nether-lava/st11_final.py install [--check] [--original DIR]   # worldgen tiles
@@ -62,10 +64,100 @@ def retire_loose_chests(B):
     return moved
 
 
+# ------------------------------------------------------------------ fire proofing (owner decision 2026-12-19, PR #394)
+# A template block lava can set alight (BlockState.ignitedByLava) is "exposed" when a position within 1 block
+# horizontally and 0-3 blocks below it can hold world lava: at or under the lava top (y <= 0) and not a template cell, or
+# a template lava block (same reach as St11NaturalCheck.fireRisk and lava's random tick). St11FireproofGameTests checks
+# the result against the game's own ignitedByLava flags.
+FIRE_REDSTONE_WORDS = ('door', 'note_block', 'lamp', 'piston', 'dispenser', 'dropper', 'rail', 'tnt', 'bell', 'repeater',
+                       'comparator', 'redstone', 'hopper', 'observer', 'fence_gate', 'target', 'crafter')
+# functional blocks (and reward chests, which never move): kept, the lava cells under them are filled instead
+FIRE_KEEP = ('chest', 'trapped_chest', 'smithing_table', 'crafting_table', 'loom', 'composter', 'lectern', 'campfire',
+             'soul_campfire', 'note_block', 'cartography_table', 'fletching_table', 'beehive', 'jukebox')
+FIRE_FILL = 'minecraft:blackstone'
+
+
+def fire_exposure(cells, pos):
+    x, y, z = pos
+    out = []
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            for dy in range(0, 4):
+                q = (x + dx, y - dy, z + dz)
+                st = cells.get(q)
+                if (q[1] <= 0 and st is None) or (st is not None and lib.short(st) == 'lava'):
+                    out.append(q)
+    return out
+
+
+def fire_replacement(cells, pos, state):
+    """The look-alike that lava cannot set alight, or None for a block that is kept (FIRE_KEEP) or not flammable."""
+    name, props = lib.parse_state(state)
+    n = name.split(':', 1)[1]
+    if n.endswith('_wool'):
+        return lib.S(n[:-len('_wool')] + '_concrete')                      # same colour, same full block
+    if n.endswith('_carpet'):
+        x, y, z = pos
+        near = [cells.get((x + dx, y + dy, z + dz)) for dx in range(-2, 3) for dy in range(-2, 3) for dz in range(-2, 3)]
+        quiet = not any(st and st != lib.AIR and any(w in lib.short(st) for w in FIRE_REDSTONE_WORDS) for st in near)
+        below = cells.get((x, y - 1, z))
+        if quiet and lib.is_full(below):
+            return lib.S('crimson_pressure_plate', powered='false')        # thin, reddish-brown, not flammable
+        return lib.AIR
+    if n == 'barrel':
+        axis = {'up': 'y', 'down': 'y', 'north': 'z', 'south': 'z', 'east': 'x', 'west': 'x'}[props.get('facing', 'up')]
+        return lib.S('stripped_crimson_stem', axis=axis)                   # round wooden cask look, crimson wood
+    if n in ('chiseled_bookshelf', 'bookshelf'):
+        return lib.S('chiseled_nether_bricks')
+    if n.endswith('_shelf'):
+        return lib.S('crimson_trapdoor', facing=props.get('facing', 'north'), half='top', open='false', powered='false',
+                     waterlogged='false')                                  # a thin board where the shelf was
+    return None
+
+
+def fire_candidate(n):
+    """Block names the pass looks at: the lava-flammable blocks the eight builds use (checked by St11FireproofGameTests)."""
+    return n.endswith(('_wool', '_carpet', 'bookshelf', '_shelf')) or n == 'barrel' or n in FIRE_KEEP
+
+
+def fireproof(B, orig_bounds):
+    """Replace exposed flammable decoration with look-alikes; for kept blocks fill the world-lava cells in reach with
+    blackstone (inside the authored bounds only). Returns the record kept in the manifest."""
+    (bx0, by0, bz0), (bx1, by1, bz1) = orig_bounds
+    replaced, filled, unresolved = [], [], []
+    for pos in sorted(B.b, key=lambda p: (p[1], p[0], p[2])):
+        st = B.b[pos]
+        if st == lib.AIR or pos[1] > 3:
+            continue
+        if not fire_candidate(lib.short(st)):
+            continue
+        reach = fire_exposure(B.b, pos)
+        if not reach:
+            continue
+        new = fire_replacement(B.b, pos, st)
+        if new is not None:
+            B.b[pos] = new
+            replaced.append([list(pos), st, new])
+            continue
+        for q in reach:
+            if q in B.b:                      # template lava: cannot be filled without changing the build
+                unresolved.append([list(pos), st, list(q), 'template lava'])
+            elif bx0 <= q[0] <= bx1 and by0 <= q[1] <= by1 and bz0 <= q[2] <= bz1:
+                B.b[q] = FIRE_FILL
+                filled.append(list(q))
+            else:
+                unresolved.append([list(pos), st, list(q), 'outside the authored bounds'])
+    left = [[list(p), s] for p, s in sorted(B.b.items())
+            if s != lib.AIR and p[1] <= 3 and fire_candidate(lib.short(s)) and fire_exposure(B.b, p)]
+    return {'replaced': replaced, 'filled_below': filled, 'unresolved': unresolved, 'exposed_after': left}
+
+
 def export(B, orig_bounds):
     B.loose_chests = retire_loose_chests(B)
     sealed = B.seal_below_lava('minecraft:blackstone')
     B.connect()
+    # after connect: the look-alikes carry no connection state, and neighbours keep the states they were built with
+    B.fire_proofing = fireproof(B, orig_bounds)
     (x0, y0, z0), (x1, y1, z1) = B.bounds()
     size = (x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1)
     cells = {(x - x0, y - y0, z - z0): s for (x, y, z), s in B.b.items()}
@@ -92,6 +184,7 @@ def export(B, orig_bounds):
         'footprint_xz': [x1 - x0 + 1, z1 - z0 + 1],
         'solid_blocks': len(solid),
         'dry_pocket_faces_sealed': sealed,
+        'fire_proofing': B.fire_proofing,
         'top_blocks': dict(list(counts.items())[:14]),
         'height_grid': height_grid(solid, x0, z0, size),
         'views': B.views,
@@ -210,7 +303,8 @@ def cmd_build(a):
     if not a.only:
         man = {'note': 'ST-11 final builds, worldgen registered (owner decisions 2026-12-19): templates are the 32x32 '
                        'column tiles under data/moreminecrafts/structure/st11/<id>/ (st11_final.py install); sha256 is '
-                       'the whole build, identical to the design-branch template at 2bc7e0f8',
+                       'the whole build: the design-branch template at 2bc7e0f8 plus the fire proofing of 2026-12-19 '
+                       '(owner decision, PR #394; fire_proofing lists every changed cell)',
                'lava_top_world_y': 31, 'data_version': lib.DATA_VERSION,
                'criteria': {'core_non_air_min': CORE_MIN, 'core_tile_coverage_min': COVER_MIN,
                             'core_floor_cells_min': FLOOR_MIN, 'height_above_lava_max': HEIGHT_MAX},
@@ -324,11 +418,42 @@ def tiles(B):
     return out
 
 
+def fire_diff(B, entry, o_cells, cells):
+    """Differences between the design-branch original and the build that the fire-proofing record does not explain:
+    a replaced cell must go from its recorded block to its recorded look-alike (same position, no block entity data),
+    a filled cell must be new and blackstone, and every other cell must be identical."""
+    ox, oy, oz = entry['origin_in_template']
+    allowed = {}
+    for pos, old, new in entry['fire_proofing']['replaced']:
+        allowed[(pos[0] + ox, pos[1] + oy, pos[2] + oz)] = (old, new)
+    for pos in entry['fire_proofing']['filled_below']:
+        allowed[(pos[0] + ox, pos[1] + oy, pos[2] + oz)] = (None, FIRE_FILL)
+    out = []
+    for p in sorted(set(o_cells) | set(cells)):
+        before, after = o_cells.get(p), cells.get(p)
+        if before == after:
+            if p in allowed:
+                out.append((p, 'recorded change missing', allowed[p]))
+            continue
+        want = allowed.get(p)
+        if want is None:
+            out.append((p, before, after))
+            continue
+        old, new = want
+        ok_before = (before is None) if old is None else (before is not None and before[0] == old)
+        ok_after = after is not None and after[0] == new and after[1] == 'null'
+        if not (ok_before and ok_after):
+            out.append((p, before, after, 'recorded', want))
+    return out
+
+
 def cmd_install(a):
     """Write (or --check) the worldgen tiles of the eight final builds. --check: every tile file is byte-identical to a
     fresh cut, the tiles put back together equal the whole build cell by cell (blocks, explicit air, block entity nbt,
     entities), the whole build's sha256 equals the one pinned in the committed manifest, and with --original DIR the
-    whole build equals DIR/<final_id>.nbt (the design-branch template) cell by cell."""
+    whole build equals DIR/<final_id>.nbt (the design-branch template) cell by cell except for the fire-proofing
+    changes recorded in the manifest (fire_diff: listed block -> listed look-alike at the same position, listed new
+    blackstone cells under kept blocks; entities identical)."""
     fail = False
     pinned = {}
     if MANIFEST.exists():
@@ -367,8 +492,12 @@ def cmd_install(a):
             orig_path = Path(a.original) / (B.final_id + '.nbt')
             if orig_path.exists():
                 o_cells, o_ents, o_size = canonical(read_nbt(orig_path.read_bytes()))
-                o_same = o_cells == whole_cells and o_ents == whole_ents and o_size == whole_size
-                line += '  build==original %s' % o_same
+                diff = fire_diff(B, entry, o_cells, whole_cells)
+                o_same = not diff and o_ents == whole_ents and o_size == whole_size
+                fp = entry['fire_proofing']
+                line += '  build==original+fire-proofing %s (replaced %d, filled %d)' % (o_same, len(fp['replaced']), len(fp['filled_below']))
+                for d in diff[:20]:
+                    print('    unexpected difference', d)
                 fail = fail or not o_same
             else:
                 line += '  build==original NOT RUN (missing %s)' % orig_path
