@@ -2,6 +2,7 @@ package dev.itzgamesgd.moreminecrafts.special.t3;
 
 import dev.itzgamesgd.moreminecrafts.ability.AbilityActivation;
 import dev.itzgamesgd.moreminecrafts.network.MoonlitNightSkyPayload;
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -15,8 +16,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.item.ItemStack;
@@ -152,7 +151,7 @@ public final class MoonlitAfterglowItem extends T3WeaponItem {
             Vec3 across = T3Combat.flatFacing(player).yRot((float) (Math.PI / 2)).scale(target.getBbWidth() + 0.6);
             VfxCues.playLine(level, VfxCues.Cue.T3_MOONLIT_AFTERGLOW_SLASH, c.subtract(across).add(0, 0.5, 0),
                     c.add(across).subtract(0, 0.5, 0), 0.4, 1.0);
-            level.playSound(null, c.x, c.y, c.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 1.6F);
+            SfxCues.play(level, SfxCues.Cue.T3_MOONLIT_AFTERGLOW_SLASH, c);
         });
         if (step.ready(player)) step.tryActivate(player, stack);
     }
@@ -248,7 +247,7 @@ public final class MoonlitAfterglowItem extends T3WeaponItem {
         push(player, new Vec3(player.getDeltaMovement().x, Tuning.RISE_VELOCITY, player.getDeltaMovement().z));
         sky(player, Tuning.REJUMP_WINDOW + Tuning.DIVE_MAX_TICKS + Tuning.SLASH_DELAY + Tuning.SLASH_TRAVEL);
         VfxCues.play(level, VfxCues.Cue.T3_MOONLIT_DESCENT_RISE, launch, 1.5, 0.0);
-        level.playSound(null, launch.x, launch.y, launch.z, SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 1.0F, 1.2F);
+        SfxCues.play(level, SfxCues.Cue.T3_MOONLIT_DESCENT_RISE, launch);
         T3Scheduler.repeat(player, 1, 1, tick -> {
             if (DESCENTS.get(player.getUUID()) != d) return false;
             d.lastStep = level.getGameTime();
@@ -289,7 +288,7 @@ public final class MoonlitAfterglowItem extends T3WeaponItem {
                     push(player, new Vec3(slide.x, 0.0, slide.z));
                     Vec3 centre = player.position();
                     VfxCues.play(level, VfxCues.Cue.T3_MOONLIT_DESCENT_LANDING, centre, Tuning.SLASH_LENGTH / 2.0, 1.0);
-                    level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.MACE_SMASH_GROUND, SoundSource.PLAYERS, 1.0F, 1.4F);
+                    SfxCues.play(level, SfxCues.Cue.T3_MOONLIT_DESCENT_LANDING, centre);
                     moonlightSlashes(player, centre, d);
                     return true;
                 }
@@ -331,7 +330,7 @@ public final class MoonlitAfterglowItem extends T3WeaponItem {
                 }
             }
             if (tick + 1 < Tuning.SLASH_TRAVEL) return true;
-            level.playSound(null, mid.x, mid.y, mid.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.2F, 0.8F);
+            SfxCues.play(level, SfxCues.Cue.T3_MOONLIT_DESCENT_SLASH, mid);
             DESCENTS.remove(player.getUUID(), d);
             sky(player, 0);
             return false;
@@ -356,7 +355,7 @@ public final class MoonlitAfterglowItem extends T3WeaponItem {
     private static boolean fullMoonBoomerang(ServerPlayer player) {
         if (T3Combat.enemiesNear(player, player.position(), Tuning.BOOMERANG_RADIUS).isEmpty()) return false;
         ServerLevel level = player.level();
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 1.0F, 1.5F);
+        SfxCues.play(level, SfxCues.Cue.T3_MOONLIT_BOOMERANG, player.position());
         float yaw = (float) Math.toRadians(-player.getYRot());
         int index = 0;
         for (int wave = 0; wave < Tuning.BOOMERANG_PER_DIRECTION; wave++) {

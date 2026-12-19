@@ -1,6 +1,7 @@
 package dev.itzgamesgd.moreminecrafts.special.t3;
 
 import dev.itzgamesgd.moreminecrafts.ability.AbilityActivation;
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -8,8 +9,6 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -106,7 +105,7 @@ public final class SolarisItem extends T3WeaponItem {
         ServerLevel level = player.level();
         for (LivingEntity e : T3Combat.enemiesNear(player, at, Tuning.LIGHT_PILLAR_RADIUS)) T3Combat.hit(player, e, Tuning.LIGHT_PILLAR_DAMAGE);
         VfxCues.play(level, VfxCues.Cue.T3_SOLARIS_LIGHT_PILLAR, at, Tuning.LIGHT_PILLAR_RADIUS, 1.0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.7F);
+        SfxCues.play(level, SfxCues.Cue.T3_SOLARIS_LIGHT_PILLAR, at);
     }
 
     @Override
@@ -124,7 +123,7 @@ public final class SolarisItem extends T3WeaponItem {
         LivingEntity target = T3Combat.nearestEnemy(player, near, Tuning.ONE_POINT_RANGE);
         if (target == null) return false;
         ServerLevel level = player.level();
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8F, 1.6F);
+        SfxCues.play(level, SfxCues.Cue.T3_SOLARIS_ONE_POINT_CAST, target.position());
         int total = Tuning.ONE_POINT_TELEGRAPH + Tuning.ONE_POINT_FALL;
         T3Scheduler.repeat(player, 0, 1, tick -> {
             // Cancel if the target died or left the caster's level (e.g. a portal during the telegraph).
@@ -142,7 +141,7 @@ public final class SolarisItem extends T3WeaponItem {
             if (T3Combat.isEnemy(player, target)) T3Combat.hit(player, target, Tuning.ONE_POINT_DAMAGE);
             Vec3 at = target.position().add(0, 0.8, 0);
             VfxCues.play(level, VfxCues.Cue.T3_SOLARIS_ONE_POINT_IMPACT, at, 1.0, 1.0);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0F, 1.5F);
+            SfxCues.play(level, SfxCues.Cue.T3_SOLARIS_ONE_POINT_IMPACT, at);
             return false;
         });
         return true;
@@ -169,7 +168,7 @@ public final class SolarisItem extends T3WeaponItem {
     private static void sanctuary(ServerPlayer player) {
         ServerLevel level = player.level();
         Vec3 centre = player.position().add(T3Combat.flatFacing(player).scale(Tuning.SUN_FORWARD));
-        level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2F, 0.8F);
+        SfxCues.play(level, SfxCues.Cue.T3_SOLARIS_SANCTUARY, centre);
         int duration = Tuning.SUN_RISE_TICKS + Tuning.SHOWER_TICKS;
         // The sun, the sanctuary ring and the ally blessing run for the whole cast.
         T3Scheduler.repeat(player, 0, 1, tick -> {
@@ -230,7 +229,7 @@ public final class SolarisItem extends T3WeaponItem {
             if (T3Combat.hit(player, e, damage)) e.igniteForSeconds(Tuning.METEOR_FIRE_SECONDS);
         }
         VfxCues.play(level, VfxCues.Cue.T3_SOLARIS_METEOR_IMPACT, at, Tuning.METEOR_IMPACT_RADIUS, 1.0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.7F, 0.8F);
+        SfxCues.play(level, SfxCues.Cue.T3_SOLARIS_METEOR_IMPACT, at);
     }
 
     @Override

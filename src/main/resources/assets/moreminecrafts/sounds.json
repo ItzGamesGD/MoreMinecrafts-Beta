@@ -1,0 +1,455 @@
+{
+  "t3_flame_axe_ground_split": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_flame_axe_ground_split"
+  },
+  "t3_flame_axe_ground_split_2": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ]
+  },
+  "t3_flame_axe_wave": {
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_flame_axe_wave"
+  },
+  "t3_flame_axe_pillar_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_flame_axe_pillar_cast"
+  },
+  "t3_flame_axe_pillar_erupt": {
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_flame_axe_pillar_erupt"
+  },
+  "t3_thunder_chain": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thunder_chain"
+  },
+  "t3_thunder_strike_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thunder_strike_cast"
+  },
+  "t3_thunder_strike_bolt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thunder_strike_bolt"
+  },
+  "t3_thunder_burst_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thunder_burst_cast"
+  },
+  "t3_solaris_light_pillar": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_solaris_light_pillar"
+  },
+  "t3_solaris_one_point_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_solaris_one_point_cast"
+  },
+  "t3_solaris_one_point_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_solaris_one_point_impact"
+  },
+  "t3_solaris_sanctuary": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_solaris_sanctuary"
+  },
+  "t3_solaris_meteor_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_solaris_meteor_impact"
+  },
+  "t3_thanatos_soul_rift": {
+    "sounds": [
+      {
+        "name": "minecraft:block.heavy_core.place",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_soul_rift"
+  },
+  "t3_thanatos_mortal_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_mortal_impact"
+  },
+  "t3_thanatos_oppression": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_oppression"
+  },
+  "t3_thanatos_empower": {
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_empower"
+  },
+  "t3_thanatos_judgment_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_charge",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_judgment_charge"
+  },
+  "t3_thanatos_judgment_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_judgment_impact"
+  },
+  "t3_thanatos_sentence_field": {
+    "sounds": [
+      {
+        "name": "minecraft:block.soul_sand.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_sentence_field"
+  },
+  "t3_thanatos_sentence_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:block.heavy_core.place",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_thanatos_sentence_impact"
+  },
+  "t3_moonlit_afterglow_slash": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_moonlit_afterglow_slash"
+  },
+  "t3_moonlit_descent_rise": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.jump",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_moonlit_descent_rise"
+  },
+  "t3_moonlit_descent_landing": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_moonlit_descent_landing"
+  },
+  "t3_moonlit_descent_slash": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_moonlit_descent_slash"
+  },
+  "t3_moonlit_boomerang": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_3",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_moonlit_boomerang"
+  },
+  "t3_poseidon_pressure_burst": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.splash.high_speed",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_pressure_burst"
+  },
+  "t3_poseidon_pressure_burst_2": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event"
+      }
+    ]
+  },
+  "t3_poseidon_spear_throw": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_spear_throw"
+  },
+  "t3_poseidon_spear_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_spear_hit"
+  },
+  "t3_poseidon_spear_hit_ground": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit_ground",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_spear_hit_ground"
+  },
+  "t3_poseidon_spear_return": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_spear_return"
+  },
+  "t3_poseidon_flight_start": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_2",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_flight_start"
+  },
+  "t3_poseidon_flight_vault": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.jump",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_flight_vault"
+  },
+  "t3_poseidon_flight_vault_2": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
+  },
+  "t3_poseidon_domain_arm": {
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_domain_arm"
+  },
+  "t3_poseidon_domain_create": {
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_domain_create"
+  },
+  "t3_poseidon_domain_rise": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.upwards_inside",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_domain_rise"
+  },
+  "t3_poseidon_domain_rise_2": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "t3_poseidon_domain_mega_pillar": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_3",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_domain_mega_pillar"
+  },
+  "t3_poseidon_domain_dash": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_1",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_domain_dash"
+  },
+  "t3_poseidon_domain_volley": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_poseidon_domain_volley"
+  },
+  "t3_frost_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt_freeze",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_frost_hit"
+  },
+  "t3_frost_spike": {
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_frost_spike"
+  },
+  "t3_frost_wall": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_frost_wall"
+  },
+  "t3_frost_wall_block": {
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_frost_wall_block"
+  },
+  "t3_frost_domain_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_frost_domain_cast"
+  },
+  "t3_frost_domain_cast_2": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt_freeze",
+        "type": "event"
+      }
+    ]
+  },
+  "t3_frost_domain_end": {
+    "sounds": [
+      {
+        "name": "minecraft:block.powder_snow.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.moreminecrafts.t3_frost_domain_end"
+  },
+  "t3_frost_domain_end_2": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  }
+}
