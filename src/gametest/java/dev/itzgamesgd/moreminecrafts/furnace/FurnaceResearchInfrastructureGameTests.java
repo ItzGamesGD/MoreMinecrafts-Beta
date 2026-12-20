@@ -121,6 +121,68 @@ public final class FurnaceResearchInfrastructureGameTests implements CustomTestM
     }
 
     @GameTest
+    public void furnaceStateSaveToleratesMissingStateAndRoundTrips(GameTestHelper ctx) {
+        // Regression (same pattern as the hopper filter save, #397): a furnace whose mixin research
+        // state field was never initialised (seen for block entities placed by structure worldgen)
+        // must save without throwing, because an exception there aborts the whole chunk save.
+        net.minecraft.world.level.block.Block[] kinds = {Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER};
+        for (int i = 0; i < kinds.length; i++) {
+            net.minecraft.world.level.block.Block kind = kinds[i];
+            String name = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(kind).toString();
+            BlockPos blankRel = new BlockPos(1 + 2 * i, 2, 1);
+            BlockPos configuredRel = new BlockPos(1 + 2 * i, 2, 3);
+            ctx.setBlock(blankRel, kind);
+            ctx.setBlock(configuredRel, kind);
+            AbstractFurnaceBlockEntity blank = (AbstractFurnaceBlockEntity) ctx.getLevel()
+                    .getBlockEntity(ctx.absolutePos(blankRel));
+            AbstractFurnaceBlockEntity configured = (AbstractFurnaceBlockEntity) ctx.getLevel()
+                    .getBlockEntity(ctx.absolutePos(configuredRel));
+
+            clearFurnaceMixinState(blank);
+            CompoundTag blankSaved;
+            try {
+                blankSaved = saveAdditional(blank, ctx);
+            } catch (RuntimeException | AssertionError failure) {
+                throw new AssertionError(name + ": saving with no research state must not throw", failure);
+            }
+            AbstractFurnaceBlockEntity reloadedBlank = (AbstractFurnaceBlockEntity)
+                    ((net.minecraft.world.level.block.EntityBlock) kind).newBlockEntity(
+                            ctx.absolutePos(blankRel), kind.defaultBlockState());
+            ctx.assertTrue(reloadedBlank != null, name + " creates a furnace block entity");
+            loadAdditional(reloadedBlank, blankSaved, ctx);
+            ctx.assertTrue(((FurnaceResearchStateAccess) reloadedBlank).moreminecrafts$getResearchState()
+                            .equals(FurnaceResearchState.empty()),
+                    name + ": saved without research state reloads as the empty state");
+
+            FurnaceResearchState state = new FurnaceResearchState(Optional.of(UUID.randomUUID()), 0.25D, 0.5D);
+            ((FurnaceResearchStateAccess) configured).moreminecrafts$setResearchState(state);
+            AbstractFurnaceBlockEntity reloadedConfigured = (AbstractFurnaceBlockEntity)
+                    ((net.minecraft.world.level.block.EntityBlock) kind).newBlockEntity(
+                            ctx.absolutePos(configuredRel), kind.defaultBlockState());
+            loadAdditional(reloadedConfigured, saveAdditional(configured, ctx), ctx);
+            ctx.assertTrue(((FurnaceResearchStateAccess) reloadedConfigured).moreminecrafts$getResearchState().equals(state),
+                    name + ": research state survives save and reload");
+        }
+        ctx.succeed();
+    }
+
+    private static void clearFurnaceMixinState(AbstractFurnaceBlockEntity furnace) {
+        try {
+            int cleared = 0;
+            for (java.lang.reflect.Field field : AbstractFurnaceBlockEntity.class.getDeclaredFields()) {
+                if (field.getType() == FurnaceResearchState.class) {
+                    field.setAccessible(true);
+                    field.set(furnace, null);
+                    cleared++;
+                }
+            }
+            if (cleared < 1) throw new AssertionError("expected the mixin research state field on AbstractFurnaceBlockEntity");
+        } catch (IllegalAccessException exception) {
+            throw new AssertionError("could not clear furnace mixin state", exception);
+        }
+    }
+
+    @GameTest
     public void savedOfflineProgressLookupReadsOnlyTheExistingResearchAttachment(GameTestHelper ctx) {
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
         player.setAttached(KnowledgeRuntime.STATE,
