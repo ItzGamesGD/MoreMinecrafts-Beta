@@ -217,6 +217,8 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
             }
         }
         System.out.println("RELEASE_EYES_CUSTOM_MOBS " + types.size());
+        // Undead burn in daylight and the flames hide their models; night (the player keeps Night Vision) avoids that.
+        server.runOnServer(s -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set 18000"));
         int perRow = 8;
         for (int page = 0; page * perRow * 2 < types.size(); page++) {
             int from = page * perRow * 2;
@@ -290,6 +292,11 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
             king.setPersistenceRequired();
             level.addFreshEntity(king);
             look(s, new Vec3(0.0, Y + 1.8, 1.0), new Vec3(0.0, Y + 1.3, 6.5));
+            // look() leaves the player a spectator, and the boss bar is never shown to spectators.
+            ServerPlayer p = player(s);
+            p.setGameMode(GameType.CREATIVE);
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
         });
         connection.waitForClientboundPackets();
         context.waitTicks(40);
