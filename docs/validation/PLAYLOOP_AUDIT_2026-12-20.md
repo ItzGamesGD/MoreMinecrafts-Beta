@@ -82,7 +82,7 @@ The 6 `tomb_*` items are Tomb Guardian VFX display models, not player items.
 ## B2 — quests (288), research (70), T1→T2→T3, XP
 
 **Quests:**
-- All 288 are `status: NOW` and `registered: true`.
+- All 288 are `status: NOW` and `registered: true`. (On `main` at audit time. After the owner decision below, four are withheld: 284 of 288 registered.)
 - Every counter key resolves to Java. Three are built at runtime: `arena_round_`, `natural_mined.` and `t2_enhance_reached_`.
 - 18 quests also carry item rewards (vanilla items, `etherium`, and 196 `enhancement_stone` in total).
 
