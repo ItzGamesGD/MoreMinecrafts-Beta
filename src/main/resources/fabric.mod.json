@@ -3,10 +3,17 @@
   "id": "moreminecrafts",
   "version": "${version}",
   "name": "MoreMinecrafts",
-  "description": "A Fabric-based Minecraft expansion project.",
+  "description": "Adds +20 enhancement, T2 weapons, accessories, custom fishing, 5 bosses, new structures and 284 XP quests.",
   "authors": [
     "ItzGamesGD"
   ],
+  "contact": {
+    "homepage": "https://github.com/ItzGamesGD/MoreMinecrafts-Beta",
+    "sources": "https://github.com/ItzGamesGD/MoreMinecrafts-Beta",
+    "issues": "https://github.com/ItzGamesGD/MoreMinecrafts-Beta/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/moreminecrafts/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
