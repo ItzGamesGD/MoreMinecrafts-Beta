@@ -498,4 +498,57 @@ public final class ReleaseEnhancementGameTests {
         ctx.assertTrue(Math.abs(hurtPlayer(ctx, player, mob, 100.0F) - 100.0F) < 1.0E-3, "armour held in either hand gives no reduction");
         ctx.succeed();
     }
+
+    /** Protection and Resistance keep working through their own vanilla paths on top of the enhancement factor. */
+    @GameTest(maxTicks = 200)
+    public void protectionAndResistanceStackWithEnhancedArmour(GameTestHelper ctx) {
+        ServerPlayer player = survival(ctx);
+        player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200.0D);
+        DamageSource mob = ctx.getLevel().damageSources().cactus();
+        wear(player, EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
+        float plain = hurtPlayer(ctx, player, mob, 100.0F);
+        ItemStack protected0 = new ItemStack(Items.LEATHER_CHESTPLATE);
+        enchant(ctx, protected0, Enchantments.PROTECTION, 4);
+        wear(player, EquipmentSlot.CHEST, protected0);
+        float protection0 = hurtPlayer(ctx, player, mob, 100.0F);
+        ItemStack protected10 = protected0.copy();
+        protected10.set(ModDataComponents.ENHANCEMENT_LEVEL, 10);
+        wear(player, EquipmentSlot.CHEST, protected10);
+        float protection10 = hurtPlayer(ctx, player, mob, 100.0F);
+        ctx.assertTrue(protection0 < plain - 1.0F, "Protection IV still lowers damage: " + protection0 + " vs " + plain);
+        ctx.assertTrue(Math.abs(protection10 / protection0 - 0.99) < 1.0E-4, "the +10 factor multiplies the Protection result: " + protection10 + " / " + protection0);
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 200, 0));
+        float resisted10 = hurtPlayer(ctx, player, mob, 100.0F);
+        wear(player, EquipmentSlot.CHEST, protected0);
+        float resisted0 = hurtPlayer(ctx, player, mob, 100.0F);
+        ctx.assertTrue(resisted0 < protection0 - 1.0F, "Resistance I still lowers damage: " + resisted0 + " vs " + protection0);
+        ctx.assertTrue(Math.abs(resisted10 / resisted0 - 0.99) < 1.0E-4, "the +10 factor also holds under Resistance: " + resisted10 + " / " + resisted0);
+        System.out.println("RELEASE_ARMOUR_STACK plain=" + plain + " prot0=" + protection0 + " prot10=" + protection10 + " res0=" + resisted0 + " res10=" + resisted10);
+        ctx.succeed();
+    }
+
+    /** A fired arrow keeps its enhancement contribution through an entity save and reload. */
+    @GameTest(maxTicks = 200)
+    public void firedArrowKeepsItsBonusThroughEntitySaveAndLoad(GameTestHelper ctx) {
+        ServerPlayer player = survival(ctx);
+        ItemStack bow = enhanced(Items.BOW, 10);
+        player.snapTo(ctx.absoluteVec(new Vec3(1.5, 1.0, 1.5)), 0.0F, -80.0F);
+        player.getInventory().setItem(9, new ItemStack(Items.ARROW, 16));
+        player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+        ((BowItem) Items.BOW).releaseUsing(bow, ctx.getLevel(), player, bow.getUseDuration(player) - 30);
+        List<AbstractArrow> arrows = arrowsNear(ctx, player);
+        ctx.assertTrue(arrows.size() == 1, "one arrow is fired: " + arrows.size());
+        AbstractArrow fired = arrows.get(0);
+        double before = ((AbstractArrowAccessor) fired).moreminecrafts$getBaseDamage();
+        net.minecraft.world.level.storage.TagValueOutput out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+                net.minecraft.util.ProblemReporter.DISCARDING, ctx.getLevel().registryAccess());
+        fired.saveWithoutId(out);
+        AbstractArrow copy = (AbstractArrow) fired.getType().create(ctx.getLevel(), net.minecraft.world.entity.EntitySpawnReason.LOAD);
+        copy.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+                ctx.getLevel().registryAccess(), out.buildResult()));
+        double after = ((AbstractArrowAccessor) copy).moreminecrafts$getBaseDamage();
+        ctx.assertTrue(Math.abs(after - before) < 1.0E-9, "the bonus is neither lost nor added again on reload: " + before + " -> " + after);
+        System.out.println("RELEASE_ARROW_RELOAD before=" + before + " after=" + after);
+        ctx.succeed();
+    }
 }

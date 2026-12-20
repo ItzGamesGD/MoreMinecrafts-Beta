@@ -136,6 +136,22 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
+    /** Wind Sword: registered, a swing deals its attack attribute, and its own attack speed applies. */
+    @GameTest
+    public void windSwordMeleeUsesItsNativeAttributes(GameTestHelper ctx) {
+        floor(ctx);
+        ServerPlayer p = player(ctx, ModItems.WIND_SWORD, 2.5, 1.5);
+        double attack = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        double speed = p.getAttributeValue(Attributes.ATTACK_SPEED);
+        ctx.assertTrue(attack > 1.0 && speed < 4.0, "wind sword attack " + attack + " and attack speed " + speed + " come from the item");
+        Cow cow = target(ctx, 2.5, 3.0);
+        ((T3TestAttackStrengthAccessor) p).moreminecrafts$setAttackStrengthTicker(1000);
+        p.attack(cow);
+        ctx.assertTrue(Math.abs(lost(cow) - attack) < 1.0E-3, "one swing deals the attack attribute " + attack + ", lost " + lost(cow));
+        System.out.println("RELEASE_WIND_SWORD attack=" + attack + " speed=" + speed);
+        ctx.succeed();
+    }
+
     /**
      * LV-5A-06..15 (REWRITE: right-click Flame Cleave): front target hit once, behind / outside the 90-degree cone /
      * beyond range unhurt, targets ignite about 3 s, terrain unchanged, an empty cast still starts the 600-tick cooldown.
