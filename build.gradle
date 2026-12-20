@@ -473,3 +473,10 @@ tasks.named("deleteGameTestRunDir") {
                 && System.getProperty("moreminecrafts.release.restart.phase", "") != "verify"
     }
 }
+
+// CI: the GameTest server ran out of heap while saving worlds at shutdown (after all tests passed) and hung.
+// Give it a fixed heap, and exit on OOM so a future shortage fails the job instead of hanging it.
+tasks.named("runGameTest") {
+    maxHeapSize = "3G"
+    jvmArgs "-XX:+ExitOnOutOfMemoryError"
+}
