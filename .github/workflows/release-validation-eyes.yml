@@ -55,8 +55,14 @@ jobs:
             trap "kill $! 2>/dev/null || true" EXIT
             ./gradlew runClientGameTest --args="--width 1920 --height 1080" --no-daemon --max-workers=2 2>&1 | tee build/release-eyes/client.log
           '
-          find . -path '*/screenshots/release-eyes-*.png' -not -path "./$OUT/*" -exec cp {} "$OUT/screenshots/" \;
-          python3 scripts/release-validation/eyes_index.py "$OUT/client.log" "$OUT/screenshots" "$OUT"
+          # Fabric prefixes each screenshot with a counter ("0000_<name>.png"); strip it so the index matches the logged name.
+          while IFS= read -r f; do
+            base=${f##*/}
+            cp "$f" "$OUT/screenshots/${base#*_}"
+          done < <(find . -path '*/screenshots/*_release-eyes-*.png' -not -path "./$OUT/*")
+          python3 -m venv build/eyes-venv && build/eyes-venv/bin/pip install -q pillow
+          build/eyes-venv/bin/python -I scripts/release-validation/eyes_index.py "$OUT/client.log" "$OUT/screenshots" "$OUT"
+          test -f "$OUT/contact-sheet.png"
           cat "$OUT/index.md"
           grep -q RELEASE_EYES_CAPTURE_COMPLETE "$OUT/client.log"
       - name: Upload screenshots, index and contact sheet

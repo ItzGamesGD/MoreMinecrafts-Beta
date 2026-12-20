@@ -23,6 +23,8 @@ with open(os.path.join(out, "index.md"), "w", encoding="utf-8") as f:
     f.write("| # | matrix id | file |\n|---|---|---|\n")
     for i, r in enumerate(rows, 1):
         f.write(f"| {i} | {r[0]} | `{r[1]}`{'' if r[2] else ' (missing)'} |\n")
+missing = sum(1 for r in rows if not r[2])
+print(f"logged shots: {len(rows)}, missing files: {missing}")
 try:
     from PIL import Image, ImageDraw
 except ImportError:
@@ -30,7 +32,7 @@ except ImportError:
     sys.exit(0)
 present = [r for r in rows if r[2]]
 if not present:
-    sys.exit(0)
+    sys.exit("no screenshot found for any logged RELEASE_EYES_SHOT")
 tw, th, cols, label = 480, 270, 4, 22
 sheet = Image.new("RGB", (cols * tw, ((len(present) + cols - 1) // cols) * (th + label)), (24, 24, 24))
 draw = ImageDraw.Draw(sheet)
