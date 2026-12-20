@@ -193,7 +193,7 @@ public final class XpQuestTrackingGameTests implements CustomTestMethodInvoker {
                 "claimed quest is never rewritten");
         player.awardStat(Stats.CUSTOM.get(Stats.BOAT_ONE_CM), 3_000_000);
         XpQuestTracking.reconcile(player);
-        // All 288 catalog quests are now registered (including xpq.eqp.all_t2_cores); unregistered IDs must stay out
+        // 284 of the 288 catalog quests are registered (including xpq.eqp.all_t2_cores; four utility quests are FUTURE since 2026-12-20); unregistered IDs must stay out
         // of the quest catalog and never gain progress.
         ctx.assertTrue(QuestCatalog.byId("xpq.eqp.all_t2_cores") != null,
                 "xpq.eqp.all_t2_cores is now registered");

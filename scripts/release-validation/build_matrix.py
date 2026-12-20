@@ -16,6 +16,10 @@ NEW_RUN = sys.argv[1] if len(sys.argv) > 1 else 'PR #400 Fabric CI'
 MAIN_RUN = sys.argv[2] if len(sys.argv) > 2 else 'main Fabric CI'
 EYES_RUN = sys.argv[3] if len(sys.argv) > 3 else 'release-validation-eyes'
 RESTART_RUN = sys.argv[4] if len(sys.argv) > 4 else 'release-validation-restart'
+# Rows reclassified by the 2026-12-20 owner decision (code values adopted) cite the release-prep CI run.
+PREP_RUN = sys.argv[5] if len(sys.argv) > 5 else 'release-prep Fabric CI'
+FURNACE_PR = sys.argv[6] if len(sys.argv) > 6 else 'a separate PR'
+OWNER_ADOPTED = '2026-12-20 소유자: 코드값을 정답으로 채택'
 
 # ---------------------------------------------------------------- test index
 TESTS = {}
@@ -144,9 +148,9 @@ CHECK = [
  C('REWRITE', EN2 + ' §5.2 (LOCKED)', ['MaceEnhancementTest'], [E_MELEE], 'PASS', '', '메이스는 일반 근접 보너스가 없고 내려찍기 피해에만 보너스가 붙는다.'),
  C('AUTO', EN2, [], [E_MELEE, E_TRI], 'PASS', '근접 9→9.9 (+10).'),
  C('AUTO', EN2, [], [E_MELEE], 'PASS', '9→10 (+10).'),
- C('REWRITE', EN2 + ' §5.4 (DEFERRED)', [], [E_TOOL], 'DECISION', '효과 블록에서만 빨라지는 것은 확인. 레벨당 수치는 현행 권위에 없음(§5.4 보류). 코드값 +0.10/레벨, 백로그 +0.65.', '곡괭이는 효과 블록에서만 채굴 속도가 오른다 (레벨당 수치는 결정 필요).'),
- C('REWRITE', EN2 + ' §5.4 (DEFERRED)', [], [E_TOOL], 'DECISION', '위와 같음 (삽).', '삽은 효과 블록에서만 채굴 속도가 오른다 (레벨당 수치는 결정 필요).'),
- C('REWRITE', EN2 + ' §5.4 (DEFERRED)', [], [E_TOOL], 'DECISION', '위와 같음 (괭이).', '괭이는 효과 블록에서만 채굴 속도가 오른다 (레벨당 수치는 결정 필요).'),
+ C('REWRITE', EN2 + ' §5.4 (2026-12-20 소유자: 코드값을 정답으로 채택)', [], [E_TOOL], 'PASS', '2026-12-20 소유자: 코드값을 정답으로 채택 (+0.10/레벨, 백로그 +0.65). 효과 블록에서만 +10에 +1.0, +20에 +2.0을 단언.', '곡괭이는 효과 블록에서만 채굴 속도가 레벨당 +0.10 오른다. (2026-12-20 소유자: 코드값을 정답으로 채택)'),
+ C('REWRITE', EN2 + ' §5.4 (2026-12-20 소유자: 코드값을 정답으로 채택)', [], [E_TOOL], 'PASS', '위와 같음 (삽).', '삽은 효과 블록에서만 채굴 속도가 레벨당 +0.10 오른다. (2026-12-20 소유자: 코드값을 정답으로 채택)'),
+ C('REWRITE', EN2 + ' §5.4 (2026-12-20 소유자: 코드값을 정답으로 채택)', [], [E_TOOL], 'PASS', '위와 같음 (괭이).', '괭이는 효과 블록에서만 채굴 속도가 레벨당 +0.10 오른다. (2026-12-20 소유자: 코드값을 정답으로 채택)'),
  C('AUTO', EN2, [], [E_TOOL, E_MELEE], 'PASS', ''),
  C('AUTO', EN2, [], [E_MELEE], 'PASS', '+0 피해 = 바닐라.'),
  C('AUTO', EN2, ['EnhancementCatalogTest#unsupportedItemsRemainRejected'], [E_MELEE, E_FAM], 'PASS', ''),
@@ -218,7 +222,7 @@ CHECK = [
  C('AUTO', S2 + ' L50', ['FlameCombatMathTest#includesTargetsInsideCone'], [A_CLEAVE], 'PASS', ''),
  C('AUTO', S2 + ' L50', ['FlameCombatMathTest#rejectsTargetOutsideAngle'], [A_CLEAVE], 'PASS', ''),
  C('AUTO', S2 + ' L50', ['FlameCombatMathTest#includesRangeAndAngleBoundaries'], [A_CLEAVE], 'PASS', '반각 45°.'),
- C('DECISION', S2 + ' L50 (no range stated); docs/T2_ELEMENTAL_RECONCILIATION.md L42 (4 blocks, prototype)', ['FlameCombatMathTest#rejectsTargetOutsideRange'], [A_CLEAVE, A_CONST], 'DECISION', '현행 권위에 사거리 없음. 코드 7블록·피해 10, 과거 문서 4블록·피해 6.'),
+ C('REWRITE', S2 + ' L50 (2026-12-20 소유자: 코드값을 정답으로 채택: range 7, damage 10)', ['FlameCombatMathTest#rejectsTargetOutsideRange'], [A_CLEAVE, A_CONST], 'PASS', '2026-12-20 소유자: 코드값을 정답으로 채택 (7블록·피해 10, 과거 문서 4블록·피해 6). 7블록 밖 미적중과 상수 7/10을 단언.', '화염 가르기는 7블록 밖의 대상을 맞히지 않는다 (피해 10). (2026-12-20 소유자: 코드값을 정답으로 채택)'),
  C('AUTO', S2 + ' L50', [], [A_CLEAVE], 'PASS', ''),
  C('AUTO', S2 + ' L50', [], [A_CLEAVE], 'PASS', '불 지속 41–60틱.'),
  C('AUTO', S2 + ' L50', [], [A_CLEAVE], 'PASS', ''),
@@ -301,7 +305,7 @@ G7 = [
  ('AUTO', ['FishingPlayLoopClientGameTest'], PA, ''),
  ('AUTO', [], NR, '미끼 효과 테스트 미작성.'),
  ('AUTO', [], NR, '내구도 소모 테스트 미작성.'),
- ('DECISION', ['FishingPlayLoopClientGameTest'], DE, '메뉴 열기 입력: Stage 7 문서는 Shift+우클릭, 코드·클라이언트 테스트는 좌클릭. 현행 Stage 3 권위에 입력 규정 없음.'),
+ ('REWRITE', ['FishingPlayLoopClientGameTest'], P, '2026-12-20 소유자: 코드값을 정답으로 채택 (좌클릭; 백로그는 Stage 7 구현 당시의 Shift+우클릭). 클라이언트 테스트가 허공 좌클릭으로 열기와 우클릭 캐스팅을 단언.', '낚싯대를 들고 허공을 좌클릭하면 낚시 장비 UI가 열리고, 일반 우클릭은 그대로 캐스팅한다. (2026-12-20 소유자: 코드값을 정답으로 채택)'),
  ('AUTO', ['FishingPlayLoopClientGameTest'], P, '잘못된 계열 거부 포함.'),
  ('AUTO', ['FishingPlayLoopClientGameTest'], P, ''),
  ('AUTO', ['FishingRodCloseClientGameTest'], PA, '닫기 경로 일부.'),
@@ -493,14 +497,14 @@ for n, line in enumerate(lines, 1):
         counters[sec] = counters.get(sec, 0) + 1
         g = {'7': G7, '8A': G8A, '8B': G8B, '9A': G9A}[sec]
         k = counters[sec] - 1
-        cls, tests, res, note = g[k]
+        cls, tests, res, note, *rw = g[k]
         auth = {'7': F3 + ' (Stage 7 is historical where it conflicts)', '8A': 'docs/LIVE_VALIDATION_BACKLOG.md Stage 8A (configured values)',
                 '8B': 'docs/LIVE_VALIDATION_BACKLOG.md Stage 8B (configured values)', '9A': 'docs/LIVE_VALIDATION_BACKLOG.md Stage 9A (configured values)'}[sec]
         new = [t for t in tests if t.startswith(('Release', 'docs/validation'))] if False else []
         rows.append(dict(id=f'LV-{sec}-{counters[sec]:02d}', line=n, group='stage' + sec, text=line[2:], cls=cls, auth=auth,
                          existing=[t for t in tests if t != 'ReleaseEyesClientCapture' and not t.startswith(('Release', RR))],
                          new=[t for t in tests if t == 'ReleaseEyesClientCapture' or t.startswith(('Release', RR)) or t == RW],
-                         result=res, note=note, rewrite=''))
+                         result=res, note=note, rewrite=rw[0] if rw else ''))
     elif sec == 'ACT':
         m = re.match(r'^#### ([RAS]-\d\d) — (.*)$', line)
         if m:
@@ -526,6 +530,8 @@ def evidence(r):
         ev.append('ore sampling (local, 2 seeds): docs/validation/evidence/release1220__{1,2}.json')
     if r['existing']:
         ev.append(MAIN_RUN)
+    if OWNER_ADOPTED in r['note'] or OWNER_ADOPTED in r['auth']:
+        ev.append(PREP_RUN)
     return ' · '.join(dict.fromkeys(ev)) or '—'
 
 def refs(ts):
@@ -578,7 +584,10 @@ md.append('- **Class** — AUTO: checked by script or server; REWRITE: the origi
           'FAIL / BLOCKED: see the item; CLOSED; EYES: screenshots or a human check; DECISION: owner decision needed.\n'
           '- Existing tests were mapped by what each test asserts. New tests are under `src/gametest/java/dev/itzgamesgd/moreminecrafts/release/`.\n'
           f'- Evidence: new tests — {NEW_RUN}; restart harness — {RESTART_RUN}; EYES capture — {EYES_RUN}; existing tests — {MAIN_RUN}.\n'
-          '- `56ae7936` (furnace save NPE on world-generated furnaces) is not on `main` and was not recreated here; no matrix test failed because of it.\n')
+          '- `56ae7936` (furnace save NPE on world-generated furnaces) is not on `main` and was not recreated here; no matrix test failed because of it. '
+          f'It goes to `main` first through {FURNACE_PR}.\n'
+          '- 2026-12-20 owner decision: the code values are correct for Flame Cleave range/damage (7/10), tool mining speed (+0.10/level) and the Stage 7 '
+          f'fishing equipment menu input (left-click). LV-4B1-05/06/07, LV-5A-13 and LV-7-06 are REWRITE rows checked against those values ({PREP_RUN}).\n')
 md.append('## Counts\n')
 md.append('| Group | Items | ' + ' | '.join(ORDER) + ' |')
 md.append('|---|---|' + '---|' * len(ORDER))

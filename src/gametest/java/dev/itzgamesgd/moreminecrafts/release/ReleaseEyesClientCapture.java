@@ -19,6 +19,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerCon
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -117,6 +118,9 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
             }
             p.getInventory().setItem(35, new ItemStack(ModItems.FLAME_SWORD));
             p.getInventory().setItem(34, new ItemStack(ModItems.WIND_SWORD));
+            // Summon items whose item definitions were added on 2026-12-20; their icons appear in the same shot.
+            p.getInventory().setItem(15, new ItemStack(ModItems.FORGEMASTER_SUMMON_EMBER));
+            p.getInventory().setItem(16, new ItemStack(ModItems.POSEIDON_SUMMON_CONCH));
         });
         connection.waitForClientboundPackets();
         context.waitTicks(5);
@@ -125,6 +129,14 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
         context.setScreen(() -> new InventoryScreen(Minecraft.getInstance().player));
         context.waitForScreen(InventoryScreen.class);
         context.waitTicks(4);
+        context.runOnClient(c -> {
+            for (String id : List.of("forgemaster_summon_ember", "poseidon_summon_conch")) {
+                var model = c.getModelManager().getItemModel(Identifier.fromNamespaceAndPath("moreminecrafts", id));
+                if (model == null || model instanceof MissingItemModel) {
+                    throw new AssertionError(id + " has no item definition: its icon renders as the missing model");
+                }
+            }
+        });
         for (Hover hover : hovers) {
             double[] at = context.computeOnClient(c -> {
                 AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) c.gui.screen();

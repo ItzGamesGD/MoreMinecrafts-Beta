@@ -130,7 +130,7 @@ The 6 `tomb_*` items are Tomb Guardian VFX display models, not player items.
 
 ## Owner questions
 
-Each question gives 2–3 options. No option is chosen here.
+Each question gives 2–3 options. No option was chosen in this audit; the owner decisions of 2026-12-20 are recorded below the questions.
 
 - **Q1** (`abyssal_pearl_core` and `mermaid_scale`, from the sea dragon drops): `deep_sea_pearl` can't be obtained.
   - A) add both to the sea dragon drop list (the owner sets rate and count);
@@ -170,6 +170,24 @@ Each question gives 2–3 options. No option is chosen here.
 - **Q11** (boss bestiary quests): no quest uses the `boss` key.
   - A) add boss bestiary quests (the owner sets targets and XP);
   - B) leave them undefined and reword the index "Boss bestiary" row now that kill XP exists.
+
+## Owner decisions — 2026-12-20
+
+The owner decided Q1–Q10 for `0.1.0-alpha.1` ("T3 무기는 이번 배포에서 숨김. 나머지는 추천대로."); Q11 is still open. Hiding removes an item from the creative tabs only (`ReleaseVisibility`); registrations, recipes, loot, mobs and operator commands stay. Nothing new was decided for recipes, drops, spawns or values.
+
+| Q | Decision | What changed |
+|---|---|---|
+| Q1 | B: keep pending; `deep_sea_pearl` unobtainable in this release | `abyssal_pearl_core`, `mermaid_scale` hidden; `deep_sea_pearl` hidden (was in no tab) |
+| Q2 | C: release with `snow_charm` unobtainable | `permafrost_crystal` hidden; `snow_charm` hidden (was in no tab) |
+| Q3 | A: wait for ST-07/ST-08 | `void_star_shard`, `void_gravity_core` hidden |
+| Q4 | C: keep `/give`-only | the 3 accessories hidden (were in no tab); A-01 stays DECISION in the matrix |
+| Q5 | B: suspend the four quests | 4 quests (2,600 XP) `FUTURE`/unregistered; the 6 utility items stay visible |
+| Q6 | A, and hidden: T3 unobtainable | 7 T3 weapons hidden; `/mmt3 give` stays (operator only) |
+| Q7 | A: keep the temporary registrations | `rift_core`, `void_rift_gauntlet` hidden (were in no tab); `dark_energy_staff` hidden |
+| Q8 | C: keep command-only | `skeleton_king_chain` hidden; `/summonskeletonking` stays (operator only) |
+| Q9 | A: wait for the new Nether structure | nothing hidden: no Thanatos material item is registered (name and count are undecided) |
+| Q10 | B: keep command-only | nothing hidden: the mod has no spawn eggs; `/mmmob` stays (operator only) |
+| Q11 | open | unchanged |
 
 ## Out-of-scope findings
 

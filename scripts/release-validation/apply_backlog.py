@@ -47,6 +47,7 @@ def status(r):
     return f'**{res} ({DATE})**{note} ({r["id"]})'
 
 
+OWNER_ADOPTED = '2026-12-20 소유자: 코드값을 정답으로 채택'
 out = {}      # line index -> replacement text
 after = {}    # line index -> extra lines inserted below
 for r in rows:
@@ -69,7 +70,12 @@ for r in rows:
         # ACT entries: keep the heading, add an automated-result line under it.
         after[n] = ['', f'- **자동 검증 ({DATE}):** {status(r)}']
     else:
-        if r['class'] == 'REWRITE' and r['current_design_line']:
+        if r['class'] == 'REWRITE' and r['current_design_line'] and OWNER_ADOPTED in r['note']:
+            # Owner decision 2026-12-20 (code value adopted): strike the outdated text, keep it, add the corrected line.
+            m2 = re.match(r'^(\s*- )(.*)$', line)
+            out[n] = f'{m2.group(1)}~~{m2.group(2)}~~ — **REWRITE ({DATE})** ({r["id"]})'
+            after[n] = [f'  - 현행 설계: {r["current_design_line"]} — {status(r)}']
+        elif r['class'] == 'REWRITE' and r['current_design_line']:
             out[n] = f'{line} — **REWRITE ({DATE})** ({r["id"]})'
             after[n] = [f'  - 현행 설계: {r["current_design_line"]} — {status(r)}']
         else:

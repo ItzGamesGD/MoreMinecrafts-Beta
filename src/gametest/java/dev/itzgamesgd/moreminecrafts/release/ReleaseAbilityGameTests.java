@@ -282,11 +282,14 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** Matrix ids: LV-5A-13. Keeps the list of Flame/Wind cooldowns explicit for the matrix (current authority: 600 and 60 ticks). */
+    /** Matrix ids: LV-5A-13. Keeps the Flame/Wind cooldowns (600 and 60 ticks) and the owner-adopted Flame Cleave range/damage (7/10, 2026-12-20) explicit for the matrix. */
     @GameTest
     public void currentCooldownConstants(GameTestHelper ctx) {
         ctx.assertTrue(List.of(FlameCleaveAbility.COOLDOWN_TICKS, WindBladeAbility.COOLDOWN_TICKS, FoundationProbeAbility.COOLDOWN_TICKS).equals(List.of(600, 60, 40)),
                 "Flame Cleave 600, Wind Blade 60, foundation probe 40 ticks");
+        // Owner 2026-12-20: the code values are correct (matrix LV-5A-13; the backlog said 4 blocks / 6 damage).
+        ctx.assertTrue(FlameCleaveAbility.RANGE == 7.0D && FlameCleaveAbility.DAMAGE == 10.0F,
+                "Flame Cleave range 7 blocks and damage 10: " + FlameCleaveAbility.RANGE + "/" + FlameCleaveAbility.DAMAGE);
         ctx.succeed();
     }
 }

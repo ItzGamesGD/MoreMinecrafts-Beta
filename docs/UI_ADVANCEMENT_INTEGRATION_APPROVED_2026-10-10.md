@@ -291,3 +291,9 @@ These rules are the default the agent follows when it assigns rewards to individ
 - **ST-04 Spider Colony is excluded from quest planning** (being deleted by the owner); its chapter 4 reserve was released.
 - The quest tables and the **final-audit checklist** (quest style and pacing, vanilla boss difficulty, withheld chapter 7 XP, vanilla overlap, item rewards) are in `docs/design/xp-quest/audit-200/OWNER_DECISIONS_2026-10-21.md` sections T to W.
 
+
+### Addendum — four utility quests withheld from the 0.1.0-alpha.1 release — 2026-12-20 (owner decision)
+
+- 2026-12-20 소유자: 유틸리티 레시피 미정이라 이번 배포에서 보류. `xpq.cft.portable_furnace` (500), `xpq.fsh.fish_trap` (500), `xpq.frm.first_capture` (500) and `xpq.frm.capture_10` (1,100), 2,600 raw XP in total, are set to `status: FUTURE`, `registered: false` in `xp_quest/catalog.json`. They are not tracked, rewarded or shown until the portable furnace, fish trap and mob capture tool have a survival source (play-loop audit `docs/validation/PLAYLOOP_AUDIT_2026-12-20.md` Q5).
+- All four are `ADDED`-layer quests, so the chapter `BASE` budgets are unchanged. Their trackers, hooks and hook GameTests stay in place; re-registering is a two-field change per quest.
+- The utility items themselves are not hidden by this decision.

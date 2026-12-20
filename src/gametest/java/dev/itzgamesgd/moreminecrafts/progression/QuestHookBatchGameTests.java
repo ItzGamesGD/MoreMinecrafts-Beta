@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Automated gates for the evidence hooks added with {@code xpq.frm.first_capture}, {@code xpq.frm.capture_10},
+ * Automated gates for the evidence hooks added with {@code xpq.frm.first_capture}, {@code xpq.frm.capture_10} (both withheld 2026-12-20),
  * {@code xpq.cmb.elemental_100}, {@code xpq.cmb.gauntlet_50} and {@code xpq.grw.t2_research_5}.
  * Thresholds for the registered quests are also covered by the generic threshold test.
  */
@@ -51,27 +51,26 @@ public final class QuestHookBatchGameTests {
         victim.hurtServer(ctx.getLevel(), attacker.damageSources().playerAttack(attacker), 100_000F);
     }
 
+    /**
+     * The capture hook records distinct mob types in {@code set.mobs_captured}. Both capture quests are withheld from
+     * 0.1.0-alpha.1 (owner 2026-12-20: FUTURE and unregistered while the capture tool has no recipe), so the evidence
+     * is still recorded but neither quest completes.
+     */
     @GameTest
     public void captureQuestsCountDistinctCapturedMobTypes(GameTestHelper ctx) {
         String first = "xpq.frm.first_capture";
         String ten = "xpq.frm.capture_10";
-        XpQuestTracking.register(spec(first));
-        XpQuestTracking.register(spec(ten));
         ServerPlayer player = ctx.makeMockServerPlayerInLevel();
         ServerPlayer other = ctx.makeMockServerPlayerInLevel();
         ItemStack tool = new ItemStack(Items.IRON_PICKAXE);
 
         ctx.assertTrue(MobCaptureRuntime.capture(player, ctx.getLevel(), tool, (Mob) spawn(ctx, "minecraft:zombie")),
                 "a zombie is captured");
-        XpQuestTracking.reconcile(player);
-        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete(first), first + " completes on the first capture");
-        ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete(ten)
-                && KnowledgeRuntime.state(player).questProgress(ten) == 1, ten + " counts one type");
+        ctx.assertTrue(captured(player) == 1, "the first capture records one type");
 
         ctx.assertTrue(MobCaptureRuntime.capture(player, ctx.getLevel(), tool, (Mob) spawn(ctx, "minecraft:zombie")),
                 "a second zombie is captured");
-        XpQuestTracking.reconcile(player);
-        ctx.assertTrue(KnowledgeRuntime.state(player).questProgress(ten) == 1, "the same type twice is still one type");
+        ctx.assertTrue(captured(player) == 1, "the same type twice is still one type");
 
         List<String> more = List.of("minecraft:skeleton", "minecraft:creeper", "minecraft:spider", "minecraft:cow",
                 "minecraft:pig", "minecraft:sheep", "minecraft:chicken", "minecraft:rabbit", "minecraft:bat");
@@ -79,9 +78,15 @@ public final class QuestHookBatchGameTests {
             ctx.assertTrue(MobCaptureRuntime.capture(player, ctx.getLevel(), tool, (Mob) spawn(ctx, id)), id + " is captured");
         XpQuestTracking.reconcile(player);
         XpQuestTracking.reconcile(other);
-        ctx.assertTrue(KnowledgeRuntime.state(player).questComplete(ten), ten + " completes at ten distinct types");
-        ctx.assertTrue(KnowledgeRuntime.state(other).questProgress(ten) == 0, "captures stay isolated per player");
+        ctx.assertTrue(captured(player) == 10, "ten distinct types are recorded");
+        ctx.assertTrue(captured(other) == 0, "captures stay isolated per player");
+        ctx.assertTrue(!KnowledgeRuntime.state(player).questComplete(first) && !KnowledgeRuntime.state(player).questComplete(ten),
+                "the withheld capture quests do not complete");
         ctx.succeed();
+    }
+
+    private static int captured(ServerPlayer player) {
+        return QuestRules.distinctCount(KnowledgeRuntime.state(player), XpQuestHooks.MOBS_CAPTURED_SET);
     }
 
     @GameTest

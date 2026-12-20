@@ -10,6 +10,16 @@ This file is the compact authority map for the recovered cumulative line.
 
 It does not replace the detailed design documents. When an older document conflicts with a newer reconciliation document listed here, the newer reconciliation is authoritative for implementation.
 
+## 0.1.0-alpha.1 release preparation — owner decisions 2026-12-20
+
+**2026-12-20 owner decision:** "T3 무기는 이번 배포에서 숨김. 나머지는 추천대로." It applies to the `0.1.0-alpha.1` release and was taken on the questions of [`PLAYLOOP_AUDIT_2026-12-20.md`](validation/PLAYLOOP_AUDIT_2026-12-20.md) (Q1–Q10 are recorded there; Q11 stays open). Hiding only blocks exposure: registration, item classes, skills, models, textures, tests, enhancement-catalog entries, recipes, loot, mobs and save compatibility stay, and operator commands (`/give`, `/mmt3 give`) are kept as operator-only.
+
+- **T3 weapons hidden:** `thanatos_mace`, `poseidon_spear`, `flame_axe`, `thunder_gods_axe`, `holy_sword_solaris`, `moonlit_afterglow` and `frozen_sword` are not listed in the creative tabs. They have no survival source. The T3 design section below is unchanged.
+- **Four quests withheld:** `xpq.cft.portable_furnace` (500), `xpq.fsh.fish_trap` (500), `xpq.frm.first_capture` (500) and `xpq.frm.capture_10` (1,100), 2,600 XP in total, are `FUTURE` and unregistered because the utility recipes are not decided (2026-12-20 소유자: 유틸리티 레시피 미정이라 이번 배포에서 보류). They are ADDED-layer quests, so the chapter budgets do not change. The six utility items stay visible. See the addendum in [`UI_ADVANCEMENT_INTEGRATION_APPROVED_2026-10-10.md`](UI_ADVANCEMENT_INTEGRATION_APPROVED_2026-10-10.md).
+- **Source-less and temporary items hidden from the creative tabs:** `abyssal_pearl_core`, `mermaid_scale`, `deep_sea_pearl` (Q1); `permafrost_crystal`, `snow_charm` (Q2); `void_star_shard`, `void_gravity_core` (Q3); `t1_double_jump`, `t1_sprint_acceleration`, `t1_sustained_recovery` (Q4); `rift_core`, `void_rift_gauntlet`, `dark_energy_staff` (Q7); `skeleton_king_chain` (Q8). Items with a survival source stay visible. No new recipe, drop, spawn or value was decided.
+- **Three code values adopted (2026-12-20 소유자: 코드값을 정답으로 채택):** Flame Cleave range 7 blocks and damage 10 ([STAGE_2](STAGE_2_GAMEPLAY_RECONCILIATION.md) Fire Sword); enhanced tool mining speed +0.10 per level on effective blocks ([ENHANCEMENT_2_REDESIGN §5.4](ENHANCEMENT_2_REDESIGN.md)); the Fishing Equipment UI opens by left-clicking air with a rod ([STAGE_3 fishing](STAGE_3_FISHING_RESOURCE_RECONCILIATION.md)). The backlog values (4 / 6, +0.65, Shift+Right Click) are struck in `LIVE_VALIDATION_BACKLOG.md`.
+- Implementation: `ReleaseVisibility.SHOW_UNFINISHED_IN_CREATIVE` (set `true` to show the hidden items again) and `xp_quest/catalog.json`. Implemented does not mean live-validated.
+
 ## Temporary and deferred mob/boss items — REPORT WHEN TOUCHED (owner 2026-12-09)
 
 Any agent whose task touches one of these items must say so in its report immediately, state the item's temporary or deferred status, and not treat it as final. Details: [MOB_EXPANSION_PHASE1_2_2026-12-08.md](design/MOB_EXPANSION_PHASE1_2_2026-12-08.md).

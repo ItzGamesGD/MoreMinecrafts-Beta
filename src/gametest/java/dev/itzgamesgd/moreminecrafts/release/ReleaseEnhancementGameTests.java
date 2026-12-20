@@ -343,8 +343,8 @@ public final class ReleaseEnhancementGameTests {
 
     /**
      * Matrix ids: LV-4B1-05, LV-4B1-06, LV-4B1-07, LV-4B1-08, LV-4B3-15, LV-4C-15.
-     * (REWRITE: tool speed exists only on effective blocks; the per-level number is open in
-     * ENHANCEMENT_2_REDESIGN §5.4 and is logged, not asserted).
+     * Tool speed exists only on effective blocks. The per-level number is +0.10 (GrowthCurve.TOOL_SPEED),
+     * adopted by the owner on 2026-12-20 as the correct value over the backlog's +0.65.
      */
     @GameTest
     public void enhancedToolsMineEffectiveBlocksFasterOnly(GameTestHelper ctx) {
@@ -358,6 +358,8 @@ public final class ReleaseEnhancementGameTests {
             float plus20 = enhanced(c.item(), 20).getDestroySpeed(c.effective());
             MoreMinecrafts.LOGGER.info("RELEASE_TOOL_SPEED item={} vanilla={} plus10={} plus20={} per_level={}", name(c.item()), vanilla, plus10, plus20, (plus20 - vanilla) / 20.0F);
             ctx.assertTrue(plus10 > vanilla && plus20 > plus10, name(c.item()) + " mines its effective block faster when enhanced");
+            ctx.assertTrue(Math.abs((plus10 - vanilla) - 1.0F) < 1.0E-3F && Math.abs((plus20 - vanilla) - 2.0F) < 1.0E-3F,
+                    name(c.item()) + " gains exactly +0.10 mining speed per level: +10 -> " + (plus10 - vanilla) + ", +20 -> " + (plus20 - vanilla));
             ctx.assertTrue(new ItemStack(c.item()).getDestroySpeed(c.other()) == enhanced(c.item(), 20).getDestroySpeed(c.other()),
                     name(c.item()) + " gains nothing on a block it is not effective on");
         }
