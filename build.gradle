@@ -475,8 +475,8 @@ tasks.named("deleteGameTestRunDir") {
 }
 
 // CI: the GameTest server ran out of heap while saving worlds at shutdown (after all tests passed) and hung.
-// Give it a fixed heap, and exit on OOM so a future shortage fails the job instead of hanging it.
+// Give it 6G (above the runner default of about 4G), and exit on OOM so a future shortage fails the job instead of hanging it.
 tasks.named("runGameTest") {
-    maxHeapSize = "3G"
+    maxHeapSize = "6G"
     jvmArgs "-XX:+ExitOnOutOfMemoryError"
 }
