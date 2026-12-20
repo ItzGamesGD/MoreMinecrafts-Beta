@@ -1,0 +1,163 @@
+item	source	use	earliest_stage	verdict	note_or_minimal_fix	owner_question
+abyssal_angler	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+abyssal_pearl_core	-	recipe recipe/deep_sea_pearl	-	TEMP/DEFERRED	Index L26: sea dragon drop pending owner decision	Q1
+abyssal_relic_core	ArtifactCoreDrops: biome mob/elite drops	recipe recipe/heart_of_gravity; recipe recipe/seed_of_life	S4	OK		
+adamantium_block	loot loot_table/blocks/adamantium_block; recipe recipe/adamantium_block	quest xpq.cft.mm_blocks; recipe recipe/adamantium_ingot_from_adamantium_block	S3	OK		
+adamantium_debris	loot loot_table/blocks/adamantium_debris	quest xpq.min.adamantium_10; quest xpq.min.adamantium_debris; recipe recipe/adamantium_debris_from_blasting; recipe recipe/adamantium_debris_from_smelting	S3	OK		
+adamantium_ingot	loot loot_table/chests/sky_islands/materials; piglin_trade piglin_trade/offers/t2_adamantium_ingot; recipe recipe/adamantium_debris_from_blasting; recipe recipe/adamantium_debris_from_smelting; recipe recipe/adamantium_ingot_from_adamantium_block	quest xpq.cft.adamantium_ingot; recipe recipe/adamantium_block; recipe recipe/blood_covenant; recipe recipe/flame_sword	S3	OK		
+amur_catfish	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+ancient_clock_spring	T2MaterialDrops: ancient city chest, warden	recipe recipe/ring_of_time	S4	OK		
+ancient_coelacanth	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+ancient_heart	loot loot_table/entities/tomb_guardian; T2CoreAcquisition: ancient city 3%	advancement advancement/recipes/equipment/earth_mace (criterion); recipe recipe/earth_mace	S4	OK		
+ancient_world_tree_sap	T2MaterialDrops tomb guardian; ST-01 royal chest	recipe recipe/seed_of_life	S4	OK		
+arapaima	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+atlantic_salmon	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+auto_farm	recipe recipe/research/v3.research.24/level_1/auto_farm	(end item)	S2	OK	end item (equip/use)	
+backpack	recipe recipe/backpack	recipe recipe/large_backpack	S2	OK		
+basalt_carapace_shard	loot loot_table/entities/basalt_colossus_golem	recipe recipe/t1_basalt_crest	S3	OK		
+beluga_sturgeon	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+blazing_relic_core	loot loot_table/entities/basalt_colossus_golem; loot loot_table/entities/basalt_rift_marauder; loot loot_table/entities/crimson_nether_golem; loot loot_table/entities/crimson_pyre_executioner; loot loot_table/entities/ember_blaze_hound; loot loot_table/entities/magma_core_siege_golem; loot loot_table/entities/magma_wyrm_guard; loot loot_table/entities/piglin_forgemaster	recipe recipe/blood_covenant; recipe recipe/ember_ring; recipe recipe/forgemaster_summon_ember; recipe recipe/ring_of_life; recipe recipe/star_covenant	S3	OK		
+blood_covenant	recipe recipe/blood_covenant; St03PremiumLoot; T2StructureChestAccessories bastion_treasure 15%	(end item)	S3	OK	end item (equip/use)	
+blue_marlin	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+bluegill	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+bounty_contract	ContractTrades (villager), ContractLootIntegration	contract turn-in	S4	OK		
+burning_heart	loot loot_table/entities/piglin_forgemaster	advancement advancement/recipes/equipment/flame_sword (criterion); recipe recipe/flame_sword	S3	OK		
+captured_mob_egg	-	releases the captured mob	-	UNREACHABLE	Made only by mob_capture_tool	Q5
+catfish	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+common_carp	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+copper_dagger	recipe recipe/copper_dagger	(end item)	S1	OK	end item (equip/use)	
+copper_greatsword	recipe recipe/copper_greatsword	(end item)	S1	OK	end item (equip/use)	
+crankbait_1	recipe recipe/crankbait_1	recipe recipe/crankbait_2	S1	OK		
+crankbait_2	recipe recipe/crankbait_2	recipe recipe/crankbait_3	S1	OK		
+crankbait_3	recipe recipe/crankbait_3	(end item)	S1	OK	end item (equip/use)	
+crankbait_4	-	(end item)	-	RETIRED	Stage 3 L16: retired module id, excluded from recipes; no change	
+crankbait_5	-	(end item)	-	RETIRED	Stage 3 L16: retired module id, excluded from recipes; no change	
+crucian_carp	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+dark_energy_staff	-	(end item)	-	TEMP/DEFERRED	Index L51: Dark Energy Staff remains deferred/placeholder	Q7
+deep_sea_pearl	recipe recipe/deep_sea_pearl	(end item)	-	UNREACHABLE	Only source is its recipe; abyssal_pearl_core has no source	Q1
+deepslate_etherium_ore	loot loot_table/blocks/deepslate_etherium_ore	quest xpq.min.custom_ore_survey; quest xpq.min.deepslate_custom; quest xpq.min.etherium_ore; quest xpq.min.first_custom_ore	S2	OK		
+deepslate_mythril_ore	loot loot_table/blocks/deepslate_mythril_ore	quest xpq.min.custom_ore_survey; quest xpq.min.deepslate_custom; quest xpq.min.first_custom_ore	S2	OK		
+deepslate_titanium_ore	loot loot_table/blocks/deepslate_titanium_ore	quest xpq.min.custom_ore_survey; quest xpq.min.deepslate_custom; quest xpq.min.first_custom_ore	S2	OK		
+diamond_dagger	recipe recipe/diamond_dagger	(end item)	S2	OK	end item (equip/use)	
+diamond_greatsword	recipe recipe/diamond_greatsword	(end item)	S2	OK	end item (equip/use)	
+earth_mace	recipe recipe/earth_mace	advancement advancement/recipes/equipment/earth_mace (criterion); quest xpq.eqp.earth_mace; quest xpq.eqp.first_t2_weapon	S4	OK		
+earthen_relic_core	ArtifactCoreDrops: biome mob drops	recipe recipe/phantom_mirror; recipe recipe/soul_chain	S4	OK		
+ember_ring	recipe recipe/ember_ring; St03PremiumLoot; T2StructureChestAccessories nether_bridge 5%	(end item)	S3	OK	end item (equip/use)	
+enhancement_stone	loot loot_table/entities/abyssal_crab_juggernaut; loot loot_table/entities/abyssal_diving_bell_automaton; loot loot_table/entities/abyssal_trident_guard; loot loot_table/entities/basalt_colossus_golem; loot loot_table/entities/basalt_rift_marauder; loot loot_table/entities/crimson_nether_golem; loot loot_table/entities/crimson_pyre_executioner; loot loot_table/entities/magma_core_siege_golem; loot loot_table/entities/magma_wyrm_guard; recipe recipe/enhancement_stone; St03LootManager; RoyalChestRewardModel	recipe recipe/relic_catalyst; equipment/accessory enhancement	S4	OK		
+etherium	loot loot_table/blocks/deepslate_etherium_ore; loot loot_table/blocks/etherium_ore; recipe recipe/etherium_from_etherium_block	recipe recipe/etherium_block; recipe recipe/etherium_shard_from_blasting; recipe recipe/etherium_shard_from_smelting	S2	OK		
+etherium_block	loot loot_table/blocks/etherium_block; recipe recipe/etherium_block	quest xpq.cft.mm_blocks; recipe recipe/etherium_from_etherium_block	S2	OK		
+etherium_ingot	recipe recipe/etherium_ingot	quest xpq.cft.etherium_ingot; recipe recipe/blood_covenant; recipe recipe/earth_mace; recipe recipe/flame_sword; recipe recipe/flowing_water_sword; recipe recipe/gale_shard; recipe recipe/heart_of_gravity; recipe recipe/lightning_sword; recipe recipe/ring_of_time; recipe recipe/wind_archers_bow; recipe recipe/wind_sword	S2	OK		
+etherium_ore	loot loot_table/blocks/etherium_ore	quest xpq.min.custom_ore_survey; quest xpq.min.etherium_ore; quest xpq.min.first_custom_ore	S2	OK		
+etherium_shard	recipe recipe/etherium_shard_from_blasting; recipe recipe/etherium_shard_from_smelting	quest xpq.cft.etherium_shard; recipe recipe/deep_sea_pearl; recipe recipe/ember_ring; recipe recipe/etherium_ingot; recipe recipe/phantom_mirror; recipe recipe/relic_catalyst; recipe recipe/ring_of_life; recipe recipe/seed_of_life; recipe recipe/snow_charm; recipe recipe/soul_chain; recipe recipe/star_covenant; recipe recipe/whisper_of_the_sea	S2	OK		
+exploration_sleeping_bag	loot loot_table/blocks/exploration_sleeping_bag; recipe recipe/exploration_sleeping_bag	quest xpq.cft.sleeping_bag	S1	OK		
+eye_of_typhoon	T2CoreAcquisition: trial chamber reward 5%	advancement advancement/recipes/equipment/wind_sword (criterion); recipe recipe/wind_sword	S4	OK		
+feather_charm	recipe recipe/feather_charm	quest xpq.cft.feather_charm	S4	OK		
+fish_trap	loot loot_table/blocks/fish_trap	(end item)	-	NO_SOURCE	Add the recipe once its materials are fixed (Utility Finalization: recipe 'Not yet fixed')	Q5
+flame_axe	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+flame_sword	recipe recipe/flame_sword	advancement advancement/recipes/equipment/flame_sword (criterion)	S4	OK		
+flowing_water_sword	recipe recipe/flowing_water_sword	advancement advancement/recipes/equipment/flowing_water_sword (criterion)	S4	OK		
+forgemaster_summon_ember	recipe forgemaster_summon_ember	summons piglin_forgemaster	S3	OK		
+foundation_probe	-	(end item)	-	COMMAND_ONLY	Foundation ability probe; reachable only by creative/give	
+frozen_sword	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+gale_shard	loot loot_table/chests/sky_islands/vault; loot loot_table/chests/sky_islands/vault_tower_top; recipe recipe/gale_shard	advancement advancement/recipes/equipment/wind_archers_bow (criterion); quest xpq.cft.gale_shard; recipe recipe/feather_charm; recipe recipe/wind_archers_bow	S4	OK		
+gauntlet	St03PremiumLoot: equipment pick (Manor/Armory/Commander)	(end item)	S4	OK	end item (equip/use)	
+glacial_relic_core	ArtifactCoreDrops: biome mob drops	recipe recipe/feather_charm; recipe recipe/ring_of_time; recipe recipe/snow_charm	S4	OK		
+gladiator_blood_crest	ImmortalGladiator drop (ST-05)	recipe recipe/blood_covenant	S4	OK		
+gold_dagger	recipe recipe/gold_dagger	(end item)	S1	OK	end item (equip/use)	
+gold_greatsword	recipe recipe/gold_greatsword	(end item)	S1	OK	end item (equip/use)	
+golden_koi	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+heart_of_currents	loot loot_table/entities/hydrothermal_prismarine_sea_dragon	advancement advancement/recipes/equipment/flowing_water_sword (criterion); recipe recipe/flowing_water_sword	S4	OK		
+heart_of_gravity	recipe recipe/heart_of_gravity; St03PremiumLoot	(end item)	S4	OK	St03 only; recipe blocked (void_gravity_core)	Q3
+heart_of_thunder	T2CoreAcquisition: ominous trial reward 5%	advancement advancement/recipes/equipment/lightning_sword (criterion); recipe recipe/lightning_sword	S4	OK		
+holy_sword_solaris	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+iron_dagger	recipe recipe/iron_dagger	(end item)	S1	OK	end item (equip/use)	
+iron_greatsword	recipe recipe/iron_greatsword	(end item)	S1	OK	end item (equip/use)	
+large_backpack	recipe recipe/large_backpack	quest xpq.cft.backpack_large	S2	OK		
+largemouth_bass	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+lava_heartstone	loot loot_table/entities/piglin_forgemaster	recipe recipe/ember_ring	S3	OK		
+lightning_sword	recipe recipe/lightning_sword	advancement advancement/recipes/equipment/lightning_sword (criterion); quest xpq.eqp.first_t2_weapon; quest xpq.eqp.lightning_sword	S4	OK		
+mermaid_scale	-	recipe recipe/whisper_of_the_sea	-	TEMP/DEFERRED	Index L26: sea dragon drop pending owner decision	Q1
+miner_lantern	-	helmet lantern slot	-	NO_SOURCE	Add the recipe once its materials are fixed (Utility Finalization: recipe 'Not yet fixed')	Q5
+mining_drill	-	(end item)	-	NO_SOURCE	Add the recipe once its materials are fixed (Utility Finalization: recipe 'Not yet fixed')	Q5
+minnow_1	recipe recipe/minnow_1	recipe recipe/minnow_2	S1	OK		
+minnow_2	recipe recipe/minnow_2	recipe recipe/minnow_3	S1	OK		
+minnow_3	recipe recipe/minnow_3	(end item)	S1	OK	end item (equip/use)	
+minnow_4	-	(end item)	-	RETIRED	Stage 3 L16: retired module id, excluded from recipes; no change	
+minnow_5	-	(end item)	-	RETIRED	Stage 3 L16: retired module id, excluded from recipes; no change	
+mob_capture_tool	-	(end item)	-	NO_SOURCE	Research gives mob_capture eligibility only; the tool has no recipe	Q5
+moonlit_afterglow	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+mythril	loot loot_table/blocks/deepslate_mythril_ore; loot loot_table/blocks/mythril_ore; loot loot_table/chests/sky_islands/materials; recipe recipe/mythril_from_mythril_block	recipe recipe/blood_covenant; recipe recipe/deep_sea_pearl; recipe recipe/ember_ring; recipe recipe/etherium_ingot; recipe recipe/feather_charm; recipe recipe/heart_of_gravity; recipe recipe/mythril_block; recipe recipe/phantom_mirror; recipe recipe/relic_catalyst; recipe recipe/ring_of_life; recipe recipe/ring_of_time; recipe recipe/seed_of_life; recipe recipe/snow_charm; recipe recipe/soul_chain; recipe recipe/star_covenant; recipe recipe/whisper_of_the_sea	S2	OK		
+mythril_block	loot loot_table/blocks/mythril_block; recipe recipe/mythril_block	quest xpq.cft.mm_blocks; recipe recipe/mythril_from_mythril_block	S2	OK		
+mythril_ore	loot loot_table/blocks/mythril_ore	quest xpq.min.custom_ore_survey; quest xpq.min.first_custom_ore	S2	OK		
+netherite_dagger	recipe recipe/netherite_dagger	(end item)	S3	OK	end item (equip/use)	
+netherite_greatsword	recipe recipe/netherite_greatsword	(end item)	S3	OK	end item (equip/use)	
+northern_pike	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+parachute	recipe recipe/knowledge/knowledge57_parachute	quest xpq.cft.parachute	S2	OK		
+perch	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+permafrost_crystal	-	recipe recipe/snow_charm	-	TEMP/DEFERRED	Index L296: snowy natural-spawn boss, identity deferred	Q2
+phantom_mirror	recipe recipe/phantom_mirror; St03PremiumLoot; T2StructureChestAccessories ancient_city 5%	(end item)	S4	OK	end item (equip/use)	
+pike	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+portable_furnace	-	(end item)	-	NO_SOURCE	Add the recipe once its materials are fixed (Utility Finalization: recipe 'Not yet fixed')	Q5
+poseidon_spear	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+poseidon_summon_conch	recipe poseidon_summon_conch	summons the sea dragon (ocean only)	S4	OK		
+potion_injector	-	(end item)	-	NO_SOURCE	Add the recipe once its materials are fixed (Utility Finalization: recipe 'Not yet fixed')	Q5
+rainbow_trout	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+raw_titanium	loot loot_table/blocks/deepslate_titanium_ore; loot loot_table/blocks/titanium_ore	recipe recipe/raw_titanium_from_blasting; recipe recipe/raw_titanium_from_smelting	S2	OK		
+reel_1	recipe recipe/reel_1	recipe recipe/reel_2	S1	OK		
+reel_2	recipe recipe/reel_2	recipe recipe/reel_3	S1	OK		
+reel_3	recipe recipe/reel_3	(end item)	S1	OK	end item (equip/use)	
+reel_4	-	(end item)	-	RETIRED	Stage 3 L16: retired module id, excluded from recipes; no change	
+reel_5	-	(end item)	-	RETIRED	Stage 3 L16: retired module id, excluded from recipes; no change	
+relic_catalyst	recipe recipe/relic_catalyst; RoyalChestRewardModel: royal chest 5%	accessory enhancement (anvil)	S4	OK		
+rift_core	-	(end item)	-	TEMP/DEFERRED	Index L19: temporary Rift-Weaver reward, no recipe/drop/use	Q7
+rift_eye	recipe recipe/rift_eye	RiftWeaverRitual catalyst (x4)	S4	OK		
+rift_horn_fragment	loot loot_table/entities/basalt_rift_marauder	recipe recipe/t1_rift_horn	S3	OK		
+ring_of_life	recipe recipe/ring_of_life; St03PremiumLoot; T2StructureChestAccessories ancient_city 5%	(end item)	S4	OK	end item (equip/use)	
+ring_of_time	recipe recipe/ring_of_time; St03PremiumLoot; PyramidRoyalChestRewards 20%	(end item)	S4	OK	end item (equip/use)	
+salmon	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+seed_of_life	recipe recipe/seed_of_life; PyramidRoyalChestRewards 20%	(end item)	S4	OK	end item (equip/use)	
+shimmering_soul_glass	RoyalChestRewardModel: ST-01 royal chest PRIMARY 50% x1	recipe recipe/phantom_mirror	S4	OK		
+siege_piston_core	loot loot_table/entities/magma_core_siege_golem	recipe recipe/t1_piston_gauntlet	S3	OK		
+skeleton_king_chain	T2MaterialDrops: Skeleton King drop	recipe recipe/soul_chain	-	UNREACHABLE	Only drop of the Skeleton King, which spawns only by command; soul_chain stays reachable via St03/nether_bridge	Q8
+sky_feather	loot loot_table/chests/sky_islands/chest; loot loot_table/chests/sky_islands/vault; loot loot_table/chests/sky_islands/vault_tower_top; SkyWyvern drop (command-only mob)	recipe recipe/feather_charm; recipe recipe/wind_archers_bow; recipe recipe/wind_sword	S4	OK	Sky island chests and vault (JSON); the wyvern drop itself is command-only	
+small_backpack	recipe recipe/small_backpack	recipe recipe/backpack	S1	OK		
+snow_charm	recipe recipe/snow_charm	(end item)	-	UNREACHABLE	Only source is its recipe; permafrost_crystal has no source	Q2
+soul_chain	recipe recipe/soul_chain; St03PremiumLoot; T2StructureChestAccessories nether_bridge 5%	(end item)	S3	OK	end item (equip/use)	
+special_contract	ContractStacks (special roll of a contract)	contract turn-in	S4	OK		
+star_covenant	recipe recipe/star_covenant; St03PremiumLoot; Sky Tower rooftop vault	(end item)	S4	OK	St03 + Sky Tower vault; recipe blocked (void_star_shard)	Q3
+stone_dagger	recipe recipe/stone_dagger	(end item)	S0	OK	end item (equip/use)	
+stone_greatsword	recipe recipe/stone_greatsword	(end item)	S0	OK	end item (equip/use)	
+sturgeon	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+swordfish	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
+t1_basalt_crest	recipe recipe/t1_basalt_crest	(end item)	S3	OK	end item (equip/use)	
+t1_combo	St03PremiumLoot COMBAT_ACCESSORIES	(end item)	S4	OK	end item (equip/use)	
+t1_crisis_escape	St03PremiumLoot COMBAT_ACCESSORIES	(end item)	S4	OK	end item (equip/use)	
+t1_double_jump	-	(end item)	-	NO_SOURCE	Not in St03 COMBAT_ACCESSORIES, no recipe or loot	Q4
+t1_heavy_buffer	St03PremiumLoot COMBAT_ACCESSORIES	(end item)	S4	OK	end item (equip/use)	
+t1_piston_gauntlet	recipe recipe/t1_piston_gauntlet	(end item)	S3	OK	end item (equip/use)	
+t1_rift_horn	recipe recipe/t1_rift_horn	(end item)	S3	OK	end item (equip/use)	
+t1_sprint_acceleration	-	(end item)	-	NO_SOURCE	Not in St03 COMBAT_ACCESSORIES, no recipe or loot	Q4
+t1_status_resilience	St03PremiumLoot COMBAT_ACCESSORIES	(end item)	S4	OK	end item (equip/use)	
+t1_sustained_recovery	-	(end item)	-	NO_SOURCE	Not in St03 COMBAT_ACCESSORIES, no recipe or loot	Q4
+thanatos_mace	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+thunder_gods_axe	-	(end item)	-	TEMP/DEFERRED	Index L44: no recipe, material or drop; signature materials not named	Q6
+tidal_relic_core	loot loot_table/entities/abyssal_crab_juggernaut; loot loot_table/entities/abyssal_diving_bell_automaton; loot loot_table/entities/abyssal_trident_guard; loot loot_table/entities/coral_crested_harpooner	recipe recipe/deep_sea_pearl; recipe recipe/poseidon_summon_conch; recipe recipe/whisper_of_the_sea	S4	OK		
+titanium_block	loot loot_table/blocks/titanium_block; recipe recipe/titanium_block	quest xpq.cft.mm_blocks; recipe recipe/titanium_ingot_from_titanium_block	S2	OK		
+titanium_ingot	loot loot_table/chests/sky_islands/materials; recipe recipe/raw_titanium_from_blasting; recipe recipe/raw_titanium_from_smelting; recipe recipe/titanium_ingot_from_titanium_block	quest xpq.cft.titanium_ingot; recipe recipe/crankbait_2; recipe recipe/crankbait_3; recipe recipe/etherium_ingot; recipe recipe/minnow_2; recipe recipe/minnow_3; recipe recipe/reel_2; recipe recipe/reel_3; recipe recipe/snow_charm; recipe recipe/soul_chain; recipe recipe/titanium_block	S2	OK		
+titanium_ore	loot loot_table/blocks/titanium_ore	quest xpq.min.custom_ore_survey; quest xpq.min.first_custom_ore	S2	OK		
+tomb_magic_circle	-	(end item)	-	OK	Tomb Guardian VFX display model (TombVfxDisplay), not a player item	
+tomb_statue	-	(end item)	-	OK	Tomb Guardian VFX display model (TombVfxDisplay), not a player item	
+tomb_telegraph_area	-	(end item)	-	OK	Tomb Guardian VFX display model (TombVfxDisplay), not a player item	
+tomb_telegraph_fan_area	-	(end item)	-	OK	Tomb Guardian VFX display model (TombVfxDisplay), not a player item	
+tomb_telegraph_fan_fill	-	(end item)	-	OK	Tomb Guardian VFX display model (TombVfxDisplay), not a player item	
+tomb_telegraph_fill	-	(end item)	-	OK	Tomb Guardian VFX display model (TombVfxDisplay), not a player item	
+trout	-	(end item)	-	RETIRED	Stage 3 L14: retired fish id kept for old saves; no change	
+void_gravity_core	-	recipe recipe/heart_of_gravity	-	TEMP/DEFERRED	Index L296: waits on End ST-07/ST-08	Q3
+void_rift_gauntlet	-	(end item)	-	TEMP/DEFERRED	Index L19: temporary Rift-Weaver reward, no recipe/drop/use	Q7
+void_star_shard	-	recipe recipe/star_covenant	-	TEMP/DEFERRED	Index L21/L296: waits on End ST-07/ST-08; rift_eye uses end rods meanwhile	Q3
+whisper_of_the_sea	recipe recipe/whisper_of_the_sea; T2StructureChestAccessories shipwreck_treasure 5%	(end item)	S4	OK	Shipwreck chest 5%; its recipe is blocked (mermaid_scale has no source)	Q1
+wind_archers_bow	recipe recipe/wind_archers_bow	advancement advancement/recipes/equipment/wind_archers_bow (criterion); quest xpq.eqp.first_t2_weapon; quest xpq.eqp.wind_bow	S4	OK		
+wind_sword	recipe recipe/wind_sword	advancement advancement/recipes/equipment/wind_sword (criterion); quest xpq.eqp.first_t2_weapon; quest xpq.eqp.wind_sword	S4	OK		
+wood_dagger	recipe recipe/wood_dagger	(end item)	S0	OK	end item (equip/use)	
+wood_greatsword	recipe recipe/wood_greatsword	(end item)	S0	OK	end item (equip/use)	
+yellowfin_tuna	FishSpecies: fishing (active 12-species roster)	advancement advancement/activities/first_custom_fish (criterion) (tag #custom_fish); FishermanFishSale	S1	OK		
