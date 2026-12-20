@@ -508,11 +508,15 @@ def forgemaster():
         "arm_lower_right_bone": {"rotation": kf((0, 0, 0, 0), (2.2, 20, 0, 0))},
         "loin_front_bone": {"rotation": kf((0, 0, 0, 0), (2.2, 40, 0, 0))},
     }
-    return {"walk": (W, "loop", walk), "attack_overhead": (1.3, "once", attack_overhead),
+    import forgemaster_clips
+    reworked = forgemaster_clips.clips(axe_pitch)
+    old = {"walk": (W, "loop", walk), "attack_overhead": (1.3, "once", attack_overhead),
             "attack_cleave": (1.1, "once", attack_cleave), "skill_slash": (2.5, "once", skill_slash),
             "skill_quake": (3.3, "once", skill_quake), "skill_furnace": (4.0, "once", skill_furnace),
             "overheat": (3.0, "once", overheat), "stagger": (2.5, "once", stagger),
             "leap_slam": (2.4, "once", leap_slam), "death": (2.2, "hold", death)}
+    old.update(reworked)  # reworked clips (forgemaster_clips.py) replace the legacy hand-keyed ones of the same name
+    return old
 
 
 MODELS = {
@@ -527,7 +531,7 @@ MODELS = {
 OBSOLETE = {"piglin_forgemaster": ("slam", "sweep", "enrage"), "deep_sea_poseidon": ("walk", "thrust", "summon"), "sky_wyvern": ("bite",)}
 
 
-def build_animation(model, name, length, loop, bones, groups, existing_uuid=None):
+def build_animation(model, name, length, loop, bones, groups, markers=None, existing_uuid=None):
     full = f"animation.{model}.{name}"
     anim = {
         "uuid": existing_uuid or str(uuid.uuid5(NS, full)), "name": full,
@@ -535,6 +539,8 @@ def build_animation(model, name, length, loop, bones, groups, existing_uuid=None
         "selected": False, "override": False, "anim_time_update": "", "blend_weight": "", "start_delay": "", "loop_delay": "",
         "animators": {},
     }
+    if markers:
+        anim["mm_markers"] = markers
     for bone, channels in bones.items():
         if bone not in groups:
             raise SystemExit(f"{model}.{name}: unknown bone {bone}")
@@ -558,7 +564,8 @@ def main():
         path = SRC / f"{key}.bbmodel"
         data = json.loads(path.read_text(encoding="utf-8"))
         groups = {g["name"]: g["uuid"] for g in data["groups"]}
-        new = {f"animation.{model}.{n}": build_animation(model, n, ln, lp, b, groups) for n, (ln, lp, b) in fn().items()}
+        new = {f"animation.{model}.{n}": build_animation(model, n, v[0], v[1], v[2], groups, v[3] if len(v) > 3 else None)
+               for n, v in fn().items()}
         obsolete = {f"animation.{model}.{n}" for n in OBSOLETE.get(key, ())}
         kept = [a for a in data.get("animations", []) if a["name"] not in new and a["name"] not in obsolete]
         data["animations"] = kept + list(new.values())
