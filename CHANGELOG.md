@@ -25,10 +25,10 @@ Minecraft 26.3, Fabric. 첫 알파 배포다. 아래 내용은 저장소 문서(
 - **그 재료가 있어야 만드는 아이템:** `deep_sea_pearl`, `snow_charm`.
 - **획득처가 없는 T1 장신구:** `t1_double_jump`, `t1_sprint_acceleration`, `t1_sustained_recovery`.
 - **임시 등록:** `rift_core`, `void_rift_gauntlet`, `dark_energy_staff`.
+- **제작법이 없는 유틸리티 아이템 6종:** `miner_lantern`, `potion_injector`, `portable_furnace`, `mining_drill`, `fish_trap`, `mob_capture_tool`. 제작법과 재료가 아직 정해지지 않았다. `captured_mob_egg`는 `mob_capture_tool`로만 만들어지므로 함께 숨겼다.
 
 ### 미완성 · 보이지만 아직 얻을 수 없음
 
-- **유틸리티 아이템 6종:** `miner_lantern`, `potion_injector`, `portable_furnace`, `mining_drill`, `fish_trap`, `mob_capture_tool`. 제작법과 재료가 아직 정해지지 않았다. `captured_mob_egg`는 `mob_capture_tool`로만 만들어지므로 함께 얻을 수 없다.
 - **보류한 퀘스트 4개(2,600 XP):** `xpq.cft.portable_furnace`(500), `xpq.fsh.fish_trap`(500), `xpq.frm.first_capture`(500), `xpq.frm.capture_10`(1,100). 유틸리티 제작법이 정해질 때까지 등록하지 않는다.
 - **재료 획득처가 없는 제작법:**
   - `deep_sea_pearl`(`abyssal_pearl_core`)
@@ -44,9 +44,9 @@ Minecraft 26.3, Fabric. 첫 알파 배포다. 아래 내용은 저장소 문서(
 ### 알려진 문제
 
 - 배포 전 검증 행렬 331항목의 결과: PASS 188, PARTIAL 60, NOT RUN 32, EYES 33, DECISION 7, CLOSED 11. EYES와 PARTIAL의 남은 부분, DECISION 항목은 사람이 직접 확인해야 한다.
-- 월드 생성 화로를 저장할 때 NPE가 난다. 고친 커밋 `56ae7936`은 PR #402가 `main`에 병합되어야 들어간다.
-- 보스 도감 퀘스트(`boss` 키)는 아직 정해지지 않았다.
+- 이번 배포에는 보스 도감 퀘스트가 없다. 보스 처치 XP만 있다.
 
 ### 고친 것
 
 - 강화 방어구의 피해 감소가 플레이어에게 적용되지 않던 문제를 고쳤다(`20eaa9e`, `PlayerArmorEnhancementMixin`).
+- 월드 생성 화로 저장 NPE (#402, 56ae7936 체리픽).

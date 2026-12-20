@@ -25,12 +25,12 @@ public final class ReleaseVisibilityGameTests {
     private static final List<String> MUST_STAY_UNFILTERED = List.of(
             "whisper_of_the_sea", "heart_of_gravity", "star_covenant", "phantom_mirror",
             "shimmering_soul_glass", "sky_feather", "flame_sword", "lightning_sword", "titanium_ingot",
-            "forgemaster_summon_ember", "poseidon_summon_conch", "portable_furnace", "mob_capture_tool");
+            "forgemaster_summon_ember", "poseidon_summon_conch", "parachute", "small_backpack");
 
     /** Items that are listed in a creative tab today and must keep being listed. */
     private static final List<String> MUST_STAY_LISTED = List.of(
             "flame_sword", "lightning_sword", "sky_feather", "shimmering_soul_glass", "titanium_ingot",
-            "forgemaster_summon_ember", "poseidon_summon_conch", "portable_furnace", "fish_trap");
+            "forgemaster_summon_ember", "poseidon_summon_conch", "parachute", "small_backpack", "titanium_ore");
 
     private static Item item(GameTestHelper ctx, String path) {
         var id = ModIds.id(path);
@@ -66,12 +66,28 @@ public final class ReleaseVisibilityGameTests {
 
         Set<String> hidden = new HashSet<>(ReleaseVisibility.T3_WEAPONS);
         hidden.addAll(ReleaseVisibility.SOURCELESS_OR_TEMPORARY);
+        hidden.addAll(ReleaseVisibility.UTILITY_WITHOUT_RECIPE);
         Set<String> listed = tabContents(ctx);
         for (String path : hidden) {
             Item item = item(ctx, path);
             ctx.assertTrue(ReleaseVisibility.hiddenInCreative(item), path + " is classified hidden");
             ctx.assertTrue(!listed.contains(path), path + " is not listed in any creative tab or search");
             ctx.assertTrue(new ItemStack(item).getItem() == item, path + " can still be created as a stack");
+        }
+        ctx.succeed();
+    }
+
+    /** Audit Q5, owner 2026-12-20: the six recipe-less utility items and the captured mob egg are hidden. */
+    @GameTest
+    public void utilityItemsWithoutARecipeAreHidden(GameTestHelper ctx) {
+        Set<String> utility = Set.of("miner_lantern", "potion_injector", "portable_furnace", "mining_drill", "fish_trap",
+                "mob_capture_tool", "captured_mob_egg");
+        ctx.assertTrue(utility.equals(ReleaseVisibility.UTILITY_WITHOUT_RECIPE), "the hidden utility set is exactly the seven items");
+        Set<String> listed = tabContents(ctx);
+        for (String path : utility) {
+            Item item = item(ctx, path);
+            ctx.assertTrue(ReleaseVisibility.hiddenInCreative(item), path + " is classified hidden");
+            ctx.assertTrue(!listed.contains(path), path + " is not listed in any creative tab or search");
         }
         ctx.succeed();
     }

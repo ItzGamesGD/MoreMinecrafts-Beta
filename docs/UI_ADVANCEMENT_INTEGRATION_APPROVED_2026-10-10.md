@@ -296,4 +296,4 @@ These rules are the default the agent follows when it assigns rewards to individ
 
 - 2026-12-20 소유자: 유틸리티 레시피 미정이라 이번 배포에서 보류. `xpq.cft.portable_furnace` (500), `xpq.fsh.fish_trap` (500), `xpq.frm.first_capture` (500) and `xpq.frm.capture_10` (1,100), 2,600 raw XP in total, are set to `status: FUTURE`, `registered: false` in `xp_quest/catalog.json`. They are not tracked, rewarded or shown until the portable furnace, fish trap and mob capture tool have a survival source (play-loop audit `docs/validation/PLAYLOOP_AUDIT_2026-12-20.md` Q5).
 - All four are `ADDED`-layer quests, so the chapter `BASE` budgets are unchanged. Their trackers, hooks and hook GameTests stay in place; re-registering is a two-field change per quest.
-- The utility items themselves are not hidden by this decision.
+- ~~The utility items themselves are not hidden by this decision.~~ Superseded the same day (owner 2026-12-20): the six utility items and `captured_mob_egg` are also hidden from the creative tabs until their recipes are decided (`ReleaseVisibility.UTILITY_WITHOUT_RECIPE`).

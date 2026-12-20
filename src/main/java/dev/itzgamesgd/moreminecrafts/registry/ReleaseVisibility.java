@@ -45,6 +45,14 @@ public final class ReleaseVisibility {
             // Q8: Skeleton King is command-only
             "skeleton_king_chain");
 
+    /**
+     * Audit Q5, owner 2026-12-20: hidden until their recipes are decided. The six utility items have no
+     * recipe, and {@code captured_mob_egg} is only produced by {@code mob_capture_tool}.
+     */
+    public static final Set<String> UTILITY_WITHOUT_RECIPE = Set.of(
+            "miner_lantern", "potion_injector", "portable_furnace", "mining_drill", "fish_trap",
+            "mob_capture_tool", "captured_mob_egg");
+
     private ReleaseVisibility() {
     }
 
@@ -57,7 +65,8 @@ public final class ReleaseVisibility {
         if (!MoreMinecrafts.MOD_ID.equals(key.getNamespace())) {
             return false;
         }
-        return T3_WEAPONS.contains(key.getPath()) || SOURCELESS_OR_TEMPORARY.contains(key.getPath());
+        String path = key.getPath();
+        return T3_WEAPONS.contains(path) || SOURCELESS_OR_TEMPORARY.contains(path) || UTILITY_WITHOUT_RECIPE.contains(path);
     }
 
     /** Wraps a creative-tab output so hidden items are skipped; every other entry passes through unchanged. */

@@ -173,7 +173,7 @@ Each question gives 2–3 options. No option was chosen in this audit; the owner
 
 ## Owner decisions — 2026-12-20
 
-The owner decided Q1–Q10 for `0.1.0-alpha.1` ("T3 무기는 이번 배포에서 숨김. 나머지는 추천대로."); Q11 is still open. Hiding removes an item from the creative tabs only (`ReleaseVisibility`); registrations, recipes, loot, mobs and operator commands stay. Nothing new was decided for recipes, drops, spawns or values.
+The owner decided Q1–Q10 for `0.1.0-alpha.1` ("T3 무기는 이번 배포에서 숨김. 나머지는 추천대로."). Later the same day the owner also hid the six utility items and decided Q11 (B). Hiding removes an item from the creative tabs only (`ReleaseVisibility`); registrations, recipes, loot, mobs and operator commands stay. Nothing new was decided for recipes, drops, spawns or values.
 
 | Q | Decision | What changed |
 |---|---|---|
@@ -181,14 +181,14 @@ The owner decided Q1–Q10 for `0.1.0-alpha.1` ("T3 무기는 이번 배포에�
 | Q2 | C: release with `snow_charm` unobtainable | `permafrost_crystal` hidden; `snow_charm` hidden (was in no tab) |
 | Q3 | A: wait for ST-07/ST-08 | `void_star_shard`, `void_gravity_core` hidden |
 | Q4 | C: keep `/give`-only | the 3 accessories hidden (were in no tab); A-01 stays DECISION in the matrix |
-| Q5 | B: suspend the four quests | 4 quests (2,600 XP) `FUTURE`/unregistered; the 6 utility items stay visible |
+| Q5 | B: suspend the four quests; then also hide the utility items | 4 quests (2,600 XP) `FUTURE`/unregistered; the 6 utility items and `captured_mob_egg` hidden |
 | Q6 | A, and hidden: T3 unobtainable | 7 T3 weapons hidden; `/mmt3 give` stays (operator only) |
 | Q7 | A: keep the temporary registrations | `rift_core`, `void_rift_gauntlet` hidden (were in no tab); `dark_energy_staff` hidden |
 | Q8 | C: keep command-only | `skeleton_king_chain` hidden; `/summonskeletonking` stays (operator only) |
 | Q9 | A: wait for the new Nether structure | nothing hidden: no Thanatos material item is registered (name and count are undecided) |
 | Q10 | B: keep command-only | nothing hidden: the mod has no spawn eggs; `/mmmob` stays (operator only) |
-| Q11 | open | unchanged |
+| Q11 | decided: B (owner 2026-12-20) | no boss bestiary quest in 0.1.0; the index Boss bestiary row now names the boss kill XP |
 
 ## Out-of-scope findings
 
-- `forgemaster_summon_ember` and `poseidon_summon_conch` have models in `models/item/` but no item definition in `assets/moreminecrafts/items/`. On 26.x their icons may render as the missing model. Not changed.
+- `forgemaster_summon_ember` and `poseidon_summon_conch` have models in `models/item/` but no item definition in `assets/moreminecrafts/items/`. On 26.x their icons may render as the missing model. Not changed here; item definitions were added in #403.
