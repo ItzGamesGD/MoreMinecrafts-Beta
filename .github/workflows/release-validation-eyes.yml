@@ -1,0 +1,69 @@
+name: Release validation EYES capture
+
+# Screenshots of the release-validation EYES items (2026-12-20) from a real client on a dedicated server, with an
+# id -> file index and one contact sheet. It records what the client shows; a person judges it.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/release-validation/**'
+      - '.github/workflows/release-validation-eyes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox x11-utils mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Isolate the capture client entrypoint
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('src/gametest/resources/fabric.mod.json')
+          d = json.loads(p.read_text())
+          d['entrypoints']['fabric-client-gametest'] = ['dev.itzgamesgd.moreminecrafts.release.ReleaseEyesClientCapture']
+          p.write_text(json.dumps(d, indent=2) + '\n')
+          PY
+      - name: Capture EYES items
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT=build/release-eyes
+          mkdir -p "$OUT/screenshots"
+          export LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+          export JAVA_TOOL_OPTIONS='-Dmoreminecrafts.release.eyes=true -Dmm.st05.natural=false'
+          icd=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          if [[ -n "$icd" ]]; then export VK_ICD_FILENAMES="$icd"; fi
+          xvfb-run -a -s '-screen 0 1920x1080x24 +extension GLX +render -noreset' bash -euo pipefail -c '
+            openbox --sm-disable > build/release-eyes/openbox.log 2>&1 &
+            trap "kill $! 2>/dev/null || true" EXIT
+            ./gradlew runClientGameTest --args="--width 1920 --height 1080" --no-daemon --max-workers=2 2>&1 | tee build/release-eyes/client.log
+          '
+          find . -path '*/screenshots/release-eyes-*.png' -not -path "./$OUT/*" -exec cp {} "$OUT/screenshots/" \;
+          python3 scripts/release-validation/eyes_index.py "$OUT/client.log" "$OUT/screenshots" "$OUT"
+          cat "$OUT/index.md"
+          grep -q RELEASE_EYES_CAPTURE_COMPLETE "$OUT/client.log"
+      - name: Upload screenshots, index and contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-validation-eyes-${{ github.run_id }}
+          path: build/release-eyes/
+          if-no-files-found: error
+          retention-days: 30
