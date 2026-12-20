@@ -1,0 +1,64 @@
+name: Release validation restart harness
+
+# One restart harness for the release-validation matrix (2026-12-20):
+# seed enhancement / fishing / cooldown state in one server process, save and stop,
+# then start a second process on the same world and verify it.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/release-validation-restart.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile GameTests
+        run: ./gradlew compileGametestJava --no-daemon
+      - name: Release GameTests (non-restart)
+        env:
+          JAVA_TOOL_OPTIONS: >-
+            -Dfabric-api.gametest.filter=moreminecrafts-gametest:release*
+        run: |
+          set -o pipefail
+          ./gradlew runGameTest --no-daemon 2>&1 | tee release-gametests.log
+          grep -E "RELEASE_|required tests passed" release-gametests.log
+      - name: Seed state, save and stop (process 1)
+        env:
+          JAVA_TOOL_OPTIONS: >-
+            -Dfabric-api.gametest.filter=moreminecrafts-gametest:release_restart_game_tests_release_state_survives_process_restart
+            -Dmoreminecrafts.release.restart.phase=write
+        run: |
+          set -o pipefail
+          ./gradlew runGameTest --no-daemon 2>&1 | tee release-restart-write.log
+          grep -F RELEASE_RESTART_WRITE_OK release-restart-write.log
+      - name: Restart on the same world and verify (process 2)
+        env:
+          JAVA_TOOL_OPTIONS: >-
+            -Dfabric-api.gametest.filter=moreminecrafts-gametest:release_restart_game_tests_release_state_survives_process_restart
+            -Dmoreminecrafts.release.restart.phase=verify
+        run: |
+          set -o pipefail
+          ./gradlew runGameTest --no-daemon -Dmoreminecrafts.release.restart.phase=verify 2>&1 | tee release-restart-verify.log
+          grep -F RELEASE_RESTART_COOLDOWN release-restart-verify.log
+          grep -F RELEASE_RESTART_VERIFY_OK release-restart-verify.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-validation-restart-evidence
+          path: release-*.log

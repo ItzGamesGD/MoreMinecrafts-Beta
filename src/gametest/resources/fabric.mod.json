@@ -27,7 +27,10 @@
       "dev.itzgamesgd.moreminecrafts.endpalace.St06NaturalProbe"
     ],
     "fabric-gametest": [
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseMaterialGameTests",
       "dev.itzgamesgd.moreminecrafts.release.ReleaseEnhancementGameTests",
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseAbilityGameTests",
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseRestartGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSkillGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegmentGameTests",

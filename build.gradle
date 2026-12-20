@@ -470,5 +470,6 @@ tasks.named("check") {
 tasks.named("deleteGameTestRunDir") {
     onlyIf {
         !(System.getProperty("mm.royal.restart.phase", "") in ["reload", "verify"])
+                && System.getProperty("moreminecrafts.release.restart.phase", "") != "verify"
     }
 }
