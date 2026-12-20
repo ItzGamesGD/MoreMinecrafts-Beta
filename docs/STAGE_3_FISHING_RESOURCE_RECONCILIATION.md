@@ -8,6 +8,7 @@ Status: implementation foundation for the approved Fishing vertical slice, not a
 - Modules remain Tier I–III, Grades I–V, final 12-species roster; fish are stack-size-one ItemStacks with Species / Grade / Length / Weight stored.
 - Canonical species roster, in registry order: Crucian Carp, Common Carp, Amur Catfish, Rainbow Trout, Largemouth Bass, Northern Pike, Atlantic Salmon, Yellowfin Tuna, Arapaima, Swordfish, Blue Marlin, and Beluga Sturgeon.
 - Reel controls Species, Crankbait controls Grade, Minnow gates capture. Server authority and vanilla fallback remain.
+- **2026-12-20 소유자: 코드값을 정답으로 채택** — the Fishing Equipment UI opens by **left-clicking air** while holding a rod (not during an active challenge); normal right-click still casts and retrieves. The Stage 7 Shift+Right Click input is not used.
 
 ## Legacy save compatibility
 

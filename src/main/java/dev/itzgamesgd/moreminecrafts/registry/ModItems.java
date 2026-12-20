@@ -339,7 +339,8 @@ public final class ModItems {
         if (!ModIds.id("wind_sword").equals(windSwordId)) {
             throw new IllegalStateException("MoreMinecrafts Wind Sword was not registered correctly.");
         }
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tabOutput -> {
+            var entries = ReleaseVisibility.filtered(tabOutput);
             entries.accept(FLAME_SWORD);
             entries.accept(FLOWING_WATER_SWORD);
             entries.accept(WIND_SWORD);
@@ -358,7 +359,8 @@ public final class ModItems {
             GREATSWORDS.values().forEach(entries::accept);
             entries.accept(GAUNTLET);
         });
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tabOutput -> {
+            var entries = ReleaseVisibility.filtered(tabOutput);
             FISH.values().forEach(entries::accept);
             for (Item[] family : FISHING_EQUIPMENT) for (Item item : family) entries.accept(item);
             entries.accept(RAW_TITANIUM);
@@ -408,7 +410,8 @@ public final class ModItems {
             entries.accept(FORGEMASTER_SUMMON_EMBER);
             entries.accept(POSEIDON_SUMMON_CONCH);
         });
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(tabOutput -> {
+            var entries = ReleaseVisibility.filtered(tabOutput);
             entries.accept(ModBlocks.TITANIUM_ORE);
             entries.accept(ModBlocks.DEEPSLATE_TITANIUM_ORE);
             entries.accept(ModBlocks.MYTHRIL_ORE);

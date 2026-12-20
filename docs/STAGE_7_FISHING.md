@@ -15,7 +15,7 @@ The dedicated one-row server menu validates the three rod slots and locks the so
 
 Stage 7 remains the implementation baseline, but the following later user-approved design decisions supersede parts of the original vertical slice and must be treated as future repair/reconciliation work:
 
-- The module UI control is **left click**, not Shift+Right Click.
+- The module UI control is **left click**, not Shift+Right Click. (2026-12-20 소유자: 코드값을 정답으로 채택; recorded in `STAGE_3_FISHING_RESOURCE_RECONCILIATION.md`.)
 - Reel = access possibility/discovery reach; Minnow = capture permission; Crankbait = grade-distribution bias only.
 - Reel/Minnow/Crankbait each have grades I–V as higher-grade results within the same equipment family, not enchantment-style internal levels. Higher Reel/Minnow grades include all lower-grade capability.
 - Biome/water ecology belongs in species definitions, but biome filtering stays temporarily disabled for broad live testing until the species roster is finalized.

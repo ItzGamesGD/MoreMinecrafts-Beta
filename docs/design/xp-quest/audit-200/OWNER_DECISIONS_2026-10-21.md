@@ -1206,3 +1206,5 @@ All evidence is per player, recorded once where noted, and never revoked. Reward
 - `xpq.eqp.all_t2_cores`: the Burning Heart and Heart of Currents have no acquisition source.
 
 Each registers as soon as its feature or source exists. Result on `main`: **286 of 288 registered**.
+
+> **Later state (2026-12-20):** both quests above were registered afterwards (all 288 registered on `main` @ `306d6ae8`). For `0.1.0-alpha.1` the owner withheld four quests whose utility items have no recipe (`xpq.cft.portable_furnace`, `xpq.fsh.fish_trap`, `xpq.frm.first_capture`, `xpq.frm.capture_10`), so **284 of 288** are registered. See [A_XP_QUEST_CATALOG.md](../A_XP_QUEST_CATALOG.md) and the 2026-12-20 note in `docs/CONTENT_AUTHORITY_INDEX.md`.

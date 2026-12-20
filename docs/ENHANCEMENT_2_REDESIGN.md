@@ -118,6 +118,7 @@ ordinary Enhancement는 계속 **결정론적 progression**으로 유지한다.
 
 - **[LOCKED]** 현재처럼 해당 도구가 원래 효과적인 블록에만 강화 채굴속도를 적용하는 안전장치는 유지하는 방향.
 - **[DEFERRED]** pickaxe / shovel / axe / hoe 각각의 utility 효과와 정확한 속도 곡선은 실제 break-time 계산 후 확정한다.
+- **[OWNER 2026-12-20]** 2026-12-20 소유자: 코드값을 정답으로 채택 — 강화 도구는 원래 효과적인 블록에서만 채굴 속도가 **레벨당 +0.10** 오른다 (`GrowthCurve.TOOL_SPEED`, +10에 +1.0, +20에 +2.0). 과거 백로그의 레벨당 +0.65는 쓰지 않는다. 도구별 utility 효과는 위 DEFERRED 그대로 남는다.
 
 ### 5.5 Armor
 

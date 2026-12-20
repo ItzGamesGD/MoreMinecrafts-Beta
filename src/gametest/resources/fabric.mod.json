@@ -27,6 +27,12 @@
       "dev.itzgamesgd.moreminecrafts.endpalace.St06NaturalProbe"
     ],
     "fabric-gametest": [
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseMaterialGameTests",
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseEnhancementGameTests",
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseAbilityGameTests",
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseRestartGameTests",
+      "dev.itzgamesgd.moreminecrafts.progression.ReleasePrepQuestGameTests",
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseVisibilityGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.Phase34BossGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSkillGameTests",
       "dev.itzgamesgd.moreminecrafts.boss.SeaDragonSegmentGameTests",
@@ -183,6 +189,7 @@
       "dev.itzgamesgd.moreminecrafts.progression.ResearchStage3HandlersGameTests"
     ],
     "fabric-client-gametest": [
+      "dev.itzgamesgd.moreminecrafts.release.ReleaseEyesClientCapture",
       "dev.itzgamesgd.moreminecrafts.pillagerhq.St03NaturalClientCapture",
       "dev.itzgamesgd.moreminecrafts.colosseum.St05Stage1dClientScenario",
       "dev.itzgamesgd.moreminecrafts.worldgenprobe.st01p8a.St01P8AClientCaptureTest",

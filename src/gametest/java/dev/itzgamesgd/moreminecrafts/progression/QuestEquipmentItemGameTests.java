@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.CropBlock;
 /**
  * Real-path gates for {@code xpq.min.drill_1000}, {@code xpq.alc.injector}, {@code xpq.frm.auto_farm} and
  * {@code xpq.fsh.fish_trap}. The farm and trap credit the player who placed them, so those owners are online players.
- * {@code xpq.cft.portable_furnace} is covered by the generic threshold test.
+ * {@code xpq.fsh.fish_trap} and {@code xpq.cft.portable_furnace} are withheld since 2026-12-20; their evidence hooks stay tested.
  */
 public final class QuestEquipmentItemGameTests implements CustomTestMethodInvoker {
     private final List<ServerPlayer> players = new ArrayList<>();
@@ -111,7 +111,7 @@ public final class QuestEquipmentItemGameTests implements CustomTestMethodInvoke
 
     @GameTest(maxTicks = 200)
     public void fishTrapCreditsThePlacerWhenItCatches(GameTestHelper ctx) {
-        XpQuestTracking.register(spec("xpq.fsh.fish_trap"));
+        // xpq.fsh.fish_trap is withheld (owner 2026-12-20: FUTURE, unregistered); the trap still records its evidence.
         ServerPlayer owner = online(ctx);
         BlockPos trapPos = new BlockPos(2, 1, 2);
         ctx.setBlock(trapPos, ModBlocks.FISH_TRAP);

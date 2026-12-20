@@ -11,7 +11,8 @@
     "K5DeterministicFallenSelectorMixin",
     "K5CooperatingServerPlayerGameModeMixin",
     "K5CooperatingLevelMixin",
-    "T3TestAttackStrengthAccessor"
+    "T3TestAttackStrengthAccessor",
+    "ReleaseEquipmentUpdateInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

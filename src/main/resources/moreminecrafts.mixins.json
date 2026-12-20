@@ -46,6 +46,7 @@
     "T3FrostFrictionMixin",
     "ExplosiveMaceMixin",
     "LivingEntityMixin",
+    "PlayerArmorEnhancementMixin",
     "AbstractArrowAccessor",
     "DisplayAccessor",
     "ProjectileWeaponItemMixin",

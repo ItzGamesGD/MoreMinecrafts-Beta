@@ -41,6 +41,7 @@ Current code is intentionally described as a prototype:
   counter and does not establish that a single gameplay hit was counted once across future hooks.
 - `FlameCleaveAbility` is a four-block, 90-degree horizontal cone for six damage, three seconds of fire,
   and a 100-tick cooldown. It is bound to `PRIMARY` (the current F-key path), not right click.
+  (2026-12-20 소유자: 코드값을 정답으로 채택 — the current right-click Flame Cleave is 7 blocks / 10 damage / 600-tick cooldown; see `STAGE_2_GAMEPLAY_RECONCILIATION.md`. This line records the prototype only.)
 - The target instead requires lightweight fire VFX on ordinary hits, a no-cooldown horizontal fire sweep
   on every tenth successful hit, and a substantially stronger diagonal slash on right click with a
   30-second cooldown.

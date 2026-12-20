@@ -332,7 +332,7 @@ final class XpQuestCatalogDataTest {
         quests.set(verify, withStatus(q, "VERIFY", true));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("registered while VERIFY")));
 
-        // No pending-tracker quest is left in the catalog (288/288 registered), so synthesize one to prove the rule.
+        // No pending-tracker quest is left in the catalog (284/288 registered; four utility quests are FUTURE since 2026-12-20), so synthesize one to prove the rule.
         quests = new ArrayList<>(CATALOG.quests());
         int pending = indexOf(quests, "NOW");
         q = quests.get(pending);
@@ -356,7 +356,7 @@ final class XpQuestCatalogDataTest {
                 List.of(quests.get(c2).id()), quests.get(c1).chapter()));
         assertTrue(problems(quests).stream().anyMatch(p -> p.contains("later chapter")));
         assertTrue(XpQuestCatalogData.validate(CATALOG).isEmpty());
-        assertEquals(288, CATALOG.quests().stream().filter(XpQuestCatalogData.Spec::registered).count());
+        assertEquals(284, CATALOG.quests().stream().filter(XpQuestCatalogData.Spec::registered).count()); // 288 minus the four utility quests withheld on 2026-12-20
     }
 
     private static XpQuestCatalogData.Spec copy(XpQuestCatalogData.Spec q, int reward, boolean registered,
