@@ -75,7 +75,8 @@ public final class ReleaseAbilityGameTests {
     // ---------------------------------------------------------------- Stage 4C (foundation_probe)
 
     /**
-     * LV-4C-01/02/03/04/05/06/09/10/11/12/13: activation, cooldown start, immediate repeat blocked, duplicate probe
+     * Matrix ids: LV-4C-01, LV-4C-02, LV-4C-03, LV-4C-04, LV-4C-05, LV-4C-06, LV-4C-09, LV-4C-10, LV-4C-11, LV-4C-12, LV-4C-13, LV-5A-25, LV-5B-19.
+     * activation, cooldown start, immediate repeat blocked, duplicate probe
      * swap blocked, expiry at exactly start + 40, independent ability IDs, inventory moves and drop/reacquire leave the
      * player-owned cooldown alone, another player is independent, and activation needs no custom packet (Item#use only).
      */
@@ -121,7 +122,7 @@ public final class ReleaseAbilityGameTests {
 
     // ---------------------------------------------------------------- Stage 5A (Flame Sword)
 
-    /** LV-5A-01/02/03: the Flame Sword is registered, a swing deals 1 + its attack-damage modifier, and its attack speed applies. */
+    /** Matrix ids: LV-5A-01, LV-5A-02, LV-5A-03, LV-5B-08. the Flame Sword is registered, a swing deals 1 + its attack-damage modifier, and its attack speed applies. */
     @GameTest
     public void flameSwordMeleeUsesItsNativeAttributes(GameTestHelper ctx) {
         floor(ctx);
@@ -136,7 +137,7 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** Wind Sword: registered, a swing deals its attack attribute, and its own attack speed applies. */
+    /** Matrix ids: LV-5B-10. Wind Sword: registered, a swing deals its attack attribute, and its own attack speed applies. */
     @GameTest
     public void windSwordMeleeUsesItsNativeAttributes(GameTestHelper ctx) {
         floor(ctx);
@@ -153,7 +154,8 @@ public final class ReleaseAbilityGameTests {
     }
 
     /**
-     * LV-5A-06..15 (REWRITE: right-click Flame Cleave): front target hit once, behind / outside the 90-degree cone /
+     * Matrix ids: LV-5A-09, LV-5A-10, LV-5A-11, LV-5A-12, LV-5A-13, LV-5A-14, LV-5A-15, LV-5A-16, LV-5A-18, LV-5A-19, LV-5B-04, LV-5B-06, LV-5B-07, LV-6-28, LV-7-25.
+     * REWRITE: right-click Flame Cleave: front target hit once, behind / outside the 90-degree cone
      * beyond range unhurt, targets ignite about 3 s, terrain unchanged, an empty cast still starts the 600-tick cooldown.
      */
     @GameTest
@@ -180,7 +182,7 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** LV-5A-16..21, LV-5B-07 (REWRITE: 600 ticks): reuse after expiry, duplicate-sword swap blocked, separate players independent. */
+    /** Matrix ids: LV-5A-20, LV-5A-21, LV-5A-24, LV-5B-09, LV-5B-18. REWRITE: 600 ticks: reuse after expiry, duplicate-sword swap blocked, separate players independent. */
     @GameTest
     public void flameCleaveCooldownIsSharedByDuplicatesAndPerPlayer(GameTestHelper ctx) {
         floor(ctx);
@@ -200,7 +202,7 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** LV-5A-24/25, LV-5B-18/19: vanilla swords and unrelated items keep vanilla right-click and start no cooldown. */
+    /** Matrix ids: LV-5A-27, LV-5A-28, LV-5B-02, LV-5B-21. vanilla swords and unrelated items keep vanilla right-click and start no cooldown. */
     @GameTest
     public void vanillaItemsKeepVanillaRightClick(GameTestHelper ctx) {
         ServerPlayer p = player(ctx, Items.DIAMOND_SWORD, 2.5, 2.5);
@@ -215,7 +217,7 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** LV-5B-08 (REWRITE: the Stage 5A splash is now the tenth-hit sweep, STAGE_2 line 50): hits 1-9 never sweep, hit 10 does. */
+    /** Matrix ids: LV-5B-08, LV-5B-22. REWRITE: the Stage 5A splash is now the tenth-hit sweep, STAGE_2 line 50: hits 1-9 never sweep, hit 10 does. */
     @GameTest(maxTicks = 100)
     public void flameSwordSweepsOnTheTenthSuccessfulHitOnly(GameTestHelper ctx) {
         floor(ctx);
@@ -237,7 +239,7 @@ public final class ReleaseAbilityGameTests {
 
     // ---------------------------------------------------------------- Stage 5B (Wind Sword)
 
-    /** LV-5B-09/11/12/13/14 (REWRITE: right-click Wind Blade): melee works, the blade hits ahead once, spares off-path, the caster and targets behind walls. */
+    /** Matrix ids: LV-5B-04, LV-5B-06, LV-5B-07, LV-5B-11, LV-5B-12, LV-5B-13, LV-6-28. REWRITE: right-click Wind Blade: melee works, the blade hits ahead once, spares off-path, the caster and targets behind walls. */
     @GameTest
     public void windBladeHitsThePathOnceAndStopsAtWalls(GameTestHelper ctx) {
         floor(ctx);
@@ -264,7 +266,7 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** LV-5B-15/16/17/18 partial: Wind Blade's 60-tick cooldown, duplicate swap blocked, inventory/drop moves keep it, players independent. */
+    /** Matrix ids: LV-5B-14, LV-5B-16, LV-5B-18. Wind Blade's 60-tick cooldown, duplicate swap blocked, inventory/drop moves keep it, players independent. */
     @GameTest
     public void windBladeCooldownIsSixtyTicksAndPlayerOwned(GameTestHelper ctx) {
         ServerPlayer p = player(ctx, ModItems.WIND_SWORD, 1.5, 1.5);
@@ -280,7 +282,7 @@ public final class ReleaseAbilityGameTests {
         ctx.succeed();
     }
 
-    /** Keeps the list of Flame/Wind cooldowns explicit for the matrix (current authority: 600 and 60 ticks). */
+    /** Matrix ids: LV-5A-13. Keeps the list of Flame/Wind cooldowns explicit for the matrix (current authority: 600 and 60 ticks). */
     @GameTest
     public void currentCooldownConstants(GameTestHelper ctx) {
         ctx.assertTrue(List.of(FlameCleaveAbility.COOLDOWN_TICKS, WindBladeAbility.COOLDOWN_TICKS, FoundationProbeAbility.COOLDOWN_TICKS).equals(List.of(600, 60, 40)),

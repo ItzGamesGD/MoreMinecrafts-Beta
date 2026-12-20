@@ -100,6 +100,9 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
                 new Hover(5, "LV-6-02", "material-items"));
         server.runOnServer(s -> {
             ServerPlayer p = player(s);
+            // The survival inventory screen; in creative mode InventoryScreen hands over to the creative screen.
+            p.setGameMode(GameType.SURVIVAL);
+            p.teleportTo(s.overworld(), 0.5, Y, 0.5, Set.of(), 0.0F, 0.0F, true);
             p.getInventory().clearContent();
             p.getInventory().setItem(0, enhanced(Items.IRON_SWORD, 1));
             p.getInventory().setItem(1, enhanced(Items.ELYTRA, 5));
@@ -168,7 +171,7 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
         hideHud(context, false);
     }
 
-    /** LV-5A-18: Flame Cleave particles in first person, frames every 2 ticks after a right-click cast. */
+    /** LV-5A-17: Flame Cleave particles in first person, frames every 2 ticks after a right-click cast. */
     private static void flameCleave(ClientGameTestContext context, TestDedicatedServerContext server, TestDedicatedServerConnection connection) {
         server.runOnServer(s -> {
             ServerLevel level = s.overworld();
@@ -186,14 +189,14 @@ public final class ReleaseEyesClientCapture implements FabricClientGameTest {
         });
         connection.waitForClientboundPackets();
         context.waitTicks(20);
-        shot(context, "LV-5A-18", "flame-cleave-before");
+        shot(context, "LV-5A-17", "flame-cleave-before");
         server.runOnServer(s -> {
             ServerPlayer p = player(s);
             p.getMainHandItem().use(s.overworld(), p, InteractionHand.MAIN_HAND);
         });
         for (int i = 0; i < 8; i++) {
             context.waitTicks(2);
-            shot(context, "LV-5A-18", "flame-cleave-frame-%02d".formatted(i));
+            shot(context, "LV-5A-17", "flame-cleave-frame-%02d".formatted(i));
         }
         server.runOnServer(s -> {
             clearMobs(s.overworld());

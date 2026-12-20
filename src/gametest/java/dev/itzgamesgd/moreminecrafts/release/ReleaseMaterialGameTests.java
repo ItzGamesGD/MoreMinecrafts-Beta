@@ -86,7 +86,7 @@ public final class ReleaseMaterialGameTests {
         return BuiltInRegistries.BLOCK.getKey(block).toString();
     }
 
-    /** LV-6-01 (REWRITE: four families), LV-6-03 partial: every current ore, material and storage block is registered. */
+    /** Matrix ids: LV-6-01. REWRITE: four families: every current ore, material and storage block is registered. */
     @GameTest
     public void fourMineralFamiliesAreRegisteredAndTungstenIsGone(GameTestHelper ctx) {
         for (String path : List.of("titanium_ore", "deepslate_titanium_ore", "mythril_ore", "deepslate_mythril_ore",
@@ -104,7 +104,7 @@ public final class ReleaseMaterialGameTests {
         ctx.succeed();
     }
 
-    /** LV-6-15/16: pickaxe and tier gates through the real survival break path (no drop below tier or with a wrong tool). */
+    /** Matrix ids: LV-6-11, LV-6-12, LV-6-30, LV-7-25. pickaxe and tier gates through the real survival break path (no drop below tier or with a wrong tool). */
     @GameTest(maxTicks = 200)
     public void harvestNeedsAPickaxeOfTheDocumentedTier(GameTestHelper ctx) {
         record Gate(Block block, Item insufficient, Item sufficient, Item drop) {}
@@ -129,7 +129,7 @@ public final class ReleaseMaterialGameTests {
         ctx.succeed();
     }
 
-    /** LV-6-17: Silk Touch returns each ore/debris block itself (stone and deepslate variants) and awards no XP. */
+    /** Matrix ids: LV-6-13. Silk Touch returns each ore/debris block itself (stone and deepslate variants) and awards no XP. */
     @GameTest(maxTicks = 200)
     public void silkTouchReturnsTheOreBlockItself(GameTestHelper ctx) {
         ItemStack silk = enchanted(ctx, Items.NETHERITE_PICKAXE, Enchantments.SILK_TOUCH, 1);
@@ -143,7 +143,8 @@ public final class ReleaseMaterialGameTests {
     }
 
     /**
-     * LV-6-18/19: Fortune III raises the mean drop of Titanium and Mythril above the base drop and never lowers it;
+     * Matrix ids: LV-6-14, LV-6-15.
+     * Fortune III raises the mean drop of Titanium and Mythril above the base drop and never lowers it;
      * Adamantium Debris stays exactly one. Etherium's thinned Fortune is the existing EtheriumFortuneGameTests (T2 §18.1).
      */
     @GameTest
@@ -174,7 +175,7 @@ public final class ReleaseMaterialGameTests {
         ctx.succeed();
     }
 
-    /** LV-6-20..24: base drops, no duplicates, and diamond-like 3-7 XP for Mythril and Etherium (none for raw/debris). */
+    /** Matrix ids: LV-6-16, LV-6-17, LV-6-18, LV-6-19, LV-6-20. base drops, no duplicates, and diamond-like 3-7 XP for Mythril and Etherium (none for raw/debris). */
     @GameTest(maxTicks = 400)
     public void dropsAreSingleAndMythrilEtheriumGiveDiamondLikeXp(GameTestHelper ctx) {
         ItemStack pick = new ItemStack(Items.NETHERITE_PICKAXE);
@@ -199,7 +200,7 @@ public final class ReleaseMaterialGameTests {
                 .map(holder -> holder.value().assemble(in)).orElse(ItemStack.EMPTY);
     }
 
-    /** LV-6-25..28: furnace and blast furnace processing; Mythril has no smelting step; Etherium smelts into Etherium Shard (T2 §18). */
+    /** Matrix ids: LV-6-21, LV-6-23, LV-6-24. furnace and blast furnace processing; Mythril has no smelting step; Etherium smelts into Etherium Shard (T2 §18). */
     @GameTest
     public void smeltingAndBlastingFollowTheMaterialChains(GameTestHelper ctx) {
         for (var type : List.of(RecipeType.SMELTING, RecipeType.BLASTING)) {
@@ -225,7 +226,7 @@ public final class ReleaseMaterialGameTests {
                 .map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
     }
 
-    /** LV-6-29/30 (REWRITE: four families): 9 materials -> 1 storage block, 1 block -> exactly 9 materials, 8 is not enough. */
+    /** Matrix ids: LV-6-25, LV-6-26. REWRITE: four families: 9 materials -> 1 storage block, 1 block -> exactly 9 materials, 8 is not enough. */
     @GameTest
     public void storageBlocksPackNineAndUnpackNine(GameTestHelper ctx) {
         record Pair(Item material, Block block) {}

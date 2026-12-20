@@ -137,7 +137,8 @@ public final class ReleaseEnhancementGameTests {
     // ---------------------------------------------------------------- Stage 3 / Stage 4A (anvil transaction)
 
     /**
-     * LV-S3-01/02/03/04, LV-4A-07/09: the Enhance tab enhances an Iron Sword in place, charges exactly one stone from
+     * Matrix ids: LV-S3-01, LV-S3-02, LV-S3-03, LV-S3-04, LV-4A-07, LV-4A-09.
+     * the Enhance tab enhances an Iron Sword in place, charges exactly one stone from
      * a stack and 40 raw XP (STAGE_2 raw-XP table; the old "one level" rule is superseded), adds the +0.10 sword bonus
      * at +1 (ENHANCEMENT_2_REDESIGN §5.1), and keeps name, damage, enchantment and lore.
      */
@@ -173,7 +174,8 @@ public final class ReleaseEnhancementGameTests {
     }
 
     /**
-     * LV-4A-01/02 (REWRITE), LV-4A-03 (REWRITE: +20 cap, historical +30 superseded): one sword through all twenty steps
+     * Matrix ids: LV-4A-01, LV-4A-02, LV-4A-03, LV-4C-14, LV-5A-26, LV-5B-20, LV-6-27, LV-7-25.
+     * REWRITE (cost bands; +20 cap, historical +30 superseded): one sword through all twenty steps
      * on the real anvil, charging 40/70/110/160 raw XP per band and two stones at +5/+10/+15/+20; +20 offers nothing more.
      */
     @GameTest
@@ -211,7 +213,7 @@ public final class ReleaseEnhancementGameTests {
         ctx.succeed();
     }
 
-    /** LV-4A-04/05/06 (Elytra level, no stat): every supported family previews +1; Shield and other items never do. */
+    /** Matrix ids: LV-4A-04, LV-4A-05, LV-4A-06, LV-4B1-10. (Elytra level, no stat): every supported family previews +1; Shield and other items never do. */
     @GameTest
     public void everySupportedFamilyPreviewsAndUnsupportedItemsDoNot(GameTestHelper ctx) {
         ItemStack stones = new ItemStack(ModItems.ENHANCEMENT_STONE, 64);
@@ -234,7 +236,7 @@ public final class ReleaseEnhancementGameTests {
         ctx.succeed();
     }
 
-    /** LV-S3-05 / LV-4A-08 (REWRITE per T1 finalization §491): vanilla rename and material repair still work without a stone. */
+    /** Matrix ids: LV-S3-05, LV-4A-08. REWRITE per T1 finalization §491: vanilla rename and material repair still work without a stone. */
     @GameTest
     public void vanillaRenameAndRepairStillWorkWithoutAStone(GameTestHelper ctx) {
         ServerPlayer player = survival(ctx);
@@ -262,7 +264,8 @@ public final class ReleaseEnhancementGameTests {
     }
 
     /**
-     * LV-S3-06/07 partial, LV-4A-10 partial, LV-4B1-11 partial, LV-4B3-14 partial: container movement and the
+     * Matrix ids: LV-S3-06, LV-4B1-11, LV-4B3-14.
+     * container movement and the
      * ItemStack save codec keep the level and the bonus (the dedicated-server restart is the release restart workflow).
      */
     @GameTest
@@ -285,8 +288,9 @@ public final class ReleaseEnhancementGameTests {
     // ---------------------------------------------------------------- Stage 4B-1 (melee / tools)
 
     /**
-     * LV-4B1-01 (REWRITE: §5.1 curve), LV-4B1-03 (trident melee +0.09/level), LV-4B1-04 (axe +0.10/level),
-     * LV-4B1-09/10: actual health lost by a target from one swing.
+     * Matrix ids: LV-4B1-01, LV-4B1-02, LV-4B1-03, LV-4B1-04, LV-4B1-08, LV-4B1-09, LV-4B1-10, LV-4B2-12, LV-4B3-15, LV-4C-15, LV-5A-26, LV-5A-27.
+     * REWRITE: §5.1 curve: (trident melee +0.09/level) (axe +0.10/level)
+     * actual health lost by a target from one swing.
      */
     @GameTest(maxTicks = 200)
     public void enhancedMeleeDealsTheCurrentBonusOnARealSwing(GameTestHelper ctx) {
@@ -310,7 +314,7 @@ public final class ReleaseEnhancementGameTests {
         ctx.succeed();
     }
 
-    /** LV-4B1-12: repeated equip / unequip / slot moves never stack the enhancement attack modifier. */
+    /** Matrix ids: LV-4B1-12. repeated equip / unequip / slot moves never stack the enhancement attack modifier. */
     @GameTest
     public void repeatedEquipCyclesNeverDuplicateTheModifier(GameTestHelper ctx) {
         ServerPlayer player = survival(ctx);
@@ -338,7 +342,8 @@ public final class ReleaseEnhancementGameTests {
     }
 
     /**
-     * LV-4B1-05/06/07/08 (REWRITE: tool speed exists only on effective blocks; the per-level number is open in
+     * Matrix ids: LV-4B1-05, LV-4B1-06, LV-4B1-07, LV-4B1-08, LV-4B3-15, LV-4C-15.
+     * (REWRITE: tool speed exists only on effective blocks; the per-level number is open in
      * ENHANCEMENT_2_REDESIGN §5.4 and is logged, not asserted).
      */
     @GameTest
@@ -401,7 +406,8 @@ public final class ReleaseEnhancementGameTests {
     }
 
     /**
-     * LV-4B2-01/02/04/05/07/08/09/10/14: Bow and Crossbow +10 add exactly +0.80 base damage to each arrow, once,
+     * Matrix ids: LV-4B2-01, LV-4B2-02, LV-4B2-04, LV-4B2-05, LV-4B2-07, LV-4B2-08, LV-4B2-09, LV-4B2-10, LV-4B2-13, LV-4B2-14, LV-4B3-16, LV-4C-16.
+     * Bow and Crossbow +10 add exactly +0.80 base damage to each arrow, once
      * snapshotted at launch; +0 is vanilla; every Multishot arrow gets one bonus.
      */
     @GameTest(maxTicks = 200)
@@ -423,7 +429,7 @@ public final class ReleaseEnhancementGameTests {
         ctx.succeed();
     }
 
-    /** LV-4B2-03/06/11/12/15: thrown Trident damage gains +0.90 at +10 exactly once and the returned item keeps its level. */
+    /** Matrix ids: LV-4B1-03, LV-4B2-03, LV-4B2-06, LV-4B2-11, LV-4B2-15, LV-4B3-16. thrown Trident damage gains +0.90 at +10 exactly once and the returned item keeps its level. */
     @GameTest(maxTicks = 200)
     public void thrownTridentCarriesItsWeaponLevel(GameTestHelper ctx) {
         ServerPlayer player = survival(ctx);
@@ -452,8 +458,9 @@ public final class ReleaseEnhancementGameTests {
     }
 
     /**
-     * LV-4B3-01 (+10 piece: 1 %), LV-4B3-02/03 (REWRITE: +20 piece 2 %, full set 8 %, ENHANCEMENT_2_REDESIGN §5.5),
-     * LV-4B3-04/05/06/07/08/10/11/12/13: real damage through hurtServer, before vanilla armour, bypassed by
+     * Matrix ids: LV-4A-06, LV-4B3-01, LV-4B3-02, LV-4B3-03, LV-4B3-04, LV-4B3-06, LV-4B3-07, LV-4B3-08, LV-4B3-10, LV-4B3-11, LV-4B3-12, LV-4B3-13, LV-4C-17.
+     * (+10 piece: 1 %) (REWRITE: +20 piece 2 %, full set 8 %, ENHANCEMENT_2_REDESIGN §5.5)
+     * real damage through hurtServer, before vanilla armour, bypassed by
      * armour-bypassing damage, none from Elytra or hand-held armour, and immediate on equip/unequip.
      */
     @GameTest(maxTicks = 200)
@@ -499,7 +506,7 @@ public final class ReleaseEnhancementGameTests {
         ctx.succeed();
     }
 
-    /** Protection and Resistance keep working through their own vanilla paths on top of the enhancement factor. */
+    /** Matrix ids: LV-4B3-05. Protection and Resistance keep working through their own vanilla paths on top of the enhancement factor. */
     @GameTest(maxTicks = 200)
     public void protectionAndResistanceStackWithEnhancedArmour(GameTestHelper ctx) {
         ServerPlayer player = survival(ctx);
@@ -527,7 +534,7 @@ public final class ReleaseEnhancementGameTests {
         ctx.succeed();
     }
 
-    /** A fired arrow keeps its enhancement contribution through an entity save and reload. */
+    /** Matrix ids: LV-4B2-16. A fired arrow keeps its enhancement contribution through an entity save and reload. */
     @GameTest(maxTicks = 200)
     public void firedArrowKeepsItsBonusThroughEntitySaveAndLoad(GameTestHelper ctx) {
         ServerPlayer player = survival(ctx);
