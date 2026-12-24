@@ -1,0 +1,47 @@
+{
+  "structures": [
+    {
+      "structure": "moreminecrafts:st11_basalt_hamlet",
+      "weight": 2700
+    },
+    {
+      "structure": "moreminecrafts:st11_penal_galley",
+      "weight": 7
+    },
+    {
+      "structure": "moreminecrafts:st11_ossuary",
+      "weight": 2300
+    },
+    {
+      "structure": "moreminecrafts:st11_chainhold",
+      "weight": 11250
+    },
+    {
+      "structure": "moreminecrafts:st11_beacon_harbor",
+      "weight": 6500
+    },
+    {
+      "structure": "moreminecrafts:st11_forgeworks",
+      "weight": 2500
+    },
+    {
+      "structure": "moreminecrafts:st11_barter_exchange",
+      "weight": 25
+    },
+    {
+      "structure": "moreminecrafts:st11_scriptorium_abbey",
+      "weight": 25
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 19,
+    "separation": 7,
+    "spread_type": "linear",
+    "salt": 110311,
+    "exclusion_zone": {
+      "other_set": "minecraft:nether_complexes",
+      "chunk_count": 9
+    }
+  }
+}

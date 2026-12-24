@@ -1,0 +1,133 @@
+name: ST-11 Nether Lava-Sea Worldgen
+on:
+  push:
+    branches: ['claude/st11-worldgen-2*']
+    paths:
+      - 'src/**'
+      - 'tools/st11-nether-lava/**'
+      - '.github/workflows/st11-worldgen.yml'
+      - 'build.gradle'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # design-branch commit that holds the original whole-structure templates the tiles must reproduce
+  ST11_SOURCE: 2bc7e0f8793274fbfa5b1bd94e0978295b612364
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Original design-branch templates (for the cell comparison only; not part of the build)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ST11_SOURCE }}
+          path: build/st11-source
+          persist-credentials: false
+          sparse-checkout: src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Collect the original templates
+        run: |
+          mkdir -p build/st11-original
+          cp build/st11-source/src/gametest/resources/data/moreminecrafts-gametest/structure/st11_final/st11_*.nbt build/st11-original/
+          ls build/st11-original
+      - name: Generator checks (manifest, tiles = build = original, loot tables)
+        run: |
+          python3 -I tools/st11-nether-lava/st11_final.py build --check
+          python3 -I tools/st11-nether-lava/st11_final.py install --check --original build/st11-original
+          python3 -I tools/st11-nether-lava/st11_final.py loot --check
+      - name: Vanilla block report and block-state check
+        run: |
+          python3 -I tools/st11-nether-lava/fetch_vanilla.py "$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)" build/vanilla
+          python3 -I tools/st11-nether-lava/st11_final.py build --check --report build/vanilla/reports/blocks.json | tee build/st11-blocks.txt
+          grep -q 'block-state validation: PASS' build/st11-blocks.txt
+      - name: Build, unit tests and GameTests
+        timeout-minutes: 50
+        # One Gradle invocation: `build` already runs the GameTests here; a second runGameTest in the same
+        # run directory fails on leftover world state. The ST-01 shutdown test failure that this step used to
+        # tolerate is fixed on main (#395), so every GameTest must pass now.
+        run: |
+          set +e
+          timeout 45m ./gradlew test build compileGametestJava runGameTest --no-daemon --max-workers=2 > build/gametest.log 2>&1
+          code=$?
+          set -e
+          grep -E 'BUILD (SUCCESSFUL|FAILED)|Task :[A-Za-z]+ FAILED' build/gametest.log || true
+          grep -E 'GAME TESTS COMPLETE|required tests (failed|passed)|\(Minecraft\)    - ' build/gametest.log | sed 's/^.*(Minecraft) //' || true
+          grep -q 'GAME TESTS COMPLETE' build/gametest.log || { tail -n 80 build/gametest.log; exit 1; }
+          failed=$(sed -n 's/.*(Minecraft)    - \([^ ]*\): .*/\1/p' build/gametest.log | sort -u)
+          if [ -n "$failed" ]; then echo "failed GameTests:"; echo "$failed"; exit 1; fi
+          echo "gradle exit $code"
+          if [ "$code" -ne 0 ]; then tail -n 80 build/gametest.log; exit "$code"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-gametest-log
+          path: build/gametest.log
+          retention-days: 14
+  site-probe:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Site rule over 5 seeds x 16,384 Nether chunks
+        run: bash tools/st11-nether-lava/run_site_probe.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-site-probe
+          path: build/st11-worldgen/site-probe/
+          retention-days: 30
+  placement:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [10079, 314159265, 867530926]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Natural Nether placement of the eight builds, verified
+        run: bash tools/st11-nether-lava/run_worldgen_probe.sh '${{ matrix.seed }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-placement-${{ matrix.seed }}
+          path: build/st11-worldgen/results/
+          retention-days: 30
+  capture:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install software graphics
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 python3-pil
+      - name: Capture naturally generated ST-11 structures
+        run: bash tools/st11-nether-lava/capture_worldgen.sh 10079
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: st11-worldgen-captures
+          path: build/st11-worldgen/captures/
+          if-no-files-found: error
+          retention-days: 30

@@ -79,6 +79,22 @@ loom {
             runDir = "build/st06-sky-palace/run"
             ideConfigGenerated false
         }
+        // ST-11 Nether lava-sea site-rule probe (tools/st11-nether-lava/run_site_probe.sh); inert unless -Dmm.st11.site_probe.out is set; not part of check/build/CI.
+        st11SiteProbe {
+            server()
+            name = "ST-11 Site Rule Probe"
+            source sourceSets.gametest
+            runDir = "build/st11-worldgen/site-run"
+            ideConfigGenerated false
+        }
+        // ST-11 Nether lava-sea natural placement probe (tools/st11-nether-lava/run_worldgen_probe.sh); inert unless -Dmm.st11.worldgen_probe.out is set; not part of check/build/CI.
+        st11WorldgenProbe {
+            server()
+            name = "ST-11 Worldgen Placement Probe"
+            source sourceSets.gametest
+            runDir = "build/st11-worldgen/run"
+            ideConfigGenerated false
+        }
         st03NaturalProbe {
             server()
             name = "ST-03 V2 Natural Placement Probe"

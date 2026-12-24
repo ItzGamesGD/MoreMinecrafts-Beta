@@ -30,6 +30,7 @@ public final class MoreMinecrafts implements ModInitializer {
         dev.itzgamesgd.moreminecrafts.pyramid.worldgen.St01Worldgen.initialize();
         dev.itzgamesgd.moreminecrafts.pillagerhq.worldgen.St03Worldgen.initialize();
         dev.itzgamesgd.moreminecrafts.endpalace.worldgen.St06Worldgen.initialize();
+        dev.itzgamesgd.moreminecrafts.st11.worldgen.St11Worldgen.initialize();
         dev.itzgamesgd.moreminecrafts.worldgen.structure.ArenaWorldgenProbe.initialize();
         dev.itzgamesgd.moreminecrafts.colosseum.ColosseumRuntime.initialize();
         dev.itzgamesgd.moreminecrafts.worldgenprobe.stage0f.St05NaturalGeneration.initialize();
