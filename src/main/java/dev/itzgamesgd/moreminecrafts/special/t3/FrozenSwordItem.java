@@ -3,6 +3,7 @@ package dev.itzgamesgd.moreminecrafts.special.t3;
 import dev.itzgamesgd.moreminecrafts.ability.AbilityActivation;
 import dev.itzgamesgd.moreminecrafts.core.ModIds;
 import dev.itzgamesgd.moreminecrafts.network.FrostDomainClientPayload;
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -23,8 +24,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -103,32 +102,6 @@ public final class FrozenSwordItem extends T3WeaponItem {
         public static final int DOMAIN_CHILL_TICKS = 40;             // PROVISIONAL
         public static final int DOMAIN_SLOWNESS_LEVEL = 5;           // PROVISIONAL (설계서 "극심한 동결·둔화"): Slowness VI
         public static final float DOMAIN_TICK_DAMAGE = 1.5F;         // PROVISIONAL: frost damage per second inside domain
-    }
-
-    /** Single sound entry point for Frozen Sword so future T3 SFX hook migration only touches this class. */
-    public static final class Sounds {
-        private Sounds() {}
-
-        static void frostHit(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.7F, 1.35F);
-        }
-
-        static void spikeErupt(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.75F, 1.45F);
-        }
-
-        static void wallForm(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.6F);
-        }
-
-        static void wallBlock(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_HIT, SoundSource.PLAYERS, 0.9F, 1.8F);
-        }
-
-        static void domainCast(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.6F, 0.6F);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 1.4F, 0.75F);
-        }
     }
 
     private static final Identifier DOMAIN_DAMAGE_ID = ModIds.id("t3_frost_domain_attack_damage");
@@ -386,7 +359,7 @@ public final class FrozenSwordItem extends T3WeaponItem {
             Vec3 at = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0);
             VfxCues.play(level, VfxCues.Cue.T3_FROST_HIT, at, target.getBbWidth(),
                     stacks(player) / (double) Tuning.MAX_STACKS);
-            Sounds.frostHit(level, at);
+            SfxCues.play(level, SfxCues.Cue.T3_FROST_HIT, at);
         }
         super.hurtEnemy(stack, target, attacker);
     }
@@ -402,7 +375,7 @@ public final class FrozenSwordItem extends T3WeaponItem {
         Vec3 pos = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0);
         VfxCues.play(player.level(), VfxCues.Cue.T3_FROST_HIT, pos, target.getBbWidth(),
                 stacks(player) / (double) Tuning.MAX_STACKS);
-        Sounds.frostHit(player.level(), pos);
+        SfxCues.play(player.level(), SfxCues.Cue.T3_FROST_HIT, pos);
         return true;
     }
 
@@ -477,7 +450,7 @@ public final class FrozenSwordItem extends T3WeaponItem {
             double progress = (step + 1) / (double) Tuning.SPIKE_STEPS;
             VfxCues.playLine(level, VfxCues.Cue.T3_FROST_SPIKE, at, at.add(0.0, 2.4, 0.0),
                     Tuning.SPIKE_HIT_RADIUS, progress);
-            Sounds.spikeErupt(level, at);
+            SfxCues.play(level, SfxCues.Cue.T3_FROST_SPIKE, at);
 
             AABB spikeBox = new AABB(at.x - Tuning.SPIKE_HIT_RADIUS, at.y - 0.5, at.z - Tuning.SPIKE_HIT_RADIUS,
                     at.x + Tuning.SPIKE_HIT_RADIUS, at.y + 3.0, at.z + Tuning.SPIKE_HIT_RADIUS);
@@ -498,7 +471,7 @@ public final class FrozenSwordItem extends T3WeaponItem {
                 level.getGameTime() + Tuning.WALL_DURATION_TICKS);
         UUID ownerId = player.getUUID();
         WALLS.put(ownerId, wall);
-        Sounds.wallForm(level, wallCenter);
+        SfxCues.play(level, SfxCues.Cue.T3_FROST_WALL, wallCenter);
         Vec3 leftEdge = wallCenter.subtract(right.scale(Tuning.WALL_HALF_WIDTH));
         Vec3 rightEdge = wallCenter.add(right.scale(Tuning.WALL_HALF_WIDTH));
         AABB wallAabb = new AABB(
@@ -518,7 +491,7 @@ public final class FrozenSwordItem extends T3WeaponItem {
                 if (shouldBlockProjectile(player, projectile)) {
                     Vec3 p = projectile.position();
                     VfxCues.play(level, VfxCues.Cue.T3_FROST_WALL_BLOCK, p, 0.8, 1.0);
-                    Sounds.wallBlock(level, p);
+                    SfxCues.play(level, SfxCues.Cue.T3_FROST_WALL_BLOCK, p);
                     projectile.discard();
                 }
             }
@@ -580,7 +553,7 @@ public final class FrozenSwordItem extends T3WeaponItem {
         FrostDomainManager.createDomain(player, player.blockPosition(), radius, durationTicks);
         Vec3 at = player.position();
         VfxCues.play(level, VfxCues.Cue.T3_FROST_DOMAIN_CAST, at, radius, 1.0);
-        Sounds.domainCast(level, at);
+        SfxCues.play(level, SfxCues.Cue.T3_FROST_DOMAIN_CAST, at);
         syncDomainBuff(player);
         return true;
     }

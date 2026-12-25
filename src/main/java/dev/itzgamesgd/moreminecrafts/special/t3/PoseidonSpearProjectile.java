@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.special.t3;
 
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.HashSet;
 import java.util.List;
@@ -178,7 +179,7 @@ public final class PoseidonSpearProjectile extends Entity {
                         PoseidonSpearItem.applyMightLifesteal(owner, dealt);
                         VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_SPEAR_HIT,
                                 target.position().add(0.0, target.getBbHeight() * 0.5, 0.0), target.getBbWidth(), 1.0);
-                        PoseidonSpearItem.Sounds.spearHit(level, target.position());
+                        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_SPEAR_HIT, target.position());
                         PoseidonSpearItem.tryTriggerArmedDomain(owner, target);
                     }
                 }
@@ -190,7 +191,7 @@ public final class PoseidonSpearProjectile extends Entity {
                     Math.min(1.0, age / (double) PoseidonSpearItem.Tuning.THROW_MAX_OUTWARD_TICKS));
 
             if (hitBlock) {
-                PoseidonSpearItem.Sounds.spearHitGround(level, to);
+                SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_SPEAR_HIT_GROUND, to);
                 beginReturn();
                 PoseidonSpearItem.onPrimaryStartedReturning(owner);
             } else if (age >= PoseidonSpearItem.Tuning.THROW_MAX_OUTWARD_TICKS) {
@@ -205,7 +206,7 @@ public final class PoseidonSpearProjectile extends Entity {
         Vec3 diff = hand.subtract(before);
         double dist = diff.length();
         if (dist <= PoseidonSpearItem.Tuning.RETURN_CATCH_RADIUS || age >= PoseidonSpearItem.Tuning.THROW_MAX_TOTAL_TICKS) {
-            PoseidonSpearItem.Sounds.spearReturn(level, hand);
+            SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_SPEAR_RETURN, hand);
             PoseidonSpearItem.onPrimaryReturned(owner, getUUID());
             discard();
             return;
@@ -283,7 +284,7 @@ public final class PoseidonSpearProjectile extends Entity {
                 VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_VOLLEY_HIT, next,
                         PoseidonSpearItem.Tuning.VOLLEY_HIT_RADIUS,
                         (volleyHits + 1) / (double) PoseidonSpearItem.Tuning.VOLLEY_MAX_HITS);
-                PoseidonSpearItem.Sounds.spearHit(level, next);
+                SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_SPEAR_HIT, next);
             }
             volleyHits++;
             volleyPassTicks = PoseidonSpearItem.Tuning.VOLLEY_PASS_TICKS;

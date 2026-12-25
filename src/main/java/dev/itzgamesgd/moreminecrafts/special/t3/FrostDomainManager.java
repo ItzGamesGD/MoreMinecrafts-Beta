@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.special.t3;
 
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -214,6 +215,8 @@ public final class FrostDomainManager {
             if (!domain.expired && now >= domain.expireGameTime) {
                 domain.expired = true;
                 dirty = true;
+                // Owner 2026-12-19: new F-class sound when the domain ends on time and its blocks are restored.
+                SfxCues.play(level, SfxCues.Cue.T3_FROST_DOMAIN_END, Vec3.atBottomCenterOf(domain.center()));
             }
             if (domain.expired) {
                 if (restoreLoadedCells(level, domain, null) > 0) dirty = true;

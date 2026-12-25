@@ -1,5 +1,6 @@
 package dev.itzgamesgd.moreminecrafts.special.t3;
 
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -9,8 +10,6 @@ import java.util.Set;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -123,8 +122,7 @@ public final class FlameAxeItem extends T3WeaponItem {
             if (T3Combat.hit(player, e, Tuning.GROUND_SPLIT_DAMAGE)) e.igniteForSeconds(Tuning.GROUND_SPLIT_FIRE_SECONDS);
         }
         VfxCues.play(level, VfxCues.Cue.T3_FLAME_AXE_GROUND_SPLIT, at, Tuning.GROUND_SPLIT_RADIUS, 1.0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.2F, 0.5F);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8F, 0.6F);
+        SfxCues.play(level, SfxCues.Cue.T3_FLAME_AXE_GROUND_SPLIT, at);
     }
 
     @Override
@@ -142,7 +140,7 @@ public final class FlameAxeItem extends T3WeaponItem {
         Set<LivingEntity> hit = new HashSet<>();
         double[] groundY = {player.getY()};
         Vec3 origin = player.position();
-        level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.2F, 0.6F);
+        SfxCues.play(level, SfxCues.Cue.T3_FLAME_AXE_WAVE, origin);
         T3Scheduler.repeat(player, 0, 1, step -> {
             double distance = step + 1;
             Vec3 column = origin.add(facing.scale(distance));
@@ -200,7 +198,7 @@ public final class FlameAxeItem extends T3WeaponItem {
         List<LivingEntity> targets = pillarTargets(player);
         if (targets.isEmpty()) return false;
         ServerLevel level = player.level();
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0F, 0.6F);
+        SfxCues.play(level, SfxCues.Cue.T3_FLAME_AXE_PILLAR_CAST, player.position());
         for (LivingEntity target : targets) {
             T3Scheduler.repeat(player, 0, 1, tick -> {
                 if (tick < Tuning.PILLAR_TELEGRAPH) {
@@ -231,7 +229,7 @@ public final class FlameAxeItem extends T3WeaponItem {
             }
         }
         VfxCues.playLine(level, VfxCues.Cue.T3_FLAME_AXE_PILLAR, base, base.add(0, Tuning.PILLAR_HEIGHT, 0), r, 1.0);
-        level.playSound(null, base.x, base.y, base.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 0.8F);
+        SfxCues.play(level, SfxCues.Cue.T3_FLAME_AXE_PILLAR_ERUPT, base);
     }
 
     @Override

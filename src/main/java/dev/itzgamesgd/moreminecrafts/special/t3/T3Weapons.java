@@ -28,6 +28,7 @@ public final class T3Weapons {
     }
 
     public static void initialize() {
+        dev.itzgamesgd.moreminecrafts.sfx.SfxCues.register();
         T3Entities.initialize();
         T3Scheduler.initialize();
         PoseidonSpearItem.initialize();

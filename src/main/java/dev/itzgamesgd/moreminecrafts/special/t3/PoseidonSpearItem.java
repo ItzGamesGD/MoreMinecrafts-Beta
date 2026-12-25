@@ -3,6 +3,7 @@ package dev.itzgamesgd.moreminecrafts.special.t3;
 import dev.itzgamesgd.moreminecrafts.ability.AbilityActivation;
 import dev.itzgamesgd.moreminecrafts.core.ModIds;
 import dev.itzgamesgd.moreminecrafts.network.PoseidonFlightPosePayload;
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -22,8 +23,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -132,61 +131,6 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         public static final int VOLLEY_MAX_LIFE_TICKS = 100;         // PROVISIONAL: return anyway after 5 s
     }
 
-    /** Single sound entry point for Poseidon's Spear so future T3 SFX hook migration only touches this class. */
-    public static final class Sounds {
-        private Sounds() {}
-
-        static void pressureBurst(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS, 1.1F, 1.3F);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.5F, 1.6F);
-        }
-
-        static void spearThrow(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
-        }
-
-        static void spearHit(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0F, 1.05F);
-        }
-
-        static void spearHitGround(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_HIT_GROUND, SoundSource.PLAYERS, 1.0F, 1.0F);
-        }
-
-        static void spearReturn(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.15F);
-        }
-
-        static void flightStart(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RIPTIDE_2.value(), SoundSource.PLAYERS, 1.0F, 1.15F);
-        }
-
-        static void flightVault(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 1.0F, 1.3F);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.35F);
-        }
-
-        static void domainArm(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 0.9F, 1.35F);
-        }
-
-        static void domainCreate(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 1.5F, 0.75F);
-        }
-
-        static void domainMegaPillar(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 1.6F, 0.75F);
-        }
-
-        static void domainDash(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.PLAYERS, 1.0F, 1.25F);
-        }
-
-        static void domainVolley(ServerLevel level, Vec3 at) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.2F, 1.25F);
-        }
-    }
-
     private static final Identifier MIGHT_ATTACK_SPEED_ID = ModIds.id("t3_poseidon_might_attack_speed");
     private static final Identifier MIGHT_MOVE_SPEED_ID = ModIds.id("t3_poseidon_might_move_speed");
     private static final Identifier MIGHT_DAMAGE_ID = ModIds.id("t3_poseidon_might_attack_damage");
@@ -217,6 +161,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         final long startTick;
         final long endTick;
         boolean effectsApplied;
+        boolean riseSounded;
 
         OceanDomain(ResourceKey<Level> dimension, Vec3 center, double radius, long startTick, long endTick) {
             this.dimension = dimension;
@@ -452,7 +397,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
             }
         }
         VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_PRESSURE_BURST, centre, Tuning.PRESSURE_BURST_RADIUS, 1.0);
-        Sounds.pressureBurst(level, centre);
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_PRESSURE_BURST, centre);
     }
 
     public static int pressureComboCount(ServerPlayer player) {
@@ -622,7 +567,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         Vec3 origin = player.getEyePosition().add(dir.scale(0.5));
         PoseidonSpearProjectile spear = PoseidonSpearProjectile.launchPrimary(level, player, origin, dir);
         THROWS.put(player.getUUID(), new ThrowState(spear.getUUID(), level.dimension()));
-        Sounds.spearThrow(level, origin);
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_SPEAR_THROW, origin);
         return true;
     }
 
@@ -640,7 +585,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         broadcastFlightPose(player, true);
         pullPlayerTowardSpear(player, spear);
         VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_FLIGHT_STREAM, player.position(), 1.2, 0.0);
-        Sounds.flightStart(level, player.position());
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_FLIGHT_START, player.position());
         return true;
     }
 
@@ -669,7 +614,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         T3Combat.pushEntity(player, vaultVel);
         guardUntilLanding(player);
         VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_FLIGHT_VAULT, player.position(), 1.5, 1.0);
-        Sounds.flightVault(level, player.position());
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_FLIGHT_VAULT, player.position());
         return true;
     }
 
@@ -700,7 +645,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
             guardUntilLanding(player);
             if (dist <= Tuning.FLIGHT_CATCH_RADIUS) {
                 THROWS.remove(player.getUUID(), thrown);
-                Sounds.spearReturn(level, player.position());
+                SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_SPEAR_RETURN, player.position());
                 spear.discard();
             } else {
                 thrown.phase = ThrowPhase.RETURNING;
@@ -771,7 +716,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         ArmedDomain armed = new ArmedDomain(level.dimension(), expiresAt);
         ARMED.put(player.getUUID(), armed);
         VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_DOMAIN_ARM, player.position(), 1.4, 0.0);
-        Sounds.domainArm(level, player.position());
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_DOMAIN_ARM, player.position());
         // No cooldown yet: if the window expires without hitting an enemy, armed state clears with zero cooldown.
         return true;
     }
@@ -819,7 +764,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         long now = level.getGameTime();
         OceanDomain domain = new OceanDomain(level.dimension(), center, Tuning.DOMAIN_RADIUS, now, now + Tuning.DOMAIN_DURATION);
         DOMAINS.put(player.getUUID(), domain);
-        Sounds.domainCreate(level, center);
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_DOMAIN_CREATE, center);
         VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_DOMAIN_FIELD, center, Tuning.DOMAIN_RADIUS, 0.0);
         syncMight(player);
         tickDomain(player);
@@ -855,6 +800,11 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         // Intro sequence: sea dragon spiraling up the rim + rising water pillars -> giant central pillar at tick 20.
         if (elapsed <= Tuning.DOMAIN_INTRO_TICKS) {
             double introProgress = elapsed / (double) Tuning.DOMAIN_INTRO_TICKS;
+            if (!domain.riseSounded) {
+                // Owner 2026-12-19: new F-class sound when the sea dragon and water pillars start rising.
+                domain.riseSounded = true;
+                SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_DOMAIN_RISE, domain.center);
+            }
             if (elapsed % 2 == 0) {
                 VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_DOMAIN_DRAGON_SPIRAL, domain.center, domain.radius, introProgress);
                 VfxCues.play(level, VfxCues.Cue.T3_POSEIDON_DOMAIN_WATER_PILLARS, domain.center, domain.radius, introProgress);
@@ -862,7 +812,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
             if (elapsed == Tuning.DOMAIN_INTRO_TICKS) {
                 VfxCues.playLine(level, VfxCues.Cue.T3_POSEIDON_DOMAIN_MEGA_PILLAR, domain.center,
                         domain.center.add(0.0, 22.0, 0.0), 3.0, 1.0);
-                Sounds.domainMegaPillar(level, domain.center);
+                SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_DOMAIN_MEGA_PILLAR, domain.center);
             }
         }
         if (elapsed % 5 == 0) {
@@ -929,7 +879,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
         Vec3 norm = dir.lengthSqr() < 1.0E-6 ? T3Combat.flatFacing(player) : dir.normalize();
         player.setIgnoreFallDamageFromCurrentImpulse(true, start);
         T3Combat.pushEntity(player, norm.scale(Tuning.DOMAIN_DASH_SPEED));
-        Sounds.domainDash(level, start);
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_DOMAIN_DASH, start);
         Set<UUID> hit = new HashSet<>();
         T3Scheduler.repeat(player, 0, 1, tick -> {
             if (!isInsideOwnDomain(player)) return false;
@@ -976,7 +926,7 @@ public final class PoseidonSpearItem extends T3WeaponItem {
             Vec3 outward = new Vec3(Math.sin(-angle), 0.05, Math.cos(angle));
             PoseidonSpearProjectile.launchVolley(level, player, origin, outward, i);
         }
-        Sounds.domainVolley(level, origin);
+        SfxCues.play(level, SfxCues.Cue.T3_POSEIDON_DOMAIN_VOLLEY, origin);
         return true;
     }
 

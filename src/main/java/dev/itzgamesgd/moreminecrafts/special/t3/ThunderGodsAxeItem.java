@@ -1,6 +1,7 @@
 package dev.itzgamesgd.moreminecrafts.special.t3;
 
 import dev.itzgamesgd.moreminecrafts.ability.AbilityActivation;
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -10,8 +11,6 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -118,7 +117,7 @@ public final class ThunderGodsAxeItem extends T3WeaponItem {
         List<LivingEntity> route = chainRoute(player, origin);
         if (route.isEmpty()) return;
         ServerLevel level = player.level();
-        level.playSound(null, origin.getX(), origin.getY(), origin.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.6F, 1.6F);
+        SfxCues.play(level, SfxCues.Cue.T3_THUNDER_CHAIN, origin.position());
         Vec3[] source = {mid(origin)};
         T3Scheduler.repeat(player, 0, Tuning.CHAIN_STEP_TICKS, i -> {
             LivingEntity target = route.get(i);
@@ -164,7 +163,7 @@ public final class ThunderGodsAxeItem extends T3WeaponItem {
         Vec3 base = player.position();
         Vec3 facing = T3Combat.flatFacing(player);
         Set<LivingEntity> castHits = new HashSet<>();
-        level.playSound(null, base.x, base.y, base.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.0F, 1.2F);
+        SfxCues.play(level, SfxCues.Cue.T3_THUNDER_STRIKE_CAST, base);
         int lastTick = (Tuning.STRIKE_WAVES - 1) * Tuning.STRIKE_WAVE_INTERVAL;
         T3Scheduler.repeat(player, 0, 1, tick -> {
             if (tick % Tuning.STRIKE_WAVE_INTERVAL == 0) strikeWave(player, base, facing, tick / Tuning.STRIKE_WAVE_INTERVAL + 1, castHits);
@@ -189,7 +188,7 @@ public final class ThunderGodsAxeItem extends T3WeaponItem {
                 T3Combat.hit(player, e, Tuning.STRIKE_DAMAGE);
             }
         }
-        level.playSound(null, base.x, base.y, base.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.8F, 1.0F + wave * 0.1F);
+        SfxCues.play(level, SfxCues.Cue.T3_THUNDER_STRIKE_BOLT, base, wave * 0.1F);
     }
 
     // ------------------------------------------------------------------ F: 천뢰폭발
@@ -215,7 +214,7 @@ public final class ThunderGodsAxeItem extends T3WeaponItem {
         Vec3 centre = player.position();
         List<List<LivingEntity>> waves = burstWaves(player, centre);
         VfxCues.play(level, VfxCues.Cue.T3_THUNDER_BURST_CAST, centre, Tuning.BURST_RADIUS, 1.0);
-        level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.1F, 0.85F);
+        SfxCues.play(level, SfxCues.Cue.T3_THUNDER_BURST_CAST, centre);
         if (waves.isEmpty()) return true; // the burst still goes off (and cools down) with nobody around, as in Paper
         double r2 = Tuning.BURST_RADIUS * Tuning.BURST_RADIUS;
         T3Scheduler.repeat(player, 0, Tuning.BURST_WAVE_INTERVAL, w -> {

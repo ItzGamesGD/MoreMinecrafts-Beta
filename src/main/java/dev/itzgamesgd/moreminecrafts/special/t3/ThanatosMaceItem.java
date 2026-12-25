@@ -1,6 +1,7 @@
 package dev.itzgamesgd.moreminecrafts.special.t3;
 
 import dev.itzgamesgd.moreminecrafts.ability.AbilityActivation;
+import dev.itzgamesgd.moreminecrafts.sfx.SfxCues;
 import dev.itzgamesgd.moreminecrafts.vfx.VfxCues;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -13,8 +14,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -210,7 +209,7 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
             if (T3Combat.isEnemy(owner, target)) T3Combat.hit(owner, target, Tuning.MORTAL_DAMAGE);
             Vec3 at = target.position().add(0, target.getBbHeight() * 0.65, 0);
             VfxCues.play(level, VfxCues.Cue.T3_THANATOS_MORTAL_IMPACT, at, target.getBbWidth(), 1.0);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.9F, 0.55F);
+            SfxCues.play(level, SfxCues.Cue.T3_THANATOS_MORTAL_IMPACT, at);
             return false;
         });
         return true;
@@ -233,8 +232,7 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
                 ServerLevel level = player.level();
                 VfxCues.play(level, VfxCues.Cue.T3_THANATOS_SOUL_RIFT, target.position().add(0, target.getBbHeight() * 0.5, 0),
                         target.getBbWidth(), 1.0);
-                level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.HEAVY_CORE_PLACE,
-                        SoundSource.PLAYERS, 0.65F, 0.65F);
+                SfxCues.play(level, SfxCues.Cue.T3_THANATOS_SOUL_RIFT, target.position());
                 applyMortal(player, target);
                 if (smash && oppression.ready(player)) {
                     oppressionTarget = target;
@@ -259,7 +257,7 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, Tuning.OPPRESSION_DURATION, Tuning.PRESSURE_SLOWNESS_LEVEL));
         }
         VfxCues.play(level, VfxCues.Cue.T3_THANATOS_OPPRESSION, centre, Tuning.OPPRESSION_RADIUS, 1.0);
-        level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1.2F, 0.6F);
+        SfxCues.play(level, SfxCues.Cue.T3_THANATOS_OPPRESSION, centre);
     }
 
     // ------------------------------------------------------------------ right-click (2 modes)
@@ -287,14 +285,13 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
         player.addEffect(new MobEffectInstance(MobEffects.SPEED, Tuning.EMPOWER_SPEED_TICKS, Tuning.EMPOWER_SPEED_LEVEL));
         EMPOWERED.add(player.getUUID());
         VfxCues.play(player.level(), VfxCues.Cue.T3_THANATOS_EMPOWER, player.position(), 1.0, 1.0);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SOUL_ESCAPE.value(),
-                SoundSource.PLAYERS, 1.0F, 0.7F);
+        SfxCues.play(player.level(), SfxCues.Cue.T3_THANATOS_EMPOWER, player.position());
     }
 
     /** Mode 2: compress, leap, and pass judgment where the caster lands. */
     private static void finalJudgment(ServerPlayer player) {
         ServerLevel level = player.level();
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.PLAYERS, 1.0F, 0.8F);
+        SfxCues.play(level, SfxCues.Cue.T3_THANATOS_JUDGMENT_CHARGE, player.position());
         T3Scheduler.repeat(player, 0, 1, tick -> {
             if (tick < Tuning.JUDGMENT_CHARGE) {
                 if (tick % 3 == 0) VfxCues.play(level, VfxCues.Cue.T3_THANATOS_JUDGMENT_CHARGE, player.position(), 2.2,
@@ -330,7 +327,7 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
             applyMortal(player, e); // Paper: the judgment marks everything it hits (already marked ones keep their mark)
         }
         VfxCues.play(level, VfxCues.Cue.T3_THANATOS_JUDGMENT_IMPACT, centre, Tuning.JUDGMENT_RADIUS, 1.0);
-        level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 2.0F, 0.45F);
+        SfxCues.play(level, SfxCues.Cue.T3_THANATOS_JUDGMENT_IMPACT, centre);
     }
 
     // ------------------------------------------------------------------ F: Death Sentence
@@ -361,7 +358,7 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
         ServerLevel level = player.level();
         Vec3 centre = target.position(); // locked at selection (Paper)
         Set<UUID> debuffed = new HashSet<>();
-        level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.SOUL_SAND_BREAK, SoundSource.PLAYERS, 1.5F, 0.5F);
+        SfxCues.play(level, SfxCues.Cue.T3_THANATOS_SENTENCE_FIELD, centre);
         T3Scheduler.repeat(player, 0, 1, tick -> {
             double progress = tick / (double) Tuning.SENTENCE_DURATION;
             if (tick % 5 == 0) VfxCues.play(level, VfxCues.Cue.T3_THANATOS_SENTENCE_FIELD, centre, Tuning.SENTENCE_RADIUS, progress);
@@ -383,7 +380,7 @@ public final class ThanatosMaceItem extends MaceItem implements T3Weapon {
                     applyMortal(player, e); // Paper: the sentence marks those it judges
                 }
                 VfxCues.play(level, VfxCues.Cue.T3_THANATOS_SENTENCE_IMPACT, centre, Tuning.SENTENCE_RADIUS, 1.0);
-                level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.HEAVY_CORE_PLACE, SoundSource.PLAYERS, 2.0F, 0.45F);
+                SfxCues.play(level, SfxCues.Cue.T3_THANATOS_SENTENCE_IMPACT, centre);
             }
             return tick + 1 < Tuning.SENTENCE_DURATION;
         });
